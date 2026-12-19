@@ -113,6 +113,28 @@
     });
   }
 
+  /* Yazı boyutu (A− / A+) */
+  var yaziSeviyeleri = ["kucuk", "normal", "buyuk", "cok-buyuk"];
+  function yaziUygula(s) {
+    if (s && s !== "normal" && yaziSeviyeleri.indexOf(s) !== -1) kok.dataset.yazi = s;
+    else delete kok.dataset.yazi;
+  }
+  yaziUygula(durum.yazi || "normal");
+  var yaziKuc = $("#yazi-kucult"), yaziBuy = $("#yazi-buyut");
+  if (yaziKuc && yaziBuy) {
+    function yaziDegistir(adim) {
+      var simdi = durum.yazi || "normal";
+      var idx = yaziSeviyeleri.indexOf(simdi);
+      if (idx === -1) idx = 1;
+      var yeni = yaziSeviyeleri[sinirla(idx + adim, 0, yaziSeviyeleri.length - 1)];
+      durum.yazi = yeni;
+      yazDurum();
+      yaziUygula(yeni);
+    }
+    yaziKuc.addEventListener("click", function () { yaziDegistir(-1); });
+    yaziBuy.addEventListener("click", function () { yaziDegistir(1); });
+  }
+
   var menuBtn = $("#menu-dugme");
   function menuKapat() {
     document.body.classList.remove("menu-acik");
@@ -571,9 +593,9 @@
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts + '"/>' +
         '<line x1="' + ox.toFixed(1) + '" y1="' + oy.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + (H - padB) + '" stroke="var(--camgobegi)" stroke-dasharray="3 3" stroke-width="1.5"/>' +
         '<circle cx="' + ox.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="5.5" fill="var(--camgobegi)"/>' +
-        '<text class="svg-deger" x="' + sinirla(ox + 8, padL + 4, W - 150).toFixed(1) + '" y="' + Math.max(padT + 12, oy - 8).toFixed(1) + '">r*=' + enIyiR + " (" + trYuzde(enIyiP, 1) + ")</text>" +
+        '<text class="svg-deger" x="' + sinirla(ox + 8, padL + 4, W - 165).toFixed(1) + '" y="' + Math.max(padT + 12, oy - 8).toFixed(1) + '">En iyi eşik: ' + enIyiR + " (" + trYuzde(enIyiP, 1) + ")</text>" +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">0</text>' +
-        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Keşif eşiği (r ' + birim + ")</text>" +
+        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Önce yalnızca izlenecek sayı (' + birim + ")</text>" +
         '<text class="svg-etiket" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">' + N + "</text>" +
         '<text class="svg-etiket" x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end">' + trYuzde(maxY, 0) + "</text>" +
         '<text class="svg-etiket" x="' + (padL - 6) + '" y="' + (H - padB) + '" text-anchor="end">%0</text>' +
@@ -585,6 +607,7 @@
       btn.addEventListener("click", function () {
         var p = btn.dataset.m1Preset.split("|");
         nEl.value = p[0]; turEl.value = p[1]; geriEl.value = p[2];
+        $$("[data-m1-preset]").forEach(function (b) { b.classList.toggle("secili", b === btn); });
         hesaplaM1();
       });
     });
@@ -718,7 +741,7 @@
       ktEl.textContent = ilkKesif + " tur (" + trYuzde(ilkKesif / T, 0) + ")";
       koEl.textContent = trSayi(oran, 1) + " tur / seçenek";
       fazaEl.textContent = faza;
-      ozEl.innerHTML = "<strong>" + K + " seçenek</strong> ve <strong>" + T + " kararlık</strong> ufukta önce her seçeneği en az 1 kez deneyin (ilk " + K + " tur). UCB1 keşif primi <em>c·√(ln t / n<sub>i</sub>)</em>, bir seçenek 10 kez denendiğinde başlangıçtaki belirsizlik priminin yaklaşık <strong>%32’sine</strong> iner; bu da ufuk uzun oldukça daha fazla denemeye yer açar, ufuk kısaldıkça en iyide kalmayı kârlı kılar.";
+      ozEl.innerHTML = "<strong>" + K + " seçenek</strong> ve <strong>" + T + " haftalık/seanslık</strong> bir dönemde önce her seçeneği en az bir kez tanıyın (ilk " + K + " tur). Önünüzdeki süre ne kadar uzunsa başlangıçta yeni seçenekleri denemek o kadar değerlidir; süre azaldıkça en iyi sonucu veren seçenekte derinleşmek öne çıkar.";
 
       var W = 640, H = 185, padL = 44, padR = 16, padT = 18, padB = 30;
       var maxN = Math.min(40, Math.max(10, Math.round(T / 2)));
@@ -861,9 +884,9 @@
     $("#m2-yeni-btn").addEventListener("click", yeniHaydut);
     $("#m2-mc-btn").addEventListener("click", function () {
       var D = 500, pols = [
-        { k: "thompson", ad: "Thompson Örneklemesi", renk: "var(--camgobegi)" },
-        { k: "ucb", ad: "UCB1", renk: "var(--vurgu)" },
-        { k: "eps", ad: "ε-Açgözlü (ε=0,15)", renk: "var(--mor)" },
+        { k: "thompson", ad: "Thompson (Uyarlamalı)", renk: "var(--camgobegi)" },
+        { k: "ucb", ad: "UCB1 (İyimser Keşif)", renk: "var(--vurgu)" },
+        { k: "eps", ad: "%15 Yeni Dene", renk: "var(--mor)" },
         { k: "rastgele", ad: "Rastgele Seçim", renk: "var(--soluk)" }
       ];
       var sonuclar = pols.map(function (p) {
@@ -871,12 +894,13 @@
         for (var i = 0; i < D; i++) t += haydutSimuleEt(p.k, gercekP, TUR_MAX);
         return { ad: p.ad, ort: t / D, renk: p.renk };
       });
+      var thOrt = sonuclar[0].ort, rastOrt = sonuclar[3].ort;
       var kahin = Math.max.apply(null, gercekP) * TUR_MAX;
       if (kalan === 0) sonuclar.unshift({ ad: "Sizin Skorunuz (1 oyun)", ort: toplam, renk: "var(--turuncu)" });
-      sonuclar.push({ ad: "Kahin Üst Sınırı (%78)", ort: kahin, renk: "var(--yesil)" });
+      sonuclar.push({ ad: "En İyiyi Baştan Bilen (%78)", ort: kahin, renk: "var(--yesil)" });
 
       mcSon.hidden = false;
-      mcSon.innerHTML = "<strong>500 Monte Carlo denemesi (30 tur, gizli olasılıklar %25 / %42 / %58 / %78):</strong> Thompson Örneklemesi ve UCB1, rastgele seçime kıyasla tur başına çok daha düşük pişmanlık üretir.";
+      mcSon.innerHTML = "<strong>500 denemenin ortalaması (30 hafta):</strong> Uyarlamalı keşif (Thompson) ortalama <strong>" + trSayi(thOrt, 1) + " iyi hafta</strong> yakalarken, rastgele seçim yalnızca <strong>" + trSayi(rastOrt, 1) + "</strong> haftada kaldı (fark: +" + trSayi(thOrt - rastOrt, 1) + " iyi hafta).";
       var W = 580, H = 20 + sonuclar.length * 34;
       var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
       sonuclar.forEach(function (s, idx) {
@@ -1028,7 +1052,7 @@
       });
       svg += '<line class="svg-izgara" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"/>' +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">0 sa</text>' +
-        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Kesikli yeşil çizgi = teslim tarihi (dᵢ)</text>' +
+        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Kesikli yeşil çizgi = son teslim saati</text>' +
         '<text class="svg-etiket" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">' + trSayi(maxT, 1) + " sa</text></svg>";
       ganttKap.innerHTML = svg;
     }
@@ -1041,6 +1065,7 @@
     $$("[data-m3-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         gorevler = sablonlar[btn.dataset.m3Preset].map(function (x) { return Object.assign({}, x); });
+        $$("[data-m3-preset]").forEach(function (b) { b.classList.toggle("secili", b === btn); });
         tabloCiz(); cizelgeHesapla();
       });
     });
@@ -1065,8 +1090,8 @@
       verYz.textContent = trYuzde(verimOran, 0);
       var esikS = 60 / c;
       thrOz.innerHTML = kayipOran >= 0.8
-        ? "<strong>Thrashing (boşa dönme) bölgesindesiniz!</strong> Gününüzün <strong>" + trYuzde(kayipOran, 0) + "</strong> kadarı yalnızca görev/bildirim geçişlerine harcanıyor. Bildirimleri günde 2–3 toplu pencereye toplamak gerçek odak süresini çarpıcı biçimde geri kazandırır."
-        : "Saatte <strong>" + trSayi(s, 1) + "</strong> bölünme ile her geçiş " + c + " dk odak kaybettirdiğinde günün <strong>" + trSayi(kayH, 1) + " saati</strong> kaybolur. Saatte <strong>" + trSayi(esikS, 1) + "</strong> geçişin üstünde verimli çalışma sıfırlanır.";
+        ? "<strong>Dikkat erimesi bölgesindesiniz!</strong> Gününüzün <strong>" + trYuzde(kayipOran, 0) + "</strong> kadarı yalnızca kesintiler sonrası yeniden toparlanmaya gidiyor. Bildirimleri günde 2–3 sabit pencereye toplamak hem klinik veriminizi hem aileyle gerçek varlığınızı kurtarır."
+        : "Saatte <strong>" + trSayi(s, 1) + "</strong> bölünme ile her kesinti " + c + " dk odak kaybettirdiğinde günün <strong>" + trSayi(kayH, 1) + " saati</strong> kaybolur. Saatte <strong>" + trSayi(esikS, 1) + "</strong> kesintinin üstünde gerçek odaklanma sıfırlanır.";
 
       var W = 640, h = 175, pL = 44, pR = 16, pT = 16, pB = 28;
       var pts = [];
@@ -1109,7 +1134,7 @@
       var isabet = kum[C - 1] / top;
       ilkEl.textContent = trYuzde(C / M, 1);
       isabEl.textContent = trYuzde(isabet, 1);
-      ozEl.innerHTML = "Toplam <strong>" + M + "</strong> kişi veya klinik başvuru kaynağının yalnızca <strong>" + C + " tanesini</strong> (" + trYuzde(C / M, 1) + ") yakın halkada / el altında tutmak, Zipf s=" + trSayi(s, 1) + " yoğunlaşmasıyla tüm temas ve başvuruların yaklaşık <strong>" + trYuzde(isabet, 1) + "</strong> kadarını anında karşılar.";
+      ozEl.innerHTML = "Toplam <strong>" + M + "</strong> kişi veya klinik başvuru kaynağının yalnızca <strong>" + C + " tanesini</strong> (" + trYuzde(C / M, 1) + ") yakın halkada / el altında tutmak, günlük temas ve başvuruların yaklaşık <strong>" + trYuzde(isabet, 1) + "</strong> kadarını anında karşılar.";
 
       var W = 640, H = 175, pL = 44, pR = 16, pT = 16, pB = 28;
       var pts = [];
@@ -1228,7 +1253,7 @@
         }).join(" · ");
 
       var siraliAd = ["Belady", "LRU", "LFU", "FIFO", "Rastgele"];
-      var etiketler = { Belady: "Bélády MIN (Kahin)", LRU: "LRU (En Son)", LFU: "LFU (En Sık)", FIFO: "FIFO (İlk Giren)", Rastgele: "Rastgele" };
+      var etiketler = { Belady: "Geleceği Bilen Üst Sınır", LRU: "En Son Kullanılan (LRU)", LFU: "En Sık Kullanılan (LFU)", FIFO: "İlk Giren Çıkar (FIFO)", Rastgele: "Rastgele" };
       rafKap.innerHTML = siraliAd.map(function (k) {
         var d = durumlar[k];
         var oran = adim ? trYuzde(d.hit / adim, 0) : "—";
@@ -1323,7 +1348,10 @@
         '<span class="lejant-kutu"><span class="lejant-renk ikon-fn"></span>Kaçırılan / Yanlış − (' + fn1000 + "/1000)</span>" +
         '<span class="lejant-kutu"><span class="lejant-renk ikon-tn"></span>Gerçek − (' + tn1000 + "/1000)</span></div>";
 
-      ozEl.innerHTML = "<strong>Doğal frekans yorumu (1.000 kişi):</strong> Gerçekte durumun görüldüğü " + (tp1000 + fn1000) + " kişiden <strong>" + tp1000 + "</strong>’i pozitif çıkar; durumun bulunmadığı " + (tn1000 + fp1000) + " kişiden ise <strong>" + fp1000 + "</strong>’i yanlış alarm verir. Dolayısıyla pozitif sonuç alan " + (tp1000 + fp1000) + " kişiden yalnızca <strong>" + tp1000 + "</strong>’inde (" + trYuzde(ppv, 1) + ") durum gerçekten vardır.";
+      var hukum = ppv < 0.25
+        ? " <strong>Dikkat: Pozitif çıkanların çoğu yanlış alarmdır</strong> — tek başına tanı ya da kesin yargı konmaz."
+        : (ppv >= 0.75 ? " <strong>Pozitif sonuç güçlü bir işarettir.</strong>" : " <strong>Orta düzey kanıt:</strong> ek değerlendirme ya da açık konuşma ile doğrulanmalıdır.");
+      ozEl.innerHTML = "<strong>1.000 kişide tablo:</strong> Gerçekte durumun bulunduğu " + (tp1000 + fn1000) + " kişiden <strong>" + tp1000 + " kişi</strong> pozitif çıkar; bulunmadığı " + (tn1000 + fp1000) + " kişiden ise <strong>" + fp1000 + " kişi</strong> yanlış alarm verir. Yani pozitif çıkan " + (tp1000 + fp1000) + " kişiden yalnızca <strong>" + tp1000 + " kişide</strong> (" + trYuzde(ppv, 1) + ") durum gerçekten vardır." + hukum;
     }
 
     var bayesPreset = {
@@ -1337,6 +1365,7 @@
       b.addEventListener("click", function () {
         var v = bayesPreset[b.dataset.m5Preset];
         prEl.value = v[0]; seEl.value = v[1]; spEl.value = v[2];
+        $$("[data-m5-preset]").forEach(function (x) { x.classList.toggle("secili", x === b); });
         hesaplaBayes();
       });
     });
@@ -1402,8 +1431,8 @@
         }
       }
 
-      var kuralAdi = alan === "gauss" ? "Ortalama kuralı (Gauss önsel)"
-        : (alan === "erlang" ? "Toplamsal kural (Erlang önsel)" : "Çarpımsal kural (Kuvvet yasası / Lindy benzeri)");
+      var kuralAdi = alan === "gauss" ? "Ortalama ömür kuralı"
+        : (alan === "erlang" ? "Ortalama süreli terapi kuralı" : "Çarpımsal kural (uzun soluklu bağlar)");
       var fark = kulTah - ortancaT;
       gtSonuc.hidden = false;
       gtSonuc.innerHTML = "<strong>" + kuralAdi + ":</strong> Şu ana kadar <strong>" + trSayi(tCur, 0) + " " + birim + "</strong> geçmişken Bayes ortanca toplam tahmini <strong>" + trSayi(ortancaT, 1) + " " + birim + "</strong> (kalan ≈ " + trSayi(ortancaT - tCur, 1) + "). Sizin tahmininiz: <strong>" + trSayi(kulTah, 1) + "</strong> (fark: " + (fark >= 0 ? "+" : "") + trSayi(fark, 1) + ").";
@@ -1549,9 +1578,9 @@
       teRmse.textContent = trSayi(testHata[deg - 1], 3);
       optDEl.textContent = "Derece " + enIyiD;
 
-      var durumTxt = deg < enIyiD ? "Model gerçek eğriyi yakalamakta yetersiz (eksik öğrenme / yüksek yanlılık)."
-        : (deg > enIyiD + 1 && lam < 0.25 ? "<strong>Aşırı öğrenme!</strong> Eğitim hatası düşük görünse de yeni verideki hata fırlıyor. Dereceyi düşürün veya λ düzenlileştirmesini artırın."
-          : "Yanlılık ve varyans arasında dengeli genelleme bölgesindesiniz.");
+      var durumTxt = deg < enIyiD ? "Yorum fazla basit kalıyor; ana eğilimi yakalayamıyor."
+        : (deg > enIyiD + 1 && lam < 0.25 ? "<strong>Aşırı yorumlama bölgesi!</strong> Geçmişteki her noktaya yaklaşıyor ama yeni haftalarda tahmini belirgin biçimde bozuluyor. Karmaşıklığı düşürün veya sadeleştirme frenini (λ) artırın."
+          : "Dengeli bölge: gürültüye kapılmadan ana eğilimi yakalıyor.");
       ozEl.innerHTML = durumTxt;
 
       /* Fit SVG */
@@ -1572,7 +1601,7 @@
         '<polyline fill="none" stroke="var(--camgobegi)" stroke-width="2" stroke-dasharray="5 4" points="' + gerPts.join(" ") + '"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + modPts.join(" ") + '"/>' +
         noktalar +
-        '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10) + '">Kesikli yeşil: gerçek sinyal · Mavi: Derece ' + deg + " (λ=" + trSayi(lam, 2) + ") · Turuncu: gürültülü veri</text></svg>";
+        '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10) + '">Kesikli yeşil: gerçek eğilim · Mavi: yorum eğrisi (düzey ' + deg + ") · Turuncu: haftalık puanlar</text></svg>";
 
       /* U-eğrisi SVG */
       var H2 = 165, maxE = Math.min(1.8, Math.max(0.6, Math.max.apply(null, testHata) * 1.1));
@@ -1697,7 +1726,7 @@
       pSon.textContent = trYuzde(ps, 2);
       tSon.textContent = trSayi(Ts, 2);
 
-      ozEl.innerHTML = "Arama başında <strong>" + dE + " puanlık</strong> bir geri adımı kabul etme şansı <strong>" + trYuzde(pb, 1) + "</strong> iken, " + adim + ". adımda sıcaklık " + trSayi(Ts, 2) + " düzeyine indiğinde bu olasılık <strong>" + trYuzde(ps, 2) + "</strong>’ye düşer.";
+      ozEl.innerHTML = "Arama başında <strong>" + dE + " puanlık</strong> bir geçici zorlanmayı kabul etme şansı <strong>" + trYuzde(pb, 1) + "</strong> iken, " + adim + ". adımda sıcaklık " + trSayi(Ts, 2) + " düzeyine indiğinde bu olasılık <strong>" + trYuzde(ps, 2) + "</strong> düzeyine düşer.";
 
       var W = 640, H = 165, pL = 44, pR = 16, pT = 16, pB = 26, pts = [];
       for (var t = 0; t <= adim; t++) {
@@ -1806,7 +1835,7 @@
         if (sv >= 90) sKuresel++;
       }
       mcSon.hidden = false;
-      mcSon.innerHTML = "<strong>200 rastgele başlangıç denemesi:</strong> Tepe Tırmanma küresel zirveyi yalnızca <strong>" + trYuzde(hKuresel / D, 1) + "</strong> oranında buldu (ort. skor " + trSayi(hTop / D, 1) + "). Tavlama Benzetimi ise aynı başlangıçlardan küresel zirveye <strong>" + trYuzde(sKuresel / D, 1) + "</strong> oranında ulaştı (ort. skor <strong>" + trSayi(sTop / D, 1) + "</strong>).";
+      mcSon.innerHTML = "<strong>200 farklı başlangıç denemesi:</strong> Yalnızca anlık rahatlığa giden yaklaşım yüksek uyum zirvesine yalnızca <strong>" + trYuzde(hKuresel / D, 1) + "</strong> oranında ulaşabildi (ort. uyum " + trSayi(hTop / D, 1) + "). Başta geçici zorlanmayı göze alan kontrollü değişim ise <strong>" + trYuzde(sKuresel / D, 1) + "</strong> oranında zirveyi buldu (ort. uyum <strong>" + trSayi(sTop / D, 1) + "</strong>).";
     });
     yarisiBaslat();
   })();
@@ -1933,6 +1962,15 @@
       wMin.textContent = veri.secenekler[iMin].ad;
       wMax.textContent = veri.secenekler[iMax].ad;
 
+      var m8Oz = $("#m8-ozet");
+      if (m8Oz) {
+        if (iMcda === iReg) {
+          m8Oz.innerHTML = "<strong>Güçlü uzlaşma:</strong> Hem öncelik ağırlıklarınız hem de En Az Pişmanlık kuralı <strong>" + kacis(veri.secenekler[iMcda].ad) + "</strong> seçeneğini gösteriyor (en büyük olası pişmanlık yalnızca " + trSayi(maxPisman[iReg], 0) + " puan).";
+        } else {
+          m8Oz.innerHTML = "<strong>İki farklı bakış açısı ayrışıyor:</strong> Öncelik ortalaması <strong>" + kacis(veri.secenekler[iMcda].ad) + "</strong> (" + trSayi(mcda[iMcda], 1) + " puan) derken, En Az Pişmanlık kuralı hiçbir senaryoda büyük açık vermeyen <strong>" + kacis(veri.secenekler[iReg].ad) + "</strong> seçeneğini (en fazla " + trSayi(maxPisman[iReg], 0) + " pişmanlık) öneriyor. Aşağıdaki kaydırıcıyla hangi önceliğin kararı değiştirdiğini görün.";
+        }
+      }
+
       /* Pişmanlık Tablosu */
       var ph = '<table class="veri-tablo"><thead><tr><th>Seçenek</th>' +
         veri.kriterler.map(function (k) { return "<th>" + kacis(k) + "</th>"; }).join("") +
@@ -1982,7 +2020,7 @@
 
       duyOz.innerHTML = "<strong>" + kacis(veri.kriterler[kIdx]) + "</strong> ağırlığı <strong>%" + Math.round(wSec * 100) + "</strong> iken lider: <strong>" + kacis(veri.secenekler[lider].ad) + " (" + trSayi(anlik[lider], 1) + ")</strong>. " +
         (gecisler.length
-          ? "Karar değişim eşiği: " + gecisler.map(function (g) { return "<strong>%" + g.p + "</strong>’de " + kacis(g.eski) + " → " + kacis(g.yeni); }).join("; ") + "."
+          ? "Karar değişim eşiği: " + gecisler.map(function (g) { return "<strong>%" + g.p + "</strong> düzeyinde " + kacis(g.eski) + " → " + kacis(g.yeni); }).join("; ") + "."
           : "Bu ölçüt %0’dan %100’e değişse bile lider değişmiyor (karar bu ölçüte karşı tamamen sağlam).");
 
       var W = 620, H = 185, pL = 42, pR = 16, pT = 18, pB = 28;
@@ -2010,6 +2048,7 @@
     $$("[data-m8-preset]").forEach(function (b) {
       b.addEventListener("click", function () {
         veri = JSON.parse(JSON.stringify(sablonlar[b.dataset.m8Preset]));
+        $$("[data-m8-preset]").forEach(function (x) { x.classList.toggle("secili", x === b); });
         matrisCiz();
       });
     });
@@ -2061,7 +2100,7 @@
         ozEl.innerHTML = "<strong>Beklenen getiri pozitif değil (" + trSayi(ev, 2) + ").</strong> Kelly ölçütüne göre tek taraflı ya da negatif getirili bir döngüye kaynak/enerji bağlanmamalıdır (<strong>f* = %0</strong>).";
       } else {
         var gFull = logBuyume(fStar, p, b), gHalf = logBuyume(fHalf, p, b);
-        ozEl.innerHTML = "Başlangıç <strong>" + S.toLocaleString("tr-TR") + "</strong> birimlik enerji/zaman bütçesinde Tam Kelly <strong>" + Math.round(S * fStar).toLocaleString("tr-TR") + "</strong> birim (" + trYuzde(fStar, 1) + "), <strong>Yarım Kelly</strong> ise <strong>" + Math.round(S * fHalf).toLocaleString("tr-TR") + "</strong> birim (" + trYuzde(fHalf, 1) + ") önerir. Yarım Kelly sürdürülebilir büyümenin <strong>" + trYuzde(gHalf / gFull, 1) + "</strong>’ini korurken sarsıntı ve tükenmişlik riskini keskin biçimde azaltır. <strong>" + trYuzde(fZero, 1) + "</strong> üstündeki bağlanma oranları zamanla kaynağı tüketir.";
+        ozEl.innerHTML = "Başlangıç <strong>" + S.toLocaleString("tr-TR") + "</strong> birimlik enerji/zaman bütçesinde Tam Kelly <strong>" + Math.round(S * fStar).toLocaleString("tr-TR") + "</strong> birim (" + trYuzde(fStar, 1) + "), <strong>Yarım Kelly</strong> ise <strong>" + Math.round(S * fHalf).toLocaleString("tr-TR") + "</strong> birim (" + trYuzde(fHalf, 1) + ") önerir. Yarım Kelly, sürdürülebilir büyüme hızının <strong>" + trYuzde(gHalf / gFull, 1) + "</strong> kadarını korurken sarsıntı ve tükenmişlik riskini keskin biçimde azaltır. <strong>" + trYuzde(fZero, 1) + "</strong> üstündeki bağlanma oranları zamanla kaynağı tüketir.";
       }
 
       /* Büyüme eğrisi g(f) */
@@ -2088,7 +2127,7 @@
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         isaret +
         '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">%0</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Riske atılan pay (f) · Yatay çizgi: g(f) = 0</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Bağlanan enerji / zaman payı · Yatay çizginin altı zamanla tüketir</text>' +
         '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 6) + '" text-anchor="end">' + trYuzde(maxF, 0) + "</text></svg>";
 
       simuleYolM9();
@@ -2145,7 +2184,7 @@
           '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10 + idx * 14) + '" fill="' + st.renk + '">■ ' + st.ad + ": " + Math.round(st.yol[T]).toLocaleString("tr-TR") + "</text>";
       });
       svg += '<text class="svg-etiket" x="' + (pL - 6) + '" y="' + (ym(S0) + 4).toFixed(1) + '" text-anchor="end">' + S0 + "</text>" +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Tur sayısı (logaritmik dikey ölçek · yatay çizgi: başlangıç)</text></svg>';
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Zaman (adım sayısı) · Yatay çizgi: başlangıç enerjisi</text></svg>';
       yolSvg.innerHTML = svg;
 
       simOz.innerHTML = T + " adım sonundaki tek örnek yaşam yolu: Yarım Kelly <strong>" + Math.round(strats[0].yol[T]).toLocaleString("tr-TR") + "</strong> · Tam Kelly <strong>" + Math.round(strats[1].yol[T]).toLocaleString("tr-TR") + "</strong> · Temkinli %10 <strong>" + Math.round(strats[2].yol[T]).toLocaleString("tr-TR") + "</strong> · Aşırı Bağlanma <strong>" + Math.round(strats[3].yol[T]).toLocaleString("tr-TR") + "</strong>.";
@@ -2180,7 +2219,7 @@
           '</td><td class="mono">' + Math.round(ortalama(st.son)).toLocaleString("tr-TR") +
           '</td><td class="mono">' + trYuzde(st.cok / D, 1) + "</td></tr>";
       });
-      html += "</tbody></table><p class=\"kucuk\" style=\"margin-top:8px\">Aşırı Bağlanma satırına dikkat edin: topluluk ortalaması çok yüksek görünse bile tek bir bireyin (ortanca) enerjisi/kaynağı çoğu zaman tükenir (ergodisite kırılması).</p>";
+      html += "</tbody></table><p class=\"kucuk\" style=\"margin-top:8px\">Aşırı Bağlanma satırına dikkat edin: 500 kişinin ortalaması yüksek görünse bile tek bir bireyin (ortanca) enerjisi çoğu zaman tükenir. Bu yüzden tek yaşamda güvenlik payı şarttır.</p>";
       mcTab.hidden = false;
       mcTab.innerHTML = html;
     });
@@ -2193,6 +2232,7 @@
       btn.addEventListener("click", function () {
         var v = kellyPreset[btn.dataset.m9Preset];
         pEl.value = v[0]; bEl.value = v[1];
+        $$("[data-m9-preset]").forEach(function (x) { x.classList.toggle("secili", x === btn); });
         hesaplaM9();
       });
     });

@@ -29,6 +29,10 @@
     <input id="ara" type="search" placeholder="Kural veya örnek ara…" autocomplete="off" aria-controls="ara-sonuc">
     <div class="ara-sonuc" id="ara-sonuc" hidden></div>
   </div>
+  <div class="yazi-kontrol" role="group" aria-label="Yazı boyutu">
+    <button type="button" id="yazi-kucult" aria-label="Yazıyı küçült" title="Yazıyı küçült">A−</button>
+    <button type="button" id="yazi-buyut" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A+</button>
+  </div>
   <button type="button" class="tema-dugme" id="tema-dugme" aria-label="Temayı değiştir">Koyu</button>
   <button type="button" class="menu-dugme" id="menu-dugme" aria-controls="yan" aria-expanded="false">Modüller</button>
 </header>
@@ -152,6 +156,28 @@
       <li><a class="kart kart-arac" href="#/test"><span class="kart-no" aria-hidden="true">✓</span><span class="kart-govde"><span class="kart-baslik">Kendini Sına (18 Soru)</span><span class="kart-slogan">Dokuz kuraldan kısa ilişki ve klinik senaryo soruları.</span></span></a></li>
     </ol>
   </section>
+
+  <section aria-labelledby="tek-bakis-b">
+    <h2 id="tek-bakis-b" class="bolum-baslik">Tek Bakışta 9 Kural</h2>
+    <div class="ozet-tablo-kap">
+      <table>
+        <thead>
+          <tr><th>Önündeki Durum</th><th>Kural</th><th>Tek Cümlede Yapacağın Şey</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sırayla gelen kişiler/seçenekler</td><td><a href="#/modul-1">1. %37 Kuralı</a></td><td>İlk %37’de yalnızca ölçüt belirle; sonra o çıtayı geçen ilk adayı seç.</td></tr>
+          <tr><td>Yeni denemek mi, bildiğinle kalmak mı?</td><td><a href="#/modul-2">2. Keşfet ya da Kal</a></td><td>Önünde uzun zaman varsa keşfet; süre daraldıkça en iyi bildiğinle derinleş.</td></tr>
+          <tr><td>Biriken işler ve sürekli kesintiler</td><td><a href="#/modul-3">3. Öncelik Sıralama</a></td><td>Kısa ve kritik işi öne al; hepsi yetişmiyorsa en uzun tek işi bırak.</td></tr>
+          <tr><td>Dolu zihin, masa ve ilişki çevresi</td><td><a href="#/modul-4">4. Zihinsel Önbellek</a></td><td>En son kullandığını en üste al; uzun süredir dokunmadığını arşive kaldır.</td></tr>
+          <tr><td>Pozitif tarama testi / soğuk bir mesaj</td><td><a href="#/modul-5">5. Taban Oranı (Bayes)</a></td><td>Önce sıklığı sor ve 1.000 kişide kaç gerçek, kaç yanlış alarm olduğunu say.</td></tr>
+          <tr><td>Az veride anlık iniş çıkışlar</td><td><a href="#/modul-6">6. Aşırı Yorumlama</a></td><td>Her günlük dalgalanmaya hikâye yazma; 2–3 temel eğilime bak.</td></tr>
+          <tr><td>Tıkanmış konfor alanı / rutin</td><td><a href="#/modul-7">7. Konfor Alanından Çıkış</a></td><td>Başta geçici zorlanmayı göze al, daha iyi dengeye geçince durul.</td></tr>
+          <tr><td>Aynı anda duran 2–3 zor seçenek</td><td><a href="#/modul-8">8. En Az Pişmanlık</a></td><td>Hiçbir senaryoda ağır pişmanlık bırakmayan seçeneği bul; önceliği tart.</td></tr>
+          <tr><td>Umutlu ama belirsiz büyük yatırım</td><td><a href="#/modul-9">9. Tükenmeden Yatırım</a></td><td>Avantaj sende olsa da tüm enerjini tek yere bağlama; güvenlik payı bırak.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </section>
 
 <!-- ==================== MODÜL 1: %37 KURALI ==================== -->
@@ -160,6 +186,7 @@
     <p class="ust-baslik">Kural 1 · Optimum Durdurma (Sekreter / Evlilik Problemi)</p>
     <h2 tabindex="-1">%37 Kuralı: Ne Zaman Aramayı Bırakıp Seçmeli?</h2>
     <p class="slogan">Çok erken karar verirsen daha iyisini kaçırırsın; çok beklersen en iyisini geride bırakırsın.</p>
+    <p class="okuma-bilgi">~3 dk okuma · 1 hesaplayıcı + 15 görüşme oyunu</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-1/kural">1. Kural Nedir?</a>
@@ -176,6 +203,19 @@
       <li><span class="adim-no">Adım 2</span><strong>En iyiyi aklında tut</strong>İlk %37’de karşılaştığın en uyumlu kişiyi ya da en iyi seçeneği ölçüt (çıta) olarak belirle.</li>
       <li><span class="adim-no">Adım 3</span><strong>Çıtayı geçen ilk adayı seç</strong>Kalan dönemde bu çıtayı aşan <em>ilk</em> seçenekle karşılaştığında bekleme, hemen karar ver.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta %37 Kuralı</figcaption>
+      <svg viewBox="0 0 640 96" role="img" aria-label="İlk yüzde 37 izleme ve çıta belirleme, kalan yüzde 63 çıtayı geçen ilk adayı seçme dönemi">
+        <rect x="12" y="20" width="228" height="38" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="126" y="43" text-anchor="middle">İlk %37 · Sadece İzle</text>
+        <rect x="246" y="20" width="382" height="38" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="437" y="43" text-anchor="middle">Kalan %63 · Çıtayı Geçen İlk Kişiyi Seç ★</text>
+        <line x1="243" y1="10" x2="243" y2="68" stroke="var(--turuncu)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text class="sema-alt" x="126" y="78" text-anchor="middle">Ölçüt (çıta) burada oluşur</text>
+        <text class="sema-alt" x="243" y="88" text-anchor="middle" fill="var(--turuncu)">Geçiş noktası (%37)</text>
+        <text class="sema-alt" x="470" y="78" text-anchor="middle">Daha iyisini görünce bekleme, karar ver</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> Bu kural reddedilen adaya geri dönülemeyeceğini varsayar. Eğer eski bir seçeneğe geri dönme şansınız varsa (örneğin yarı yarıya), daha uzun süre bekleyip %60’a kadar keşif yapmak daha kârlıdır <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>.
     </div>
@@ -263,6 +303,10 @@
       <div id="m1-mc-sonuc" class="karar-ozet" hidden></div>
       <div class="grafik-kap" id="m1-mc-svg" hidden aria-label="1000 deneme karşılaştırma grafiği"></div>
     </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Sırayla gelen seçeneklerde ilk üçte birlik dilim karar verme değil, ölçüt belirleme dönemidir; sonrasında çıtayı geçen ilk iyi adayda dur.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-1-soru">
@@ -304,6 +348,7 @@
     <p class="ust-baslik">Kural 2 · Çok Kollu Haydut (Explore / Exploit)</p>
     <h2 tabindex="-1">Keşfet ya da Kal: Yeniyi Denemek mi, Bildiğinle Devam Etmek mi?</h2>
     <p class="slogan">Önünde uzun zaman varsa yeni şeyler dene; kalan süren kısaldıkça iyi geldiğini bildiğinle kal.</p>
+    <p class="okuma-bilgi">~3 dk okuma · 30 haftalık ilişki &amp; klinik deneyi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-2/kural">1. Kural Nedir?</a>
@@ -320,6 +365,19 @@
       <li><span class="adim-no">Adım 2</span><strong>İyi olana yavaşça ağırlık ver</strong>Zayıf kalanları bırakıp işe yarayanlara daha sık yönel; ama az denenmiş umutlu seçenekleri hemen eleme <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>.</li>
       <li><span class="adim-no">Adım 3</span><strong>Süre daralınca bildiğinle kal</strong>Önündeki süre kısaldığında yeni denemelerin getirisi azalır; bildiğin en iyi ilişkide ya da yöntemde derinleş.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Zaman Ufku Dengesi</figcaption>
+      <svg viewBox="0 0 640 104" role="img" aria-label="Zaman bolken geniş keşif, zaman daraldıkça en iyi bildiğinde derinleşme">
+        <rect x="12" y="14" width="296" height="74" rx="10" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="28" y="38">Önünde Uzun Zaman Varsa</text>
+        <text class="sema-alt" x="28" y="57">→ Yeni çevreler, yeni yöntemler dene (Keşfet)</text>
+        <text class="sema-alt" x="28" y="74">Öğrendiğin iyi seçeneği yıllarca yaşayacaksın.</text>
+        <rect x="332" y="14" width="296" height="74" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="348" y="38">Kalan Süren Kısaldıkça</text>
+        <text class="sema-alt" x="348" y="57">→ İyi geldiğini bildiğinle kal (Derinleş)</text>
+        <text class="sema-alt" x="348" y="74">Yeni denemeden çok mevcut en iyinin tadı değerlidir.</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> İnsanlar, ilişkiler ve tedavi yanıtları zamanla değişebilir. Hayat durağan olmadığı için çok uzun süre hiç yeni şey denememek de kişiyi değişen koşullara kör bırakır; küçük bir keşif payı her zaman canlı tutulmalıdır.
     </div>
@@ -396,6 +454,10 @@
         <div class="grafik-kap" id="m2-svg" aria-label="Keşif primi eğrisi"></div>
       </div>
     </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Keşfetmenin değeri, bulduğun iyiyi gelecekte kaç kez yaşayabileceğine bağlıdır: başta genişçe dene, zaman daraldıkça en güvendiklerine odaklan.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-2-soru">
@@ -437,6 +499,7 @@
     <p class="ust-baslik">Kural 3 · Çizelgeleme (Smith &amp; Moore Kuralları)</p>
     <h2 tabindex="-1">Öncelik Sıralama: Hangi İşi Öne Almalı, Bölünmeden Nasıl Korunmalı?</h2>
     <p class="slogan">Her şeyi aynı anda yapmaya çalışan hiçbirini bitiremez; sırayı neyi korumak istediğin belirler.</p>
+    <p class="okuma-bilgi">~3 dk okuma · öncelik planlayıcı + dikkat bölünmesi ölçeri</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-3/kural">1. Kural Nedir?</a>
@@ -453,6 +516,23 @@
       <li><span class="adim-no">Kural B</span><strong>Hepsi yetişmiyorsa en uzun tek işi çıkar</strong>Teslim tarihleri sıkıştığında takvim taşıyorsa, o ana kadarki en çok zaman yiyen tek işi ertelemek kalan tüm işleri kurtarır.</li>
       <li><span class="adim-no">Kural C</span><strong>Sık geçiş yapma, işleri blokla</strong>Bir görüşmeden telefona, oradan rapora atlamak zihnin yeniden odaklanma süresini büyütür ve günü eritir.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Neden Kısa ve Kritik Olan Önce?</figcaption>
+      <svg viewBox="0 0 640 108" role="img" aria-label="Kısa ve kritik işi öne alınca toplam bekleme süresinin düşmesi">
+        <text class="sema-yazi" x="14" y="24">✓ Doğru sıra (kısa &amp; kritik önce)</text>
+        <rect x="14" y="31" width="110" height="22" rx="5" fill="var(--camgobegi)"/>
+        <text x="69" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 sa (kritik)</text>
+        <rect x="128" y="31" width="330" height="22" rx="5" fill="var(--vurgu)"/>
+        <text x="293" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 sa (uzun iş)</text>
+        <text class="sema-alt" x="470" y="46">Kısa iş hiç beklemedi!</text>
+        <text class="sema-yazi" x="14" y="74">✗ Ters sıra (uzun iş önce)</text>
+        <rect x="14" y="81" width="330" height="22" rx="5" fill="var(--soluk)" opacity="0.75"/>
+        <text x="179" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 sa (uzun iş)</text>
+        <rect x="348" y="81" width="110" height="22" rx="5" fill="var(--kirmizi)"/>
+        <text x="403" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 sa (kritik)</text>
+        <text class="sema-alt" x="470" y="96">Kritik iş 6 saat bekledi</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> Acil yaşamsal risk ya da intihar değerlendirmesi gibi durumlar süre hesabı yapılmadan her zaman en öne alınır; burada matematiksel sıralama acil olmayan rutin yükler içindir.
     </div>
@@ -540,6 +620,10 @@
       <p class="karar-ozet" id="m3-thrash-ozet"></p>
       <div class="grafik-kap" id="m3-thrash-svg" aria-label="Bölünme sayısına göre verimlilik eğrisi"></div>
     </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Kısa ama yüksek etkili konuşmayı ya da klinik işlemi öne al; takvim taşıyorsa herkesi geciktirmek yerine en uzun tek işi ertele.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-3-soru">
@@ -581,6 +665,7 @@
     <p class="ust-baslik">Kural 4 · Önbellekleme (En Son Kullanılan / LRU)</p>
     <h2 tabindex="-1">Zihinsel Önbellek: Neyi El Altında Tutmalı, İnsan Neden Unutur?</h2>
     <p class="slogan">En yakın zamanda görüştüğün kişi veya en son baktığın klinik bilgi, yakında yine gerekecek en güçlü adaydır.</p>
+    <p class="okuma-bilgi">~3 dk okuma · poliklinik ve ilişki belleği deneyi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-4/kural">1. Kural Nedir?</a>
@@ -597,6 +682,22 @@
       <li><span class="adim-no">Adım 2</span><strong>Yer kalmayınca en eskisini arkaya it</strong>Sınırlı yerin dolduğunda, en uzun süredir hiç gerekmemiş olanı arşive kaldır.</li>
       <li><span class="adim-no">Adım 3</span><strong>Unutmayı bozukluk sanma</strong>Zihnin uzun süredir karşılaşmadığı bir adı yavaş hatırlaması, belleğin bozulması değil arşivin büyümesidir <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Bellek ve Yakın İlişki Halkaları</figcaption>
+      <svg viewBox="0 0 640 100" role="img" aria-label="En son temas edilenlerin el altında önde durması, uzun süre kullanılmayanların arşive kayması">
+        <rect x="14" y="18" width="188" height="62" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.6"/>
+        <text class="sema-vurgu" x="108" y="42" text-anchor="middle">El Altı / Yakın Halka</text>
+        <text class="sema-alt" x="108" y="61" text-anchor="middle">Son günlerde görüştüklerin</text>
+        <text class="sema-yazi" x="218" y="53" text-anchor="middle">→</text>
+        <rect x="234" y="18" width="180" height="62" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="324" y="42" text-anchor="middle">Orta Raf</text>
+        <text class="sema-alt" x="324" y="61" text-anchor="middle">Ara sıra gerekenler</text>
+        <text class="sema-yazi" x="430" y="53" text-anchor="middle">→</text>
+        <rect x="446" y="18" width="180" height="62" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)" stroke-dasharray="4 3" stroke-width="1.4"/>
+        <text class="sema-yazi" x="536" y="42" text-anchor="middle">Uzak Arşiv</text>
+        <text class="sema-alt" x="536" y="61" text-anchor="middle">En uzun süre dokunulmayanlar</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> Acil müdahale protokolleri (ör. anafilaksi veya acil intihar riski yönergesi) seyrek kullanılsa da arşive kaldırılamaz; hayati bilgiler önbelleğe her zaman sabitlenmelidir.
     </div>
@@ -677,6 +778,10 @@
         <div class="grafik-kap" id="m4-zipf-svg" aria-label="Kapasiteye göre anında erişim oranı"></div>
       </div>
     </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Hem masada hem zihinde en pratik düzen “en son kullandığını en üste koy” kuralıdır; unutma ise beynin arşivi verimli yönetme biçimidir.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-4-soru">
@@ -718,6 +823,7 @@
     <p class="ust-baslik">Kural 5 · Bayes Güncellemesi (Tıbbın En Temel Karar Kuralı)</p>
     <h2 tabindex="-1">Taban Oranı ve Bayes: Tek Bir Test ya da İşaret Ne Anlama Gelir?</h2>
     <p class="slogan">Yeni bir sonucun ne söylediği, o sonuca bakmadan önce durumun ne kadar sık olduğuna bağlıdır.</p>
+    <p class="okuma-bilgi">~3 dk okuma · 1.000 kişilik tarama &amp; ilişki matrisi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-5/kural">1. Kural Nedir?</a>
@@ -734,6 +840,31 @@
       <li><span class="adim-no">Adım 2</span><strong>Yanlış alarm sayısını hesapla</strong>Durum nadir olduğunda sağlam grup çok kalabalıktır; küçük bir hata payı bile çok sayıda yanlış alarm üretir.</li>
       <li><span class="adim-no">Adım 3</span><strong>Gerçek + ile Yanlış +’ı kıyasla</strong>Pozitif çıkanların içinde gerçekten kaç kişi hasta? Yanıt, testin duyarlılığından çok bu orana bağlıdır.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta 1.000 Kişilik Doğal Frekans Ağacı (%1 sıklık, %90 duyarlı/özgül test)</figcaption>
+      <svg viewBox="0 0 640 162" role="img" aria-label="1000 kişiden 10 hasta 9 pozitif, 990 sağlamdan 99 yanlış pozitif; toplam 108 pozitifin yalnızca 9u gerçek hasta">
+        <rect x="245" y="6" width="150" height="30" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="320" y="25" text-anchor="middle">1.000 Kişi</text>
+        <line x1="285" y1="36" x2="155" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
+        <line x1="355" y1="36" x2="485" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
+        <rect x="70" y="62" width="170" height="30" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="155" y="81" text-anchor="middle">10 Gerçek Hasta (%1)</text>
+        <rect x="400" y="62" width="170" height="30" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="485" y="81" text-anchor="middle">990 Sağlam (%99)</text>
+        <line x1="120" y1="92" x2="88" y2="118" stroke="var(--yesil)" stroke-width="1.6"/>
+        <line x1="190" y1="92" x2="222" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <line x1="450" y1="92" x2="408" y2="118" stroke="var(--sari)" stroke-width="1.6"/>
+        <line x1="520" y1="92" x2="555" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <rect x="14" y="118" width="148" height="34" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.6"/>
+        <text class="sema-yazi" x="88" y="139" text-anchor="middle" fill="var(--yesil)">9 Gerçek Pozitif ★</text>
+        <rect x="172" y="118" width="102" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <text class="sema-alt" x="223" y="139" text-anchor="middle">1 Kaçan (−)</text>
+        <rect x="318" y="118" width="174" height="34" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.6"/>
+        <text class="sema-yazi" x="405" y="139" text-anchor="middle" fill="var(--sari)">99 Yanlış Alarm ⚠</text>
+        <rect x="502" y="118" width="124" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <text class="sema-alt" x="564" y="139" text-anchor="middle">891 Temiz (−)</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>En büyük klinik tuzak:</strong> Toplumda %1 görülen bir hastalık için %90 duyarlı, %90 özgül bir tarama testi pozitif çıktığında o kişinin gerçekten hasta olma olasılığı %90 değil, yalnızca <strong>%8,3</strong>’tür! Çünkü 990 sağlıklı kişiden 99’u yanlış alarm verir.
     </div>
@@ -819,6 +950,10 @@
         <div class="grafik-kap" id="m5-gt-svg" hidden aria-label="Tahmin eğrisi"></div>
       </div>
     </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Tek bir test sonucu ya da tek bir soğuk davranış hüküm vermez; önce “bu durum zaten ne kadar sık?” diye sor ve 1.000 kişi üzerinden gerçek ile yanlış alarmı karşılaştır.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-5-soru">
@@ -860,6 +995,7 @@
     <p class="ust-baslik">Kural 6 · Aşırı Öğrenme (Overfitting) ve Basitlik Kuralı</p>
     <h2 tabindex="-1">Aşırı Yorumlama: Gürültüyü Kural Sanmak</h2>
     <p class="slogan">Geçmişteki her küçük iniş çıkışı açıklayan karmaşık teori, yarınki yeni durumda basit kurala yenilir.</p>
+    <p class="okuma-bilgi">~3 dk okuma · gelecek 5 haftayı tahmin oyunu</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-6/kural">1. Kural Nedir?</a>
@@ -876,6 +1012,28 @@
       <li><span class="adim-no">Adım 2</span><strong>Yeni vakada sına</strong>Bir kuralın gücü geçmişi kusursuz açıklamasında değil, henüz görmediğin <em>yeni haftayı veya yeni hastayı</em> doğru öngörmesindedir.</li>
       <li><span class="adim-no">Adım 3</span><strong>Erken durdur</strong>Belirsizlik yüksekken saatlerce ek ayrıntı toplamak çoğu zaman gürültü toplamak demektir; temel eğilim netleşince dur.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Gürültüyü Ezberlemek vs. Eğilimi Görmek</figcaption>
+      <svg viewBox="0 0 640 124" role="img" aria-label="Çok basit çizgi eğilimi kaçırır, dengeli eğri ana yönü yakalar, aşırı kıvrımlı eğri gürültüyü ezberler">
+        <rect x="10" y="10" width="194" height="104" rx="10" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <text class="sema-yazi" x="107" y="29" text-anchor="middle">Çok Basit</text>
+        <line x1="28" y1="74" x2="184" y2="54" stroke="var(--soluk)" stroke-width="2.2"/>
+        <circle cx="42" cy="84" r="3.5" fill="var(--turuncu)"/><circle cx="75" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="110" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="145" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="176" cy="80" r="3.5" fill="var(--turuncu)"/>
+        <text class="sema-alt" x="107" y="104" text-anchor="middle">Ana eğilimi kaçırır</text>
+
+        <rect x="223" y="10" width="194" height="104" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="320" y="29" text-anchor="middle" fill="var(--yesil)">Dengeli Eğilim ✓</text>
+        <path d="M 242 84 Q 320 32 398 80" fill="none" stroke="var(--yesil)" stroke-width="2.5"/>
+        <circle cx="255" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="288" cy="56" r="3.5" fill="var(--turuncu)"/><circle cx="323" cy="49" r="3.5" fill="var(--turuncu)"/><circle cx="358" cy="59" r="3.5" fill="var(--turuncu)"/><circle cx="389" cy="79" r="3.5" fill="var(--turuncu)"/>
+        <text class="sema-alt" x="320" y="104" text-anchor="middle">Yeni haftayı en iyi öngörür</text>
+
+        <rect x="436" y="10" width="194" height="104" rx="10" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="533" y="29" text-anchor="middle" fill="var(--kirmizi)">Aşırı Ayrıntılı ✗</text>
+        <polyline fill="none" stroke="var(--kirmizi)" stroke-width="2.2" points="454,84 468,82 486,42 501,58 518,75 536,48 556,36 571,60 588,92 602,79"/>
+        <circle cx="468" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="501" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="536" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="571" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="602" cy="79" r="3.5" fill="var(--turuncu)"/>
+        <text class="sema-alt" x="533" y="104" text-anchor="middle">Gürültüyü ezberler, yarın yanılır</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> Elinde binlerce temiz gözlem varsa fazla basit bir kural gerçek örüntüyü kaçırır (“eksik öğrenme”). Basitlik kuralı özellikle <strong>veri az, belirsizlik yüksek</strong> olduğunda en güçlüdür.
     </div>
@@ -940,6 +1098,10 @@
         <p class="karar-ozet" id="m6-ozet"></p>
       </div>
     </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Veri az ve gündelik gürültü yüksekken her ayrıntıya bir anlam yükleme; basit ve dengeli eğilim, yeni günde karmaşık teoriden daha az yanılır.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-6-soru">
@@ -981,6 +1143,7 @@
     <p class="ust-baslik">Kural 7 · Tavlama Benzetimi (Simulated Annealing)</p>
     <h2 tabindex="-1">Konfor Alanından Çıkış: Tıkanan Rutini Nasıl Kırarsın?</h2>
     <p class="slogan">Yalnızca anlık rahatlığa giden kişi, yakınındaki küçük tepede takılı kalır; daha iyi bir denge için başta geçici zorlanmayı göze almak gerekir.</p>
+    <p class="okuma-bilgi">~3 dk okuma · konfor alanından çıkış yarışı</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-7/kural">1. Kural Nedir?</a>
@@ -997,6 +1160,19 @@
       <li><span class="adim-no">Adım 2</span><strong>Zamanla yavaşça sakinleş</strong>Yeni yollar arasında hangisinin gerçekten iyi geldiği ortaya çıktıkça büyük sıçramaları azalt (“soğutma”).</li>
       <li><span class="adim-no">Adım 3</span><strong>İyi bölgede yerleş</strong>Sona doğru artık yalnızca küçük ince ayarlar yap; kurduğun yeni ve daha sağlıklı dengeyi koru.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Konfor Alanı ve Geçici Zorlanma Vadisi</figcaption>
+      <svg viewBox="0 0 640 124" role="img" aria-label="Küçük konfor tepesinden geçici zorlanma vadisini aşarak daha yüksek uyum zirvesine ulaşma">
+        <path d="M 16 106 Q 115 44 195 72 Q 260 98 320 96 Q 410 92 485 26 Q 550 -8 624 106 Z" fill="var(--vurgu-acik)" opacity="0.65"/>
+        <path d="M 16 106 Q 115 44 195 72 Q 260 98 320 96 Q 410 92 485 26 Q 550 -8 624 106" fill="none" stroke="var(--murekkep-2)" stroke-width="2.2"/>
+        <circle cx="136" cy="58" r="6" fill="var(--turuncu)"/>
+        <text class="sema-yazi" x="136" y="44" text-anchor="middle" fill="var(--turuncu)">Konfor Tepesi (Küçük)</text>
+        <text class="sema-alt" x="292" y="84" text-anchor="middle">Geçici zorlanma vadisi</text>
+        <path d="M 150 56 Q 315 26 476 24" fill="none" stroke="var(--vurgu)" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="496" cy="22" r="6.5" fill="var(--camgobegi)"/>
+        <text class="sema-yazi" x="496" y="13" text-anchor="middle" fill="var(--camgobegi)">Daha Yüksek Uyum Zirvesi ★</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> Geçici geri adımın bedeli geri döndürülemezse (ör. klinik güvenlik riski veya ağır zarar) rastgele deneme yapılamaz; bu kural yalnızca güvenli biçimde geri dönülebilecek iletişim, alışkanlık ve terapi süreçleri içindir.
     </div>
@@ -1066,6 +1242,10 @@
         <div class="grafik-kap" id="m7-takvim-svg" aria-label="Kabul olasılığı eğrisi"></div>
       </div>
     </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Kısa vadeli rahatsızlıktan hiç ödün vermemek insanı dar bir konfor tepesinde kilitler; güvenli bir başlangıç cesaretiyle vadiyi aş, sonra durul.</p>
+    </div>
   </section>
 
   <section class="adim" id="modul-7-soru">
@@ -1107,6 +1287,7 @@
     <p class="ust-baslik">Ek Kural 8 · En Az Pişmanlık (Savage) &amp; Ortak Karar Matrisi</p>
     <h2 tabindex="-1">En Az Pişmanlık: Belirsizlikte Ortak Karar Nasıl Verilir?</h2>
     <p class="slogan">Geleceği bilemediğinde “en çok hangi senaryoda pişman olurum?” diye sor; öncelik değişince kararın ne kadar sağlam kaldığını gör.</p>
+    <p class="okuma-bilgi">~3 dk okuma · ortak karar tablosu + öncelik duyarlılık testi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-8/kural">1. Kural Nedir?</a>
@@ -1123,6 +1304,17 @@
       <li><span class="adim-no">Adım 2</span><strong>Pişmanlık farkını gör</strong>Her sütunda en iyi seçenekten ne kadar geri kalındığına bak; hiçbir sütunda ağır pişmanlık bırakmayan seçenek öne çıkar.</li>
       <li><span class="adim-no">Adım 3</span><strong>Öncelik kayınca ne oluyor sına</strong>Tek bir önceliğin (ör. yan etki kaygısının) ağırlığını oynat; karar hâlâ aynı kalıyorsa seçimin sağlamdır.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta En Az Pişmanlık Mantığı</figcaption>
+      <svg viewBox="0 0 640 94" role="img" aria-label="Tek senaryoda yüksek ama ters durumda ağır pişmanlık bırakan seçenek ile her durumda dengeli seçenek karşılaştırması">
+        <rect x="14" y="14" width="292" height="66" rx="10" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="30" y="38">Uç Seçenek (Ya Çok İyi, Ya Çok Kötü)</text>
+        <text class="sema-alt" x="30" y="59">Ters senaryoda ağır pişmanlık bırakır.</text>
+        <rect x="334" y="14" width="292" height="66" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="350" y="38" fill="var(--yesil)">En Az Pişmanlık Seçeneği ✓</text>
+        <text class="sema-alt" x="350" y="59">Hangi senaryo gelirse gelsin büyük pişmanlık yaratmaz.</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman değişir?</strong> Çok ölçütlü tablolarda puanları ve ağırlıkları veren yine insandır. Bu araç “doğru yanıtı dayatmak” için değil, bir hekim ile ailenin ya da iki eşin <strong>tam olarak hangi öncelikte ayrıştığını görünür kılmak</strong> içindir.
     </div>
@@ -1171,6 +1363,7 @@
         <div class="metrik"><span class="m-etiket">En Temkinli (Maximin)</span><span class="m-deger" id="m8-win-maximin">—</span><span class="m-alt">En kötü durumda en iyi</span></div>
       </div>
       <span id="m8-win-maximax" hidden></span>
+      <p class="karar-ozet" id="m8-ozet"></p>
 
       <details class="formul-detay">
         <summary>Ayrıntı: Sütun sütun pişmanlık tablosunu göster</summary>
@@ -1190,6 +1383,10 @@
       </div>
       <p class="karar-ozet" id="m8-duy-ozet"></p>
       <div class="grafik-kap" id="m8-duy-svg" aria-label="Öncelik ağırlığına göre seçenek puanları"></div>
+    </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Olasılıkların belirsiz olduğu ortak kararlarda tek bir parlak ihtimale değil, hiçbir senaryoda ağır pişmanlık bırakmayan ve öncelik kaymalarına dayanan seçeneğe bak.</p>
     </div>
   </section>
 
@@ -1232,6 +1429,7 @@
     <p class="ust-baslik">Ek Kural 9 · Kelly Ölçütü ve Tek Yaşam İlkesi (Ergodisite)</p>
     <h2 tabindex="-1">Tükenmeden Yatırım: Enerjini ve Güvenini Tek Yere Bağlama</h2>
     <p class="slogan">Bir seçenek umut verici görünse bile tüm enerjini tek seferde bağlarsan ilk ağır sarsıntıda tükenirsin.</p>
+    <p class="okuma-bilgi">~3 dk okuma · enerji payı hesaplayıcı + 100 adımlık tükenmişlik deneyi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
     <a href="#/modul-9/kural">1. Kural Nedir?</a>
@@ -1248,6 +1446,21 @@
       <li><span class="adim-no">Adım 2</span><strong>Umutlu olsa da her şeyini koyma</strong>İyi bir fırsat olsa bile kaynağının tamamını bağlamak yerine yalnızca avantajınla orantılı ölçülü bir pay ayır.</li>
       <li><span class="adim-no">Adım 3</span><strong>Güvenlik payı bırak (Yarım Kelly)</strong>Gerçek hayatta olasılıkları kesin bilemediğimiz için önerilen oranın <em>yarısıyla</em> ilerlemek, büyümenin %75’ini koruyup tükenmişlik riskini keskin biçimde düşürür <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Yatırım Oranı ve Tükenme Uçurumu</figcaption>
+      <svg viewBox="0 0 640 104" role="img" aria-label="Güvenli bölge yarım Kelly, üst sınır tam Kelly, sonrası zamanla tükenme bölgesi">
+        <rect x="14" y="20" width="196" height="44" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="112" y="40" text-anchor="middle" fill="var(--yesil)">Güvenli Bölge ✓</text>
+        <text class="sema-alt" x="112" y="56" text-anchor="middle">Yarım Kelly (sakin büyüme)</text>
+        <rect x="218" y="20" width="176" height="44" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="306" y="40" text-anchor="middle" fill="var(--sari)">Dalgalı Bölge</text>
+        <text class="sema-alt" x="306" y="56" text-anchor="middle">Tam Kelly (sert iniş çıkış)</text>
+        <rect x="402" y="20" width="224" height="44" rx="8" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="514" y="40" text-anchor="middle" fill="var(--kirmizi)">Tükenme Bölgesi ✗</text>
+        <text class="sema-alt" x="514" y="56" text-anchor="middle">Aşırı bağlanma (uzun vadede çöküş)</text>
+        <text class="sema-alt" x="320" y="88" text-anchor="middle">Aynı avantajlı durumda bile aşırı pay bağlamak uzun vadede sıfırlar.</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>En büyük yanılgı:</strong> “Ortalama sonuç iyi” demek “senin için güvenli” demek değildir. Tek bir insanın hayatı bin paralel kopyanın ortalaması değil, geri dönüşsüz tek bir yoldur.
     </div>
@@ -1319,6 +1532,10 @@
       <div class="grafik-kap" id="m9-yol-svg" aria-label="Dört yaklaşımın 100 adımdaki seyri"></div>
       <p class="karar-ozet" id="m9-sim-ozet"></p>
       <div class="tablo-kap" id="m9-mc-tablo" hidden></div>
+    </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Akılda Kalsın</div>
+      <p>Tek bir insanın yaşamı bin kişinin ortalaması değildir; umutlu bir ilişkide ya da projede bile geri dönüşsüz tükenmeye yol açacak kadar pay bağlama.</p>
     </div>
   </section>
 

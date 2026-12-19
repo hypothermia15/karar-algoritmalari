@@ -1053,3 +1053,117 @@ details.formul-detay[open] summary { color: var(--murekkep); margin-bottom: 10px
 @media (max-width: 720px) {
   .uc-adim, .ornek-grid { grid-template-columns: 1fr; }
 }
+
+/* Okunabilirlik artışı: yazı boyutu ölçeği, şema kartı, akılda kalsın ve karar özeti */
+:root { --yazi: 17px; }
+:root[data-yazi="kucuk"] { --yazi: 15.5px; }
+:root[data-yazi="buyuk"] { --yazi: 19px; }
+:root[data-yazi="cok-buyuk"] { --yazi: 21px; }
+body { font-size: var(--yazi); line-height: 1.75; }
+
+.yazi-kontrol {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cizgi-2);
+  border-radius: 999px;
+  background: var(--kart);
+  overflow: hidden;
+  flex: none;
+}
+.yazi-kontrol button {
+  border: 0;
+  background: transparent;
+  color: var(--murekkep);
+  height: 34px;
+  padding: 0 10px;
+  font: 600 13px var(--mono);
+  cursor: pointer;
+}
+.yazi-kontrol button:hover { background: var(--vurgu-acik); color: var(--vurgu); }
+.yazi-kontrol button + button { border-left: 1px solid var(--cizgi); }
+
+.okuma-bilgi {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font: 500 12.8px var(--mono);
+  color: var(--soluk);
+}
+
+/* Tek bakışta görsel özet şeması */
+.ozet-sema {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+  padding: 16px 18px 12px;
+  margin: 18px 0 6px;
+  box-shadow: var(--golge);
+}
+.ozet-sema-baslik {
+  font: 600 11.5px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--soluk);
+  margin-bottom: 10px;
+}
+.ozet-sema svg { display: block; width: 100%; height: auto; }
+.sema-yazi { font-family: var(--sans); font-size: 12.5px; font-weight: 600; fill: var(--murekkep); }
+.sema-alt { font-family: var(--sans); font-size: 11px; fill: var(--soluk); }
+.sema-vurgu { font-family: var(--sans); font-size: 12px; font-weight: 700; fill: var(--vurgu); }
+
+/* Karar özeti daha belirgin ve rahat okunur */
+.karar-ozet {
+  background: var(--kart-2);
+  border: 1px solid var(--cizgi);
+  border-left: 4px solid var(--vurgu);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.94em;
+  color: var(--murekkep);
+  margin-top: 12px;
+  line-height: 1.65;
+}
+
+/* Akılda kalsın (tek cümlelik altın kural) */
+.akilda-kutu {
+  background: var(--vurgu-acik);
+  border: 1px solid color-mix(in srgb, var(--vurgu) 30%, transparent);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-top: 28px;
+}
+.akilda-etiket {
+  font: 700 11.5px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+  margin-bottom: 6px;
+}
+.akilda-kutu p {
+  font: 600 1.08em/1.55 var(--serif);
+  color: var(--murekkep);
+  max-width: 60ch;
+}
+
+/* Tek bakışta 9 kural özet tablosu (Giriş sayfası) */
+.ozet-tablo-kap {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--golge);
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.ozet-tablo-kap table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ozet-tablo-kap th, .ozet-tablo-kap td { padding: 10px 10px; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+.ozet-tablo-kap th { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--soluk); }
+.ozet-tablo-kap tr:last-child td { border-bottom: 0; }
+.ozet-tablo-kap a { font-weight: 600; text-decoration: none; }
+.ozet-tablo-kap a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .yazi-kontrol button { padding: 0 8px; font-size: 12px; }
+  .ara { width: 110px; }
+}
