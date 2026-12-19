@@ -17,7 +17,8 @@
 - **Koleksiyonu tamamlayan 2 ek karar algoritması:**
   8. En Az Pişmanlık ve Çok Ölçütlü Karar (Klinik ortak karar verme, ilişki/yaşam dönüm noktası ve zor aile görüşmesi için Savage Minimax Regret + öncelik duyarlılık eğrisi)
   9. Oranlı Kaynak Dağılımı (Duygusal enerji, güven ve zaman yatırımı için Kelly Ölçütü + 100 adımlık tükenmişlik/ergodisite simülatörü)
-- **Ek araçlar:** Karar Pusulası ("Hangi algoritma bana uygun?"), 18 soruluk karışık senaryo testi, 20 doğrulanmış bilimsel kaynaktan oluşan kaynakça ve tarayıcı içi ilerleme kaydı (`localStorage`).
+- **Okunabilirlik ve yapı:** Her modülde önce 3 adımda sade anlatım ve tek bakışta SVG görsel şema, ardından en bilinen **İnsan İlişkilerinde** ve **Klinikte** örnekleri, sonra jargonsuz etkileşimli deney, **Akılda Kalsın** kutusu ve 2 kısa senaryo sorusu yer alır. Matematiksel formüller ve ek gelişmiş araçlar “Meraklısına” başlığı altında katlı tutulur.
+- **Ek araçlar:** Giriş sayfasında **Tek Bakışta 9 Kural** tablosu, **Karar Pusulası** ("Hangi kural bana uygun?"), 18 soruluk karışık test, `A− / A+` yazı boyutu ayarı, açık/koyu tema, 20 doğrulanmış DOI/ISBN kaynağı ve tarayıcı içi ilerleme kaydı (`localStorage`).
 
 ## Teknik Mimari
 
