@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Bu etkileşimli rehbere atıf yapmak için aşağıdaki bilgileri kullanabilirsiniz."
+title: "Karar Algoritmaları: Belirsizlik ve Seçim İçin Etkileşimli Rehber"
+authors:
+  - family-names: "Usta"
+    given-names: "Miraç Barış"
+    affiliation: "Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+date-released: "2026-12-19"
+url: "https://miracbarisusta.com/karar-algoritmalari/"
+repository-code: "https://github.com/hypothermia15/karar-algoritmalari"
+keywords:
+  - "decision algorithms"
+  - "optimal stopping"
+  - "multi-armed bandit"
+  - "Bayesian reasoning"
+  - "interactive simulation"
+  - "medical decision making"

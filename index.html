@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karar Algoritmaları · Doç. Dr. Miraç Barış Usta</title>
+<meta name="description" content="Belirsizlik, zaman kısıtı ve çok seçenekli kararlar için 9 temel karar algoritması: hesaplayıcılar, mini simülasyonlar, Monte Carlo deneyleri ve doğrulanmış kaynakça.">
+<meta name="author" content="Miraç Barış Usta">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:title" content="Karar Algoritmaları · Etkileşimli Rehber">
+<meta property="og:description" content="Optimum durdurma, çok kollu haydut, çizelgeleme, önbellekleme, Bayes güncellemesi, aşırı öğrenme, tavlama benzetimi, en az pişmanlık ve Kelly ölçütü için etkileşimli hesaplayıcılar ve simülatörler.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miracbarisusta.com/karar-algoritmalari/">
+<link rel="canonical" href="https://miracbarisusta.com/karar-algoritmalari/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap">
+<link rel="stylesheet" href="rehber.css">
+<script src="rehber.js" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <a class="geri" href="https://miracbarisusta.com/rehberler/"><span aria-hidden="true">←</span> Rehberler</a>
+  <a class="marka" href="#/">Karar Algoritmaları</a>
+  <div class="ara" role="search">
+    <label class="gizli" for="ara">Rehberde ara</label>
+    <input id="ara" type="search" placeholder="Algoritma veya kavram ara…" autocomplete="off" aria-controls="ara-sonuc">
+    <div class="ara-sonuc" id="ara-sonuc" hidden></div>
+  </div>
+  <button type="button" class="tema-dugme" id="tema-dugme" aria-label="Temayı değiştir">Koyu</button>
+  <button type="button" class="menu-dugme" id="menu-dugme" aria-controls="yan" aria-expanded="false">Modüller</button>
+</header>
+
+<div class="duzen">
+<nav class="yan" id="yan" aria-label="Rehber içeriği">
+  <ol class="nav-liste">
+    <li><a href="#/" data-nav="giris"><span class="nav-no" aria-hidden="true">⌂</span><span>Giriş</span></a></li>
+  </ol>
+
+  <p class="nav-baslik">I · Arama ve Öğrenme</p>
+  <ol class="nav-liste">
+    <li><a href="#/modul-1" data-nav="modul-1"><span class="nav-no">1</span><span>Optimum Durdurma (%37)</span><span class="nav-durum" data-durum-nav="modul-1"></span></a></li>
+    <li><a href="#/modul-2" data-nav="modul-2"><span class="nav-no">2</span><span>Keşfet / Sömür (Haydut)</span><span class="nav-durum" data-durum-nav="modul-2"></span></a></li>
+  </ol>
+
+  <p class="nav-baslik">II · Zaman ve Bellek</p>
+  <ol class="nav-liste">
+    <li><a href="#/modul-3" data-nav="modul-3"><span class="nav-no">3</span><span>Çizelgeleme (WSPT &amp; Moore)</span><span class="nav-durum" data-durum-nav="modul-3"></span></a></li>
+    <li><a href="#/modul-4" data-nav="modul-4"><span class="nav-no">4</span><span>Önbellekleme (LRU)</span><span class="nav-durum" data-durum-nav="modul-4"></span></a></li>
+  </ol>
+
+  <p class="nav-baslik">III · Belirsizlik ve Genelleme</p>
+  <ol class="nav-liste">
+    <li><a href="#/modul-5" data-nav="modul-5"><span class="nav-no">5</span><span>Bayes Güncellemesi</span><span class="nav-durum" data-durum-nav="modul-5"></span></a></li>
+    <li><a href="#/modul-6" data-nav="modul-6"><span class="nav-no">6</span><span>Aşırı Öğrenme</span><span class="nav-durum" data-durum-nav="modul-6"></span></a></li>
+    <li><a href="#/modul-7" data-nav="modul-7"><span class="nav-no">7</span><span>Tavlama Benzetimi</span><span class="nav-durum" data-durum-nav="modul-7"></span></a></li>
+  </ol>
+
+  <p class="nav-baslik">IV · Ek Karar Çerçeveleri</p>
+  <ol class="nav-liste">
+    <li class="nav-ek"><a href="#/modul-8" data-nav="modul-8"><span class="nav-no">8</span><span>En Az Pişmanlık &amp; MCDA</span><span class="nav-durum" data-durum-nav="modul-8"></span></a></li>
+    <li class="nav-ek"><a href="#/modul-9" data-nav="modul-9"><span class="nav-no">9</span><span>Kelly Ölçütü &amp; Ergodisite</span><span class="nav-durum" data-durum-nav="modul-9"></span></a></li>
+  </ol>
+
+  <p class="nav-baslik">Araçlar</p>
+  <ol class="nav-liste">
+    <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">🧭</span><span>Karar Pusulası</span></a></li>
+    <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>Karışık Test (18 Soru)</span></a></li>
+    <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>Kaynakça</span></a></li>
+  </ol>
+
+  <p class="ilerleme" data-ilerleme></p>
+</nav>
+
+<main id="icerik" tabindex="-1">
+
+<!-- ==================== GİRİŞ ==================== -->
+<section class="view aktif" id="v-giris" data-view="giris" data-baslik="Giriş" aria-label="Giriş">
+  <div class="kahraman">
+    <p class="ust-baslik">Etkileşimli Karar Rehberi · Aralık 2026</p>
+    <h1 tabindex="-1">Karar Algoritmaları</h1>
+    <p class="alt-baslik">Sınırlı zaman, eksik bilgi ve belirsizlik altında hesaplanabilir seçim kuralları</p>
+    <p class="kahraman-metin" data-ara>Gerçek yaşamda, klinikte ve bilimsel çalışmada kararların çoğu tam bilgiyle verilmez. Ne zaman aramayı bırakıp seçeceğimiz, ne zaman yeni bir şey deneyip ne zaman bildiğimize döneceğimiz, hangi işi öne alacağımız ya da kanıtı ne kadar güncelleyeceğimiz aslında matematiksel olarak çözülmüş algoritmik problemlerdir. Bu rehberdeki dokuz modülün her biri, kendi verinizi girebileceğiniz bir <strong>karar hesaplayıcı</strong> ve sezginizi sınayan bir <strong>mini simülatör</strong> içerir.</p>
+
+    <div class="kahraman-dugmeler">
+      <a class="dugme dugme-vurgu" href="#/modul-1">1. Modülden Başla <span aria-hidden="true">→</span></a>
+      <a class="dugme dugme-ikincil" href="#/pusula">Hangi Algoritma Bana Uygun?</a>
+      <a class="dugme dugme-ikincil" href="#/test">18 Soruluk Test</a>
+    </div>
+
+    <div class="kahraman-kpi">
+      <div class="kpi"><span class="kpi-deger">7 + 2</span><span class="kpi-alt">Çekirdek bilgisayar bilimi algoritması ve tamamlayıcı iki karar çerçevesi</span></div>
+      <div class="kpi"><span class="kpi-deger">18 Araç</span><span class="kpi-alt">9 gerçek veri hesaplayıcısı ve 9 etkileşimli simülatör / oyun</span></div>
+      <div class="kpi"><span class="kpi-deger">20 Kaynak</span><span class="kpi-alt">DOI ve ISBN kayıtlarından doğrulanmış kurucu makale ve kitaplar</span></div>
+      <div class="kpi"><span class="kpi-deger">%100 Yerel</span><span class="kpi-alt">Tüm hesaplamalar tarayıcıda çalışır; hiçbir veri sunucuya gönderilmez</span></div>
+    </div>
+
+    <aside class="bilgi-not">
+      <strong>Hazırlayan:</strong> Doç. Dr. Miraç Barış Usta (Ondokuz Mayıs Üniversitesi Tıp Fakültesi). Bu rehber eğitim ve karar okuryazarlığı amaçlıdır; klinik tanı, tedavi ya da finansal yatırım tavsiyesi yerine geçmez. Kuramsal çerçeve bilgisayar bilimi ve karar kuramı literatürüne dayanır <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>; kitaptan doğrudan alıntı içermez.
+    </aside>
+  </div>
+
+  <section id="ilerlemem" hidden aria-labelledby="ilerleme-b">
+    <h2 id="ilerleme-b" class="bolum-baslik">İlerlemem</h2>
+    <div class="arac-kutu">
+      <p id="ilerleme-metin" class="kucuk"></p>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="ilerleme-sifirla">İlerlemeyi sıfırla</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kat-1">
+    <h2 id="kat-1" class="bolum-baslik">I · Arama ve Öğrenme</h2>
+    <ol class="kartlar">
+      <li><a class="kart" href="#/modul-1" data-kart="modul-1"><span class="kart-no">1</span><span class="kart-govde"><span class="kart-ust">Modül 1</span><span class="kart-baslik">Optimum Durdurma (%37 Kuralı)</span><span class="kart-slogan">Sırayla gelen seçeneklerde keşiften seçime tam ne zaman geçmeli?</span><span class="kart-meta">Hesaplayıcı + 15 Kutu Oyunu &amp; Monte Carlo</span><span class="kart-durum" data-durum="modul-1"></span></span></a></li>
+      <li><a class="kart" href="#/modul-2" data-kart="modul-2"><span class="kart-no">2</span><span class="kart-govde"><span class="kart-ust">Modül 2</span><span class="kart-baslik">Keşfet / Sömür (Çok Kollu Haydut)</span><span class="kart-slogan">Yeni seçenekleri denemek mi, bildiğin en iyiden yararlanmak mı?</span><span class="kart-meta">Ufuk Hesaplayıcı + 30 Turluk Haydut Yarışı</span><span class="kart-durum" data-durum="modul-2"></span></span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="kat-2">
+    <h2 id="kat-2" class="bolum-baslik">II · Zaman ve Bellek</h2>
+    <ol class="kartlar">
+      <li><a class="kart" href="#/modul-3" data-kart="modul-3"><span class="kart-no">3</span><span class="kart-govde"><span class="kart-ust">Modül 3</span><span class="kart-baslik">Çizelgeleme (WSPT, EDD &amp; Moore)</span><span class="kart-slogan">Görevleri gecikme, ağırlık ve teslim sayısına göre en verimli sıraya dizmek.</span><span class="kart-meta">Görev Çizelgeleyici + Bağlam Değiştirme Simülatörü</span><span class="kart-durum" data-durum="modul-3"></span></span></a></li>
+      <li><a class="kart" href="#/modul-4" data-kart="modul-4"><span class="kart-no">4</span><span class="kart-govde"><span class="kart-ust">Modül 4</span><span class="kart-baslik">Önbellekleme (LRU &amp; Bellek Hiyerarşisi)</span><span class="kart-slogan">Masa, dosya ve zihinde neyi el altında tutmalı, neyi arşive kaldırmalı?</span><span class="kart-meta">Zipf Hesaplayıcı + 5 Algoritmalı Önbellek Yarışı</span><span class="kart-durum" data-durum="modul-4"></span></span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="kat-3">
+    <h2 id="kat-3" class="bolum-baslik">III · Belirsizlik ve Genelleme</h2>
+    <ol class="kartlar">
+      <li><a class="kart" href="#/modul-5" data-kart="modul-5"><span class="kart-no">5</span><span class="kart-govde"><span class="kart-ust">Modül 5</span><span class="kart-baslik">Bayes Güncellemesi</span><span class="kart-slogan">Önsel olasılığı yeni kanıtla doğru ağırlıkta güncellemek ve taban oranını unutmamak.</span><span class="kart-meta">Doğal Frekans Matrisi + Önsel Dağılım Tahmin Oyunu</span><span class="kart-durum" data-durum="modul-5"></span></span></a></li>
+      <li><a class="kart" href="#/modul-6" data-kart="modul-6"><span class="kart-no">6</span><span class="kart-govde"><span class="kart-ust">Modül 6</span><span class="kart-baslik">Aşırı Öğrenme ve Erken Durdurma</span><span class="kart-slogan">Geçmiş veriye kusursuz uyan kural neden gelecekte yanılır?</span><span class="kart-meta">Ridge Regresyon Laboratuvarı + Gürültü/Sinyal Oyunu</span><span class="kart-durum" data-durum="modul-6"></span></span></a></li>
+      <li><a class="kart" href="#/modul-7" data-kart="modul-7"><span class="kart-no">7</span><span class="kart-govde"><span class="kart-ust">Modül 7</span><span class="kart-baslik">Rastgelelik ve Tavlama Benzetimi</span><span class="kart-slogan">Yerel zirveye sıkıştığında kontrollü rastgelelikle daha iyi çözüm aramak.</span><span class="kart-meta">Soğutma Takvimi + Engebeli Arazi Yarışı</span><span class="kart-durum" data-durum="modul-7"></span></span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="kat-4">
+    <h2 id="kat-4" class="bolum-baslik">IV · Koleksiyonu Tamamlayan 2 Ek Karar Algoritması</h2>
+    <ol class="kartlar">
+      <li><a class="kart kart-ek" href="#/modul-8" data-kart="modul-8"><span class="kart-no">8</span><span class="kart-govde"><span class="kart-ust">Ek Modül 8</span><span class="kart-baslik">En Az Pişmanlık ve Çok Ölçütlü Karar</span><span class="kart-slogan">Olasılıkların bilinmediği kararlarda Savage Minimax Regret ve duyarlılık analizi.</span><span class="kart-meta">Karar Matrisi + Pişmanlık Tablosu &amp; Duyarlılık Eğrisi</span><span class="kart-durum" data-durum="modul-8"></span></span></a></li>
+      <li><a class="kart kart-ek" href="#/modul-9" data-kart="modul-9"><span class="kart-no">9</span><span class="kart-govde"><span class="kart-ust">Ek Modül 9</span><span class="kart-baslik">Oranlı Kaynak Dağılımı (Kelly Ölçütü)</span><span class="kart-slogan">Tekrarlanan riskli kararlarda iflas etmeden uzun vadeli büyümeyi en üstlemek.</span><span class="kart-meta">Kesirli Kelly Hesaplayıcı + 100 Turluk Ergodisite Simülatörü</span><span class="kart-durum" data-durum="modul-9"></span></span></a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="kat-arac">
+    <h2 id="kat-arac" class="bolum-baslik">Ortak Araçlar</h2>
+    <ol class="kartlar">
+      <li><a class="kart kart-arac" href="#/pusula"><span class="kart-no" aria-hidden="true">🧭</span><span class="kart-govde"><span class="kart-baslik">Karar Pusulası</span><span class="kart-slogan">Önünüzdeki kararın yapısına göre hangi modülün uygun olduğunu 2 adımda bulun.</span></span></a></li>
+      <li><a class="kart kart-arac" href="#/test"><span class="kart-no" aria-hidden="true">✓</span><span class="kart-govde"><span class="kart-baslik">Karışık Test</span><span class="kart-slogan">Dokuz algoritmadan 18 kurgusal günlük ve klinik senaryo sorusu.</span></span></a></li>
+    </ol>
+  </section>
+</section>
+
+<!-- ==================== MODÜL 1: OPTİMUM DURDURMA ==================== -->
+<section class="view" id="v-modul-1" data-view="modul-1" data-baslik="1. Optimum Durdurma (%37 Kuralı)" aria-label="Modül 1: Optimum Durdurma">
+  <header class="oturum-bas">
+    <p class="ust-baslik">I · Arama ve Öğrenme · Modül 1</p>
+    <h2 tabindex="-1">Optimum Durdurma (%37 Kuralı / Sekreter Problemi)</h2>
+    <p class="slogan">Çok erken karar verirsen daha iyisini kaçırırsın; çok beklersen en iyisini geride bırakırsın.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-1/kural">Kural ve Matematik</a>
+    <a href="#/modul-1/hesap">Karar Hesaplayıcı</a>
+    <a href="#/modul-1/sim">15 Kutu Oyunu</a>
+    <a href="#/modul-1/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-1/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-1-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Toplam <strong>N</strong> seçenek (ya da <strong>T</strong> süre) sırayla ve rastgele düzenle karşınıza çıkıyorsa, ilk <strong>N/e ≈ %36,8</strong>’lik dilimde hiç seçim yapmadan yalnızca ölçüt belirlenir. Ardından, bu ilk dilimde görülen en iyi seçenekten daha iyi olan <strong>ilk aday</strong> seçilir <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Kesin Sonlu Örneklem Formülü ve Geri Dönüş Olasılığı</div>
+      <div class="formul-ifade">P(N, r, p) = (r / N) · [ p + ∑<sub>k=r+1..N</sub> 1 / (k − 1) ] &nbsp;&nbsp;|&nbsp;&nbsp; Büyük N için r* / N → e<sup>p−1</sup></div>
+      <p class="formul-acik">Geri dönüş yoksa (<em>p = 0</em>) optimum eşik <strong>1/e ≈ %36,8</strong>’dir ve en iyi adayı bulma olasılığı da %36,8’e yaklaşır. Küçük N değerlerinde (ör. N = 15) kesikli tam çözüm r* = 5 (%33,3) olup başarı olasılığı %38,9’dur.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> Adaylar rastgele sırayla gelmeli, seçenek sayısı ya da süre önceden bilinmeli ve reddedilen adaya geri dönülememelidir. Reddedilen adaya geri dönme olasılığı <em>p</em> arttıkça (ör. <em>p = %50</em>) optimum keşif eşiği %37’den yukarı kayar (<em>e<sup>−0,5</sup> ≈ %60,7</em>) <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>. Ayrıca amacınız “mutlaka tek en iyiyi bulmak” değil “yüksek ortalama puan almak” ise eşik belirgin biçimde kısalır.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Keşiften Seçime Geçiş Noktası</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Hazır örnek:</span>
+        <button type="button" class="chip-btn" data-m1-preset="25|aday|0">25 kiralık ev</button>
+        <button type="button" class="chip-btn" data-m1-preset="45|gun|0">45 günlük arama</button>
+        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 iş adayı</button>
+        <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 aday (%50 geri dönüş)</button>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m1-tur">Arama birimi</label>
+          <select id="m1-tur">
+            <option value="aday">Aday / Seçenek sayısı (N)</option>
+            <option value="gun">Arama süresi (Gün)</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="m1-n">Toplam sayı / gün</label>
+          <input id="m1-n" type="number" min="3" max="500" value="25">
+        </div>
+        <div class="alan">
+          <label for="m1-geri">Geri dönme olasılığı (p) <span class="deger" id="m1-geri-val">%0</span></label>
+          <input id="m1-geri" type="range" min="0" max="95" step="5" value="0">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">Keşif Eşiği (Tam r*)</span><span class="m-deger" id="m1-esik">—</span><span class="m-alt">Ölçüt belirlenecek ilk dilim</span></div>
+        <div class="metrik"><span class="m-etiket">Asimptotik Oran</span><span class="m-deger" id="m1-asimp">—</span><span class="m-alt">e<sup>p−1</sup> kuramsal eşiği</span></div>
+        <div class="metrik iyi"><span class="m-etiket">En İyiyi Bulma</span><span class="m-deger" id="m1-olasilik">—</span><span class="m-alt">Optimum kuralın başarı oranı</span></div>
+        <div class="metrik"><span class="m-etiket">Rastgele Seçim</span><span class="m-deger" id="m1-rastgele">—</span><span class="m-alt">1 / N temel başarı oranı</span></div>
+      </div>
+      <p class="karar-ozet" id="m1-ozet"></p>
+      <div class="grafik-kap" id="m1-svg" aria-label="Eşik değerine göre başarı olasılığı grafiği"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülasyon Oyunu: 15 Kapalı Kutu ve 1.000 Monte Carlo</h4>
+        <span class="arac-rozet arac-rozet-sim">Oyun &amp; Deney</span>
+      </div>
+      <p class="kucuk">15 kutunun içinde 1 ile 100 arasında rastgele puanlar gizlidir. Kutuları sırayla açarsınız; pas geçtiğiniz kutuya geri dönemezsiniz. Önce kendi sezginizle en yüksek puanlı kutuyu yakalamaya çalışın, ardından 1.000 Monte Carlo denemesiyle %37 stratejisini rastgele seçimle karşılaştırın.</p>
+      <p class="karar-ozet" id="m1-durum" aria-live="polite"></p>
+      <div class="kutu-izgara" id="m1-kutular"></div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m1-sec-btn">Bu Kutuyu Seç</button>
+        <button type="button" class="dugme dugme-ikincil" id="m1-gec-btn">Pas Geç, Sonrakini Aç</button>
+        <button type="button" class="dugme dugme-ikincil" id="m1-yeni-btn">Yeni 15 Kutu</button>
+        <button type="button" class="dugme" id="m1-mc-btn">1.000 Monte Carlo Çalıştır</button>
+      </div>
+      <div id="m1-oyun-sonuc" class="karar-ozet" hidden></div>
+      <div id="m1-mc-sonuc" class="karar-ozet" hidden></div>
+      <div class="grafik-kap" id="m1-mc-svg" hidden aria-label="Monte Carlo karşılaştırma grafiği"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Asistan / araştırma görevlisi mülakatları:</strong> Tüm adayları aynı gün görme şansınız varsa (tam geri dönüş, <em>p = 1</em>) %37 kuralına gerek yoktur; hepsini görüp en iyisini seçersiniz. Ancak adayların başka teklifleri hemen kabul ettiği döner kabul süreçlerinde %37 eşiği erken karar tuzağını önler.</li>
+        <li><strong>Literatür taraması ve makale dergi seçimi:</strong> Sınırlı sürede bir dergi listesini değerlendirirken ya da anket platformu seçerken, ilk üçte birlik inceleme kalite ölçütünü oluşturur; sonsuz arama “karar felci” üretir.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">30 gün içinde taşınmak zorundasınız ve her gün farklı bir kiralık ev görüyorsunuz; beğenip tutmadığınız ev ertesi gün başkasına kiralanıyor. Optimum durdurma kuralına göre kaçıncı günden sonra gördüğünüz en iyi evi hemen tutmalısınız?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>İlk 3 günden sonra, çünkü erken davranmak gerekir</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>15. günden sonra (tam ortada)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>11. günden sonra (ilk 11 günde yalnızca ölçüt belirleyip 12. günden itibaren en iyiyi geçen ilk evi tutarak)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>25. günden sonra, çünkü seçeneklerin çoğu görülmüş olur</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> 30 × 0,368 ≈ 11 gün keşif dönemidir. İlk 11 günde piyasa kalitesini tanır, 12. günden itibaren o ana dek gördüğünüz en iyi evi aşan ilk evi tutarsınız <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-1" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">Bir iş ilanında reddettiğiniz adaylara dönüp teklif yaptığınızda %50 olasılıkla hâlâ müsait oluyorlar. Klasik %37 eşiği bu durumda nasıl değişir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Aşağı kayar (~%20); daha erken karar vermek gerekir</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yukarı kayar (~%61); geri dönme güvencesi daha uzun keşfe izin verir</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Değişmez; %37 her koşulda evrenseldir</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Rastgele seçimle aynı performansa düşer</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Geri dönüş olasılığı <em>p = 0,5</em> olduğunda optimum eşik <em>e<sup>0,5−1</sup> ≈ %60,7</em>’ye yükselir <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>. Güvenlik ağı büyüdükçe daha çok seçeneği görmek kârlı hâle gelir.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-1" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 2: KEŞFET / SÖMÜR ==================== -->
+<section class="view" id="v-modul-2" data-view="modul-2" data-baslik="2. Keşfet / Sömür (Çok Kollu Haydut)" aria-label="Modül 2: Keşfet ve Sömür">
+  <header class="oturum-bas">
+    <p class="ust-baslik">I · Arama ve Öğrenme · Modül 2</p>
+    <h2 tabindex="-1">Keşfet / Sömür (Explore / Exploit — Çok Kollu Haydut)</h2>
+    <p class="slogan">Zamanın çokken yeni seçenekleri dene; kalan süren kısaldıkça bildiğin en iyinin tadını çıkar.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-2/kural">Kural ve Matematik</a>
+    <a href="#/modul-2/hesap">Ufuk Hesaplayıcı</a>
+    <a href="#/modul-2/sim">30 Turluk Haydut Oyunu</a>
+    <a href="#/modul-2/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-2/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-2-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Aynı seçimi art arda yaptığınızda (restoran, tedavi protokolü, ders çalışma yöntemi, araştırma hattı) iki amaç çatışır: yeni bilgi toplamak (<strong>keşfet</strong>) ve mevcut en iyi seçeneğin getirisini toplamak (<strong>sömür</strong>). Klasik kuramda <strong>Gittins İndeksi</strong> sonsuz iskontolu ufukta en iyi çözümü verir <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>. Sonlu zaman ve pratik uygulamalarda ise <strong>Üst Güven Sınırı (UCB1)</strong> <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a> ve <strong>Thompson Örneklemesi</strong> <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a> kümülatif pişmanlığı yalnızca logaritmik hızda büyütür.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">UCB1 (Belirsizlik Karşısında İyimserlik) &amp; Thompson Örneklemesi</div>
+      <div class="formul-ifade">UCB1(i, t) = x̄<sub>i</sub> + c · √( ln(t) / n<sub>i</sub> ) &nbsp;&nbsp;|&nbsp;&nbsp; Thompson: θ<sub>i</sub> ~ Beta(α<sub>i</sub>, β<sub>i</sub>)</div>
+      <p class="formul-acik">UCB1 her seçeneğe ortalama başarısının (<em>x̄<sub>i</sub></em>) üstüne az denenmiş olmasından kaynaklanan bir “keşif primi” ekler. Bir kol az denendiyse (<em>n<sub>i</sub></em> küçükse) üst güven sınırı yüksek kalır ve sırası gelir; çok denendikçe belirsizlik daralır ve gerçekten iyi olan kol öne çıkar.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> Standart çok kollu haydut modelleri seçeneklerin başarı olasılıklarının zaman içinde sabit kaldığını (durağan ortam) varsayar. Gerçek hayatta bir restoranın aşçısı değişebilir ya da bir çalışma stratejisinin etkisi azalabilir; değişen (durağan olmayan) ortamlarda küçük ama sürekli bir keşif payı (ör. kayan pencere veya indirimli <em>ε</em>) bırakmak gerekir.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Zaman Ufku ve Keşif Bütçesi</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Hazır örnek:</span>
+        <button type="button" class="chip-btn" data-m2-preset="4|30|1.4">Yeni şehirde 30 akşam (4 restoran)</button>
+        <button type="button" class="chip-btn" data-m2-preset="6|120|1.4">120 günlük çalışma (6 yöntem)</button>
+        <button type="button" class="chip-btn" data-m2-preset="3|12|1.0">Son 12 gün (3 seçenek)</button>
+        <button type="button" class="chip-btn" data-m2-preset="5|100|1.8">Yüksek belirsizlik (100 deneme)</button>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m2-k">Seçenek sayısı (K)</label>
+          <input id="m2-k" type="number" min="2" max="12" value="4">
+        </div>
+        <div class="alan">
+          <label for="m2-t">Kalan karar sayısı / ufuk (T)</label>
+          <input id="m2-t" type="number" min="8" max="365" value="30">
+        </div>
+        <div class="alan">
+          <label for="m2-c">UCB keşif katsayısı (c) <span class="deger" id="m2-c-val">1,4</span></label>
+          <input id="m2-c" type="range" min="0.5" max="2.5" step="0.1" value="1.4">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">Önerilen İlk Keşif</span><span class="m-deger" id="m2-kesif-tur">—</span><span class="m-alt">Önce her seçeneği tanıma payı</span></div>
+        <div class="metrik"><span class="m-etiket">Ufuk / Seçenek Oranı</span><span class="m-deger" id="m2-kesif-oran">—</span><span class="m-alt">Seçenek başına düşen tur</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Baskın Evre</span><span class="m-deger" id="m2-faza">—</span><span class="m-alt">Kalan zamana göre strateji</span></div>
+      </div>
+      <p class="karar-ozet" id="m2-ozet"></p>
+      <div class="grafik-kap" id="m2-svg" aria-label="Deneme sayısına göre UCB keşif primi eğrisi"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülasyon Oyunu: 4 Gizli Seçenekle 30 Tur</h4>
+        <span class="arac-rozet arac-rozet-sim">Oyun &amp; Monte Carlo</span>
+      </div>
+      <p class="kucuk">Dört farklı seçeneğin (ör. dört restoran veya dört müdahale yaklaşımı) gizli memnuniyet olasılıkları var. 30 tur boyunca en yüksek toplam puanı toplayın. Oyun bitince (veya istediğiniz anda) aynı gizli olasılıklarla 500 Monte Carlo denemesi çalıştırıp skorunuzu <strong>Rastgele</strong>, <strong>ε-Açgözlü</strong>, <strong>UCB1</strong> ve <strong>Thompson Örneklemesi</strong> ile kıyaslayın.</p>
+      <div class="sonuc-grid">
+        <div class="metrik"><span class="m-etiket">Kalan Tur</span><span class="m-deger" id="m2-tur-sayac">30 / 30</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Toplam Ödülünüz</span><span class="m-deger" id="m2-toplam-puan">0</span></div>
+      </div>
+      <div class="haydut-izgara" id="m2-kollar"></div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil" id="m2-yeni-btn">Yeni Gizli Olasılıklar</button>
+        <button type="button" class="dugme dugme-vurgu" id="m2-mc-btn">500 Monte Carlo Yarıştır</button>
+      </div>
+      <div id="m2-oyun-sonuc" class="karar-ozet" hidden></div>
+      <div id="m2-mc-sonuc" class="karar-ozet" hidden></div>
+      <div class="grafik-kap" id="m2-mc-svg" hidden aria-label="Çok kollu haydut algoritmaları karşılaştırma grafiği"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Uyarlamalı klinik araştırmalar:</strong> William Thompson 1933’te bu fikri doğrudan klinik çalışmalardaki etik ikilem için önerdi: iki tedaviden hangisinin daha iyi olduğu biriktikçe, sonraki hastaları daha yüksek olasılıkla daha etkili kola yönlendirmek <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a>.</li>
+        <li><strong>Yaşam boyu gelişim ve kariyer:</strong> Gençlikte ya da yeni bir kliniğe başlarken zaman ufku uzun olduğu için “keşfet” (farklı yaklaşımlar, geniş sosyal çevre) daha değerlidir; zaman ufku daraldıkça “sömür” (kanıtlanmış güçlü ilişkiler ve uzmanlıklar) öne çıkar.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">Altı aylığına taşındığınız yeni bir şehirde 1. haftadasınız. Aynı akşam yemeği kararını son haftanızda veriyor olmanıza kıyasla hangi strateji daha mantıklıdır?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>1. haftada yeni yerler keşfetmek, son haftada bildiğiniz en iyi yere gitmek</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>1. haftada bildiğiniz ilk iyi yerde kalmak, son haftada yeni yerler denemek</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Her iki haftada da yalnızca tamamen rastgele seçmek</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Zaman ufkunun keşif kararı üzerinde etkisi yoktur</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Keşfin değeri, elde ettiğiniz bilginin gelecekte kaç kez kullanılabileceğine bağlıdır. Kalan ufuk uzunken keşif yüksek getiri sağlar; son gecede keşif gelecekte kullanılamayacağı için sömürü üstündür.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-2" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">UCB1 algoritmasının bir seçeneği henüz az denendiği için tercih etmesinin temel nedeni nedir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>En düşük ortalamalı seçeneği her turda zorla seçmesi</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Geçmiş sonuçları tamamen silmesi</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Az denenmiş seçeneklerin belirsizlik aralığının geniş, dolayısıyla üst güven sınırının yüksek olması</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Bütün seçenekleri sonsuza kadar eşit sayıda denemesi</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> UCB1 “belirsizlik karşısında iyimserlik” ilkesiyle çalışır: <em>n<sub>i</sub></em> küçükken <em>√(ln t / n<sub>i</sub>)</em> terimi büyüktür <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>. Yeterince kanıt toplandığında zayıf seçeneklerin üst sınırı aşağı iner.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-2" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 3: ÇİZELGELEME ==================== -->
+<section class="view" id="v-modul-3" data-view="modul-3" data-baslik="3. Çizelgeleme (WSPT, EDD &amp; Moore)" aria-label="Modül 3: Çizelgeleme">
+  <header class="oturum-bas">
+    <p class="ust-baslik">II · Zaman ve Bellek · Modül 3</p>
+    <h2 tabindex="-1">Çizelgeleme (Scheduling — WSPT, EDD ve Moore)</h2>
+    <p class="slogan">Doğru sıralama kuralı, neyi en aza indirmek istediğinize bağlıdır: gecikmeyi mi, bekleme yükünü mü, kaçan teslim sayısını mı?</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-3/kural">Kural ve Matematik</a>
+    <a href="#/modul-3/hesap">Görev Çizelgeleyici</a>
+    <a href="#/modul-3/sim">Bağlam Değiştirme</a>
+    <a href="#/modul-3/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-3/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-3-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Tek bir kişinin (tek işlemcinin) birden çok görevi sıralamasında evrensel tek bir “en iyi” yoktur; hedef ölçüte göre kesin optimal algoritma değişir:</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Üç Kanıtlanmış Tek-Makine Sıralama Kuralı</div>
+      <div class="formul-ifade">WSPT (Smith, 1956): max(w<sub>i</sub> / p<sub>i</sub>) &nbsp;·&nbsp; EDD: min(d<sub>i</sub>) &nbsp;·&nbsp; Moore (1968): gecikmede max(p<sub>k</sub>) çıkar</div>
+      <p class="formul-acik"><strong>Ağırlıklı En Kısa İş Önce (WSPT / Smith Kuralı):</strong> Her görevin önemini (<em>w<sub>i</sub></em>) süresine (<em>p<sub>i</sub></em>) bölüp büyükten küçüğe sıralamak, toplam ağırlıklı tamamlanma süresini (<em>∑ w<sub>i</sub>C<sub>i</sub></em>) en aza indirir <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>. <strong>En Yakın Teslim Tarihi (EDD):</strong> En büyük gecikmeyi en aza indirir. <strong>Moore–Hodgson Algoritması:</strong> EDD sırasıyla ilerler, bir görev teslimini aştığında o ana kadarki <em>en uzun</em> görevi listenin sonuna atar ve kaçırılan teslim sayısını kanıtlanabilir biçimde en aza indirir <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> İşler arasında geçiş maliyeti (bağlam değiştirme / context switching) yüksekse çoklu görev yapmak toplam üretkenliği çökertir (“thrashing”). Ayrıca öncelik terslenmesi (düşük öncelikli bir işin yüksek öncelikli işin kaynağını kilitlemesi) ve görevler arası bağımlılıklar ek kısıtlar getirir.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Kendi Görev Listenizi Sıralayın</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Hazır şablon:</span>
+        <button type="button" class="chip-btn" data-m3-preset="akademik">Akademik hafta</button>
+        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Poliklinik günü</button>
+        <button type="button" class="chip-btn" data-m3-preset="ev">Hafta sonu işleri</button>
+      </div>
+      <div class="tablo-kap">
+        <table class="veri-tablo">
+          <thead>
+            <tr>
+              <th>Görev</th>
+              <th>Süre (saat, p)</th>
+              <th>Önem (1–10, w)</th>
+              <th>Teslim (saat, d)</th>
+              <th aria-label="Sil"></th>
+            </tr>
+          </thead>
+          <tbody id="m3-tablo-body"></tbody>
+        </table>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="m3-ekle-btn">+ Görev Ekle</button>
+        <label class="kucuk" for="m3-algo">Gantt görünümü:</label>
+        <select id="m3-algo" style="height:34px;border-radius:8px;border:1px solid var(--cizgi-2);background:var(--bg);color:var(--murekkep);padding:0 8px;">
+          <option value="wspt">WSPT (Smith — Önem / Süre)</option>
+          <option value="edd">EDD (En Yakın Teslim Tarihi)</option>
+          <option value="moore">Moore–Hodgson (En Az Geciken İş)</option>
+          <option value="girilen">Girilen Sıra</option>
+        </select>
+      </div>
+      <div class="sonuc-grid" id="m3-metrikler"></div>
+      <p class="karar-ozet" id="m3-ozet"></p>
+      <div class="grafik-kap" id="m3-gantt-svg" aria-label="Seçilen algoritmaya göre görev zaman çizelgesi"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülatör: Bağlam Değiştirme ve Thrashing Uçurumu</h4>
+        <span class="arac-rozet arac-rozet-sim">Etkileşimli Model</span>
+      </div>
+      <p class="kucuk">Bir işten diğerine (ya da e-posta/mesaj bildirimine) her geçişte zihnin önceki bağlama dönmesi zaman alır. Günlük çalışma sürenizi, geçiş maliyetini ve saatlik bölünme sayısını kaydırarak gerçek verimli çalışma sürenizin nasıl eridiğini görün.</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m3-saat">Toplam çalışma günü (saat)</label>
+          <input id="m3-saat" type="number" min="2" max="14" value="8">
+        </div>
+        <div class="alan">
+          <label for="m3-gecis-maliyet">Geçiş maliyeti <span class="deger" id="m3-gecis-maliyet-val">12 dk</span></label>
+          <input id="m3-gecis-maliyet" type="range" min="2" max="30" step="1" value="12">
+        </div>
+        <div class="alan">
+          <label for="m3-bolunme">Saatlik görev/bildirim geçişi <span class="deger" id="m3-bolunme-val">3,0 / sa</span></label>
+          <input id="m3-bolunme" type="range" min="0" max="10" step="0.5" value="3">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik iyi"><span class="m-etiket">Gerçek Odak Süresi</span><span class="m-deger" id="m3-verimli-saat">—</span></div>
+        <div class="metrik uyari"><span class="m-etiket">Geçişte Kaybolan</span><span class="m-deger" id="m3-kayip-saat">—</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Net Verimlilik</span><span class="m-deger" id="m3-verim-yuzde">—</span></div>
+      </div>
+      <p class="karar-ozet" id="m3-thrash-ozet"></p>
+      <div class="grafik-kap" id="m3-thrash-svg" aria-label="Saatlik bölünme sayısına göre verimlilik eğrisi"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Poliklinik ve konsültasyon triyajı:</strong> Aciliyet (önem ağırlığı <em>w</em>) ile işlem süresini (<em>p</em>) birlikte düşünen Smith kuralı (<em>w/p</em>), eşit önemdeki işlerde kısa işlemleri öne alarak kuyruktaki toplam bekleme yükünü azaltır.</li>
+        <li><strong>Toplu işlem (batching):</strong> E-postaları ve klinik dışı bildirimleri günde 2–3 sabit pencereye toplamak, bağlam değiştirme maliyetini düşürerek “kesinti kesintisi” döngüsünü kırar.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">Biri 2 saatlik (önem: 8), diğeri 6 saatlik (önem: 9) iki rapor yazacaksınız. Toplam ağırlıklı bekleme süresini en aza indiren Smith (WSPT) kuralı hangisini öne alır?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>6 saatlik raporu, çünkü mutlak önemi daha yüksek (9 &gt; 8)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>2 saatlik raporu, çünkü birim zamandaki önem yoğunluğu daha yüksek (8/2 = 4 &gt; 9/6 = 1,5)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İkisini 15’er dakika arayla dönüşümlü yazmayı</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Sıralama toplam ağırlıklı tamamlanma süresini değiştirmez</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 2 saatlik iş öne alınırsa ağırlıklı tamamlanma <em>8×2 + 9×8 = 88</em>; 6 saatlik iş öne alınırsa <em>9×6 + 8×8 = 118</em> olur <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Bütün teslim tarihlerine yetişmenin mümkün olmadığı bir haftada, <em>kaçırılan teslim sayısını</em> en aza indirmek için Moore–Hodgson algoritması ne yapar?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>En kısa işi iptal eder</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Her işe eşit süre bölüştürür</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Teslimi en uzak işi öne çeker</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>EDD sırasıyla gider; gecikme doğduğu anda o ana dek eklenen en uzun süreli işi listenin sonuna atar</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> En uzun tek işi feda etmek kalan zaman bütçesinde en fazla yer açar; böylece zamanında biten iş sayısı maksimize edilir <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-3" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 4: ÖNBELLEKLEME ==================== -->
+<section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Önbellekleme (LRU &amp; Bellek)" aria-label="Modül 4: Önbellekleme">
+  <header class="oturum-bas">
+    <p class="ust-baslik">II · Zaman ve Bellek · Modül 4</p>
+    <h2 tabindex="-1">Önbellekleme (Caching — LRU ve Bellek Hiyerarşisi)</h2>
+    <p class="slogan">En yakın zamanda kullandığın şey, yakında yeniden gerekecek en güçlü adaydır.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-4/kural">Kural ve Matematik</a>
+    <a href="#/modul-4/hesap">Zipf Hesaplayıcı</a>
+    <a href="#/modul-4/sim">Önbellek Yarışı</a>
+    <a href="#/modul-4/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-4/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-4-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Küçük ve hızlı bir alanınız (çalışma masası, tarayıcı yer imi çubuğu, kısa süreli bellek) ve büyük ama yavaş bir arşivinız varsa, hızlı alan dolduğunda hangisini dışarı çıkaracağınız erişim hızını belirler. Geleceği bilen kuramsal en iyi kural <strong>Bélády’nin MIN algoritmasıdır</strong> (en geç yeniden gerekecek öğeyi çıkar) <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>. Geleceği bilemediğimiz gerçek dünyada ise <strong>En Az Yakın Zamanda Kullanılan (LRU)</strong> kuralı, rekabetçi analizde çevrim içi kurallar arasında en güçlü güvenceyi verir <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Zipf Erişim Dağılımı ve Önbellek İsabet Üst Sınırı</div>
+      <div class="formul-ifade">P(k) ∝ k<sup>−s</sup> &nbsp;&nbsp;|&nbsp;&nbsp; H(C, M, s) = (∑<sub>k=1..C</sub> k<sup>−s</sup>) / (∑<sub>k=1..M</sub> k<sup>−s</sup>)</div>
+      <p class="formul-acik">Günlük dosya, kaynak ve sözcük kullanımlarının çoğu tekdüze değil, <strong>Zipf benzeri</strong> (az sayıda öğeye yoğunlaşan) bir dağılım izler. Masaüstünde ya da el altında yalnızca en sık/son kullanılan <em>C</em> öğeyi tutmak, toplam başvuruların büyük bölümünü anında karşılar. Üstelik <strong>FIFO</strong> (ilk giren ilk çıkar) kuralında kapasiteyi artırmak bile bazen ıska sayısını artırabilir (<em>Bélády anomalisi</em>) <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> Erişimler tamamen rastgele veya tek geçişli (bir kez okunup bir daha dönülmeyen büyük taramalar) olduğunda LRU önbelleği “kirlenir” ve eski sık kullanılan öğeleri dışarı atar. Ayrıca çok yüksek güvenlikli ya da acil durum başvurularında (ör. anafilaksi protokolü) erişim sıklığı düşük olsa da öğenin önbelleğe sabitlenmesi gerekir.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Çalışma Alanı Kapasitesi ve İsabet Oranı</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m4-toplam">Toplam kaynak / dosya sayısı (M)</label>
+          <input id="m4-toplam" type="number" min="10" max="500" value="60">
+        </div>
+        <div class="alan">
+          <label for="m4-kapasite">El altındaki yuva / raf kapasitesi (C)</label>
+          <input id="m4-kapasite" type="number" min="2" max="40" value="8">
+        </div>
+        <div class="alan">
+          <label for="m4-zipf">Kullanım yoğunlaşması (Zipf s) <span class="deger" id="m4-zipf-val">1,0</span></label>
+          <input id="m4-zipf" type="range" min="0.2" max="1.8" step="0.1" value="1.0">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">Kapasite Payı (C / M)</span><span class="m-deger" id="m4-ilk-yuzde">—</span><span class="m-alt">Arşivin el altında tutulan yüzdesi</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Beklenen İsabet Oranı</span><span class="m-deger" id="m4-isabet-oran">—</span><span class="m-alt">Arşive gitmeden anında erişim</span></div>
+      </div>
+      <p class="karar-ozet" id="m4-raf-ozet"></p>
+      <div class="grafik-kap" id="m4-zipf-svg" aria-label="Önbellek kapasitesine göre kümülatif isabet oranı"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülatör: 5 Önbellek Algoritması Yarışıyor</h4>
+        <span class="arac-rozet arac-rozet-sim">Adım Adım Yarış</span>
+      </div>
+      <p class="kucuk">Aynı erişim dizisinde <strong>LRU</strong>, <strong>FIFO</strong>, <strong>LFU</strong> (en az sıklıkta kullanılan), <strong>Rastgele</strong> ve geleceği bilen <strong>Bélády MIN</strong> kurallarını karşılaştırın. Özellikle “Bélády Anomalisi” senaryosunda kapasiteyi 3’ten 4’e çıkardığınızda FIFO’nun nasıl gerilediğini deneyin!</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m4-senaryo">Erişim senaryosu</label>
+          <select id="m4-senaryo">
+            <option value="makale">Günlük makale ve dosya akışı (zamansal yerellik)</option>
+            <option value="kilavuz">Poliklinik kılavuz başvuruları (yoğunlaşmış)</option>
+            <option value="belady">Bélády Anomalisi testi (kapasite 3 vs. 4 dene!)</option>
+            <option value="ozel">Kendi dizimi gireceğim</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="m4-sim-kap">Önbellek yuvası (kapasite) <span class="deger" id="m4-sim-kap-val">3</span></label>
+          <input id="m4-sim-kap" type="range" min="2" max="6" step="1" value="3">
+        </div>
+        <div class="alan">
+          <label for="m4-ozel-dizi">Erişim dizisi (virgülle ayırın)</label>
+          <input id="m4-ozel-dizi" type="text" value="A, B, C, A, D, A, B, E, A, B, C, D, B, A">
+        </div>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m4-adim-btn">Sonraki Erişim</button>
+        <button type="button" class="dugme" id="m4-hepsi-btn">Tümünü Çalıştır</button>
+        <button type="button" class="dugme dugme-ikincil" id="m4-sifirla-btn">Sıfırla</button>
+      </div>
+      <div class="karar-ozet mono" id="m4-dizi-gorunum" style="font-size:13px;overflow-x:auto"></div>
+      <div class="raf-izgara" id="m4-raflar"></div>
+      <p class="karar-ozet" id="m4-sim-ozet"></p>
+      <div class="grafik-kap" id="m4-sim-svg" aria-label="Algoritmaların isabet oranı karşılaştırması"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>İnsan belleği bir kusur değil, önbellektir:</strong> Anderson ve Schooler (1991), insan unutma eğrisinin çevredeki bilgilerin yeniden karşılaşılmaya başlama olasılığıyla örtüştüğünü gösterdi <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>. Yaş ilerledikçe erişim gecikmesi, bellek kapasitesinin azalmasından çok aranacak “arşivin” büyümesiyle de ilişkilidir.</li>
+        <li><strong>Masa ve belge düzeni:</strong> Kullanılan her ölçek veya dosyayı işiniz bitince yığının en soluna/üstüne koymak (Noguchi yöntemi), alfabetik aramaya gerek bırakmadan doğal bir LRU önbelleği oluşturur.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">Çalışma masanızdaki küçük dosya kutusu dolduğunda hangi dosyayı arşive kaldırmak, geleceği bilemediğiniz gerçek koşullarda en tutarlı erişim performansını verir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>En uzun süredir hiç dokunmadığınız dosyayı (LRU)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Kutuya ilk giren dosyayı, bugün kullanmış olsanız bile (FIFO)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Az önce kullandığınız dosyayı (MRU)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Alfabetik olarak en sondaki dosyayı</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Zamansal yerelliğin olduğu gerçek erişimlerde LRU, kuramsal en iyi çevrim dışı kurala (Bélády MIN) en yakın çevrim içi stratejilerden biridir <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-4" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Anderson ve Schooler’ın (1991) bellek–çevre çözümlemesine göre, bir bilgiye uzun süre başvurulmadığında zihnin ona erişimi yavaşlatması nasıl yorumlanır?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Tamamen rastgele bir nöronal gürültüdür</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yalnızca uyku eksikliğinde ortaya çıkar</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Çevrede yakın zamanda yeniden gerekme olasılığı düşük olan bilgileri arka plana iten uyumsal bir önbellek düzenidir</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Bélády anomalisinin biyolojik bir hatasıdır</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Çevredeki sözcüklerin, e-postaların ve olayların yeniden görülme olasılığı geçen süreyle kuvvet yasasına benzer biçimde düşer; insan belleği bu istatistiksel yapıyı yansıtır <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-4" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 5: BAYES GÜNCELLEMESİ ==================== -->
+<section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Bayes Güncellemesi" aria-label="Modül 5: Bayes Güncellemesi">
+  <header class="oturum-bas">
+    <p class="ust-baslik">III · Belirsizlik ve Genelleme · Modül 5</p>
+    <h2 tabindex="-1">Bayes Güncellemesi (Önsel Olasılık ve Kanıtla Tahmin)</h2>
+    <p class="slogan">Yeni kanıtın ne anlama geldiği, kanıtı görmeden önce ne bildiğinize bağlıdır.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-5/kural">Kural ve Matematik</a>
+    <a href="#/modul-5/hesap">Doğal Frekans Hesaplayıcı</a>
+    <a href="#/modul-5/sim">Ne Kadar Daha Sürer?</a>
+    <a href="#/modul-5/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-5/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-5-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Bayes teoremi, bir hipoteze dair başlangıç inancını (<strong>önsel olasılık</strong> / taban oranı) yeni kanıtın ayırt ediciliğiyle çarparak <strong>ardıl olasılığa</strong> günceller. Gigerenzer ve Hoffrage (1995), koşullu olasılık yüzdeleri yerine “1.000 kişide kaç kişi?” biçimindeki <strong>doğal frekansların</strong> insanların Bayes muhakemesini eğitim gerektirmeden belirgin biçimde iyileştirdiğini göstermiştir <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Bayes Kuralı ve Olabilirlik Oranı</div>
+      <div class="formul-ifade">P(H | E) = [ P(E | H) · P(H) ] / [ P(E | H)·P(H) + P(E | ¬H)·P(¬H) ]</div>
+      <p class="formul-acik">Tarama testlerinde <em>P(H)</em> prevalans, <em>P(E | H)</em> duyarlılık (sensitivity) ve <em>P(¬E | ¬H)</em> özgüllüktür (specificity). Günlük yaşam süre tahminlerinde ise önsel dağılımın biçimi (Gauss, Erlang veya Kuvvet Yasası) “şu ana kadar <em>t</em> sürdüyse daha ne kadar sürer?” sorusuna farklı kurallar verir <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> En sık karar hatası <strong>taban oranını ihmal etmektir</strong> (base-rate neglect): prevalansı %1 olan bir durum için %95 duyarlı ve %95 özgül bir test pozitif çıktığında bile gerçek pozitif olasılığı yalnızca %16’dır. Ayrıca öznel önsel olasılıklar yanlı seçilirse Bayes güncellemesi yavaş kalır; ardışık testlerde testlerin birbirinden bağımsız olup olmadığı ayrıca denetlenmelidir.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Bayes Kanıt ve 1.000 Kişilik Doğal Frekans Matrisi</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Hazır senaryo:</span>
+        <button type="button" class="chip-btn" data-m5-preset="tarama">Toplum taraması (%1 prevalans)</button>
+        <button type="button" class="chip-btn" data-m5-preset="poliklinik">Poliklinik başvurusu (%25 prevalans)</button>
+        <button type="button" class="chip-btn" data-m5-preset="yuksek">Yüksek risk (%50 önsel)</button>
+        <button type="button" class="chip-btn" data-m5-preset="karar">İşe alım / proje sinyali (%15)</button>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m5-prior">Önsel olasılık / Prevalans <span class="deger" id="m5-prior-val">%5,0</span></label>
+          <input id="m5-prior" type="range" min="0.5" max="80" step="0.5" value="5">
+        </div>
+        <div class="alan">
+          <label for="m5-sens">Duyarlılık — P(E | H) <span class="deger" id="m5-sens-val">%90,0</span></label>
+          <input id="m5-sens" type="range" min="50" max="99.5" step="0.5" value="90">
+        </div>
+        <div class="alan">
+          <label for="m5-spec">Özgüllük — P(¬E | ¬H) <span class="deger" id="m5-spec-val">%90,0</span></label>
+          <input id="m5-spec" type="range" min="50" max="99.5" step="0.5" value="90">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">Pozitif Öngörü (PPV)</span><span class="m-deger" id="m5-ppv">—</span><span class="m-alt">Kanıt pozitifse P(H | E)</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Negatif Öngörü (NPV)</span><span class="m-deger" id="m5-npv">—</span><span class="m-alt">Kanıt negatifse P(¬H | ¬E)</span></div>
+        <div class="metrik"><span class="m-etiket">LR+ (Olabilirlik)</span><span class="m-deger" id="m5-lrp">—</span><span class="m-alt">Duyarlılık / (1 − Özgüllük)</span></div>
+        <div class="metrik"><span class="m-etiket">1.000 Kişide Pozitifler</span><span class="m-deger" id="m5-tp-fp">—</span><span class="m-alt">Gerçek + / Yanlış +</span></div>
+      </div>
+      <div id="m5-matris" aria-label="Doğal frekans 200 birimlik görsel matris"></div>
+      <p class="karar-ozet" id="m5-ozet"></p>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülasyon: “Ne Kadar Daha Sürer?” (Önsel Dağılım Tahmini)</h4>
+        <span class="arac-rozet arac-rozet-sim">Tahmin Oyunu</span>
+      </div>
+      <p class="kucuk">Griffiths ve Tenenbaum (2006) çalışmasından esinle: bir olayın şu ana kadar ne kadar sürdüğünü biliyorsanız, toplam süresini nasıl tahmin edersiniz? Önce kendi sezgisel tahmininizi yazın, sonra önsel dağılımın biçimine göre hesaplanan Bayes ortanca tahminiyle karşılaştırın.</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m5-alan">Önsel dağılım dünyası</label>
+          <select id="m5-alan">
+            <option value="gauss">İnsan ömrü (Gauss / Normal — μ=78, σ=14 yıl)</option>
+            <option value="erlang">Bir film veya görev süresi (Erlang — ort. 100 dk)</option>
+            <option value="pareto">Klasik bir kitabın / projenin kalıcılığı (Kuvvet Yasası, α=1)</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="m5-gecen">Şimdiye kadar geçen (<span id="m5-birim">yıl</span>)</label>
+          <input id="m5-gecen" type="number" min="1" max="500" value="40">
+        </div>
+        <div class="alan">
+          <label for="m5-tahmin">Sizin toplam süre tahmininiz</label>
+          <input id="m5-tahmin" type="number" min="2" max="1000" value="80">
+        </div>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m5-tahmin-btn">Bayes Tahminiyle Karşılaştır</button>
+      </div>
+      <div id="m5-gt-sonuc" class="karar-ozet" hidden></div>
+      <div class="grafik-kap" id="m5-gt-svg" hidden aria-label="Koşullu ardıl dağılım grafiği"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Tarama ölçekleri vs. tanı görüşmesi:</strong> Aynı DEHB ya da otizm tarama ölçeği genel okul taramasında (%3–5 taban oranı) çok sayıda yanlış pozitif üretirken, çocuk psikiyatrisi polikliniğine seçilerek gelen örneklemde (%30–40 taban oranı) çok daha yüksek pozitif öngörü değeri verir.</li>
+        <li><strong>Hastayla risk iletişimi:</strong> Ailelere “testin özgüllüğü %92” demek yerine “benzer 100 çocuktan yaklaşık şu kadarı gerçekten tanıyı alır, şu kadarı yanlış alarmdır” demek (doğal frekanslar) anlaşılmayı çarpıcı biçimde artırır <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">Prevalansı %1 olan bir bozuklukta %90 duyarlı, %90 özgül bir tarama testi pozitif çıktı. Testi pozitif çıkan bu kişinin gerçekten bozukluğa sahip olma olasılığı (PPV) yaklaşık kaçtır?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>%90</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%50</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%8,3 (1.000 kişide 9 gerçek pozitif, 99 yanlış pozitif)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%1</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> 1.000 kişide 10 kişi gerçekte etkilenmiştir ve 9’u pozitif çıkar. Kalan 990 kişinin %10’u (99 kişi) yanlış pozitif çıkar. 9 / (9 + 99) = %8,3 <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">Kuvvet yasası (Pareto, α = 1) dağılımına uyan bir olguda (ör. uzun ömürlü bir eserin kalıcılığı), şu ana kadar 20 yıl ayakta kalmışsa Bayes ortanca tahmini toplam ömür için ne öngörür?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>21 yıl (neredeyse hemen biter)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>40 yıl (çarpımsal kural: geçtiği kadar daha sürmesi beklenir)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Her zaman sabit 78 yıl</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Geçen süre tahmin için hiç bilgi vermez</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Kuvvet yasasında (α = 1) koşullu ortanca <em>2 · t</em> çarpımsal kuralını izler <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-5" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 6: AŞIRI ÖĞRENME ==================== -->
+<section class="view" id="v-modul-6" data-view="modul-6" data-baslik="6. Aşırı Öğrenme ve Erken Durdurma" aria-label="Modül 6: Aşırı Öğrenme">
+  <header class="oturum-bas">
+    <p class="ust-baslik">III · Belirsizlik ve Genelleme · Modül 6</p>
+    <h2 tabindex="-1">Aşırı Öğrenme ve Erken Durdurma (Overfitting &amp; Düzenlileştirme)</h2>
+    <p class="slogan">Geçmiş verideki gürültüyü ezberleyen karmaşık kural, yeni vakalarda basit kurala yenilir.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-6/kural">Kural ve Matematik</a>
+    <a href="#/modul-6/hesap">Regresyon Laboratuvarı</a>
+    <a href="#/modul-6/sim">Gürültü mü, Sinyal mi?</a>
+    <a href="#/modul-6/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-6/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-6-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Bir karar kuralı ya da istatistiksel model yalnızca eldeki örneklemi kusursuz açıklamak için ne kadar çok parametre eklerse, örneklemin rastgele gürültüsüne o kadar yapışır. Bu olguya <strong>aşırı öğrenme (overfitting)</strong> denir. Karmaşıklığı cezalandıran <strong>düzenlileştirme (Ridge / LASSO)</strong> <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>, çapraz doğrulama ve <strong>erken durdurma</strong> yeni veride genelleme hatasını düşürür. Bilişsel bilimde Gigerenzer ve Brighton (2009), veri az ve gürültü yüksekken az ölçütlü basit kuralların daha isabetli olabileceğini (“less-is-more”) göstermiştir <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Yanlılık–Varyans Ayrışımı ve Düzenlileştirilmiş Amaç</div>
+      <div class="formul-ifade">E[(y − ŷ)<sup>2</sup>] = Yanlılık<sup>2</sup> + Varyans + σ<sup>2</sup> &nbsp;&nbsp;|&nbsp;&nbsp; min ∑(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup> + λ·‖w‖<sup>2</sup></div>
+      <p class="formul-acik">Model derecesi arttıkça eğitim hatası sürekli düşer; ancak yeni (test) verisindeki hata önce düşer, sonra varyans patlamasıyla yeniden yükselir (<strong>U-eğrisi</strong>). Ceza katsayısı <em>λ &gt; 0</em> eklemek ağırlıkları küçülterek aşırı kıvrılmayı frenler.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> “Her zaman en basit kural iyidir” çıkarımı da yanlıştır: veri bol, gürültü düşük ve gerçek ilişki doğrusal değilse aşırı basit model <strong>eksik öğrenme (underfitting)</strong> yapar ve gerçek örüntüyü kaçırır. Doğru karmaşıklık düzeyi, gürültü düzeyine ve örneklem büyüklüğüne bağlıdır.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>İnteraktif Laboratuvar: Polinom Derecesi, Gürültü ve Ridge Düzenlileştirmesi</h4>
+        <span class="arac-rozet">Canlı Model &amp; U-Eğrisi</span>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m6-derece">Model karmaşıklığı (derece d) <span class="deger" id="m6-derece-val">3</span></label>
+          <input id="m6-derece" type="range" min="1" max="9" step="1" value="3">
+        </div>
+        <div class="alan">
+          <label for="m6-gurultu">Veri gürültüsü (σ) <span class="deger" id="m6-gurultu-val">0,25</span></label>
+          <input id="m6-gurultu" type="range" min="0.05" max="0.65" step="0.05" value="0.25">
+        </div>
+        <div class="alan">
+          <label for="m6-n">Eğitim örneklem sayısı (n) <span class="deger" id="m6-n-val">14</span></label>
+          <input id="m6-n" type="range" min="10" max="30" step="2" value="14">
+        </div>
+        <div class="alan">
+          <label for="m6-lambda">Düzenlileştirme cezası (λ) <span class="deger" id="m6-lambda-val">0,00</span></label>
+          <input id="m6-lambda" type="range" min="0" max="5" step="0.25" value="0">
+        </div>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="m6-yenile-btn">Yeni Rastgele Örneklem Üret</button>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik"><span class="m-etiket">Eğitim Hatası (RMSE)</span><span class="m-deger" id="m6-train-rmse">—</span><span class="m-alt">Görülen noktalara uyum</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Yeni Veri Hatası (Test)</span><span class="m-deger" id="m6-test-rmse">—</span><span class="m-alt">Genelleme performansı</span></div>
+        <div class="metrik iyi"><span class="m-etiket">En İyi Derece (Bu Örneklem)</span><span class="m-deger" id="m6-opt-d">—</span><span class="m-alt">Test hatasını en aza indiren</span></div>
+      </div>
+      <div class="grafik-kap" id="m6-fit-svg" aria-label="Gerçek eğri ve uydurulan polinom modeli"></div>
+      <div class="grafik-kap" id="m6-u-svg" aria-label="Dereceye göre eğitim ve test hatası U-eğrisi"></div>
+      <p class="karar-ozet" id="m6-ozet"></p>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Oyun: Gürültüyü mü, Sinyali mi Seçtin?</h4>
+        <span class="arac-rozet arac-rozet-sim">Tahmin Deneyi</span>
+      </div>
+      <p class="kucuk">Aşağıda 10 gürültülü gözleme uydurulmuş üç farklı model görüyorsunuz. Henüz gizli olan <strong>5 yeni test noktasını</strong> en düşük hatayla hangi model tahmin eder? Seçiminizi yapıp gizli noktaları açın.</p>
+      <div class="grafik-kap" id="m6-oyun-svg" aria-label="Üç aday model karşılaştırması"></div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-1">Doğrusal (Derece 1)</button>
+        <button type="button" class="dugme dugme-vurgu" id="m6-oyun-btn-3">Dengeli (Derece 3)</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-8">Kıvrımlı (Derece 8)</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-yeni">Yeni Veri Seti</button>
+      </div>
+      <div id="m6-oyun-sonuc" class="karar-ozet" hidden></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Psikiyatride makine öğrenmesi çalışmaları:</strong> Küçük örnekleme (ör. <em>n = 80</em>) onlarca biyobelirteç ve ölçek maddesi sokup dış doğrulama (external validation) yapmadan yüksek AUC bildirmek, literatürdeki en yaygın aşırı öğrenme tuzağıdır.</li>
+        <li><strong>Klinik ve kişisel kararlar:</strong> Bir kararı verirken 15 küçük ölçütü puanlamak yerine en belirleyici 2–3 ölçüte odaklanmak (ve erken durdurmak), belirsizlik yüksekken çoğu kez daha tutarlı sonuç verir <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-6" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">60 hastadan toplanan bir veri setinde 25 değişkenli bir model eğitim setinde %99 doğruluk, yeni gelen 60 hastada ise %54 doğruluk veriyor. Temel sorun nedir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Eksik öğrenme (underfitting); daha çok değişken eklenmelidir</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Aşırı öğrenme (overfitting); model küçük örneklemdeki gürültüyü ezberlemiştir</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Taban oranının sıfır olması</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Bélády anomalisi</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Eğitim ile yeni veri performansı arasındaki büyük uçurum aşırı öğrenmenin imzasıdır; düzenlileştirme (Ridge/LASSO) ve daha az değişkenle genelleme artar <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Gürültünün yüksek ve verinin sınırlı olduğu bir tahmin probleminde ceza katsayısı λ (düzenlileştirme) artırıldığında ne olur?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Aşırı büyük katsayılar küçültülür, model yumuşar ve yeni verideki varyans düşer</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Eğitim verisindeki hata sıfıra zorlanır</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Polinom derecesi otomatik olarak sonsuza çıkar</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Verideki ölçüm gürültüsü fiziksel olarak yok olur</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Düzenlileştirme, karmaşıklığa bedel ödeterek küçük bir yanlılık pahasına varyansı dramatik biçimde düşürür.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-6" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 7: TAVLAMA BENZETİMİ ==================== -->
+<section class="view" id="v-modul-7" data-view="modul-7" data-baslik="7. Rastgelelik ve Tavlama Benzetimi" aria-label="Modül 7: Tavlama Benzetimi">
+  <header class="oturum-bas">
+    <p class="ust-baslik">III · Belirsizlik ve Genelleme · Modül 7</p>
+    <h2 tabindex="-1">Rastgelelik ve Tavlama Benzetimi (Simulated Annealing)</h2>
+    <p class="slogan">Yalnızca yukarı çıkan, yakındaki küçük tepede takılır; daha yüksek zirve için bazen geçici olarak aşağı inmek gerekir.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-7/kural">Kural ve Matematik</a>
+    <a href="#/modul-7/hesap">Soğutma Takvimi</a>
+    <a href="#/modul-7/sim">Engebeli Arazi Yarışı</a>
+    <a href="#/modul-7/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-7/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-7-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Çok tepeli, karmaşık bir çözüm uzayında her adımda yalnızca daha iyi komşuya geçmek (<strong>tepe tırmanma / hill climbing</strong>) karar vericiyi ilk karşılaştığı <strong>yerel maksimuma</strong> hapseder. Kirkpatrick, Gelatt ve Vecchi (1983), metalurjideki tavlama sürecinden esinlenen <strong>Tavlama Benzetimi (Simulated Annealing)</strong> algoritmasını geliştirdi <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>: daha iyi bir çözüm her zaman kabul edilir; daha kötü bir çözüm ise o anki “sıcaklığa” (<em>T</em>) bağlı bir olasılıkla kabul edilir. Başlangıçta sıcaklık yüksektir (geniş keşif), zamanla soğutulur (ince ayar).</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Metropolis Kabul Kuralı ve Geometrik Soğutma</div>
+      <div class="formul-ifade">P(kabul | ΔE &gt; 0) = exp( −ΔE / T(t) ) &nbsp;&nbsp;|&nbsp;&nbsp; T(t) = T<sub>0</sub> · α<sup>t</sup></div>
+      <p class="formul-acik">Burada <em>ΔE &gt; 0</em> yeni adımın skor kaybını (kötüleşme miktarını), <em>T(t)</em> o adımdaki sıcaklığı, <em>α ∈ (0, 1)</em> soğuma katsayısını gösterir. Sıcaklık yüksekken kötü adımlara izin verilir ve vadiler aşılır; sıcaklık sıfıra yaklaştıkça algoritma yalnızca iyileştirmeleri kabul eden tepe tırmanmaya dönüşür.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> Çok hızlı soğutma (“ani su verme / quenching”) algoritmayı yine en yakın yerel zirveye hapseder; çok yavaş soğutma ise arama bütçesini boşa harcar. Ayrıca gerçek yaşam kararlarında “geçici geri adım”ın maliyeti geri döndürülemezse (ör. klinik güvenlik riski) rastgele sıçramalar uygulanamaz; yalnızca geri döndürülebilir tasarım/arama süreçlerinde geçerlidir.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Soğutma Takvimi ve Risk Kabul Eğrisi</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m7-t0">Başlangıç sıcaklığı (T<sub>0</sub>) <span class="deger" id="m7-t0-val">25</span></label>
+          <input id="m7-t0" type="range" min="5" max="60" step="1" value="25">
+        </div>
+        <div class="alan">
+          <label for="m7-alfa">Soğuma oranı (α) <span class="deger" id="m7-alfa-val">0,95</span></label>
+          <input id="m7-alfa" type="range" min="0.85" max="0.99" step="0.01" value="0.95">
+        </div>
+        <div class="alan">
+          <label for="m7-adim">Toplam arama adımı <span class="deger" id="m7-adim-val">80</span></label>
+          <input id="m7-adim" type="range" min="30" max="200" step="10" value="80">
+        </div>
+        <div class="alan">
+          <label for="m7-delta">Kıyas kötüleşme miktarı (ΔE) <span class="deger" id="m7-delta-val">10 puan</span></label>
+          <input id="m7-delta" type="range" min="2" max="25" step="1" value="10">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">Başlangıçta Kabul</span><span class="m-deger" id="m7-p-bas">—</span><span class="m-alt">t = 0 anında ΔE kabulü</span></div>
+        <div class="metrik"><span class="m-etiket">Ortada Kabul</span><span class="m-deger" id="m7-p-orta">—</span><span class="m-alt">Aramanın yarısında</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Sonda Kabul</span><span class="m-deger" id="m7-p-son">—</span><span class="m-alt">Karar donarken</span></div>
+        <div class="metrik"><span class="m-etiket">Son Sıcaklık T<sub>son</sub></span><span class="m-deger" id="m7-t-son">—</span></div>
+      </div>
+      <p class="karar-ozet" id="m7-ozet"></p>
+      <div class="grafik-kap" id="m7-takvim-svg" aria-label="Adımlara göre kötü hamleyi kabul olasılığı eğrisi"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülatör: Engebeli Arazide Tepe Tırmanma vs. Tavlama Benzetimi</h4>
+        <span class="arac-rozet arac-rozet-sim">Canlı Yarış</span>
+      </div>
+      <p class="kucuk">Aşağıdaki engebeli arazide bir <strong>küresel zirve</strong> ve birkaç aldatıcı <strong>yerel tepe</strong> var. İki algoritma aynı rastgele başlangıç noktasından yola çıkar: <strong>Tepe Tırmanma</strong> (turuncu) yalnızca yükselişleri kabul eder; <strong>Tavlama Benzetimi</strong> (çivit) yukarıdaki sıcaklık ayarlarınızla vadileri aşmaya çalışır.</p>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m7-baslat-btn">Yarışı Çalıştır</button>
+        <button type="button" class="dugme dugme-ikincil" id="m7-yeni-arazi-btn">Yeni Başlangıç Noktası</button>
+        <button type="button" class="dugme" id="m7-mc-btn">200 Monte Carlo Karşılaştır</button>
+      </div>
+      <div class="grafik-kap" id="m7-arazi-svg" aria-label="Engebeli arazi üzerinde iki algoritmanın izlediği yollar"></div>
+      <p class="karar-ozet" id="m7-yaris-ozet"></p>
+      <div id="m7-mc-sonuc" class="karar-ozet" hidden></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Araştırma tasarımı ve yaratıcı tıkanma:</strong> Mevcut bir istatistiksel modele ya da çalışma protokolüne yalnızca küçük yamalar yapmak yerel zirvede kalmaya benzer. Başlangıç aşamasında (“yüksek sıcaklık”) bambaşka hipotezleri ya da yöntemleri denemek, olgunlaşma aşamasında (“düşük sıcaklık”) tek tasarıma odaklanmak verimlidir.</li>
+        <li><strong>Alışkanlık ve rutin değişikliği:</strong> Yeni bir ders çalışma ya da klinik not alma düzenine geçerken ilk günlerde geçici hız kaybı (küçük bir <em>ΔE</em> düşüşü) yaşanabilir; kısa vadeli düşüşe hiç tahammül etmeyen katı tepe tırmanma daha iyi çalışma sistemlerine geçişi engeller.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-7" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">Tavlama benzetiminde (simulated annealing) sıcaklığın başlangıçta yüksek tutulup zamanla düşürülmesinin temel işlevi nedir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Son aşamada rastgeleliği artırıp çözümü bozmak</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Tüm kötü çözümleri her zaman %100 olasılıkla seçmek</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Başta yerel zirvelerden çıkabilecek kadar cesur sıçramalara izin verip sonda küresel zirveye yakın bir noktada yerleşmek</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Arama uzayını tek bir düz çizgiye indirgemek</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Yüksek sıcaklık geniş keşfi ve vadileri aşmayı sağlar; kademeli soğutma ise iyi bölgede ince ayar yaparak kararlı bir zirvede durmayı mümkün kılar <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-7" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Metropolis kuralına göre <em>ΔE = 10</em> puanlık bir kötüleşme, sıcaklık <em>T = 10</em> iken yaklaşık hangi olasılıkla kabul edilir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>e<sup>−1</sup> ≈ %36,8</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%0 (kötüleşme hiç kabul edilmez)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%100</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%90</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> <em>exp(−ΔE / T) = exp(−10 / 10) = e<sup>−1</sup> ≈ 0,368</em>. Sıcaklık <em>T</em> düştükçe aynı kötüleşmeyi kabul etme olasılığı hızla sıfıra yaklaşır.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-7" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 8 (EK 1): EN AZ PİŞMANLIK & MCDA ==================== -->
+<section class="view" id="v-modul-8" data-view="modul-8" data-baslik="8. En Az Pişmanlık ve Çok Ölçütlü Karar" aria-label="Modül 8: En Az Pişmanlık ve Çok Ölçütlü Karar">
+  <header class="oturum-bas">
+    <p class="ust-baslik">IV · Ek Karar Çerçeveleri · Modül 8</p>
+    <h2 tabindex="-1">En Az Pişmanlık (Minimax Regret) ve Çok Ölçütlü Karar</h2>
+    <p class="slogan">Geleceğin olasılıklarını bilemediğinde, olası en büyük pişmanlığı en aza indir; ağırlıklar değiştiğinde kararın ne kadar sağlam kaldığını sına.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-8/kural">Kural ve Matematik</a>
+    <a href="#/modul-8/hesap">Karar Matrisi &amp; Pişmanlık</a>
+    <a href="#/modul-8/sim">Ağırlık Duyarlılığı</a>
+    <a href="#/modul-8/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-8/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-8-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Gerçek kararların bir bölümü sırayla değil, <strong>aynı anda önünüzde duran</strong> 2–4 seçenek arasından yapılır (iş teklifi, çalışma yöntemi, taşınma, protokol seçimi). Senaryoların olasılıkları ya da ölçüt ağırlıkları biliniyorsa <strong>Çok Ölçütlü Ağırlıklı Karar Matrisi (MCDA)</strong> kullanılır. Gelecekteki durumların olasılıkları bilinmiyorsa (derin belirsizlik), Leonard Savage (1951) <strong>En Az Pişmanlık (Minimax Regret)</strong> ölçütünü önermiştir <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Savage Pişmanlık Matrisi ve Ağırlıklı MCDA</div>
+      <div class="formul-ifade">R<sub>ij</sub> = max<sub>k</sub>(u<sub>kj</sub>) − u<sub>ij</sub> &nbsp;→&nbsp; seç: argmin<sub>i</sub> max<sub>j</sub> R<sub>ij</sub> &nbsp;&nbsp;|&nbsp;&nbsp; MCDA<sub>i</sub> = ∑ w<sub>j</sub> u<sub>ij</sub> / ∑ w<sub>j</sub></div>
+      <p class="formul-acik">Her senaryo (sütun <em>j</em>) için “o senaryo gerçekleşseydi en iyi seçeneği seçmiş olmanın getirisinden ne kadar eksik kalırdım?” sorusu pişmanlık <em>R<sub>ij</sub></em>’yi verir. Minimax Regret, her seçeneğin <strong>en kötü pişmanlığına</strong> bakar ve bunu en küçük tutan seçeneği seçer. Karşılaştırma için <strong>Maximin (Wald)</strong> en kötü olasılığı en iyiler, <strong>Maximax</strong> ise en parlak senaryonun peşinden gider.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> Minimax Regret’in bilinen bir tuzağı vardır: ilgisiz ama tek bir senaryoda aşırı yüksek puan alan yeni bir seçenek eklemek, sütun maksimumunu değiştirerek diğer seçeneklerin sıralamasını tersine çevirebilir (ilgisiz alternatiflerden bağımsızlık ilkesinin ihlali). Çok ölçütlü matriste ise ağırlıklar öznel olduğu için tek bir ağırlık setine güvenmek yerine <strong>duyarlılık analizi</strong> (karar hangi ağırlıkta el değiştirir?) mutlaka yapılmalıdır.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Etkileşimli Karar ve Pişmanlık Matrisi</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Hazır şablon:</span>
+        <button type="button" class="chip-btn" data-m8-preset="kariyer">3 Kariyer / Akademik Teklif</button>
+        <button type="button" class="chip-btn" data-m8-preset="klinik">3 Klinik Müdahale Planı</button>
+        <button type="button" class="chip-btn" data-m8-preset="seyahat">3 Tatil / Yatırım Senaryosu</button>
+      </div>
+      <p class="kucuk">Hücrelerdeki puanları (0–100) ve ölçüt ağırlıklarını kendi kararınıza göre doğrudan düzenleyin. Aşağıdaki dört karar kuralı ve Savage pişmanlık tablosu anında güncellenir.</p>
+      <div class="tablo-kap" id="m8-matris-kap"></div>
+
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">Ağırlıklı Puan (MCDA)</span><span class="m-deger" id="m8-win-mcda">—</span><span class="m-alt">Ağırlık ortalaması lideri</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Minimax Pişmanlık</span><span class="m-deger" id="m8-win-regret">—</span><span class="m-alt">Savage: en düşük üst pişmanlık</span></div>
+        <div class="metrik"><span class="m-etiket">Maximin (Temkinli)</span><span class="m-deger" id="m8-win-maximin">—</span><span class="m-alt">En kötü senaryoda en iyi</span></div>
+        <div class="metrik"><span class="m-etiket">Maximax (İyimser)</span><span class="m-deger" id="m8-win-maximax">—</span><span class="m-alt">En yüksek tavan puanı</span></div>
+      </div>
+
+      <h4 style="font-size:15.5px;margin:16px 0 8px;">Savage Pişmanlık Tablosu (0 = o sütunda hiç pişmanlık yok)</h4>
+      <div class="tablo-kap" id="m8-pismanlik-kap"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülatör: Ağırlık Duyarlılık Analizi (“Kararım Ne Zaman Değişir?”)</h4>
+        <span class="arac-rozet arac-rozet-sim">Duyarlılık Testi</span>
+      </div>
+      <p class="kucuk">Seçtiğiniz bir ölçütün toplam ağırlık içindeki payını %0’dan %100’e kaydırın (diğer ölçütler kendi aralarındaki oranı korur). Çizgilerin kesiştiği nokta, kararınızın el değiştirdiği eşiktir.</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m8-duy-kriter">Duyarlılığı test edilecek ölçüt</label>
+          <select id="m8-duy-kriter"></select>
+        </div>
+        <div class="alan">
+          <label for="m8-duy-agirlik">Bu ölçütün ağırlık payı <span class="deger" id="m8-duy-agirlik-val">%35</span></label>
+          <input id="m8-duy-agirlik" type="range" min="0" max="100" step="1" value="35">
+        </div>
+      </div>
+      <p class="karar-ozet" id="m8-duy-ozet"></p>
+      <div class="grafik-kap" id="m8-duy-svg" aria-label="Ölçüt ağırlığına göre seçenek puanları duyarlılık grafiği"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Ortak karar verme (shared decision making):</strong> Çocuk psikiyatrisinde ilaç + psikoterapi vs. yalnızca psikoterapi seçenekleri kıyaslanırken ailelerin ölçüt ağırlıkları (hızlı belirti azalması, yan etki kaygısı, okul başarısı, randevu yükü) birbirinden farklıdır. Duyarlılık grafiği, “hangi öncelik bu tercihi değiştirir?” sorusunu görünür kılar.</li>
+        <li><strong>Klinik pişmanlık asimetrisi:</strong> Nadir ama ağır sonuçlu bir tanıyı (ör. intihar riski) atlama pişmanlığı, gereksiz bir ek değerlendirme pişmanlığından çok daha büyüktür; Minimax Regret çerçevesi bu asimetriyi açıkça sayısallaştırır.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-8" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">İki senaryoda A seçeneği (80, 50), B seçeneği (65, 65) puan alıyor. Olasılıklar bilinmiyorsa Savage’ın Minimax Pişmanlık ölçütü hangisini seçer?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>A’yı, çünkü en yüksek tekil puan 80</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Eşit kalır: iki seçeneğin de en büyük pişmanlığı 15 puandır</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>B’yi, çünkü B’nin pişmanlığı her iki sütunda sıfırdır</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Olasılık bilinmeden pişmanlık tablosu kurulamaz</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 1. senaryoda en iyi 80 → pişmanlıklar A: 0, B: 15. 2. senaryoda en iyi 65 → pişmanlıklar A: 15, B: 0. Her ikisinin maksimum pişmanlığı 15’tir <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-8" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Çok ölçütlü bir karar matrisinde ağırlık duyarlılık analizinin temel amacı nedir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Bütün ölçütleri aynı ağırlığa zorlamak</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>En düşük puanlı seçeneği gizlemek</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Öznel ağırlıkları tamamen ortadan kaldırmak</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Ölçüt ağırlıkları makul aralıklarda değiştiğinde kazanan seçeneğin sabit kalıp kalmadığını ve hangi eşikte değiştiğini görmek</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Bir seçenek geniş bir ağırlık aralığında lider kalıyorsa karar sağlamdır; küçük bir ağırlık oynamasıyla lider değişiyorsa öncelikleri yeniden netleştirmek gerekir.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-8" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== MODÜL 9 (EK 2): KELLY ÖLÇÜTÜ & ERGODİSİTE ==================== -->
+<section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Oranlı Kaynak Dağılımı (Kelly Ölçütü)" aria-label="Modül 9: Kelly Ölçütü">
+  <header class="oturum-bas">
+    <p class="ust-baslik">IV · Ek Karar Çerçeveleri · Modül 9</p>
+    <h2 tabindex="-1">Oranlı Kaynak Dağılımı (Kelly Ölçütü ve Ergodisite)</h2>
+    <p class="slogan">Avantaj sende olsa bile her seferinde çok fazlasını riske atarsan uzun vadede sıfırlanırsın.</p>
+  </header>
+  <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/modul-9/kural">Kural ve Matematik</a>
+    <a href="#/modul-9/hesap">Kelly Hesaplayıcı</a>
+    <a href="#/modul-9/sim">100 Turluk Simülatör</a>
+    <a href="#/modul-9/klinik">Klinik &amp; Akademik</a>
+    <a href="#/modul-9/soru">Sorular</a>
+  </nav>
+
+  <section class="adim" id="modul-9-kural">
+    <h3>Kural ve Matematik</h3>
+    <p data-ara>Kazanç ve kayıpların birikerek çarpıldığı tekrarlı kararlarda (bütçe, araştırma fonu/zaman tahsisi, portföy, kaynak yönetimi) yalnızca <strong>beklenen değerin (EV)</strong> pozitif olması yetmez. John L. Kelly Jr. (1956), bilgi kuramını kullanarak uzun vadeli <strong>geometrik (logaritmik) büyüme hızını</strong> en üst düzeye çıkaran kesin riske atma oranını (<em>f*</em>) türetti <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>. Ole Peters (2019), çarpımsal süreçlerin <em>ergodik olmadığını</em>—yani bin paralel kişinin ortalamasının (topluluk ortalaması) tek bir kişinin zaman içindeki tipik deneyimiyle (zaman ortalaması) örtüşmediğini—vurgulamıştır <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</p>
+    <div class="formul-kutu">
+      <div class="formul-etiket">Kelly Oranı ve Beklenen Logaritmik Büyüme</div>
+      <div class="formul-ifade">f* = (p · b − q) / b = p − (1 − p) / b &nbsp;&nbsp;|&nbsp;&nbsp; g(f) = p·ln(1 + b·f) + q·ln(1 − f)</div>
+      <p class="formul-acik">Burada <em>p</em> kazanma olasılığı, <em>q = 1 − p</em> kaybetme olasılığı, <em>b</em> kazanıldığında riske edilen birim başına elde edilen net kazanç oranıdır (ör. 1 koyup net 1,2 kazanmak: <em>b = 1,2</em>). Beklenen değer pozitifken bile riske edilen pay sıfır-büyüme eşiğini (küçük avantajlarda yaklaşık <em>2 f*</em>) aşarsa tipik uzun vadeli seyir <strong>sıfıra doğru çöker</strong>.</p>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınır / Uyarı:</strong> Tam Kelly (<em>f*</em>) gerçek <em>p</em> ve <em>b</em>’yi kesin bildiğinizi varsayar ve kısa vadede sert düşüşler (drawdown) üretir. Gerçek dünyada olasılık tahminleri hatalı olduğu için aşırı bahis tehlikelidir; bu nedenle literatürde çoğu zaman <strong>Yarım Kelly (f*/2)</strong> önerilir: uzun vadeli büyüme hızının yaklaşık %75’ini korurken dalgalanmayı ve tahmin hatası riskini keskin biçimde azaltır <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean, Thorp &amp; Ziemba 2010</a>.
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-hesap">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Karar Hesaplayıcı: Kelly, Kesirli Kelly ve Aşırı Risk Eşiği</h4>
+        <span class="arac-rozet">Gerçek Veri Aracı</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Hazır örnek:</span>
+        <button type="button" class="chip-btn" data-m9-preset="dengeli">Hafif avantaj (%55, 1:1,2)</button>
+        <button type="button" class="chip-btn" data-m9-preset="asimetrik">Asimetrik getiri (%35, 1:3,0)</button>
+        <button type="button" class="chip-btn" data-m9-preset="zayif">İnce avantaj (%52, 1:1,0)</button>
+        <button type="button" class="chip-btn" data-m9-preset="negatif">Negatif beklenen değer (%40, 1:1,2)</button>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m9-p">Başarı olasılığı (p) <span class="deger" id="m9-p-val">%55</span></label>
+          <input id="m9-p" type="range" min="20" max="85" step="1" value="55">
+        </div>
+        <div class="alan">
+          <label for="m9-b">Net kazanç / kayıp oranı (b) <span class="deger" id="m9-b-val">1,2</span></label>
+          <input id="m9-b" type="range" min="0.5" max="4.0" step="0.1" value="1.2">
+        </div>
+        <div class="alan">
+          <label for="m9-sermaye">Toplam kaynak (bütçe / puan)</label>
+          <input id="m9-sermaye" type="number" min="100" max="1000000" step="100" value="1000">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik"><span class="m-etiket">Beklenen Değer (EV)</span><span class="m-deger" id="m9-ev">—</span><span class="m-alt">Birim risk başına ortalama</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Tam Kelly (f*)</span><span class="m-deger" id="m9-tam">—</span><span class="m-alt">Maksimum log büyüme</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Yarım Kelly (f*/2)</span><span class="m-deger" id="m9-yarim">—</span><span class="m-alt">Daha güvenli pratik oran</span></div>
+        <div class="metrik uyari"><span class="m-etiket">Çöküş Eşiği (g = 0)</span><span class="m-deger" id="m9-esik">—</span><span class="m-alt">Bu oranın üstü uzun vadede erir</span></div>
+      </div>
+      <p class="karar-ozet" id="m9-ozet"></p>
+      <div class="grafik-kap" id="m9-egri-svg" aria-label="Riske edilen orana göre beklenen logaritmik büyüme hızı eğrisi"></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-sim">
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Mini Simülatör: 100 Turluk Geometrik Büyüme ve Ergodisite Kırılması</h4>
+        <span class="arac-rozet arac-rozet-sim">Monte Carlo Deneyi</span>
+      </div>
+      <p class="kucuk">Yukarıdaki <em>p</em> ve <em>b</em> parametreleriyle aynı rastgele yazı–tura dizisi üzerinde dört strateji yarışır: <strong>Sabit %10</strong>, <strong>Yarım Kelly</strong>, <strong>Tam Kelly</strong> ve <strong>Aşırı Risk</strong> (çöküş eşiğinin üstü). Ardından 500 Monte Carlo denemesinde <em>ortalama</em> ile <em>ortanca (tipik birey)</em> arasındaki çarpıcı uçuruma bakın.</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m9-tur">Tur sayısı <span class="deger" id="m9-tur-val">100</span></label>
+          <input id="m9-tur" type="range" min="25" max="200" step="25" value="100">
+        </div>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m9-sim-btn">Yeni Yol Simüle Et</button>
+        <button type="button" class="dugme" id="m9-mc-btn">500 Monte Carlo (Ortalama vs. Ortanca)</button>
+      </div>
+      <div class="grafik-kap" id="m9-yol-svg" aria-label="Dört stratejinin turlara göre kaynak değişimi"></div>
+      <p class="karar-ozet" id="m9-sim-ozet"></p>
+      <div class="tablo-kap" id="m9-mc-tablo" hidden></div>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-klinik">
+    <div class="klinik-kutu" data-ara>
+      <h4>Klinik ve Akademik Köprü</h4>
+      <ul>
+        <li><strong>Araştırma portföyü ve zaman tahsisi:</strong> Tüm akademik yılı tek bir yüksek riskli–yüksek getirili projeye yatırmak (<em>f = %100</em>) olumsuz bir hakem/veri sürprizinde yılı sıfırlar. Kesirli Kelly mantığı, güvenli ana araştırma hattını korurken zamanın kontrollü bir payını yüksek getirili yenilikçi projelere ayırmayı destekler.</li>
+        <li><strong>İflasın geri dönüşsüzlüğü (ergodisite):</strong> Bireysel bir hastanın ya da ailenin yaşamı topluluk ortalaması değil tek bir zaman yoludur; ortalama getiri pozitif görünse bile geri dönüşsüz zarar (ruin) olasılığı taşıyan kararlar kabul edilemez <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-soru">
+    <h3>Kendini Sına</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Yanıtları sil</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-9" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">Kazanma olasılığı %60 ve bire bir net kazanç (b = 1) sunan tekrarlı bir oyunda Tam Kelly oranı f* kaçtır?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>%100 (çünkü beklenen değer pozitiftir)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%60</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%20 (f* = 0,60 − 0,40 / 1 = 0,20)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%0 (oynanmamalıdır)</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> <em>f* = (0,60×1 − 0,40) / 1 = %20</em>. Her turda %100 riske atarsanız ilk kayıpta oyun biter; %40’ın üstünde riske atmak bile uzun vadeli büyümeyi negatife çevirir <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-9" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Uygulamada Tam Kelly yerine Yarım Kelly (f*/2) kullanılmasının en önemli gerekçesi nedir?</p>
+        <div class="secenekler" role="group" aria-label="Seçenekler">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Olasılık tahmin hatalarına karşı koruma sağlarken uzun vadeli büyümenin ~%75’ini koruyup oynaklığı sert biçimde düşürmesi</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Negatif beklenen değerli oyunları kârlı hâle getirmesi</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Kısa vadede kayıp olasılığını tamamen sıfırlaması</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Beklenen logaritmik büyümeyi Tam Kelly’nin üstüne çıkarması</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Gerçek dünyada <em>p</em> ve <em>b</em> kesin değildir; Tam Kelly’yi aşmak felaket üretirken Yarım Kelly güvenli bölgede kalarak büyümenin büyük kısmını yakalar <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean, Thorp &amp; Ziemba 2010</a>.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="oturum-son">
+    <button type="button" class="okundu" data-okundu="modul-9" aria-pressed="false">Bu modülü tamamladım</button>
+    <nav class="ileri-geri" aria-label="Modüller arasında"></nav>
+  </div>
+</section>
+
+<!-- ==================== KARAR PUSULASI ==================== -->
+<section class="view" id="v-pusula" data-view="pusula" data-baslik="Karar Pusulası" aria-label="Karar Pusulası">
+  <header class="oturum-bas">
+    <p class="ust-baslik">Araç · Yönlendirici</p>
+    <h2 tabindex="-1">Karar Pusulası: Hangi Algoritma Bana Uygun?</h2>
+    <p class="slogan">Önünüzdeki kararın yapısını seçin; uygun modüle ve hesaplayıcıya doğrudan geçin.</p>
+  </header>
+  <div class="arac-kutu" id="pusula-kap"></div>
+</section>
+
+<!-- ==================== KARIŞIK TEST ==================== -->
+<section class="view" id="v-test" data-view="test" data-baslik="Karışık Test (18 Soru)" aria-label="Karışık Test">
+  <header class="oturum-bas">
+    <p class="ust-baslik">Araç · Kendini Sına</p>
+    <h2 tabindex="-1">Karışık Test (18 Senaryo Sorusu)</h2>
+    <p class="slogan">Dokuz algoritmanın tamamından karışık sırayla kurgusal günlük ve klinik karar soruları.</p>
+  </header>
+  <div class="dugme-satir">
+    <span class="sina-skor" id="karisik-skor"></span>
+    <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="karisik-yenile">Soruları Yeniden Karıştır</button>
+  </div>
+  <ol class="test" id="karisik-liste"></ol>
+</section>
+
+<!-- ==================== KAYNAKÇA ==================== -->
+<section class="view" id="v-kaynakca" data-view="kaynakca" data-baslik="Kaynakça" aria-label="Kaynakça">
+  <header class="oturum-bas">
+    <p class="ust-baslik">Doğrulanmış Literatür</p>
+    <h2 tabindex="-1">Kaynakça</h2>
+    <p class="slogan">Rehberde atıf yapılan tüm kurucu makaleler ve kitaplar DOI ve ISBN kayıtlarıyla doğrulanmıştır (Aralık 2026).</p>
+  </header>
+  <ol class="kaynak-liste">
+    <li id="k-anderson1991"><span class="kaynak-etiket">Anderson &amp; Schooler 1991</span> Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. DOI: <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x" target="_blank" rel="noopener">10.1111/j.1467-9280.1991.tb00174.x</a></li>
+    <li id="k-auer2002"><span class="kaynak-etiket">Auer ve ark. 2002</span> Auer, P., Cesa-Bianchi, N., &amp; Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. <em>Machine Learning</em>, 47, 235–256. DOI: <a href="https://doi.org/10.1023/A:1013689704352" target="_blank" rel="noopener">10.1023/A:1013689704352</a></li>
+    <li id="k-belady1966"><span class="kaynak-etiket">Belady 1966</span> Belady, L. A. (1966). A study of replacement algorithms for a virtual-storage computer. <em>IBM Systems Journal</em>, 5(2), 78–101. DOI: <a href="https://doi.org/10.1147/sj.52.0078" target="_blank" rel="noopener">10.1147/sj.52.0078</a></li>
+    <li id="k-christian2016"><span class="kaynak-etiket">Christian &amp; Griffiths 2016</span> Christian, B., &amp; Griffiths, T. (2016). <em>Algorithms to Live By: The Computer Science of Human Decisions</em>. New York: Henry Holt and Company. ISBN: 978-1-62779-036-9.</li>
+    <li id="k-ferguson1989"><span class="kaynak-etiket">Ferguson 1989</span> Ferguson, T. S. (1989). Who solved the secretary problem? <em>Statistical Science</em>, 4(3), 282–289. DOI: <a href="https://doi.org/10.1214/ss/1177012493" target="_blank" rel="noopener">10.1214/ss/1177012493</a></li>
+    <li id="k-gigerenzer1995"><span class="kaynak-etiket">Gigerenzer &amp; Hoffrage 1995</span> Gigerenzer, G., &amp; Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review</em>, 102(4), 684–704. DOI: <a href="https://doi.org/10.1037/0033-295X.102.4.684" target="_blank" rel="noopener">10.1037/0033-295X.102.4.684</a></li>
+    <li id="k-gigerenzer2009"><span class="kaynak-etiket">Gigerenzer &amp; Brighton 2009</span> Gigerenzer, G., &amp; Brighton, H. (2009). Homo heuristicus: Why biased minds make better inferences. <em>Topics in Cognitive Science</em>, 1(1), 107–143. DOI: <a href="https://doi.org/10.1111/j.1756-8765.2008.01006.x" target="_blank" rel="noopener">10.1111/j.1756-8765.2008.01006.x</a></li>
+    <li id="k-gittins1979"><span class="kaynak-etiket">Gittins 1979</span> Gittins, J. C. (1979). Bandit processes and dynamic allocation indices. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, 41(2), 148–164. DOI: <a href="https://doi.org/10.1111/j.2517-6161.1979.tb01068.x" target="_blank" rel="noopener">10.1111/j.2517-6161.1979.tb01068.x</a></li>
+    <li id="k-griffiths2006"><span class="kaynak-etiket">Griffiths &amp; Tenenbaum 2006</span> Griffiths, T. L., &amp; Tenenbaum, J. B. (2006). Optimal predictions in everyday cognition. <em>Psychological Science</em>, 17(9), 767–773. DOI: <a href="https://doi.org/10.1111/j.1467-9280.2006.01780.x" target="_blank" rel="noopener">10.1111/j.1467-9280.2006.01780.x</a></li>
+    <li id="k-kelly1956"><span class="kaynak-etiket">Kelly 1956</span> Kelly, J. L., Jr. (1956). A new interpretation of information rate. <em>The Bell System Technical Journal</em>, 35(4), 917–926. DOI: <a href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x" target="_blank" rel="noopener">10.1002/j.1538-7305.1956.tb03809.x</a></li>
+    <li id="k-kirkpatrick1983"><span class="kaynak-etiket">Kirkpatrick ve ark. 1983</span> Kirkpatrick, S., Gelatt, C. D., Jr., &amp; Vecchi, M. P. (1983). Optimization by simulated annealing. <em>Science</em>, 220(4598), 671–680. DOI: <a href="https://doi.org/10.1126/science.220.4598.671" target="_blank" rel="noopener">10.1126/science.220.4598.671</a></li>
+    <li id="k-maclean2010"><span class="kaynak-etiket">MacLean, Thorp &amp; Ziemba 2010</span> MacLean, L. C., Thorp, E. O., &amp; Ziemba, W. T. (2010). Long-term capital growth: The good and bad properties of the Kelly and fractional Kelly capital growth criteria. <em>Quantitative Finance</em>, 10(7), 681–687. DOI: <a href="https://doi.org/10.1080/14697688.2010.506108" target="_blank" rel="noopener">10.1080/14697688.2010.506108</a></li>
+    <li id="k-moore1968"><span class="kaynak-etiket">Moore 1968</span> Moore, J. M. (1968). An n job, one machine sequencing algorithm for minimizing the number of late jobs. <em>Management Science</em>, 15(1), 102–109. DOI: <a href="https://doi.org/10.1287/mnsc.15.1.102" target="_blank" rel="noopener">10.1287/mnsc.15.1.102</a></li>
+    <li id="k-peters2019"><span class="kaynak-etiket">Peters 2019</span> Peters, O. (2019). The ergodicity problem in economics. <em>Nature Physics</em>, 15(12), 1216–1221. DOI: <a href="https://doi.org/10.1038/s41567-019-0732-0" target="_blank" rel="noopener">10.1038/s41567-019-0732-0</a></li>
+    <li id="k-savage1951"><span class="kaynak-etiket">Savage 1951</span> Savage, L. J. (1951). The theory of statistical decision. <em>Journal of the American Statistical Association</em>, 46(253), 55–67. DOI: <a href="https://doi.org/10.1080/01621459.1951.10500768" target="_blank" rel="noopener">10.1080/01621459.1951.10500768</a></li>
+    <li id="k-sleator1985"><span class="kaynak-etiket">Sleator &amp; Tarjan 1985</span> Sleator, D. D., &amp; Tarjan, R. E. (1985). Amortized efficiency of list update and paging rules. <em>Communications of the ACM</em>, 28(2), 202–208. DOI: <a href="https://doi.org/10.1145/2786.2793" target="_blank" rel="noopener">10.1145/2786.2793</a></li>
+    <li id="k-smith1956"><span class="kaynak-etiket">Smith 1956</span> Smith, W. E. (1956). Various optimizers for single-stage production. <em>Naval Research Logistics Quarterly</em>, 3(1–2), 59–66. DOI: <a href="https://doi.org/10.1002/nav.3800030106" target="_blank" rel="noopener">10.1002/nav.3800030106</a></li>
+    <li id="k-thompson1933"><span class="kaynak-etiket">Thompson 1933</span> Thompson, W. R. (1933). On the likelihood that one unknown probability exceeds another in view of the evidence of two samples. <em>Biometrika</em>, 25(3–4), 285–294. DOI: <a href="https://doi.org/10.1093/biomet/25.3-4.285" target="_blank" rel="noopener">10.1093/biomet/25.3-4.285</a></li>
+    <li id="k-tibshirani1996"><span class="kaynak-etiket">Tibshirani 1996</span> Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, 58(1), 267–288. DOI: <a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x" target="_blank" rel="noopener">10.1111/j.2517-6161.1996.tb02080.x</a></li>
+    <li id="k-yang1974"><span class="kaynak-etiket">Yang 1974</span> Yang, M. C. K. (1974). Recognizing the maximum of a random sequence based on relative rank with backward solicitation. <em>Journal of Applied Probability</em>, 11(3), 504–512. DOI: <a href="https://doi.org/10.2307/3212694" target="_blank" rel="noopener">10.2307/3212694</a></li>
+  </ol>
+</section>
+
+<footer class="altbilgi">
+  <p>© 2026 Doç. Dr. Miraç Barış Usta · Ondokuz Mayıs Üniversitesi Tıp Fakültesi · Tüm hakları saklıdır.</p>
+  <p>Eğitim ve karar okuryazarlığı amaçlıdır; klinik tanı, tedavi ya da finansal yatırım tavsiyesi değildir. <a href="https://miracbarisusta.com/rehberler/">Diğer rehberlere dön →</a></p>
+</footer>
+
+</main>
+</div>
+
+<div class="atif-balon" id="atif-balon" hidden role="dialog" aria-label="Kaynak künyesi"></div>
+</body>
+</html>
