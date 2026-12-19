@@ -937,3 +937,119 @@ table.veri-tablo .sil-btn:hover { background: var(--kirmizi-z); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Sade okuma ve doktor dostu anlatım bileşenleri */
+body { font-size: 17px; line-height: 1.72; }
+.adim > p { max-width: 66ch; color: var(--murekkep-2); }
+.adim { margin-top: 34px; }
+
+/* 3 adımda sade özet */
+.uc-adim {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.uc-adim li {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: var(--golge);
+}
+.uc-adim .adim-no {
+  display: inline-block;
+  font: 700 11.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+  margin-bottom: 6px;
+}
+.uc-adim strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--murekkep);
+  margin-bottom: 4px;
+}
+.uc-adim p { font-size: 14.5px; line-height: 1.55; color: var(--murekkep-2); }
+
+/* İnsan İlişkilerinde & Klinikte yan yana örnek kartları */
+.ornek-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.ornek-kart {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-top: 4px solid var(--turuncu);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--golge);
+}
+.ornek-kart.klinik { border-top-color: var(--camgobegi); }
+.ornek-rozet {
+  display: inline-block;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--turuncu-acik);
+  color: var(--turuncu);
+  margin-bottom: 10px;
+}
+.ornek-kart.klinik .ornek-rozet {
+  background: var(--camgobegi-acik);
+  color: var(--camgobegi);
+}
+.ornek-kart h4 { font-size: 17.5px; margin-bottom: 8px; }
+.ornek-kart p { font-size: 15px; line-height: 1.65; color: var(--murekkep-2); }
+
+/* Meraklısına katlanabilir matematik ve ek araç kutusu */
+details.formul-detay {
+  margin: 16px 0 0;
+  background: var(--kart-2);
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+details.formul-detay summary {
+  cursor: pointer;
+  font: 600 14px var(--sans);
+  color: var(--soluk);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+details.formul-detay summary::-webkit-details-marker { display: none; }
+details.formul-detay summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--kart);
+  border: 1px solid var(--cizgi-2);
+  font: 700 14px/1 var(--mono);
+  color: var(--vurgu);
+}
+details.formul-detay[open] summary::before { content: "−"; }
+details.formul-detay[open] summary { color: var(--murekkep); margin-bottom: 10px; }
+
+.sade-ipucu {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--murekkep-2);
+  margin-bottom: 14px;
+}
+
+@media (max-width: 720px) {
+  .uc-adim, .ornek-grid { grid-template-columns: 1fr; }
+}

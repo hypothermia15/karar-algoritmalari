@@ -203,7 +203,7 @@
       var btn = $('.okundu[data-okundu="' + id + '"]');
       if (btn) {
         btn.setAttribute("aria-pressed", ok ? "true" : "false");
-        btn.textContent = ok ? "✓ Modül tamamlandı" : "Bu modülü tamamladım";
+        btn.textContent = ok ? "✓ Kural tamamlandı" : "Bu kuralı tamamladım";
       }
       var navD = $('[data-durum-nav="' + id + '"]');
       if (navD) navD.textContent = ok ? "✓" : "";
@@ -997,10 +997,10 @@
       };
       var secilen = algoEl.value;
       var kartBilgi = [
-        { k: "wspt", ad: "WSPT (Smith)", vur: "∑wC: " + trSayi(son.wspt.topAgir, 0), alt: son.wspt.geciken + " geciken · max +" + trSayi(son.wspt.maxGec, 1) + " sa" },
-        { k: "edd", ad: "EDD (Teslim)", vur: "Max gec: " + trSayi(son.edd.maxGec, 1) + " sa", alt: son.edd.geciken + " geciken · ∑wC: " + trSayi(son.edd.topAgir, 0) },
-        { k: "moore", ad: "Moore–Hodgson", vur: son.moore.geciken + " geciken iş", alt: "Zamanında: " + (list.length - son.moore.geciken) + "/" + list.length + " · ∑wC: " + trSayi(son.moore.topAgir, 0) },
-        { k: "girilen", ad: "Girilen Sıra", vur: "∑wC: " + trSayi(son.girilen.topAgir, 0), alt: son.girilen.geciken + " geciken · max +" + trSayi(son.girilen.maxGec, 1) + " sa" }
+        { k: "wspt", ad: "Önem / Süre (Smith)", vur: "Yük: " + trSayi(son.wspt.topAgir, 0), alt: son.wspt.geciken + " geciken · en çok +" + trSayi(son.wspt.maxGec, 1) + " sa" },
+        { k: "edd", ad: "Teslim Sırası (EDD)", vur: "Max gecikme: " + trSayi(son.edd.maxGec, 1) + " sa", alt: son.edd.geciken + " geciken · yük: " + trSayi(son.edd.topAgir, 0) },
+        { k: "moore", ad: "En Çok İş (Moore)", vur: (list.length - son.moore.geciken) + " / " + list.length + " zamanında", alt: son.moore.geciken + " geciken · yük: " + trSayi(son.moore.topAgir, 0) },
+        { k: "girilen", ad: "Girilen Sıra", vur: "Yük: " + trSayi(son.girilen.topAgir, 0), alt: son.girilen.geciken + " geciken · en çok +" + trSayi(son.girilen.maxGec, 1) + " sa" }
       ];
       metKap.innerHTML = kartBilgi.map(function (k) {
         return '<div class="metrik' + (k.k === secilen ? " vurgu" : "") + '"><span class="m-etiket">' + k.ad + '</span><span class="m-deger" style="font-size:17px">' + k.vur + '</span><span class="m-alt">' + k.alt + "</span></div>";
@@ -1652,8 +1652,9 @@
       var h1 = rmse(oHidX, oHidY, oModeller[1]), h3 = rmse(oHidX, oHidY, oModeller[3]), h8 = rmse(oHidX, oHidY, oModeller[8]);
       var enIyi = (h3 <= h1 && h3 <= h8) ? 3 : (h1 <= h8 ? 1 : 8);
       oSon.hidden = false;
-      oSon.innerHTML = (secD === enIyi ? "<strong>İsabetli seçim!</strong> " : "<strong>Bu sette Derece " + enIyi + " kazandı.</strong> ") +
-        "Gizli 5 test noktasındaki RMSE hataları — Derece 1: <strong>" + trSayi(h1, 2) + "</strong> · Derece 3: <strong>" + trSayi(h3, 2) + "</strong> · Derece 8: <strong>" + trSayi(h8, 2) + "</strong>. Derece 8 eğitim noktalarının neredeyse tamamından geçmesine karşın yeni noktalarda çoğu zaman en büyük hatayı yapar.";
+      var adMap = { 1: "Çok Basit (Düz Çizgi)", 3: "Dengeli Eğilim", 8: "Aşırı Ayrıntılı (Kıvrımlı)" };
+      oSon.innerHTML = (secD === enIyi ? "<strong>İsabetli seçim!</strong> " : "<strong>Bu 10 haftada “" + adMap[enIyi] + "” daha isabetli oldu.</strong> ") +
+        "Gizli 5 haftadaki ortalama tahmin hatası — Düz Çizgi: <strong>" + trSayi(h1, 2) + "</strong> · Dengeli Eğilim: <strong>" + trSayi(h3, 2) + "</strong> · Aşırı Ayrıntılı: <strong>" + trSayi(h8, 2) + "</strong>. Her geçmiş noktadan kıvrılarak geçen yorum, gelecek haftalarda çoğu kez en çok yanılan olur.";
     }
     $("#m6-oyun-btn-1").addEventListener("click", function () { oyunM6Sec(1); });
     $("#m6-oyun-btn-3").addEventListener("click", function () { oyunM6Sec(3); });
@@ -1772,8 +1773,23 @@
       var son = kosYaris(basX);
       cizArazi(son);
       var hv = arazi(son.hSon), sv = arazi(son.sEnIyi);
-      yarisOz.innerHTML = "Başlangıç x=" + trSayi(basX, 0) + " → <strong>Tepe Tırmanma</strong> x=" + trSayi(son.hSon, 1) + " (skor <strong>" + trSayi(hv, 1) + "</strong>) noktasında durdu. <strong>Tavlama Benzetimi</strong> x=" + trSayi(son.sEnIyi, 1) + " (skor <strong>" + trSayi(sv, 1) + "</strong>) zirvesine ulaştı.";
+      yarisOz.innerHTML = "<strong>Yalnızca konfor arayan (turuncu)</strong> uyum puanı <strong>" + trSayi(hv, 1) + "</strong> olan en yakın yerel tepede kaldı. <strong>Kontrollü değişim (mavi)</strong> ise geçici düşüşleri göze alarak <strong>" + trSayi(sv, 1) + "</strong> uyum düzeyine ulaştı.";
     }
+    var m7Modlar = {
+      hizli: [10, 0.86, 60],
+      dengeli: [25, 0.95, 80],
+      cesur: [45, 0.97, 140]
+    };
+    $$("[data-m7-mod]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var v = m7Modlar[btn.dataset.m7Mod];
+        if (!v) return;
+        t0El.value = v[0]; alEl.value = v[1]; adEl.value = v[2];
+        $$("[data-m7-mod]").forEach(function (b) { b.classList.toggle("secili", b === btn); });
+        hesaplaM7();
+        yarisiBaslat();
+      });
+    });
     $("#m7-baslat-btn").addEventListener("click", yarisiBaslat);
     $("#m7-yeni-arazi-btn").addEventListener("click", function () {
       basX = 8 + Math.random() * 84;
