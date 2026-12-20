@@ -1,40 +1,40 @@
-# Karar Algoritmaları: İlişkiler, Seçimler ve Klinik İçin Etkileşimli Rehber
+# Karar Algoritmaları
 
-İnsan ilişkileri, yaşam dönüm noktaları ve klinik pratikte karşılaşılan seçim, zamanlama, belirsizlik ve risk problemleri için dokuz temel karar algoritmasını hesaplayıcılar ve mini simülasyonlarla sunan etkileşimli rehber (Doç. Dr. Miraç Barış Usta, Aralık 2026).
+Doç. Dr. Miraç Barış Usta · Hekimler için etkileşimli rehber
 
-**Hedef yayın adresi:** https://miracbarisusta.com/karar-algoritmalari/
+Poliklinikte, asistan eğitiminde ve günlük yaşamda karşılaşabileceğiniz dokuz karar problemini ele alın. Her bölüm bir soruyla başlar. Kısa yanıtı okuyabilir, aileyle veya ekiple konuşma örneğini açabilir ve bir koşulu değiştirerek sonucu gözleyebilirsiniz. Formüller ve ek yöntemler isteğe bağlıdır.
 
-## Karar Pusulası
+## Nereden başlayabilirim?
 
-Girişteki beş sorudan birini seçip ilgili örneği açın. İlişki sorusu sonraki adımları karşılaştırır. Tarama örneği aynı testin farklı başlangıç olasılıklarında nasıl yorumlandığını gösterir. Diğer üç soru aramayı ne zaman durdurma, rutin işleri sıralama ve eksik ölçümleri tahmin etme deneylerine gider. İki adımlı pusula dokuz modülün tamamını kapsar.
+- **Aileye bir tarama sonucunu açıklamak için** 5. bölümü açın. Testin özelliklerini sabit tutup başlangıç sıklığını değiştirin. Testi pozitif çıkan çocukların kaçında aranan durumun bulunduğuna bakın.
+- **Makale toplantısında bir tahmin aracını tartışmak için** 6. bölümdeki ölçümleri kullanın. On puana bakarak bir eğri seçin. Sonra saklanan beş puanı açın.
+- **Ortak karar vermeyi tartışmak için** 8. bölümdeki randevu örneğini deneyin. Okula devam ile ulaşım kolaylığına farklı ağırlıklar verildiğinde sıralamayı karşılaştırın.
 
-Hesaplayıcılardaki örnek veriler kurgusaldır. Planlayıcı yalnızca ertelenebilir işler içindir. Acil durum değerlendirmesi ve klinik triyaj bu aracın kapsamı dışındadır. Tedavi puanları etkililik verisi sunmaz.
+Sayılar ve olaylar eğitim amacıyla kurgulanmıştır. Hasta bilgisi girmeyin. Rehber tanı, tedavi, acil değerlendirme, triyaj veya yatırım kararlarında kullanılmaz.
 
-## İçerik
+## Dokuz bölüm
 
-- **7 çekirdek bilgisayar bilimi ve karar kuramı algoritması:**
-  1. Optimum Durdurma (%37 Kuralı / Sekreter Problemi — eş/uzman/ekip seçimi, geri dönme olasılığı duyarlılığı + 15 görüşme oyunu ve 1.000 Monte Carlo karşılaştırması)
-  2. Keşfet / Sömür (Çok Kollu Haydut — sosyal çevre veya klinik başa çıkma temalı 30 haftalık deney ve 500 Monte Carlo yarışı)
-  3. Çizelgeleme (Poliklinik sonrası idari işler ve ilişki–aile dengesi için WSPT, EDD ve Moore–Hodgson + dikkat bölünmesi/thrashing simülatörü)
-  4. Önbellekleme (Yakın ilişki halkaları ve klinik kılavuz belleği için Zipf hesaplayıcı + 5 algoritmalı önbellek yarışı ve Bélády anomalisi)
-  5. Bayes Güncellemesi (Okul/poliklinik taraması ve ilişkide yanlış alarm için 1.000 kişilik doğal frekans matrisi + ömür, terapi ve dostluk süresi tahmin oyunu)
-  6. Aşırı Öğrenme ve Erken Durdurma (Belirti ve ilişki duygudurumu gürültüsü için Ridge polinom laboratuvarı + 10 gözlem arasındaki 5 gizli ölçümü tahmin oyunu)
-  7. Rastgelelik ve Tavlama Benzetimi (Alışkanlık/ilişki değişimi takvimi + konfor alanından çıkış yarışı ve 200 Monte Carlo)
-- **Koleksiyonu tamamlayan 2 ek karar algoritması:**
-  8. En Az Pişmanlık ve Çok Ölçütlü Karar (Klinik ortak karar verme, ilişki/yaşam dönüm noktası ve zor aile görüşmesi için Savage Minimax Regret + öncelik duyarlılık eğrisi)
-  9. Oranlı Kaynak Dağılımı (Duygusal enerji, güven ve zaman yatırımı için Kelly Ölçütü + 25–200 adımlık bütçe simülasyonu ve 500 oyunluk karşılaştırma)
-- **Okunabilirlik ve yapı:** Her modülde önce 3 adımda sade anlatım ve tek bakışta SVG görsel şema, ardından en bilinen **İnsan İlişkilerinde** ve **Klinikte** örnekleri, sonra jargonsuz etkileşimli deney, **Akılda Kalsın** kutusu ve 2 kısa senaryo sorusu yer alır. Matematiksel formüller ve ek gelişmiş araçlar “Meraklısına” başlığı altında katlı tutulur.
-- **Ek araçlar:** Giriş sayfasında **Tek Bakışta 9 Kural** tablosu, **Karar Pusulası** ("Hangi kural bana uygun?"), 18 soruluk karışık test, `A− / A+` yazı boyutu ayarı, açık/koyu tema, 19 makale ve bir kitap ve tarayıcı içi ilerleme kaydı (`localStorage`).
+| Bölüm | Soru | Yöntem |
+| --- | --- | --- |
+| 1 | Ekibe katılacak uzmana ne zaman teklif götürmeli? | En uygun zamanda durma (Optimal Stopping) |
+| 2 | Haftalık eğitimde yeni bir yöntem denemeli mi? | Keşif ve mevcut bilgiden yararlanma (Exploration–Exploitation Trade-off) |
+| 3 | Poliklinikten sonra hangi rutin işle başlamalı? | İşleri sıralama (Scheduling) |
+| 4 | Hangi kılavuzlar açık kalmalı? | Önbellekleme (Caching) |
+| 5 | Aileye pozitif tarama sonucunu nasıl anlatırım? | Bayes güncellemesi (Bayesian Updating) |
+| 6 | İzlem puanlarındaki her dalgalanmayı açıklamak gerekir mi? | Aşırı öğrenme (Overfitting) |
+| 7 | Toplantıya katılımı artıracak bir saat bulabilir miyiz? | Benzetimli tavlama (Simulated Annealing) |
+| 8 | Genç ve ailesiyle hangi izlem saatini seçelim? | En büyük pişmanlığı azaltma (Minimax Regret) ve çok ölçütlü karar analizi (Multi-Criteria Decision Analysis, MCDA) |
+| 9 | Birkaç kez kaybedersek elimizde ne kalır? | Kelly ölçütü (Kelly Criterion) |
 
-## Teknik Mimari
+Karar Pusulası beş hazır soruyla açılır. Diğer konulara iki soruyu yanıtlayarak veya Türkçe ve İngilizce yöntem adlarını aratarak ulaşabilirsiniz. Her bölümün sonunda iki vaka sorusu vardır. 18 soruyu karışık sırayla da yanıtlayabilirsiniz.
 
-- Saf HTML, CSS ve JavaScript; dış betik kütüphanesi, sunucu ya da takipçi kullanmaz.
-- `miracbarisusta.com` içerik güvenlik politikası (CSP: `script-src 'self'`) ile tam uyumludur; satır içi betik ve satır içi olay yöneticisi içermez.
-- Tüm hesaplamalar ve simülasyonlar tamamen kullanıcının tarayıcısında çalışır.
+## Çalıştırma
 
-## Denetim
+`index.html` dosyasını aynı dizindeki `rehber.css` ve `rehber.js` ile birlikte açın. Hedef yayın adresi [miracbarisusta.com/karar-algoritmalari](https://miracbarisusta.com/karar-algoritmalari/).
 
-Rehberi açmak için `index.html` yeterlidir. Aşağıdaki komutlar sadece geliştirme sırasında, Node.js ile DOM testlerini çalıştırmak içindir.
+Hesaplamalar tarayıcıda çalışır. Uygulama harici JavaScript kütüphanesi kullanmaz. Yazı tipleri Google Fonts üzerinden yüklenir. Bağlantı yoksa sistem yazı tipleri kullanılır. Tarayıcıda yalnızca görünüm tercihleri, tamamlanan bölümler ve bölüm sorularının yanıtları saklanır. Yeni vaka sorularının önceki yanıtlarla işaretlenmemesi için eski yanıtlar sıfırlanır. Tamamlanan bölümler ve görünüm tercihleri korunur.
+
+## Geliştirici testleri
 
 ```sh
 npm install --prefix .tests --no-save --no-package-lock --ignore-scripts linkedom@0.18.15
@@ -42,14 +42,12 @@ node --check rehber.js
 node .tests/regression.mjs
 ```
 
-Testler kullanıcı girişlerini, uç değerleri, eşitlikleri, soru anahtarlarını ve iç bağlantıları kontrol eder. Yerleşim ve gerçek cihaz deneyimi ayrıca kontrol edilmelidir. Önceki sürümdeki soru yanıtları yenilendiğinden eski seçenek numaraları puanlamaya taşınmaz. Tamamlanan modüller, tema ve yazı boyutu korunur.
+Testler örnek hesapları, uç değerleri, eşitlikleri, Türkçe ve İngilizce aramayı, iç bağlantıları, pusuladaki dokuz yolu ve soru anahtarlarını denetler. Gerçek cihazlardaki sayfa düzeni bu testlerin kapsamı dışındadır.
 
 ## Lisans
 
-© 2026 Miraç Barış Usta. Tüm hakları saklıdır; ayrıntılar için [LICENSE](LICENSE).
+© 2026 Miraç Barış Usta. Tüm hakları saklıdır. Ayrıntılar için [LICENSE](LICENSE).
 
----
+## About
 
-## About (English)
-
-**Karar Algoritmaları** (*Decision Algorithms*) is an interactive Turkish guide covering seven core computer-science decision algorithms and two complementary decision-theory frameworks (Minimax Regret / MCDA and the Kelly Criterion). Every module combines mathematical rules and assumptions with a live user-input calculator, an interactive simulation or mini-game, clinical/academic notes, and verified primary references. Built with zero external JavaScript dependencies for `miracbarisusta.com/rehberler/`.
+*Decision Algorithms* is an interactive Turkish guide for physicians. Nine short cases introduce decision methods through clinical communication, medical education and everyday choices. The guide includes searchable English names, optional mathematical explanations, interactive examples and 18 questions with feedback. All scenarios are fictional and intended for teaching.
