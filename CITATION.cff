@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Bu etkileşimli rehbere atıf yapmak için aşağıdaki bilgileri kullanabilirsiniz."
-title: "Karar Algoritmaları: Belirsizlik ve Seçim İçin Etkileşimli Rehber"
+title: "Karar Algoritmaları: Hekimler İçin Etkileşimli Rehber"
 authors:
   - family-names: "Usta"
     given-names: "Miraç Barış"
@@ -14,4 +14,5 @@ keywords:
   - "multi-armed bandit"
   - "Bayesian reasoning"
   - "interactive simulation"
+  - "medical education"
   - "medical decision making"

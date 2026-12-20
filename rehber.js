@@ -16,9 +16,9 @@
   var durum = okuDurum();
   if (typeof durum !== "object" || Array.isArray(durum)) durum = {};
   // Yenilenen sorularda eski seçenek numaraları artık aynı yanıtı temsil etmiyor.
-  if (durum.soruSurumu !== 2) {
+  if (durum.soruSurumu !== 3) {
     durum.test = {};
-    durum.soruSurumu = 2;
+    durum.soruSurumu = 3;
   }
   ["okundu", "test"].forEach(function (k) { durum[k] = durum[k] || {}; });
   function yazDurum() {
@@ -236,7 +236,7 @@
       var btn = $('.okundu[data-okundu="' + id + '"]');
       if (btn) {
         btn.setAttribute("aria-pressed", ok ? "true" : "false");
-        btn.textContent = ok ? "✓ Kural tamamlandı" : "Bu kuralı tamamladım";
+        btn.textContent = ok ? "✓ Bölüm tamamlandı" : "Bu bölümü tamamladım";
       }
       var navD = $('[data-durum-nav="' + id + '"]');
       if (navD) navD.textContent = ok ? "✓" : "";
@@ -244,7 +244,7 @@
       if (kartD) kartD.textContent = ok ? "✓ Tamamlandı" : "";
     });
     var yanP = $("[data-ilerleme]");
-    if (yanP) yanP.textContent = "Tamamlanan: " + tamam + " / " + moduller.length + " modül";
+    if (yanP) yanP.textContent = "Tamamlanan: " + tamam + " / " + moduller.length + " bölüm";
 
     var testSayisi = Object.keys(durum.test || {}).length;
     var ilKutu = $("#ilerlemem");
@@ -252,7 +252,7 @@
     if (ilKutu && ilMetin) {
       if (tamam > 0 || testSayisi > 0) {
         ilKutu.hidden = false;
-        ilMetin.textContent = tamam + " / " + moduller.length + " modül tamamlandı · " + testSayisi + " modül sorusu yanıtlandı. İlerleme yalnızca bu tarayıcıda saklanır.";
+        ilMetin.textContent = tamam + " / " + moduller.length + " bölüm tamamlandı · " + testSayisi + " bölüm sorusu yanıtlandı. İlerleme yalnızca bu tarayıcıda saklanır.";
       } else {
         ilKutu.hidden = true;
       }
@@ -310,17 +310,21 @@
   /* ==================== ARAMA ==================== */
   var araInput = $("#ara");
   var araSonuc = $("#ara-sonuc");
-  var araIndeks = $$("[data-ara]").map(function (el) {
+  function aramayaHazirla(s) {
+    return katla(s).replace(/[’‘]/g, "'").replace(/[-–—/]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var araIndeks = $$("[data-ara], .adim details > summary, .arac-kutu h4, .adim details p, .alan label").map(function (el) {
     var v = el.closest(".view");
     var ham = ($(".soru", el) || el).textContent.replace(/\s+/g, " ").trim();
-    return { el: el, view: v, yer: v ? vBaslik(v) : "", ham: ham, kat: katla(ham) };
+    return { el: el, view: v, yer: v ? vBaslik(v) : "", ham: ham, kat: aramayaHazirla(ham) };
   });
 
   if (araInput && araSonuc) {
     araInput.addEventListener("input", function () {
       var q = araInput.value.trim();
       if (q.length < 2) { araSonuc.hidden = true; araSonuc.innerHTML = ""; return; }
-      var qk = katla(q);
+      var qk = aramayaHazirla(q);
+      if (!qk) { araSonuc.hidden = true; return; }
       var bulunan = [];
       for (var i = 0; i < araIndeks.length && bulunan.length < 10; i++) {
         var idx = araIndeks[i].kat.indexOf(qk);
@@ -344,13 +348,30 @@
           araInput.value = "";
           if (b.item.view) {
             if (b.item.el.classList.contains("pusula-soru")) ornekGoster(b.item.el);
-            location.hash = vAdres(b.item.view);
+            // Kapalı bir açıklamadaki eşleşmeyi de görünür yap.
+            var hedef = b.item.el;
+            var ayrinti = hedef.closest("details");
+            while (ayrinti) {
+              ayrinti.open = true;
+              ayrinti = ayrinti.parentElement.closest("details");
+            }
+            var adres = vAdres(b.item.view);
+            if (location.hash !== adres) history.pushState(null, "", adres);
             goster(b.item.view.dataset.view, null, false);
-            requestAnimationFrame(function () { b.item.el.scrollIntoView({ block: "center" }); });
+            if (hedef.tagName !== "BUTTON") hedef.tabIndex = -1;
+            hedef.focus({ preventScroll: true });
+            hedef.scrollIntoView({ block: "center" });
           }
         });
         araSonuc.appendChild(btn);
       });
+    });
+    $(".ara").addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { araSonuc.hidden = true; araInput.focus(); }
+      if (e.key === "Enter" && e.target === araInput && !araSonuc.hidden) {
+        var ilk = $("button", araSonuc);
+        if (ilk) { e.preventDefault(); ilk.click(); }
+      }
     });
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".ara")) araSonuc.hidden = true;
@@ -399,7 +420,7 @@
     });
     var skorEl = $('[data-test-skor="' + modId + '"]');
     var sifEl = $('[data-test-sifirla="' + modId + '"]');
-    if (skorEl) skorEl.textContent = yanitlanan ? ("Skor: " + dogru + " / " + sorular.length) : "";
+    if (skorEl) skorEl.textContent = yanitlanan ? ("Doğru: " + dogru + " / " + sorular.length) : "";
     if (sifEl) sifEl.hidden = yanitlanan === 0;
   }
 
@@ -501,7 +522,7 @@
     });
   });
   ornekGoster(sorular[0]);
-  $$(".pusula-yanit a[data-ornek]").forEach(function (link) {
+  $$("#v-giris a[data-ornek]").forEach(function (link) {
     link.addEventListener("click", function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       var no = link.getAttribute("href").split("/")[1].split("-")[1];
@@ -511,73 +532,75 @@
   });
 
   var pusulaKap = $("#pusula-kap");
-  var pusulaAdimlari = [
-    {
-      soru: "Önünüzdeki ilişki, yaşam ya da klinik kararı en iyi hangisi tanımlar?",
-      secenekler: [
-        { baslik: "İnsanlar, uzmanlar ya da yöntemler sırayla karşıma çıkıyor", acik: "Eş/terapist seçimi, yeni sosyal çevreler, başa çıkma ya da tedavi yaklaşımları", sonraki: "sirali" },
-        { baslik: "Klinik yüküm, aile önceliklerim veya zihinsel belleğim zorlanıyor", acik: "Günlük işlerin sıralanması, dikkat bölünmesi, yakın ilişki halkaları ve kılavuz belleği", sonraki: "zaman" },
-        { baslik: "Belirsiz bir işaret, gürültülü belirti ya da tıkanmış bir döngü var", acik: "Tarama testi veya ilişkide yanlış alarm, aşırı yorumlama, konfor alanından çıkış", sonraki: "belirsizlik" },
-        { baslik: "Aynı anda duran seçenekleri kıyaslıyor ya da enerji/güven paylaştırıyorum", acik: "Ortak tedavi kararı, büyük yaşam/ilişki dönemeçleri, örnek bütçede risk dağılımı", sonraki: "cerceve" }
-      ]
-    }
-  ];
+  var pusulaBaslangic = {
+    soru: "Ne yapmak istiyorsunuz?",
+    secenekler: [
+      { baslik: "Seçenekleri sırayla değerlendirmek", acik: "Ekip için aday seçimi veya bir eğitim yöntemini denemek", sonraki: "sirali" },
+      { baslik: "Günlük işleri düzenlemek", acik: "Teslim tarihleri, kesintiler ve kılavuzlara erişim", sonraki: "zaman" },
+      { baslik: "Bir bulguyu yorumlamak", acik: "Tarama sonucu veya izlemde değişen puanlar", sonraki: "belirsizlik" },
+      { baslik: "Farklı planları karşılaştırmak", acik: "Toplantı saati, aileyle ortak karar veya sınırlı kaynaklar", sonraki: "plan" }
+    ]
+  };
   var pusulaDallar = {
     sirali: {
-      soru: "Seçimi bir kez mi yapacaksınız, yoksa haftalar/seanslar boyunca deneyerek mi ilerleyeceksiniz?",
+      soru: "Kararı kaç kez verebilirsiniz?",
       secenekler: [
-        { baslik: "Tek seferlik seçim (pas geçtiğim kişiye/adaya dönmek zor)", acik: "Eş/partner arayışı, psikoterapist ya da klinik ekip üyesi seçimi", modul: "modul-1", ad: "1. Optimum Durdurma (%37 Kuralı)" },
-        { baslik: "Tekrarlı seçim (deneyip öğrenerek iyi gelende derinleşeceğim)", acik: "Sosyal çevre ve yakın ilişkiler, klinik başa çıkma yöntemleri, uyarlamalı protokoller", modul: "modul-2", ad: "2. Keşfet / Sömür (Çok Kollu Haydut)" }
+        { baslik: "Bir kez teklif götürebilirim", acik: "Bir sonraki adayı görmeden önce karar vermem gerekiyor.", modul: "modul-1" },
+        { baslik: "Her hafta yeniden seçebilirim", acik: "Yeni bir öğretim yöntemini denemek için zamanım var.", modul: "modul-2" }
       ]
     },
     zaman: {
-      soru: "Asıl zorluk zaman/öncelik sıralaması mı, yoksa yakın bellekte neyi tutmak mı?",
+      soru: "Size en çok ne zaman kaybettiriyor?",
       secenekler: [
-        { baslik: "Klinik ve aile önceliklerini sıralamak, bölünmeleri azaltmak", acik: "Rutin idari işler, aile/iş dengesi, kesintilerle eriyen odak", modul: "modul-3", ad: "3. Çizelgeleme (WSPT, EDD & Moore)" },
-        { baslik: "Yakın çevre ve klinik bilgide neyi el altında/zihinde aktif tutmak", acik: "Yakın ilişki halkası, sık başvurulan tanı kılavuzları ve bellek düzeni", modul: "modul-4", ad: "4. Önbellekleme (LRU)" }
+        { baslik: "Biriken idari işler", acik: "Poliklinik bitince bekleyen beş işim var. Nereden başlayayım?", modul: "modul-3" },
+        { baslik: "Kılavuzları tekrar tekrar açmak", acik: "Ekranda yalnız iki kılavuza yer var. Hangisini kapatayım?", modul: "modul-4" }
       ]
     },
     belirsizlik: {
-      soru: "Hangi durumla karşı karşıyasınız?",
+      soru: "Elinizde nasıl bir bilgi var?",
       secenekler: [
-        { baslik: "Bir tarama testi veya ilişkideki soğuk davranış ne kadar anlamlı?", acik: "Yanlış pozitifler, taban oranı, terapi ve dostluk süresi tahminleri", modul: "modul-5", ad: "5. Bayes Güncellemesi" },
-        { baslik: "Anlık iniş çıkışları ya da küçük örneklemi gereğinden fazla yorumluyorum", acik: "İlişkide gürültüyü kural sanma, küçük klinik veri setlerinde aşırı öğrenme", modul: "modul-6", ad: "6. Aşırı Öğrenme ve Erken Durdurma" },
-        { baslik: "Alışılmış rutinim/ilişki döngüm fena değil ama daha iyi uyuma geçemiyorum", acik: "Konfor alanında (yerel tepede) sıkışma, kontrollü değişim adımları", modul: "modul-7", ad: "7. Rastgelelik ve Tavlama Benzetimi" }
+        { baslik: "Tek bir pozitif sonuç", acik: "Aynı test okulda ve poliklinikte neden farklı yorumlanıyor?", modul: "modul-5" },
+        { baslik: "Bir dizi izlem puanı", acik: "Bir eğri önceki puanlara çok iyi uyuyor. Yeni ölçümleri de tahmin edebilir mi?", modul: "modul-6" }
       ]
     },
-    cerceve: {
-      soru: "Seçiminiz çok ölçütlü bir karar mı, yoksa tekrarlı duygusal enerji/zaman yatırımı mı?",
+    plan: {
+      soru: "Plan yaparken hangi güçlükle karşılaştınız?",
       secenekler: [
-        { baslik: "Aynı anda duran 2–3 seçeneği önceliklere ve pişmanlığa göre kıyaslamak", acik: "Tedavi planı ortak kararı, şehir/ilişki dönüm noktası, aile görüşmesi stratejisi", modul: "modul-8", ad: "8. En Az Pişmanlık ve Çok Ölçütlü Karar" },
-        { baslik: "Belirsiz bir ilişkiye, projeye ya da girişime enerjimin yüzde kaçını bağlamalı?", acik: "Güven ve zaman yatırımı, örnek bütçeyle kayıp simülasyonu", modul: "modul-9", ad: "9. Oranlı Kaynak Dağılımı (Kelly Ölçütü)" }
+        { baslik: "Daha iyi bir takvim bulamıyorum", acik: "Toplantı saatinde yaptığım her küçük değişiklik katılımı düşürüyor.", modul: "modul-7" },
+        { baslik: "Önceliklerimiz farklı", acik: "Genç ders kaçırmak istemiyor. Aile ulaşımı kolay bir saat arıyor.", modul: "modul-8" },
+        { baslik: "Birkaç kez kaybedebilirim", acik: "Bir oyunda ayırdığım pay, sonraki turlarda ne kadar puanım kalacağını nasıl etkiler?", modul: "modul-9" }
       ]
     }
   };
   function pusulaCiz(dal) {
     if (!pusulaKap) return;
-    var veri = dal ? pusulaDallar[dal] : pusulaAdimlari[0];
+    var veri = dal ? pusulaDallar[dal] : pusulaBaslangic;
     var html = '<p class="ust-baslik">' + (dal ? "Adım 2 / 2" : "Adım 1 / 2") + "</p>" +
-      '<h4 style="font-size:19px;margin-bottom:8px;">' + kacis(veri.soru) + "</h4>" +
+      '<h3 tabindex="-1">' + kacis(veri.soru) + "</h3>" +
       '<div class="pusula-secenek">';
     veri.secenekler.forEach(function (s, idx) {
       html += '<button type="button" class="pusula-kart" data-p-idx="' + idx + '">' +
         "<strong>" + kacis(s.baslik) + "</strong><span>" + kacis(s.acik) + "</span></button>";
     });
     html += "</div>";
-    if (dal) html += '<div class="dugme-satir"><button type="button" class="dugme dugme-ikincil dugme-kucuk" id="pusula-geri">← Başa dön</button></div>';
+    if (dal) html += '<div class="dugme-satir"><button type="button" class="dugme dugme-ikincil dugme-kucuk" id="pusula-geri">← İlk soruya dön</button></div>';
     pusulaKap.innerHTML = html;
+    if (pusulaKap.closest(".aktif")) $("h3", pusulaKap).focus();
     $$(".pusula-kart", pusulaKap).forEach(function (b) {
       b.addEventListener("click", function () {
         var sec = veri.secenekler[+b.dataset.pIdx];
-        if (sec.sonraki) { pusulaCiz(sec.sonraki); $(".pusula-kart", pusulaKap).focus(); return; }
-        pusulaKap.innerHTML = '<p class="ust-baslik">Önerilen Modül</p>' +
-          '<h4 style="font-size:21px;margin-bottom:8px;">' + kacis(sec.ad) + "</h4>" +
-          '<p class="karar-ozet">' + kacis(sec.acik) + " için en doğrudan hesaplayıcı ve simülasyon bu modülde yer alır.</p>" +
+        if (sec.sonraki) { pusulaCiz(sec.sonraki); return; }
+        var bolum = document.getElementById("v-" + sec.modul);
+        var giris = $(".oturum-bas", bolum);
+        var uygulama = $("[data-uygulama]", bolum).getAttribute("href");
+        pusulaKap.innerHTML = '<p class="yontem">' + $(".yontem", giris).innerHTML + '</p>' +
+          '<h3 tabindex="-1">' + kacis($("h2", giris).textContent) + "</h3>" +
+          '<p class="karar-ozet">' + kacis($(".slogan", giris).textContent) + "</p>" +
           '<div class="dugme-satir">' +
-          '<a class="dugme dugme-vurgu" href="#/' + sec.modul + '">Kuralı oku</a>' +
-          '<a class="dugme dugme-ikincil" href="#/' + sec.modul + (["modul-2", "modul-4", "modul-6", "modul-7"].includes(sec.modul) ? '/sim' : '/hesap') + '">Deneyi aç →</a>' +
-          '<button type="button" class="dugme dugme-ikincil" id="pusula-bastan">Yeni Karar Sor</button></div>';
-        $("a", pusulaKap).focus();
+          '<a class="dugme dugme-vurgu" href="#/' + sec.modul + '">Bölümü okuyun</a>' +
+          '<a class="dugme dugme-ikincil" href="' + uygulama + '">Uygulamayı açın →</a>' +
+          '<button type="button" class="dugme dugme-ikincil" id="pusula-bastan">Başka bir konu seçin</button></div>';
+        $("h3", pusulaKap).focus();
         $("#pusula-bastan", pusulaKap).addEventListener("click", function () { pusulaCiz(null); });
       });
     });
@@ -623,13 +646,15 @@
       rastEl.textContent = trYuzde(1 / N, 1);
 
       if (enIyiR >= N) {
-        ozetEl.innerHTML = "Geri dönme olasılığı çok yüksek olduğu için tüm <strong>" + N + " " + birim + "</strong> incelenip en iyisi geri çağrılmalıdır (beklenen başarı: <strong>" + trYuzde(enIyiP, 1) + "</strong>).";
+        ozetEl.innerHTML = "Bu koşullarda model, <strong>" + N + " seçeneğin tümünü</strong> karşılaştırdıktan sonra en iyisine dönmeyi önerir.";
       } else {
-        ozetEl.innerHTML = "İlk <strong>" + enIyiR + " " + birim + "</strong> boyunca (" + trYuzde(enIyiR / N, 1) + ") seçim yapmadan yalnızca ölçüt belirleyin. <strong>" + baslangic + ". " + birim + "</strong> itibarıyla ilk dilimde gördüğünüz en iyiyi geçen <strong>ilk seçeneği</strong> alın. Bu kural en iyiyi bulma şansınızı rastgele seçime göre <strong>" + trSayi(enIyiP * N, 1) + " kat</strong> artırır.";
+        ozetEl.innerHTML = "İlk <strong>" + enIyiR + " seçeneği</strong> karşılaştırın. <strong>" + baslangic + ". seçenekten</strong> başlayarak ilk grubun en iyisini geçen ilk seçenekte durun.";
+        ozetEl.innerHTML += p > 0
+          ? " Kimse ölçütü aşmazsa ilk grubun en iyisine dönme şansınız " + trYuzde(p, 0) + "."
+          : " Kimse ölçütü aşmazsa ve seçim zorunluysa son seçenek kalır.";
       }
-
-      if (tur !== "aday") ozetEl.innerHTML += " Her " + birim + " için tek bir seçenek varsayılmıştır. Geliş aralığı değişiyorsa kişi sayısını kullanın.";
-      if (p > 0 && enIyiR < N) ozetEl.innerHTML += " Eşik aşılmazsa gözlem dönemindeki en iyi adaya dönmeyi deneyin.";
+      if (tur !== "aday") ozetEl.innerHTML += " Her " + birim + " için tek bir seçenek varsayıldı.";
+      ozetEl.innerHTML += " Bu kuralla en iyi seçeneği bulma olasılığı <strong>" + trYuzde(enIyiP, 1) + "</strong>. Rastgele seçimde bu olasılık " + trYuzde(1 / N, 1) + ".";
 
       /* SVG Eşik vs Başarı Olasılığı */
       var W = 640, H = 200, padL = 44, padR = 16, padT = 18, padB = 30;
@@ -653,7 +678,7 @@
         '<circle cx="' + ox.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="5.5" fill="var(--camgobegi)"/>' +
         '<text class="svg-deger" x="' + sinirla(ox + 8, padL + 4, W - 165).toFixed(1) + '" y="' + Math.max(padT + 12, oy - 8).toFixed(1) + '">En iyi eşik: ' + enIyiR + " (" + trYuzde(enIyiP, 1) + ")</text>" +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">0</text>' +
-        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Önce yalnızca izlenecek sayı (' + birim + ")</text>" +
+        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">İlk grubun büyüklüğü (' + birim + ")</text>" +
         '<text class="svg-etiket" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">' + N + "</text>" +
         '<text class="svg-etiket" x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end">' + trYuzde(maxY, 0) + "</text>" +
         '<text class="svg-etiket" x="' + (padL - 6) + '" y="' + (H - padB) + '" text-anchor="end">%0</text>' +
@@ -706,8 +731,9 @@
         kutularKap.appendChild(btn);
       }
       if (!bitti) {
-        var kiyas = puanlar[sira] >= simdiyeEnIyi ? "Şimdiye kadarki en yüksek uyum puanı!" : ("Önceki en yüksek uyum: " + simdiyeEnIyi);
-        durumEl.innerHTML = "<strong>Görüşme " + (sira + 1) + " / " + KUTU_N + "</strong> tamamlandı → Uyum puanı: <strong>" + puanlar[sira] + "</strong>. " + kiyas + (sira === KUTU_N - 1 ? " (Son görüşme — karar vermek zorundasınız.)" : "");
+        var kiyas = sira === 0 ? "İlk görüşme olduğu için henüz karşılaştırma yapamazsınız." :
+          puanlar[sira] >= simdiyeEnIyi ? "Şimdiye kadarki en yüksek puan." : ("Şimdiye kadarki en yüksek puan " + simdiyeEnIyi + ".");
+        durumEl.innerHTML = "<strong>" + (sira + 1) + ". görüşme · " + puanlar[sira] + " puan.</strong> " + kiyas + (sira === KUTU_N - 1 ? " Son adaya geldiniz. Seçimi tamamlamak için teklif verin." : "");
         secBtn.disabled = false;
         gecBtn.disabled = sira >= KUTU_N - 1;
       } else {
@@ -720,9 +746,12 @@
         for (var j = ESIK_15; j < KUTU_N; j++) { if (puanlar[j] > ref) { kuralIdx = j; break; } }
         oyunSonuc.hidden = false;
         oyunSonuc.innerHTML = (secilen === enIyiIdx
-          ? "<strong>Tebrikler! En yüksek uyumlu kişiyi (" + enIyiPuan + " puan) yakaladınız.</strong> "
-          : "Seçiminiz: <strong>" + puanlar[secilen] + " uyum puanı</strong> (15 kişi içinde " + siralama + ". en iyi; en yüksek uyum <strong>" + enIyiPuan + "</strong> ile Görüşme " + (enIyiIdx + 1) + " idi). ") +
-          "Aynı sırada %37 kuralı (ilk 5 görüşme keşif) <strong>Görüşme " + (kuralIdx + 1) + " (" + puanlar[kuralIdx] + " puan)</strong> seçerdi.";
+          ? "<strong>En yüksek puanlı adayı seçtiniz (" + enIyiPuan + " puan).</strong> "
+          : "Seçtiğiniz aday <strong>" + puanlar[secilen] + " puanla " + siralama + ". sırada.</strong> En yüksek puanı " + (enIyiIdx + 1) + ". aday aldı (" + enIyiPuan + " puan). ") +
+          "İlk 5 görüşmede en yüksek puan " + ref + " idi. " +
+          (puanlar[kuralIdx] > ref
+            ? "Kural, bu puanı ilk aşan <strong>" + (kuralIdx + 1) + ". adayı</strong> seçerdi (" + puanlar[kuralIdx] + " puan)."
+            : "Kimse bu puanı aşmadığı için kurala göre <strong>son aday</strong> seçilirdi (" + puanlar[kuralIdx] + " puan).");
       }
     }
 
@@ -757,13 +786,13 @@
       }
       var kOran = kuralEnIyi / D, rOran = rastEnIyi / D;
       mcSonuc.hidden = false;
-      mcSonuc.innerHTML = "<strong>1.000 Monte Carlo denemesi (N = 15 görüşme):</strong> Optimum durdurma (ilk 5 görüşme keşif) en uyumlu adayı <strong>" + trYuzde(kOran, 1) + "</strong> (ilk 3’ten birini " + trYuzde(kuralIlk3 / D, 1) + ") yakaladı; rastgele seçim yalnızca <strong>" + trYuzde(rOran, 1) + "</strong> (kuramsal %6,7; ilk 3’ten biri " + trYuzde(rastIlk3 / D, 1) + ") oranında bulabildi.";
+      mcSonuc.innerHTML = "Bilgisayar 15 kişilik <strong>1.000 grup</strong> oluşturdu. İlk 5 görüşmeyi karşılaştırmaya ayıran kural " + kuralEnIyi + " grupta, rastgele seçim ise " + rastEnIyi + " grupta en yüksek puanlı adayı buldu. İlk üçten birini seçme oranı bu kuralla " + trYuzde(kuralIlk3 / D, 1) + ", rastgele seçimle " + trYuzde(rastIlk3 / D, 1) + ". Her denemede sonuçlar biraz değişebilir.";
 
       var W = 560, H = 128;
       var barlar = [
-        { ad: "Optimum Durdurma (En İyi)", v: kOran, renk: "var(--vurgu)" },
-        { ad: "Rastgele Seçim (En İyi)", v: rOran, renk: "var(--soluk)" },
-        { ad: "Optimum Durdurma (İlk 3)", v: kuralIlk3 / D, renk: "var(--camgobegi)" }
+        { ad: "Kuralla en iyi aday", v: kOran, renk: "var(--vurgu)" },
+        { ad: "Rastgele en iyi aday", v: rOran, renk: "var(--soluk)" },
+        { ad: "Kuralla ilk üçten biri", v: kuralIlk3 / D, renk: "var(--camgobegi)" }
       ];
       var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
       barlar.forEach(function (b, idx) {
@@ -794,13 +823,13 @@
 
       var oran = T / K;
       var ilkKesif = T <= K ? T : sinirla(Math.round(K * (1 + c * Math.log(oran))), K, T - 1);
-      ktEl.textContent = ilkKesif + " tur (" + trYuzde(ilkKesif / T, 0) + ")";
-      koEl.textContent = trSayi(oran, 1) + " tur / seçenek";
-      fazaEl.textContent = T < K ? "Süre yetersiz" : (T - ilkKesif) + " tekrar turu";
+      ktEl.textContent = ilkKesif + " hafta (" + trYuzde(ilkKesif / T, 0) + ")";
+      koEl.textContent = trSayi(oran, 1) + " hafta / seçenek";
+      fazaEl.textContent = T < K ? "Süre yetersiz" : (T - ilkKesif) + " hafta";
       ozEl.textContent = T < K
-        ? T + " turda " + K + " seçeneğin hepsini deneyemezsiniz. En çok " + T + " farklı seçeneği deneyebilir veya listeyi daraltabilirsiniz."
+        ? T + " haftada " + K + " seçeneğin hepsini deneyemezsiniz. En çok " + T + " farklı seçeneği deneyebilir veya listeyi daraltabilirsiniz."
         : T === K ? "Her seçeneği bir kez denerseniz tekrara zaman kalmaz."
-        : "İlk " + K + " turda her seçeneği bir kez deneyin. Bu örnek bütçede keşfe toplam " + ilkKesif + " tur, seçtiğiniz yöntemi tekrarlamaya " + (T - ilkKesif) + " tur ayrılıyor.";
+        : "İlk " + K + " haftada her seçeneği bir kez deneyebilirsiniz. Bu örnek planda karşılaştırmaya toplam " + ilkKesif + " hafta ayrılıyor. Tercih ettiğiniz yöntemi tekrarlamak için " + (T - ilkKesif) + " hafta kalıyor.";
 
       var W = 640, H = 185, padL = 44, padR = 16, padT = 18, padB = 30;
       var maxN = Math.min(T, 40);
@@ -816,7 +845,7 @@
         '<line class="svg-izgara" x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">n=1</text>' +
-        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Bir seçeneğin denenme sayısı (nᵢ) — T=' + T + "</text>" +
+        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Bir yöntemin denenme sayısı · Toplam hafta ' + T + "</text>" +
         '<text class="svg-etiket" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">n=' + maxN + "</text>" +
         '<text class="svg-etiket" x="' + (padL - 6) + '" y="' + (padT + 6) + '" text-anchor="end">+' + trSayi(maxB, 2) + "</text>" +
         '<text class="svg-etiket" x="' + (padL - 6) + '" y="' + (H - padB) + '" text-anchor="end">0</text>' +
@@ -832,20 +861,21 @@
     });
     hesaplaM2();
 
-    /* 30 Haftalık Sosyal Çevre veya Klinik Müdahale Haydut Oyunu + 500 Monte Carlo */
+    /* 30 haftalık eğitim veya sosyal çevre oyunu ve 500 tekrarlı karşılaştırma */
     var TUR_MAX = 30;
     var temalar = {
       iliski: {
-        adlar: ["Yeni Tanışıklıklar", "Eski Dost Grubu", "Ortak İlgi Kulübü", "Bire Bir Sohbet"],
-        acik: "Dört farklı sosyal ortamın size iyi gelme (duygusal doyum) olasılıkları başlangıçta gizli. 30 hafta boyunca en yüksek toplam iyilik hâlini toplayın; ardından aynı gizli olasılıklarla 500 Monte Carlo denemesi çalıştırıp sezginizi <strong>Rastgele</strong>, <strong>ε-Açgözlü</strong>, <strong>UCB1</strong> ve <strong>Thompson Örneklemesi</strong> ile kıyaslayın."
+        adlar: ["Yeni tanışıklıklar", "Eski dostlar", "İlgi kulübü", "Bire bir sohbet"],
+        acik: "Her hafta bir sosyal ortam seçin. Hedefiniz keyifli bir akşam geçirmek. Kartlarda kaç denemenizin keyifli geçtiğini ve oranını izleyin. 30 haftanın sonunda her ortama rastgele atanan olasılıkları göreceksiniz."
       },
       klinik: {
-        adlar: ["Nefes & Gevşeme", "Davranışsal Aktivasyon", "Bilişsel Çerçeveleme", "Aile İletişim Ödevi"],
-        acik: "Kurgusal bir danışan izleminde dört başa çıkma tekniğinin olumlu yanıt verme olasılıkları başlangıçta gizli. 30 seans/hafta boyunca en yüksek toplam iyilik hâline ulaşın ve uyarlamalı klinik algoritmalarla (Thompson Örneklemesi, UCB1) kıyaslayın."
+        adlar: ["Olgu tartışması", "Rol canlandırma", "Küçük grup", "Soru ve yanıt"],
+        acik: $("#m2-tema-acik").textContent
       }
     };
-    var aktifTema = "iliski";
-    var adlar = temalar.iliski.adlar;
+    var aktifTema = "klinik";
+    var adlar = temalar[aktifTema].adlar;
+    var sonHafta = $("#m2-son-hafta");
     var gercekP = [], deneme = [], basari = [], kalan = TUR_MAX, toplam = 0, sonIdx = -1, sonKaz = null;
     var kollarKap = $("#m2-kollar"), turEl = $("#m2-tur-sayac"), puanEl = $("#m2-toplam-puan");
     var oyunSon = $("#m2-oyun-sonuc"), mcSon = $("#m2-mc-sonuc"), mcSvg = $("#m2-mc-svg"), temaAcikEl = $("#m2-tema-acik");
@@ -870,6 +900,8 @@
     function haydutCiz() {
       turEl.textContent = kalan + " / " + TUR_MAX;
       puanEl.textContent = toplam + " / " + (TUR_MAX - kalan);
+      sonHafta.hidden = sonIdx < 0;
+      if (sonIdx >= 0) sonHafta.textContent = (TUR_MAX - kalan) + ". hafta · " + adlar[sonIdx] + (sonKaz ? " ile hedefe ulaştınız." : " ile hedefe ulaşamadınız.");
       var enIyiIdx = gercekP.indexOf(Math.max.apply(null, gercekP));
       kollarKap.innerHTML = "";
       for (var i = 0; i < 4; i++) {
@@ -883,7 +915,7 @@
         btn.innerHTML = '<span class="h-ad">' + adlar[i] + "</span>" +
           '<span class="h-oran">' + gozOran + "</span>" +
           '<span class="h-deneme">' + basari[i] + " / " + deneme[i] + " deneme</span>" +
-          (kalan === 0 ? '<span class="kucuk mono">Gerçek: ' + trYuzde(gercekP[i], 0) + "</span>" : "");
+          (kalan === 0 ? '<span class="kucuk mono">Oyundaki olasılık ' + trYuzde(gercekP[i], 0) + "</span>" : "");
         (function (idx) {
           btn.addEventListener("click", function () {
             if (kalan <= 0) return;
@@ -894,7 +926,10 @@
             if (kalan === 0) {
               var enIyiBek = Math.max.apply(null, gercekP) * TUR_MAX;
               oyunSon.hidden = false;
-              oyunSon.innerHTML = "<strong>30 tur tamamlandı!</strong> Toplam ödülünüz: <strong>" + toplam + "</strong> (en iyi seçeneği baştan bilen kahinin ortalaması: " + trSayi(enIyiBek, 1) + "). En iyi seçenek <strong>" + adlar[gercekP.indexOf(Math.max.apply(null, gercekP))] + " (%78)</strong> idi. Şimdi 500 Monte Carlo çalıştırarak algoritmalarla kıyaslayın.";
+              oyunSon.innerHTML = "30 haftanın <strong>" + toplam + "</strong> haftasında hedefe ulaştınız. Bu oyunda en yüksek olasılık <strong>“" + adlar[enIyiIdx] + "”</strong> seçeneğine aitti (%78). Hep bu seçeneği kullansaydınız birçok oyunun ortalamasında " + trSayi(enIyiBek, 1) + " hafta hedefe ulaşmanız beklenirdi. Olasılıklar oyun için üretildi.";
+              mcSon.hidden = true;
+              mcSvg.hidden = true;
+              oyunSon.innerHTML += " Kendi sonucunuzu grafikte görmek için dört kuralı karşılaştırın.";
             }
           });
         })(i);
@@ -943,10 +978,10 @@
     $("#m2-yeni-btn").addEventListener("click", yeniHaydut);
     $("#m2-mc-btn").addEventListener("click", function () {
       var D = 500, pols = [
-        { k: "thompson", ad: "Thompson (Uyarlamalı)", renk: "var(--camgobegi)" },
-        { k: "ucb", ad: "UCB1 (İyimser Keşif)", renk: "var(--vurgu)" },
-        { k: "eps", ad: "%15 Yeni Dene", renk: "var(--mor)" },
-        { k: "rastgele", ad: "Rastgele Seçim", renk: "var(--soluk)" }
+        { k: "thompson", ad: "Thompson örneklemesi", renk: "var(--camgobegi)" },
+        { k: "ucb", ad: "Üst güven sınırı (UCB1)", renk: "var(--vurgu)" },
+        { k: "eps", ad: "%15 rastgele seçim", renk: "var(--mor)" },
+        { k: "rastgele", ad: "Rastgele seçim", renk: "var(--soluk)" }
       ];
       var sonuclar = pols.map(function (p) {
         var t = 0;
@@ -955,11 +990,12 @@
       });
       var thOrt = sonuclar[0].ort, rastOrt = sonuclar[3].ort;
       var kahin = Math.max.apply(null, gercekP) * TUR_MAX;
-      if (kalan === 0) sonuclar.unshift({ ad: "Sizin Skorunuz (1 oyun)", ort: toplam, renk: "var(--turuncu)" });
-      sonuclar.push({ ad: "En İyiyi Baştan Bilen (%78)", ort: kahin, renk: "var(--yesil)" });
+      if (kalan === 0) sonuclar.unshift({ ad: "Sizin sonucunuz (1 oyun)", ort: toplam, renk: "var(--turuncu)" });
+      sonuclar.push({ ad: "Her hafta %78 ile beklenti", ort: kahin, renk: "var(--yesil)" });
 
       mcSon.hidden = false;
-      mcSon.innerHTML = "<strong>500 denemenin ortalaması (30 hafta):</strong> Uyarlamalı keşif (Thompson) ortalama <strong>" + trSayi(thOrt, 1) + " iyi hafta</strong> yakalarken, rastgele seçim yalnızca <strong>" + trSayi(rastOrt, 1) + "</strong> haftada kaldı (fark: +" + trSayi(thOrt - rastOrt, 1) + " iyi hafta).";
+      mcSon.innerHTML = "Bilgisayar her kuralı <strong>500 kez</strong> denedi. Otuz haftada hedefe ulaşma ortalaması Thompson örneklemesiyle <strong>" + trSayi(thOrt, 1) + " hafta</strong>, rastgele seçimle <strong>" + trSayi(rastOrt, 1) + " hafta</strong> oldu. " +
+        (kalan === 0 ? "Sizin sonucunuz tek bir oyuna ait. Bir oyunda şansın etkisi büyük olabilir." : "Oyunu bitirip karşılaştırmayı tekrarladığınızda kendi sonucunuzu da grafikte görebilirsiniz.");
       var W = 580, H = 20 + sonuclar.length * 34;
       var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
       sonuclar.forEach(function (s, idx) {
@@ -981,16 +1017,16 @@
   (function () {
     var sablonlar = {
       poliklinik: [
-        { ad: "Toplantı notlarını düzenleme", p: 1, w: 10, d: 2 },
-        { ad: "Aile geri bildirim görüşmesi", p: 2, w: 8, d: 4 },
-        { ad: "Sağlık kurulu raporu", p: 2, w: 7, d: 5 },
-        { ad: "Asistan vaka süpervizyonu", p: 3, w: 9, d: 7 },
-        { ad: "Epikriz arşiv tamamlama", p: 4, w: 4, d: 9 }
+        { ad: "Toplantı notları", p: 1, w: 10, d: 2 },
+        { ad: "Eğitim programı", p: 2, w: 8, d: 4 },
+        { ad: "Birim faaliyet raporu", p: 2, w: 7, d: 5 },
+        { ad: "Seminer hazırlığı", p: 3, w: 9, d: 7 },
+        { ad: "Arşiv düzenlemesi", p: 4, w: 4, d: 9 }
       ],
       iliski: [
-        { ad: "Eşle ertelenmiş zor konuşma", p: 1.5, w: 10, d: 3 },
-        { ad: "Çocuğun okul / ödev saati", p: 2, w: 9, d: 4 },
-        { ad: "Ebeveyn sağlık randevusu", p: 2, w: 8, d: 5 },
+        { ad: "Akşam planı", p: 1.5, w: 10, d: 3 },
+        { ad: "Okul hazırlıkları", p: 2, w: 9, d: 4 },
+        { ad: "Hafta sonu gezi planı", p: 2, w: 8, d: 5 },
         { ad: "Haftalık iş planı", p: 3, w: 7, d: 7 },
         { ad: "Haftalık ev düzeni ve dinlenme", p: 4, w: 5, d: 10 }
       ],
@@ -1073,7 +1109,7 @@
       }
       if ($$("input[type=number]", tbody).some(function (inp) { return !inp.value || (inp.validity && !inp.validity.valid); })) {
         metKap.textContent = ganttKap.textContent = "";
-        ozEl.textContent = "Süre, önem ve son saat alanlarını belirtilen aralıklarda doldurun.";
+        ozEl.textContent = "Süre için 0,5–40 saat, önem için 1–10 arasında tam sayı, teslim için 1–100 saat girin. Süreleri yarım saatlik adımlarla yazabilirsiniz.";
         return;
       }
       var list = gorevler.map(function (g) { return Object.assign({}, g); });
@@ -1091,21 +1127,22 @@
       };
       var secilen = algoEl.value;
       var kartBilgi = [
-        { k: "wspt", ad: "Önem / Süre (Smith)", vur: "Yük: " + trSayi(son.wspt.topAgir, 0), alt: son.wspt.geciken + " geciken · en çok +" + trSayi(son.wspt.maxGec, 1) + " sa" },
-        { k: "edd", ad: "Teslim Sırası (EDD)", vur: "Max gecikme: " + trSayi(son.edd.maxGec, 1) + " sa", alt: son.edd.geciken + " geciken · yük: " + trSayi(son.edd.topAgir, 0) },
-        { k: "moore", ad: "En Çok İş (Moore)", vur: (list.length - son.moore.geciken) + " / " + list.length + " zamanında", alt: son.moore.geciken + " geciken · yük: " + trSayi(son.moore.topAgir, 0) },
-        { k: "girilen", ad: "Girilen Sıra", vur: "Yük: " + trSayi(son.girilen.topAgir, 0), alt: son.girilen.geciken + " geciken · en çok +" + trSayi(son.girilen.maxGec, 1) + " sa" }
+        { k: "wspt", ad: "Önem ve süre (Smith)", vur: "Yük: " + trSayi(son.wspt.topAgir, 0), alt: son.wspt.geciken + " iş geç · en fazla " + trSayi(son.wspt.maxGec, 1) + " sa" },
+        { k: "edd", ad: "Teslim sırası (EDD)", vur: "En uzun gecikme " + trSayi(son.edd.maxGec, 1) + " sa", alt: son.edd.geciken + " iş geç · yük " + trSayi(son.edd.topAgir, 0) },
+        { k: "moore", ad: "Zamanında bitenler (Moore)", vur: (list.length - son.moore.geciken) + " / " + list.length + " zamanında", alt: son.moore.geciken + " iş geç · yük " + trSayi(son.moore.topAgir, 0) },
+        { k: "girilen", ad: "Girdiğiniz sıra", vur: "Yük: " + trSayi(son.girilen.topAgir, 0), alt: son.girilen.geciken + " iş geç · en fazla " + trSayi(son.girilen.maxGec, 1) + " sa" }
       ];
       metKap.innerHTML = kartBilgi.map(function (k) {
         return '<div class="metrik' + (k.k === secilen ? " vurgu" : "") + '"><span class="m-etiket">' + k.ad + '</span><span class="m-deger" style="font-size:17px">' + k.vur + '</span><span class="m-alt">' + k.alt + "</span></div>";
       }).join("");
 
       var aktif = son[secilen];
-      ozEl.innerHTML = "<strong>Seçili sıralama (" + algoEl.options[algoEl.selectedIndex].text + "):</strong> " +
-        aktif.bloklar.map(function (b, i) { return (i + 1) + ". " + kacis(b.ad) + (b.gec > 0 ? " (+" + trSayi(b.gec, 1) + " sa gecikme)" : " ✓"); }).join(" → ");
+      ozEl.innerHTML = "<strong>" + (list.length - aktif.geciken) + " / " + list.length + " iş zamanında bitiyor.</strong> " +
+        (aktif.geciken ? "En uzun gecikme " + trSayi(aktif.maxGec, 1) + " saat." : "Teslim süresini aşan iş yok.") + "<br>" +
+        aktif.bloklar.map(function (b, i) { return (i + 1) + ". " + kacis(b.ad) + (b.gec > 0 ? " (" + trSayi(b.gec, 1) + " saat geç)" : " ✓"); }).join("<br>");
 
       /* Gantt SVG */
-      var W = 640, satirH = 34, padL = 175, padR = 24, padT = 16, padB = 26;
+      var W = 640, satirH = 34, padL = 175, padR = 66, padT = 16, padB = 26;
       var H = padT + padB + aktif.bloklar.length * satirH;
       var maxT = Math.max(aktif.topSure, Math.max.apply(null, list.map(function (g) { return g.d; })));
       var xOf = function (t) { return padL + (t / maxT) * (W - padL - padR); };
@@ -1118,11 +1155,11 @@
         svg += '<text class="svg-etiket" x="' + (padL - 8) + '" y="' + (y + 16) + '" text-anchor="end">' + kacis(adKisa) + "</text>" +
           '<rect x="' + x1.toFixed(1) + '" y="' + (y + 3) + '" width="' + Math.max(4, x2 - x1).toFixed(1) + '" height="20" rx="5" fill="' + renk + '" opacity="0.88"/>' +
           '<line x1="' + xd.toFixed(1) + '" y1="' + y + '" x2="' + xd.toFixed(1) + '" y2="' + (y + 26) + '" stroke="var(--camgobegi)" stroke-width="2" stroke-dasharray="2 2"/>' +
-          '<text class="svg-etiket" x="' + (x2 + 4).toFixed(1) + '" y="' + (y + 16) + '">' + trSayi(b.bit, 1) + "s</text>";
+          '<text class="svg-etiket" x="' + (x2 + 4).toFixed(1) + '" y="' + (y + 16) + '">' + trSayi(b.bit, 1) + " sa</text>";
       });
       svg += '<line class="svg-izgara" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"/>' +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">0 sa</text>' +
-        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Kesikli yeşil çizgi = son teslim saati</text>' +
+        '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">Kesikli çizgi teslim zamanını gösterir</text>' +
         '<text class="svg-etiket" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">' + trSayi(maxT, 1) + " sa</text></svg>";
       ganttKap.innerHTML = svg;
     }
@@ -1158,10 +1195,10 @@
       verSa.textContent = trSayi(netH, 1) + " sa";
       kaySa.textContent = trSayi(kayH, 1) + " sa";
       verYz.textContent = trYuzde(verimOran, 0);
-      var esikS = 60 / c;
-      thrOz.innerHTML = kayipOran >= 0.8
-        ? "<strong>Dikkat erimesi bölgesindesiniz!</strong> Gününüzün <strong>" + trYuzde(kayipOran, 0) + "</strong> kadarı yalnızca kesintiler sonrası yeniden toparlanmaya gidiyor. Bildirimleri günde 2–3 sabit pencereye toplamak hem klinik veriminizi hem aileyle gerçek varlığınızı kurtarır."
-        : "Saatte <strong>" + trSayi(s, 1) + "</strong> bölünme ile her kesinti " + c + " dk odak kaybettirdiğinde günün <strong>" + trSayi(kayH, 1) + " saati</strong> kaybolur. Saatte <strong>" + trSayi(esikS, 1) + "</strong> kesintinin üstünde gerçek odaklanma sıfırlanır.";
+      var dakika = s * c;
+      thrOz.innerHTML = dakika > 60
+        ? "Bu değerlerle bir saatte " + trSayi(dakika, 1) + " dakika gerekir. <strong>Kesintiler bir saate sığmıyor.</strong> Süreyi veya sıklığı yeniden değerlendirin. Grafikteki sıfır, hesaplamanın alt sınırıdır."
+        : "Her saatin <strong>" + trSayi(dakika, 1) + " dakikası</strong> işe dönmekle geçerse " + trSayi(H, 1) + " saat içinde asıl iş için <strong>" + trSayi(netH, 1) + " saat</strong> kalır.";
 
       var W = 640, h = 175, pL = 44, pR = 16, pT = 16, pB = 28;
       var pts = [];
@@ -1177,9 +1214,9 @@
         '<line class="svg-izgara" x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (h - pB) + '"/>' +
         '<polyline fill="none" stroke="var(--turuncu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)"/>' +
-        '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 135).toFixed(1) + '" y="' + Math.max(pT + 12, cy - 8).toFixed(1) + '">' + trYuzde(verimOran, 0) + " verim</text>" +
+        '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 135).toFixed(1) + '" y="' + Math.max(pT + 12, cy - 8).toFixed(1) + '">' + trYuzde(verimOran, 0) + " süre kalır</text>" +
         '<text class="svg-etiket" x="' + pL + '" y="' + (h - 7) + '">0</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle">Saatlik görev / bildirim geçişi</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle">Saatteki kesinti sayısı</text>' +
         '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (h - 7) + '" text-anchor="end">10 / sa</text>' +
         '<text class="svg-etiket" x="' + (pL - 6) + '" y="' + (pT + 5) + '" text-anchor="end">%100</text>' +
         '<text class="svg-etiket" x="' + (pL - 6) + '" y="' + (h - pB) + '" text-anchor="end">%0</text></svg>';
@@ -1204,7 +1241,7 @@
       var isabet = kum[C - 1] / top;
       ilkEl.textContent = trYuzde(C / M, 1);
       isabEl.textContent = trYuzde(isabet, 1);
-      ozEl.innerHTML = "Toplam <strong>" + M + "</strong> kişi veya klinik başvuru kaynağının yalnızca <strong>" + C + " tanesini</strong> (" + trYuzde(C / M, 1) + ") yakın halkada / el altında tutmak, günlük temas ve başvuruların yaklaşık <strong>" + trYuzde(isabet, 1) + "</strong> kadarını anında karşılar.";
+      ozEl.innerHTML = "Bu örnekte <strong>" + M + " kılavuzdan " + C + " tanesi</strong> açık. Aradığınız kılavuzu hemen bulma olasılığınız <strong>" + trYuzde(isabet, 1) + "</strong>.";
 
       var W = 640, H = 175, pL = 44, pR = 16, pT = 16, pB = 28;
       var pts = [];
@@ -1220,9 +1257,9 @@
         '<line x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + pT + '" stroke="var(--soluk)" stroke-dasharray="4 4" stroke-width="1"/>' +
         '<polyline fill="none" stroke="var(--camgobegi)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)"/>' +
-        '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 140).toFixed(1) + '" y="' + Math.max(pT + 14, cy + 4).toFixed(1) + '">C=' + C + " → " + trYuzde(isabet, 0) + "</text>" +
+        '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 140).toFixed(1) + '" y="' + Math.max(pT + 14, cy + 4).toFixed(1) + '">' + C + " açık → " + trYuzde(isabet, 0) + "</text>" +
         '<text class="svg-etiket" x="' + pL + '" y="' + (H - 7) + '">1</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">El altında tutulan öğe sayısı (C)</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">Açık kılavuz sayısı</text>' +
         '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 7) + '" text-anchor="end">' + M + "</text></svg>";
     }
     [topEl, kapEl, zipfEl].forEach(function (el) { el.addEventListener("input", hesaplaZipf); });
@@ -1316,15 +1353,15 @@
       adim++;
     }
     function simCiz() {
-      diziGor.innerHTML = "Erişim dizisi (" + adim + " / " + trace.length + "): " +
+      diziGor.innerHTML = "Sıra (" + adim + " / " + trace.length + "): " +
         trace.map(function (t, i) {
           if (i < adim - 1) return '<span class="soluk">' + kacis(t) + "</span>";
           if (i === adim - 1) return '<strong style="color:var(--vurgu);text-decoration:underline">' + kacis(t) + "</strong>";
           return kacis(t);
         }).join(" · ");
 
-      var siraliAd = ["Belady", "LRU", "LFU", "FIFO", "Rastgele"];
-      var etiketler = { Belady: "Geleceği Bilen Üst Sınır", LRU: "En Son Kullanılan (LRU)", LFU: "En Sık Kullanılan (LFU)", FIFO: "İlk Giren Çıkar (FIFO)", Rastgele: "Rastgele" };
+      var siraliAd = ["LRU", "FIFO", "LFU", "Rastgele", "Belady"];
+      var etiketler = { Belady: "Sıra biliniyor (MIN)", LRU: "Son kullanım (LRU)", LFU: "Kullanım sayısı (LFU)", FIFO: "Açılış sırası (FIFO)", Rastgele: "Rastgele" };
       rafKap.innerHTML = siraliAd.map(function (k) {
         var d = durumlar[k];
         var oran = adim ? trYuzde(d.hit / adim, 0) : "—";
@@ -1336,10 +1373,19 @@
       }).join("");
 
       if (adim === 0) {
-        simOz.textContent = "Adım adım ilerleyin veya “Tümünü Çalıştır” düğmesiyle tüm erişim dizisini anında yarıştırın.";
+        simOz.textContent = trace.length ? "“Bir adım ilerleyin” ile sırayı izleyin. “Sonucu gösterin” ile tüm adımları tamamlayın." : "Önce kısa adları virgülle ayırarak sırayı yazın.";
       } else {
-        simOz.innerHTML = "<strong>" + adim + " erişim sonrası isabet sayıları:</strong> Bélády MIN: <strong>" + durumlar.Belady.hit + "</strong> · LRU: <strong>" + durumlar.LRU.hit + "</strong> · LFU: <strong>" + durumlar.LFU.hit + "</strong> · FIFO: <strong>" + durumlar.FIFO.hit + "</strong> · Rastgele: <strong>" + durumlar.Rastgele.hit + "</strong>" +
-          (senEl.value === "belady" ? " — İpucu: Bélády dizisinde kapasiteyi 3’ten 4’e çıkarınca FIFO isabetinin 3’ten 2’ye düştüğünü (ıska 9→10) görebilirsiniz!" : ".");
+        var lru = durumlar.LRU.hit, fifo = durumlar.FIFO.hit;
+        var yorum = lru === fifo ? "Son kullanım ve açılış sırası aynı sayıda isabet sağladı."
+          : (lru > fifo ? "Son kullanıma" : "Açılış sırasına") + " göre seçim " + Math.abs(lru - fifo) + " isabet daha sağladı.";
+        if (adim === trace.length && senEl.value === "karsi" && +simKapEl.value === 2) {
+          yorum = "C açıldığında son kullanım kuralı B’yi kapattı. Açılış sırasını izleyen kural B’yi açık tuttu ve son adımda bir isabet daha kazandı.";
+        } else if (adim === trace.length && senEl.value === "belady") {
+          yorum = "Bu sırada FIFO, 3 yerle 3 kez, 4 yerle 2 kez isabet sağlar. Daha fazla yer ayrıldığında isabetin azalmasına Bélády anomalisi denir.";
+        }
+        simOz.innerHTML = "<strong>" + adim + " adımda kaç kez hazırdı?</strong> LRU: " + lru +
+          " · FIFO: " + fifo + " · LFU: " + durumlar.LFU.hit + " · Rastgele: " + durumlar.Rastgele.hit +
+          " · MIN: " + durumlar.Belady.hit + "<br>" + yorum;
       }
 
       var W = 560, H = 175, renkler = { Belady: "var(--yesil)", LRU: "var(--vurgu)", LFU: "var(--camgobegi)", FIFO: "var(--turuncu)", Rastgele: "var(--soluk)" };
@@ -1356,7 +1402,7 @@
     }
 
     senEl.addEventListener("change", function () {
-      if (senEl.value === "karsi") simKapEl.value = "2";
+      if (senEl.value !== "ozel") simKapEl.value = senEl.value === "karsi" ? "2" : "3";
       if (senaryolar[senEl.value]) diziEl.value = senaryolar[senEl.value];
       simSifirla();
     });
@@ -1366,8 +1412,6 @@
     $("#m4-hepsi-btn").addEventListener("click", function () { while (adim < trace.length) birAdimIlerle(); simCiz(); });
     $("#m4-sifirla-btn").addEventListener("click", simSifirla);
     simSifirla();
-    while (adim < trace.length) birAdimIlerle();
-    simCiz();
   })();
 
   /* ==================== MODÜL 5: BAYES GÜNCELLEMESİ ==================== */
@@ -1377,6 +1421,7 @@
     var onceEl = $("#m5-once"), ppvEl = $("#m5-ppv"), npvEl = $("#m5-npv"), lrpEl = $("#m5-lrp");
     var matrisEl = $("#m5-matris"), ozEl = $("#m5-ozet");
     var bayesPreset = {
+      ilk: [1, 90, 90],
       tarama: [2, 90, 90],
       poliklinik: [30, 90, 90],
       iliski: [10, 75, 75],
@@ -1440,13 +1485,16 @@
       matrisEl.innerHTML = bayesMatrisi(v);
 
       var yorum = v.lrp === 1
-        ? "LR+ = 1 olduğu için pozitif sonuç başlangıç olasılığını değiştirmedi."
-        : "Aranan durumun olasılığı " + trSayi(Math.abs(degisim), basamak) + " yüzde puan " + (degisim > 0 ? "arttı." : "azaldı.");
+        ? "Her iki grupta da pozitif sonuç aynı sıklıkta görülüyor. Test başlangıçtaki olasılığı değiştirmiyor."
+        : "Olasılık " + trSayi(Math.abs(degisim), basamak) + " yüzde puan " + (degisim > 0 ? "arttı." : "azaldı.");
+      var benzetme = bayesPreset.iliski;
+      if (p === benzetme[0] && se === benzetme[1] && sp === benzetme[2]) {
+        yorum += " Bu benzetmede geç yanıtı pozitif bulgu sayıyoruz. Gerçek bir arkadaşlık için bu oranları bilmiyoruz.";
+      }
       ozEl.innerHTML = "<strong>Test öncesi " + onceEl.textContent + " → pozitif sonuç sonrası " +
-        ppvEl.textContent + "</strong><br>" + yorum +
-        "<br>1.000 kişide aranan durumun " + frekans(v.varN) + " kişide bulunduğu varsayılıyor. " +
-        "Toplam " + frekans(v.tp + v.fp) + " pozitif sonuç bekleniyor (<strong>" + frekans(v.tp) +
-        "</strong> gerçek pozitif, <strong>" + frekans(v.fp) + "</strong> yanlış pozitif).";
+        ppvEl.textContent + "</strong><br>1.000 kişide <strong>" + frekans(v.tp + v.fp) +
+        "</strong> pozitif sonuç bekliyoruz. Bunların <strong>" + frekans(v.tp) + "</strong> tanesi gerçek pozitif, <strong>" +
+        frekans(v.fp) + "</strong> tanesi yanlış pozitif.<br>" + yorum;
       $$("[data-m5-preset]").forEach(function (b) {
         var a = bayesPreset[b.dataset.m5Preset];
         var aktif = p === a[0] && se === a[1] && sp === a[2];
@@ -1537,11 +1585,11 @@
       }
       var ust = Math.max(tCur + 80, gtAyar[alan].maxX);
       var ortancaT = sureOrtancasi(alan, tCur, ust);
-      var acik = alan === "pareto" ? " Bu örnekte geçen süreyi √2 ile çarpıyoruz." : "";
-      gtSonuc.innerHTML = "Bu modelde <strong>" + trSayi(tCur, 0) + " " + birim +
-        "</strong> geçtikten sonra toplam sürenin ortancası <strong>" + trSayi(ortancaT, 1) + " " + birim +
-        "</strong>, kalan sürenin ortancası " + trSayi(ortancaT - tCur, 1) + " " + birim + "." + acik +
-        " Sizin toplam süre tahmininiz " + trSayi(kulTah, 1) + " " + birim + ".";
+      gtSonuc.innerHTML = "Tahmininiz <strong>" + trSayi(kulTah, 1) + " " + birim +
+        "</strong>. Bu modelde " + trSayi(tCur, 0) + " " + birim +
+        " geçtikten sonra toplam sürenin ortancası <strong>" + trSayi(ortancaT, 1) + " " + birim +
+        "</strong> olur. Bunun " + trSayi(ortancaT - tCur, 1) + " " + birim +
+        " kadarı henüz geçmemiştir. Bu sonuç yalnızca seçilen varsayımlar için geçerlidir.";
 
       /* SVG Koşullu yoğunluk */
       var W = 620, H = 175, pL = 42, pR = 16, pT = 18, pB = 28;
@@ -1567,8 +1615,8 @@
         '<line x1="' + xMed.toFixed(1) + '" y1="' + pT + '" x2="' + xMed.toFixed(1) + '" y2="' + (H - pB) + '" stroke="var(--camgobegi)" stroke-width="2"/>' +
         '<text class="svg-deger" x="' + sinirla(xMed + 5, pL + 4, W - 125).toFixed(1) + '" y="' + (pT + 12) + '" fill="var(--camgobegi)">Ortanca ' + trSayi(ortancaT, 1) + "</text>" +
         '<line x1="' + xKul.toFixed(1) + '" y1="' + pT + '" x2="' + xKul.toFixed(1) + '" y2="' + (H - pB) + '" stroke="var(--turuncu)" stroke-width="2" stroke-dasharray="4 3"/>' +
-        '<text class="svg-deger" x="' + sinirla(xKul + 5, pL + 4, W - 125).toFixed(1) + '" y="' + (pT + 28) + '" fill="var(--turuncu)">Siz: ' + trSayi(kulTah, 1) + "</text>" +
-        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 7) + '">t=' + trSayi(tCur, 0) + "</text>" +
+        '<text class="svg-deger" x="' + sinirla(xKul + 5, pL + 4, W - 125).toFixed(1) + '" y="' + (pT + 28) + '" fill="var(--turuncu)">Tahmininiz ' + trSayi(kulTah, 1) + "</text>" +
+        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 7) + '">Geçen süre ' + trSayi(tCur, 0) + "</text>" +
         '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 7) + '" text-anchor="end">' + trSayi(gMaxX, 0) + " " + birim + "</text></svg>";
     });
   })();
@@ -1682,13 +1730,13 @@
 
       trRmse.textContent = trSayi(egitHata[deg - 1], 3);
       teRmse.textContent = trSayi(testHata[deg - 1], 3);
-      optDEl.textContent = "Derece " + enIyiD;
+      optDEl.textContent = enIyiD + ". derece";
 
       var fark = testHata[deg - 1] - enIyiH;
-      ozEl.innerHTML = "Bu benzetimde en düşük beklenen hata " + enIyiD + ". derecede (" + trSayi(enIyiH, 3) + "). " +
-        (deg === enIyiD ? "Seçtiğiniz derece bu örnekte en düşük hatayı veriyor."
-          : "Seçtiğiniz derecenin hata farkı " + trSayi(fark, 4) + ".") +
-        " Değerler, hata kareleri ortalamasının kareköküyle (RMSE) verilir. Yeni veri hatası için aynı aralıkta 120 noktada gerçek eğilim ve gürültü varyansı kullanılır.";
+      ozEl.innerHTML = "Bu örnekte yeni ölçümlerde en az hata <strong>" + enIyiD + ". derecede</strong> bekleniyor (" + trSayi(enIyiH, 3) + "). " +
+        (deg === enIyiD ? "Seçtiğiniz eğri bu örnekte en iyi sonucu verdi."
+          : "Seçtiğiniz eğrinin beklenen hatası bundan " + trSayi(fark, 4) + " daha yüksek.") +
+        " Yeni ölçümler ürettiğinizde sıralama değişebilir.";
 
       /* Fit SVG */
       var W = 640, H = 200, pL = 40, pR = 16, pT = 16, pB = 26;
@@ -1708,7 +1756,7 @@
         '<polyline fill="none" stroke="var(--camgobegi)" stroke-width="2" stroke-dasharray="5 4" points="' + gerPts.join(" ") + '"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + modPts.join(" ") + '"/>' +
         noktalar +
-        '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10) + '">Kesikli yeşil: gerçek eğilim · Mavi: yorum eğrisi (düzey ' + deg + ") · Turuncu: gözlemler</text></svg>";
+        '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10) + '">Kesikli çizgi gerçeği, mavi çizgi tahmini gösteriyor (derece ' + deg + ")</text></svg>";
 
       /* U-eğrisi SVG */
       var H2 = 165, maxE = Math.max(0.6, Math.max.apply(null, testHata.concat(egitHata)) * 1.1);
@@ -1726,10 +1774,10 @@
         '<line x1="' + sx.toFixed(1) + '" y1="' + pT + '" x2="' + sx.toFixed(1) + '" y2="' + (H2 - pB) + '" stroke="var(--soluk)" stroke-dasharray="3 3"/>' +
         '<polyline fill="none" stroke="var(--camgobegi)" stroke-width="2" points="' + trPts.join(" ") + '"/>' +
         '<polyline fill="none" stroke="var(--kirmizi)" stroke-width="2.5" points="' + tePts.join(" ") + '"/>' +
-        '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10) + '">Kırmızı: Beklenen Hata · Yeşil: Eğitim Hatası</text>' +
-        '<text class="svg-etiket" x="' + pL + '" y="' + (H2 - 6) + '">d=1</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H2 - 6) + '" text-anchor="middle">Model Karmaşıklığı (Polinom Derecesi)</text>' +
-        '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H2 - 6) + '" text-anchor="end">d=9</text></svg>';
+        '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10) + '">Kırmızı çizgi yeni ölçümlerdeki, yeşil çizgi eldeki ölçümlerdeki hatayı gösteriyor</text>' +
+        '<text class="svg-etiket" x="' + pL + '" y="' + (H2 - 6) + '">1</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H2 - 6) + '" text-anchor="middle">Eğrinin derecesi</text>' +
+        '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H2 - 6) + '" text-anchor="end">9</text></svg>';
     }
 
     [degEl, gurEl, nEl, lamEl].forEach(function (el) { el.addEventListener("input", cizM6); });
@@ -1780,9 +1828,9 @@
       oSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
         '<polyline fill="none" stroke="var(--soluk)" stroke-width="2" stroke-dasharray="4 3" points="' + egri(oModeller[1]) + '"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + egri(oModeller[3]) + '"/>' +
-        '<polyline fill="none" stroke="var(--turuncu)" stroke-width="2" points="' + egri(oModeller[8]) + '"/>' +
+        '<polyline fill="none" stroke="var(--turuncu)" stroke-width="2" stroke-dasharray="9 3 2 3" points="' + egri(oModeller[8]) + '"/>' +
         trN + giz +
-        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">Gri: Derece 1 · Mavi: Derece 3 · Turuncu: Derece 8' + (oAcildi ? " · Yeşil kareler: gizli test noktaları" : "") + "</text></svg>";
+        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">Gri kesikli çizgi · Mavi sürekli eğri · Turuncu kesikli eğri' + (oAcildi ? " · Kareler saklanan puanlar" : "") + "</text></svg>";
     }
     function oyunM6Sec(secD) {
       if (oAcildi) return;
@@ -1796,10 +1844,16 @@
       var enAz = Math.min.apply(null, hata);
       var liderler = dereceler.filter(function (d, i) { return hata[i] - enAz < 1e-10; });
       oSon.hidden = false;
-      oSon.innerHTML = "Seçiminiz " + secD + ". derece. <strong>Bu turda en düşük hata " + liderler.join(" ve ") +
-        ". derecede.</strong> Gizli 5 ölçüm için hata kareleri ortalamasının karekökü (RMSE) ne kadar küçükse tahmin o kadar yakındır.<br>" +
-        dereceler.map(function (d, i) { return d + ". derece (" + trSayi(hata[i], 3) + ")"; }).join(" · ") +
-        ". Yeni bir örnekte sıralama değişebilir.";
+      var ad = { 1: "Gri kesikli çizgi", 3: "Mavi sürekli eğri", 8: "Turuncu kesikli eğri" };
+      var gorunen = dereceler.map(function (d) { return rmse(oTrainX, oTrainY, oModeller[d]); });
+      var ilk = dereceler[gorunen.indexOf(Math.min.apply(null, gorunen))];
+      var yorum = liderler.indexOf(ilk) === -1
+        ? "Görünen 10 puana en iyi uyan çizgi, saklanan 5 puanda ilk sıraya yerleşemedi. Bu, aşırı öğrenmenin bir işareti olabilir."
+        : "Bu kez aynı çizgi iki grupta da en az hatayı yaptı. Yeni bir örnekte sıralama değişebilir.";
+      oSon.innerHTML = "Seçiminiz <strong>" + ad[secD] + "</strong>. Saklanan 5 puanda en düşük hata <strong>" +
+        liderler.map(function (d) { return ad[d]; }).join(" ve ") + "</strong> ile elde edildi.<br>" +
+        dereceler.map(function (d, i) { return ad[d] + " (" + trSayi(hata[i], 3) + ")"; }).join(" · ") +
+        "<br>" + yorum;
     }
     $("#m6-oyun-btn-1").addEventListener("click", function () { oyunM6Sec(1); });
     $("#m6-oyun-btn-3").addEventListener("click", function () { oyunM6Sec(3); });
@@ -1842,7 +1896,7 @@
       pSon.textContent = trYuzde(ps, 2);
       tSon.textContent = trSayi(Ts, 2);
 
-      ozEl.innerHTML = "Arama başında <strong>" + dE + " puanlık</strong> bir geçici zorlanmayı kabul etme şansı <strong>" + trYuzde(pb, 1) + "</strong> iken, " + adim + ". adımda sıcaklık " + trSayi(Ts, 2) + " düzeyine indiğinde bu olasılık <strong>" + trYuzde(ps, 2) + "</strong> düzeyine düşer.";
+      ozEl.innerHTML = "Yöntemin <strong>" + dE + " puanlık</strong> bir düşüşü kabul etme olasılığı başlangıçta <strong>" + trYuzde(pb, 1) + "</strong>, " + adim + " adım sonunda <strong>" + trYuzde(ps, 2) + "</strong>.";
 
       var W = 640, H = 165, pL = 44, pR = 16, pT = 16, pB = 26, pts = [];
       for (var t = 0; t <= adim; t++) {
@@ -1855,9 +1909,9 @@
       takSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + (H - pB) + '"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
-        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">t=0</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Arama adımı (soğuma süreci)</text>' +
-        '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 6) + '" text-anchor="end">t=' + adim + "</text>" +
+        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">Başlangıç</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Adım sayısı</text>' +
+        '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 6) + '" text-anchor="end">' + adim + "</text>" +
         '<text class="svg-etiket" x="' + (pL - 6) + '" y="' + (pT + 4) + '" text-anchor="end">%100</text>' +
         '<text class="svg-etiket" x="' + (pL - 6) + '" y="' + (H - pB) + '" text-anchor="end">%0</text></svg>';
     }
@@ -1920,11 +1974,11 @@
       araziSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
         '<polygon points="' + dolgu + '" fill="var(--vurgu-acik)" opacity="0.6"/>' +
         '<polyline fill="none" stroke="var(--murekkep-2)" stroke-width="2" points="' + pts.join(" ") + '"/>' +
-        '<text class="svg-etiket" x="' + xm(18).toFixed(1) + '" y="' + (ym(arazi(18)) - 8).toFixed(1) + '" text-anchor="middle">Konfor alanı (' + trSayi(arazi(18), 1) + ')</text>' +
-        '<text class="svg-etiket" x="' + xm(44).toFixed(1) + '" y="' + (ym(arazi(44)) - 8).toFixed(1) + '" text-anchor="middle">Rutin (' + trSayi(arazi(44), 1) + ')</text>' +
-        '<text class="svg-etiket" x="' + xm(zirveX).toFixed(1) + '" y="' + (ym(zirvePuan) - 14).toFixed(1) + '" text-anchor="middle">Zirve (≈' + trSayi(zirvePuan, 2) + ')</text>' +
+        '<text class="svg-etiket" x="' + xm(18).toFixed(1) + '" y="' + (ym(arazi(18)) - 8).toFixed(1) + '" text-anchor="middle">İlk tepe (' + trSayi(arazi(18), 1) + ')</text>' +
+        '<text class="svg-etiket" x="' + xm(44).toFixed(1) + '" y="' + (ym(arazi(44)) - 8).toFixed(1) + '" text-anchor="middle">İkinci tepe (' + trSayi(arazi(44), 1) + ')</text>' +
+        '<text class="svg-etiket" x="' + xm(zirveX).toFixed(1) + '" y="' + (ym(zirvePuan) - 14).toFixed(1) + '" text-anchor="middle">En yüksek puan (≈' + trSayi(zirvePuan, 2) + ')</text>' +
         ekstra +
-        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">Gri: başlangıç · Turuncu: Tepe Tırmanma · Mavi: Tavlama Benzetimi</text></svg>';
+        '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">Gri başlangıç · Turuncu tepe tırmanma · Mavi benzetimli tavlama</text></svg>';
     }
 
     function yarisiBaslat() {
@@ -1932,9 +1986,10 @@
       cizArazi(son);
       mcSon.hidden = true;
       mcSon.innerHTML = "";
-      yarisOz.innerHTML = "Her yöntem " + adEl.value + " adım denedi. En yüksek puanlar tepe tırmanmada <strong>" +
+      yarisOz.innerHTML = "İki yöntem de " + adEl.value + " adım denedi. Buldukları en yüksek puan tepe tırmanmada <strong>" +
         trSayi(son.hPuan, 2) + "</strong>, tavlamada <strong>" + trSayi(son.sPuan, 2) +
-        "</strong> oldu. Tavlama, puanı düşüren " + son.dusus + " hareketi kabul etti.";
+        "</strong> oldu. " + (son.dusus ? "Tavlama " + son.dusus + " kez daha düşük puanlı bir taslaktan devam etti." :
+          "Bu denemede tavlama da puan düşüren hiçbir adımı kabul etmedi.");
     }
     var m7Modlar = {
       hizli: [10, 0.86, 60],
@@ -1967,10 +2022,10 @@
         if (sv >= zirveEsik) sKuresel++;
       }
       mcSon.hidden = false;
-      mcSon.innerHTML = "<strong>" + D + " eşleştirilmiş deneme</strong> · Her turda iki yöntem aynı rastgele başlangıcı paylaşır. " +
-        "Zirveye en fazla 1 puan uzaklıkta (≥ " + trSayi(zirveEsik, 2) + ") bir nokta bulanların oranı<br>" +
+      mcSon.innerHTML = "<strong>" + D + " denemenin kaçında en yüksek puana yaklaşıldı?</strong> Her denemede iki yöntem aynı, rastgele seçilen noktadan başladı. " +
+        "En yüksek puana en fazla 1 puan uzakta kalan sonuçları saydık (yaklaşık " + trSayi(zirveEsik, 2) + " puan ve üzeri).<br>" +
         "Tepe tırmanma <strong>" + trYuzde(hKuresel / D, 1) + "</strong> (" + hKuresel + "/" + D + "), ortalama en iyi puan " + trSayi(hTop / D, 2) +
-        "<br>Tavlama <strong>" + trYuzde(sKuresel / D, 1) + "</strong> (" + sKuresel + "/" + D + "), ortalama en iyi puan " + trSayi(sTop / D, 2) + ".";
+        "<br>Benzetimli tavlama <strong>" + trYuzde(sKuresel / D, 1) + "</strong> (" + sKuresel + "/" + D + "), ortalama en iyi puan " + trSayi(sTop / D, 2) + ".";
     });
     yarisiBaslat();
   })();
@@ -1979,26 +2034,27 @@
   (function () {
     var sablonlar = {
       klinik: {
-        kriterler: ["Hızlı Belirti Azalması", "Düşük Yan Etki", "Uzun Vadeli Beceri", "Aile Uyumu / Erişim"],
+        kriterler: ["Okula devam", "Ulaşım kolaylığı", "Aile katılımı", "Erken randevu"],
+        ipucu: "İlk tabloda okula devamın ağırlığı %30. Aşağıdaki kaydırıcıyla bu değeri %20’ye indirin. Hangi saat öne çıkıyor?",
         agirlik: [30, 25, 25, 20],
         secenekler: [
-          { ad: "Yalnızca Psikoterapi", puan: [58, 95, 88, 68] },
-          { ad: "İlaç + Psikoeğitim", puan: [88, 62, 60, 82] },
-          { ad: "Kombine Tedavi", puan: [94, 65, 90, 60] }
+          { ad: "A · Sabah", puan: [58, 95, 88, 68] },
+          { ad: "B · Öğle arası", puan: [88, 62, 60, 82] },
+          { ad: "C · Okul çıkışı", puan: [94, 65, 90, 60] }
         ]
       },
       iliski: {
-        kriterler: ["Eş / Aile Yakınlığı", "Kariyer & Özerklik", "Günlük Huzur", "Uzun Vadeli Gelişim"],
+        kriterler: ["Aileye yakınlık", "İş olanakları", "Günlük huzur", "Gelişim olanağı"],
         agirlik: [30, 25, 25, 20],
         secenekler: [
-          { ad: "Mevcut Şehirde Kalmak", puan: [88, 60, 82, 65] },
-          { ad: "Yeni Şehre Taşınmak", puan: [48, 92, 55, 88] },
-          { ad: "Hibrit / Esnek Düzen", puan: [74, 78, 72, 76] }
+          { ad: "Aynı şehirde kalma", puan: [88, 60, 82, 65] },
+          { ad: "Taşınma", puan: [48, 92, 55, 88] },
+          { ad: "İki şehirde çalışma", puan: [74, 78, 72, 76] }
         ]
       },
       bag: {
         bag: true,
-        kriterler: ["Kendini İfade Edebilme", "Karşılıklı Anlama", "Zaman Ayırabilme", "Uygulanabilirlik"],
+        kriterler: ["Kendini ifade etme", "Karşılıklı anlayış", "Zaman ayırma", "Uygulanabilirlik"],
         agirlik: [30, 30, 20, 20],
         secenekler: [
           { ad: "Sakin bir konuşma", puan: [78, 85, 62, 72] },
@@ -2008,12 +2064,12 @@
       },
       ergen: {
         senaryo: true,
-        kriterler: ["Ergen Konuşmak İstemiyor", "Ailenin Kaygısı Öne Çıkıyor", "Herkes Görüşmeye Hazır"],
+        kriterler: ["Ergen konuşmak istemiyor", "Aile kaygılı", "Herkes hazır"],
         agirlik: [35, 35, 30],
         secenekler: [
-          { ad: "Önce Gündemi Belirleme", puan: [35, 78, 92] },
-          { ad: "Önce Empatik Dinleme", puan: [90, 62, 48] },
-          { ad: "Empati + Ortak Sözleşme", puan: [76, 84, 82] }
+          { ad: "Önce gündem belirleme", puan: [35, 78, 92] },
+          { ad: "Önce dinleme", puan: [90, 62, 48] },
+          { ad: "Dinleyip birlikte planlama", puan: [76, 84, 82] }
         ]
       }
     };
@@ -2029,10 +2085,10 @@
 
     function matrisCiz() {
       $("#m8-bag-not").hidden = !veri.bag;
-      $("#m8-reg-baslik").textContent = veri.senaryo ? "En az pişmanlık (Savage)" : "Ölçüt açığı";
+      $("#m8-reg-baslik").textContent = veri.senaryo ? "En az pişmanlık" : "En küçük puan açığı";
       $("#m8-tanim").textContent = veri.senaryo
-        ? "Sütunlar, görüşmenin başında hangi durumun öne çıktığını gösterir. Senaryo ağırlıkları örnektir. En az pişmanlık hesabında olasılık gerekmez."
-        : "Sütunlar aynı anda önem taşıyabilen ölçütlerdir. Her ölçütte en iyi puana olan uzaklık, o ölçütteki puan açığıdır.";
+        ? "Her sütun görüşmenin farklı bir başlangıcını gösterir. En az pişmanlık hesabı için hangi durumun ne sıklıkta yaşandığını bilmeniz gerekmez."
+        : (veri.ipucu || "Her sütun bir önceliği gösterir.") + " Buradaki açık, bir öncelikte en iyi puanın kaç puan gerisinde kalındığını gösterir.";
       var html = '<table class="veri-tablo" aria-describedby="m8-bilgi m8-tanim m8-girdi"><thead><tr><th scope="col">Seçenek</th>' +
         veri.kriterler.map(function (k) { return '<th scope="col">' + kacis(k) + "</th>"; }).join("") +
         '<th scope="col">Ağırlıklı puan</th></tr></thead><tbody><tr><th scope="row">Ağırlık</th>' +
@@ -2097,7 +2153,7 @@
         duySvg.innerHTML = "";
         duyOz.textContent = puanHatali || agirlikHatali
           ? "Tüm puan ve ağırlıkları 0 ile 100 arasında tam sayı olarak girin."
-          : "Duyarlılığı sınamak için en az bir pozitif ağırlık girin.";
+          : "Karşılaştırma için en az bir ağırlık sıfırdan büyük olmalı.";
       }
       if (puanHatali) {
         kartlar.forEach(function (el) { el.textContent = "—"; });
@@ -2132,19 +2188,19 @@
       var ortak = ort.filter(function (i) { return fark.includes(i); });
       var yorum;
       if (!hesaplanir) {
-        yorum = agirlikHatali ? "Ağırlıklar 0 ile 100 arasında tam sayı olmalı." : "Toplam ağırlık sıfır. Ağırlıklı ortalama için en az bir pozitif ağırlık girin.";
-        yorum += " Diğer üç hesap ağırlıklara bağlı değildir.";
+        yorum = agirlikHatali ? "Ağırlıklar 0 ile 100 arasında tam sayı olmalı." : "Ağırlıklı ortalama için en az bir ağırlık sıfırdan büyük olmalı.";
+        yorum += " Diğer karşılaştırmalar ağırlıklara bağlı değildir.";
       } else if (ort.length === sec.length && fark.length === sec.length) {
-        yorum = "İki hesapta da tüm seçenekler eşit. Tek bir seçenek öne çıkmıyor.";
+        yorum = "Ağırlıklı puan ve en büyük fark açısından tüm seçenekler eşit.";
       } else if (ort.length === 1 && fark.length === 1 && ortak.length) {
-        yorum = "Bu örnekte iki hesap da aynı seçeneği öne çıkarıyor (" + adlar(ort) + ").";
+        yorum = "İki hesapta da aynı seçenek öne çıkıyor (" + adlar(ort) + ").";
       } else if (ort.length > 1 || fark.length > 1) {
-        yorum = "En az bir hesapta eşitlik var. " + (ortak.length ? "Ortak sonuç kümesinde " + adlar(ortak) + " yer alıyor." : "İki sonuçta ortak seçenek yok.");
+        yorum = "En az bir hesapta eşitlik var. " + (ortak.length ? "İkisinde de öne çıkanlar arasında " + adlar(ortak) + " yer alıyor." : "İki hesap farklı seçenekleri öne çıkarıyor.");
       } else {
-        yorum = "Ağırlıklı ortalama ile en büyük puan farkı farklı seçenekleri öne çıkarıyor.";
+        yorum = "Ağırlıklı puana göre " + adlar(ort) + " önde. Her sütunda en iyi puana yakın kalmayı önemsiyorsanız " + adlar(fark) + " öne çıkıyor.";
       }
       ozet.textContent = yorum + (hesaplanir ? " En yüksek ağırlıklı puan " + trSayi(mcda[ort[0]], 2) + "." : "") +
-        " En büyük farkın en düşük değeri " + maxPisman[fark[0]] + " puan.";
+        " “" + adlar(fark) + "” için hiçbir sütunda en iyi puanla fark " + maxPisman[fark[0]] + " puanı aşmıyor.";
 
       pisKap.innerHTML = '<table class="veri-tablo"><thead><tr><th scope="col">Seçenek</th>' +
         veri.kriterler.map(function (k) { return '<th scope="col">' + kacis(k) + "</th>"; }).join("") +
@@ -2153,7 +2209,7 @@
           var onde = fark.includes(i);
           return '<tr class="' + (onde ? "kazanan-satir" : "") + '"><th scope="row">' + kacis(s.ad) + "</th>" +
             pisMat[i].map(function (v) { return '<td class="mono">' + v + "</td>"; }).join("") +
-            '<td class="mono">' + maxPisman[i] + (onde ? ' ✓<span class="gizli"> En küçük azami fark</span>' : "") + "</td></tr>";
+            '<td class="mono">' + maxPisman[i] + (onde ? ' ✓<span class="gizli"> En büyük farkı en düşük olan seçenek</span>' : "") + "</td></tr>";
         }).join("") + "</tbody></table>";
 
       if (hesaplanir) {
@@ -2197,11 +2253,11 @@
         });
         if (farkli) esikler.push(trYuzde(w, 2) + " (" + adlar(esit) + ")");
       });
-      duyOz.textContent = veri.kriterler[kIdx] + " ağırlığı " + trYuzde(wSec, 1) + " iken " +
-        (lider.length === 1 ? "en yüksek puanı alan seçenek " : "en yüksek puanda eşit seçenekler ") +
+      duyOz.textContent = "“" + veri.kriterler[kIdx] + "” için ağırlık " + trYuzde(wSec, 1) + " iken " +
+        (lider.length === 1 ? "en yüksek puanı alan seçenek " : "ilk sırayı paylaşan seçenekler ") +
         adlar(lider) + " (" + trSayi(anlik[lider[0]], 2) + "). " +
-        (esikler.length ? "Önde olan seçeneklerin değiştiği eşitlik noktaları yaklaşık olarak " + esikler.join(", ") + "."
-          : lider.length > 1 ? "Bu eşitlik tüm ağırlıklarda sürüyor." : "Bu sütunun tüm ağırlıklarında aynı seçenek önde.");
+        (esikler.length ? "İlk sırada eşitlik şu ağırlıklarda oluşuyor (yaklaşık) " + esikler.join(", ") + "."
+          : lider.length > 1 ? "Bu eşitlik tüm ağırlıklarda sürüyor." : "Bu ağırlığı değiştirseniz de aynı seçenek önde kalıyor.");
 
       var renkler = ["var(--vurgu)", "var(--camgobegi)", "var(--turuncu)"];
       var x = function (w) { return (36 + 560 * w).toFixed(2); };
@@ -2287,18 +2343,23 @@
     }
 
     function puanYaz(v) {
-      if (v > 0 && (v < 0.01 || v >= 1e8)) return v.toExponential(2).replace(".", ",");
+      if (v > 0 && (v < 0.01 || v >= 1e8)) return v.toExponential(2).replace(".", ",").split("e").map(function (bolum, i) {
+        return i ? " × 10" + String(+bolum).replace(/[-0-9]/g, function (d) { return "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(d)]; }) : bolum;
+      }).join("");
       return trSayi(v, v < 100 ? 2 : 0);
     }
 
     function hesaplaM9() {
       var p = +pEl.value / 100, b = +bEl.value, S = +serEl.value;
+      $("#m9-buyume").textContent = "";
       mcTab.hidden = true;
       mcTab.innerHTML = "";
       turVal.textContent = turEl.value;
       $$("[data-m9-preset]").forEach(function (btn) {
         var v = kellyPreset[btn.dataset.m9Preset];
-        btn.classList.toggle("secili", v[0] === +pEl.value && v[1] === b);
+        var secili = v[0] === +pEl.value && v[1] === b;
+        btn.classList.toggle("secili", secili);
+        btn.setAttribute("aria-pressed", String(secili));
       });
       var gecerli = S >= 100 && S <= 1000000 && S % 100 === 0;
       $("#m9-mc-btn").disabled = $("#m9-sim-btn").disabled = !gecerli;
@@ -2321,12 +2382,13 @@
       esEl.textContent = fZero >= 0.9995 ? ">%99,95" : trYuzde(fZero, 1);
 
       if (!fStar) {
-        ozEl.innerHTML = "Bu puan oyununda beklenen net getiri sıfır veya daha düşük. Modelin seçtiği pay <strong>%0</strong>.";
+        ozEl.innerHTML = "Bu oyunda ortalama net kazanç sıfır ya da daha düşük. Tam ve yarım Kelly payı <strong>%0</strong> olduğu için her iki yöntemde de başlangıç puanı korunur.";
       } else {
         var gFull = logBuyume(fStar, p, b), gHalf = logBuyume(fHalf, p, b);
-        ozEl.innerHTML = "İlk turda " + puanYaz(S) + " puandan tam Kelly ile <strong>" + trSayi(S * fStar, 2) +
-          "</strong>, yarım Kelly ile <strong>" + trSayi(S * fHalf, 2) + "</strong> puan ayrılır. Bu örnekte yarım Kelly’nin beklenen logaritmik büyümesi tam Kelly’ninkinin <strong>" +
-          trYuzde(gHalf / gFull, 1) + "</strong> kadarıdır.";
+        ozEl.innerHTML = "İlk turda " + puanYaz(S) + " puandan tam Kelly ile " + trSayi(S * fStar, 2) +
+          ", yarım Kelly ile " + trSayi(S * fHalf, 2) + " puan ayırırsınız. <strong>Bu turu kaybederseniz</strong> tam Kelly ile <strong>" +
+          trSayi(S * (1 - fStar), 2) + "</strong>, yarım Kelly ile <strong>" + trSayi(S * (1 - fHalf), 2) + "</strong> puan kalır.";
+        $("#m9-buyume").textContent = "Yarım Kelly bu örnekte tam Kelly’nin beklenen logaritmik büyümesinin " + trYuzde(gHalf / gFull, 1) + " kadarını korur.";
       }
 
       /* Büyüme eğrisi g(f) */
@@ -2353,7 +2415,7 @@
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         isaret +
         '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">%0</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Ayrılan pay · Yatay çizginin altında log büyüme negatif</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Her turda ayrılan pay</text>' +
         '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 6) + '" text-anchor="end">' + trYuzde(maxF, 0) + "</text></svg>";
 
       simuleYolM9();
@@ -2397,10 +2459,10 @@
           '<text class="svg-etiket" x="' + (pL + 6) + '" y="' + (pT + 10 + idx * 14) + '" fill="' + st.renk + '">■ ' + st.ad + ": " + puanYaz(st.yol[T]) + "</text>";
       });
       svg += '<text class="svg-etiket" x="' + (pL - 6) + '" y="' + (ym(S0) + 4).toFixed(1) + '" text-anchor="end">' + S0 + "</text>" +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Tur · Logaritmik ölçek · Yatay çizgi başlangıç puanını gösterir</text></svg>';
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">Tur sayısı · Yatay çizgi başlangıç puanını gösterir</text></svg>';
       yolSvg.innerHTML = svg;
 
-      simOz.innerHTML = T + " tur sonundaki örnek puanlar<br>" + strats.map(function (st) {
+      simOz.innerHTML = T + " tur sonunda kalan puanlar<br>" + strats.map(function (st) {
         return st.ad + " <strong>" + puanYaz(st.yol[T]) + "</strong>";
       }).join(" · ");
     }
@@ -2420,7 +2482,7 @@
           if (vals[k] < S0 * 0.25) strats[k].cok++;
         }
       }
-      var html = '<table class="veri-tablo"><caption>' + D + ' oyun, her biri ' + T + ' tur</caption><thead><tr><th>Yaklaşım</th><th>Ortanca puan</th><th>Ortalama puan</th><th>Başlangıcın %25’inden düşük bitirenler</th></tr></thead><tbody>';
+      var html = '<table class="veri-tablo"><caption>' + D + ' oyun, her biri ' + T + ' tur</caption><thead><tr><th>Yaklaşım</th><th>Ortanca puan</th><th>Ortalama puan</th><th>Başlangıç puanının dörtte birinden azıyla biten oyunlar</th></tr></thead><tbody>';
       strats.forEach(function (st) {
         html += "<tr><td><strong>" + st.ad + '</strong></td><td class="mono">' + puanYaz(ortanca(st.son)) +
           '</td><td class="mono">' + puanYaz(ortalama(st.son)) +
@@ -2432,13 +2494,14 @@
       mcTab.innerHTML = html;
     });
 
-    var kellyPreset = { iliski: [55, 1.2], proje: [35, 3.0], denge: [52, 1.0], toksik: [40, 1.2] };
+    var kellyPreset = { ornek: [60, 1.0], iliski: [55, 1.2], proje: [35, 3.0], denge: [52, 1.0], toksik: [40, 1.2] };
     [pEl, bEl, serEl, turEl].forEach(function (el) { el.addEventListener("input", hesaplaM9); });
     $("#m9-sim-btn").addEventListener("click", simuleYolM9);
     $$("[data-m9-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var v = kellyPreset[btn.dataset.m9Preset];
         pEl.value = v[0]; bEl.value = v[1];
+        if (btn.dataset.m9Preset === "ornek") serEl.value = 100;
         hesaplaM9();
       });
     });
