@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karar Algoritmaları · Doç. Dr. Miraç Barış Usta</title>
-<meta name="description" content="Hekimler için dokuz karar örneği. Tarama sonuçlarını yorumlayın, izlem verilerini değerlendirin ve aileyle seçenekleri karşılaştırın.">
+<meta name="description" content="Dokuz karar yönteminin nasıl çalıştığını Türkçe ve İngilizce öğrenin. Ardından klinik örnekleri inceleyin ve uygulamaları deneyin.">
 <meta name="author" content="Miraç Barış Usta">
 <meta name="theme-color" content="#f6f5f2">
 <meta property="og:title" content="Karar Algoritmaları · Hekimler için etkileşimli rehber">
-<meta property="og:description" content="Poliklinik ve günlük yaşamdan dokuz karar örneğini deneyin. Vaka sorularında yanıtınızın gerekçesini okuyun.">
+<meta property="og:description" content="Dokuz karar yönteminin nasıl çalıştığını Türkçe ve İngilizce öğrenin. Ardından klinik örnekleri inceleyin ve uygulamaları deneyin.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miracbarisusta.com/karar-algoritmalari/">
 <link rel="canonical" href="https://miracbarisusta.com/karar-algoritmalari/">
+<link rel="alternate" hreflang="tr" href="https://miracbarisusta.com/karar-algoritmalari/">
+<link rel="alternate" hreflang="en" href="https://miracbarisusta.com/karar-algoritmalari/en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap">
@@ -24,6 +26,10 @@
 <header class="ust">
   <a class="geri" href="https://miracbarisusta.com/rehberler/"><span aria-hidden="true">←</span> Rehberler</a>
   <a class="marka" href="#/">Karar Algoritmaları</a>
+  <nav class="dil" aria-label="Dil">
+    <a lang="tr" hreflang="tr" href="index.html" aria-label="Türkçe" aria-current="page">TR</a>
+    <a lang="en" hreflang="en" href="en.html" aria-label="English" data-dil>EN</a>
+  </nav>
   <div class="ara" role="search">
     <label class="gizli" for="ara">Rehberde ara</label>
     <input id="ara" type="search" placeholder="Türkçe veya İngilizce ara…" autocomplete="off" aria-controls="ara-sonuc">
@@ -40,264 +46,221 @@
 <div class="duzen">
 <nav class="yan" id="yan" aria-label="Rehber içeriği">
   <ol class="nav-liste">
-    <li><a href="#/" data-nav="giris"><span class="nav-no" aria-hidden="true">⌂</span><span>Giriş</span></a></li>
+    <li><a href="#/" data-nav="giris"><span class="nav-no" aria-hidden="true">⌂</span><span>Tüm yöntemler</span></a></li>
   </ol>
-
-  <p class="nav-baslik">I · Seçim ve deneme</p>
+  <p class="nav-baslik">Algoritmalar</p>
   <ol class="nav-liste">
-    <li><a href="#/modul-1" data-nav="modul-1"><span class="nav-no">1</span><span>Aday seçimi</span><span class="nav-durum" data-durum-nav="modul-1"></span></a></li>
-    <li><a href="#/modul-2" data-nav="modul-2"><span class="nav-no">2</span><span>Yeni yöntem denemek</span><span class="nav-durum" data-durum-nav="modul-2"></span></a></li>
+    <li><a href="#/modul-1" data-nav="modul-1"><span class="nav-no">1</span><span>En uygun zamanda durma</span><span class="nav-durum" data-durum-nav="modul-1"></span></a></li>
+    <li><a href="#/modul-2" data-nav="modul-2"><span class="nav-no">2</span><span>Keşif ve mevcut bilgiden yararlanma</span><span class="nav-durum" data-durum-nav="modul-2"></span></a></li>
+    <li><a href="#/modul-3" data-nav="modul-3"><span class="nav-no">3</span><span>İşleri sıralama</span><span class="nav-durum" data-durum-nav="modul-3"></span></a></li>
+    <li><a href="#/modul-4" data-nav="modul-4"><span class="nav-no">4</span><span>Önbellekleme</span><span class="nav-durum" data-durum-nav="modul-4"></span></a></li>
+    <li><a href="#/modul-5" data-nav="modul-5"><span class="nav-no">5</span><span>Bayes güncellemesi</span><span class="nav-durum" data-durum-nav="modul-5"></span></a></li>
+    <li><a href="#/modul-6" data-nav="modul-6"><span class="nav-no">6</span><span>Aşırı öğrenme ve erken durdurma</span><span class="nav-durum" data-durum-nav="modul-6"></span></a></li>
+    <li><a href="#/modul-7" data-nav="modul-7"><span class="nav-no">7</span><span>Benzetimli tavlama</span><span class="nav-durum" data-durum-nav="modul-7"></span></a></li>
+    <li><a href="#/modul-8" data-nav="modul-8"><span class="nav-no">8</span><span>En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi</span><span class="nav-durum" data-durum-nav="modul-8"></span></a></li>
+    <li><a href="#/modul-9" data-nav="modul-9"><span class="nav-no">9</span><span>Kelly ölçütü</span><span class="nav-durum" data-durum-nav="modul-9"></span></a></li>
   </ol>
-
-  <p class="nav-baslik">II · İş düzeni</p>
-  <ol class="nav-liste">
-    <li><a href="#/modul-3" data-nav="modul-3"><span class="nav-no">3</span><span>Rutin işlerin sırası</span><span class="nav-durum" data-durum-nav="modul-3"></span></a></li>
-    <li><a href="#/modul-4" data-nav="modul-4"><span class="nav-no">4</span><span>Kılavuzlara erişim</span><span class="nav-durum" data-durum-nav="modul-4"></span></a></li>
-  </ol>
-
-  <p class="nav-baslik">III · Yorum ve değişim</p>
-  <ol class="nav-liste">
-    <li><a href="#/modul-5" data-nav="modul-5"><span class="nav-no">5</span><span>Tarama sonucunu yorumlamak</span><span class="nav-durum" data-durum-nav="modul-5"></span></a></li>
-    <li><a href="#/modul-6" data-nav="modul-6"><span class="nav-no">6</span><span>İzlemde dalgalanma</span><span class="nav-durum" data-durum-nav="modul-6"></span></a></li>
-    <li><a href="#/modul-7" data-nav="modul-7"><span class="nav-no">7</span><span>Toplantı planını değiştirmek</span><span class="nav-durum" data-durum-nav="modul-7"></span></a></li>
-  </ol>
-
-  <p class="nav-baslik">IV · Öncelikler ve kaynaklar</p>
-  <ol class="nav-liste">
-    <li class="nav-ek"><a href="#/modul-8" data-nav="modul-8"><span class="nav-no">8</span><span>Aileyle ortak karar</span><span class="nav-durum" data-durum-nav="modul-8"></span></a></li>
-    <li class="nav-ek"><a href="#/modul-9" data-nav="modul-9"><span class="nav-no">9</span><span>Sınırlı kaynakla denemek</span><span class="nav-durum" data-durum-nav="modul-9"></span></a></li>
-  </ol>
-
   <p class="nav-baslik">Araçlar</p>
   <ol class="nav-liste">
-    <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">🧭</span><span>Karar Pusulası</span></a></li>
+    <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">◎</span><span>Karar Pusulası</span></a></li>
     <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>18 vaka sorusu</span></a></li>
     <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>Kaynakça</span></a></li>
   </ol>
-
   <p class="ilerleme" data-ilerleme></p>
 </nav>
 
 <main id="icerik" tabindex="-1">
-
-<!-- ==================== GİRİŞ ==================== -->
-<section class="view aktif" id="v-giris" data-view="giris" data-baslik="Giriş" aria-label="Giriş">
+<section class="view aktif" id="v-giris" data-view="giris" data-baslik="Algoritmalar" aria-label="Algoritmalar">
   <div class="kahraman">
     <p class="ust-baslik">Hekimler için etkileşimli rehber · Doç. Dr. Miraç Barış Usta</p>
     <h1 tabindex="-1">Karar Algoritmaları</h1>
-    <p class="alt-baslik" data-ara>Poliklinikten eğitim toplantısına dokuz karar örneği</p>
-
-    <section class="pusula-ana" id="giris-pusula" aria-labelledby="pusula-baslik">
-      <header>
-        <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-          <circle cx="22" cy="22" r="19"/><path d="M22 4v4m18 14h-4M22 40v-4M4 22h4"/>
-          <path d="m31 12-5 14-14 6 6-14z"/><path d="m31 12-5 14-8-8z" fill="currentColor"/>
-          <circle cx="22" cy="22" r="2" fill="var(--kart)"/>
-        </svg>
-        <div><h2 id="pusula-baslik">Karar Pusulası</h2><p>Bir soru seçin. Örnekte tek bir koşulu değiştirip sonuca bakın.</p></div>
-      </header>
-      <div class="pusula-sorular" aria-label="Örnek sorular">
-        <button type="button" class="pusula-soru" aria-controls="yanit-1" aria-expanded="true" data-ara>Tarama pozitif çıktı. Aileye ne söyleyebilirim?</button>
-        <div class="pusula-yanit" id="yanit-1">
-          <p class="ust-baslik">Bölüm 5 · Tarama sonucunu yorumlamak</p>
-          <h3>Pozitif sonuç alanlara bakalım</h3>
-          <p>Okul taraması örneğinde sıklığı %2 varsayalım. Bu örnekte 1.000 çocuktan 116’sının testi pozitif. Bunların 18’inde bu durum var. Aynı testi poliklinikte uygulasaydık bu oran nasıl değişirdi?</p>
-          <a class="dugme dugme-vurgu" href="#/modul-5/hesap" data-ornek="tarama">Okul ve polikliniği karşılaştırın <span aria-hidden="true">→</span></a>
-          <a class="incele" href="#/modul-5">Bölümü baştan okuyun</a>
-        </div>
-        <button type="button" class="pusula-soru" aria-controls="yanit-2" aria-expanded="true" data-ara>Eksik izlem puanlarını hangi eğri daha iyi tahmin eder?</button>
-        <div class="pusula-yanit" id="yanit-2">
-          <p class="ust-baslik">Bölüm 6 · İzlemde dalgalanma</p>
-          <h3>Önce tahmin edin</h3>
-          <p>On ölçüme bakıp üç eğriden birini seçin. Sonra saklanan beş ölçümü açın. Her dalgalanmayı izleyen eğri, yeni ölçümlere de en yakın olan mı?</p>
-          <a class="dugme dugme-vurgu" href="#/modul-6/sim">Beş ölçümü tahmin edin <span aria-hidden="true">→</span></a>
-          <a class="incele" href="#/modul-6">Bölümü baştan okuyun</a>
-        </div>
-        <button type="button" class="pusula-soru" aria-controls="yanit-3" aria-expanded="true" data-ara>Aileyle hangi randevu saatini seçelim?</button>
-        <div class="pusula-yanit" id="yanit-3">
-          <p class="ust-baslik">Bölüm 8 · Aileyle ortak karar</p>
-          <h3>Öncelikleri konuşalım</h3>
-          <p>Okuldan geri kalmamak, ulaşım kolaylığı ve en erken randevuyu bulmak aynı aile için farklı önem taşıyabilir. Okula devamın ağırlığını değiştirin. Hangi saat öne çıkıyor?</p>
-          <a class="dugme dugme-vurgu" href="#/modul-8/hesap" data-ornek="klinik">Üç saati karşılaştırın <span aria-hidden="true">→</span></a>
-          <a class="incele" href="#/modul-8">Bölümü baştan okuyun</a>
-        </div>
-        <button type="button" class="pusula-soru" aria-controls="yanit-4" aria-expanded="true" data-ara>Poliklinik sonrası hangi işten başlamalıyım?</button>
-        <div class="pusula-yanit" id="yanit-4">
-          <p class="ust-baslik">Bölüm 3 · Rutin işlerin sırası</p>
-          <h3>Önce hedefi belirleyelim</h3>
-          <p>Beş rutin işin süresini ve teslim saatini görün. Beklemeyi kısaltmakla geciken iş sayısını azaltmak aynı sıralamayı veriyor mu? Acil işleri bu plana katmayın.</p>
-          <a class="dugme dugme-vurgu" href="#/modul-3/hesap" data-ornek="poliklinik">İşleri sıralayın <span aria-hidden="true">→</span></a>
-          <a class="incele" href="#/modul-3">Bölümü baştan okuyun</a>
-        </div>
-        <button type="button" class="pusula-soru" aria-controls="yanit-5" aria-expanded="true" data-ara>Ekip için görüştüğüm adaya şimdi teklif götüreyim mi?</button>
-        <div class="pusula-yanit" id="yanit-5">
-          <p class="ust-baslik">Bölüm 1 · Aday seçimi</p>
-          <h3>Geri dönüş mümkün mü?</h3>
-          <p>On beş adayla sırayla görüşüyorsunuz. İlk beş görüşmeyi yalnızca karşılaştırma için ayırdınız. Önceki adaylara dönebilseydiniz daha uzun bekler miydiniz?</p>
-          <a class="dugme dugme-vurgu" href="#/modul-1/hesap" data-ornek="15|aday|0">15 adayla deneyin <span aria-hidden="true">→</span></a>
-          <a class="incele" href="#/modul-1">Bölümü baştan okuyun</a>
-        </div>
-      </div>
-      <a class="tum-konular" href="#/pusula">Diğer konulara iki soruda ulaşın <span aria-hidden="true">→</span></a>
-    </section>
-    <nav class="kahraman-dugmeler" aria-label="Kısa yollar">
-      <a href="#/giris/kurallar">9 yöntemi karşılaştırın</a>
-      <a href="#/test">18 soruyla kendinizi sınayın</a>
-      <a href="#/modul-8/hesap" data-ornek="bag">İlişki örneğini açın</a>
-      <a href="#/kaynakca">Kaynakları inceleyin</a>
+    <p class="kahraman-metin">Bir algoritma, bir sonuca ulaşmak için hangi adımları hangi sırayla izleyeceğinizi gösterir. Bir yöntem seçin. Önce nasıl çalıştığını öğrenin, ardından bir örnek üzerinde deneyin.</p>
+    <nav class="dizin-link" aria-label="Kısa yollar">
+      <a href="#/modul-1" class="dugme dugme-vurgu">İlk yöntemle başla <span aria-hidden="true">→</span></a>
+      <a href="#/giris/kurallar">Yöntemleri karşılaştır</a>
+      <a href="#/pusula">Hangi yöntem uygun?</a>
     </nav>
-    <aside class="bilgi-not">
-      <strong>Örnekler kurgusaldır.</strong> Hasta bilgisi girmeyin. Araçlar eğitim içindir. Tanı, tedavi ve triyaj kararlarında kullanılmaz. Rehber, <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a> ve diğer araştırmalara dayanır.
-    </aside>
   </div>
+  <section aria-labelledby="dizin-baslik">
+    <h2 id="dizin-baslik" class="bolum-baslik">Dokuz karar yöntemi</h2>
+    <ol class="kartlar">
+      <li><a class="kart" href="#/modul-1" data-kart="modul-1">
+        <span class="kart-no">01</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">En uygun zamanda durma <span class="diger-ad" lang="en">(Optimal Stopping)</span></span>
+          <span class="kart-slogan">Sırayla gelen seçenekler arasında ne zaman durmalı?</span>
+          <span class="kart-durum" data-durum="modul-1"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-2" data-kart="modul-2">
+        <span class="kart-no">02</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Keşif ve mevcut bilgiden yararlanma <span class="diger-ad" lang="en">(Exploration–Exploitation Trade-off)</span></span>
+          <span class="kart-slogan">Yeni bir şey denemenin sağlayacağı bilgi ne zaman değerlidir?</span>
+          <span class="kart-durum" data-durum="modul-2"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-3" data-kart="modul-3">
+        <span class="kart-no">03</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">İşleri sıralama <span class="diger-ad" lang="en">(Scheduling)</span></span>
+          <span class="kart-slogan">Bir işin öne alınması diğerlerini nasıl etkiler?</span>
+          <span class="kart-durum" data-durum="modul-3"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-4" data-kart="modul-4">
+        <span class="kart-no">04</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Önbellekleme <span class="diger-ad" lang="en">(Caching)</span></span>
+          <span class="kart-slogan">Yer sınırlıyken neyi el altında tutmalı?</span>
+          <span class="kart-durum" data-durum="modul-4"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-5" data-kart="modul-5">
+        <span class="kart-no">05</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Bayes güncellemesi <span class="diger-ad" lang="en">(Bayesian Updating)</span></span>
+          <span class="kart-slogan">Yeni bir bulgu, başlangıçtaki olasılığı ne kadar değiştirir?</span>
+          <span class="kart-durum" data-durum="modul-5"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-6" data-kart="modul-6">
+        <span class="kart-no">06</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Aşırı öğrenme ve erken durdurma <span class="diger-ad" lang="en">(Overfitting and Early Stopping)</span></span>
+          <span class="kart-slogan">Bir yöntem kalıcı bir örüntüyü mü, rastlantıları mı öğrendi?</span>
+          <span class="kart-durum" data-durum="modul-6"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-7" data-kart="modul-7">
+        <span class="kart-no">07</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Benzetimli tavlama <span class="diger-ad" lang="en">(Simulated Annealing)</span></span>
+          <span class="kart-slogan">Küçük bir geri adım, daha iyi bir çözümü nasıl ortaya çıkarır?</span>
+          <span class="kart-durum" data-durum="modul-7"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-8" data-kart="modul-8">
+        <span class="kart-no">08</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi <span class="diger-ad" lang="en">(Minimax Regret and Multi-Criteria Decision Analysis)</span></span>
+          <span class="kart-slogan">En büyük olası kaybı sınırlamakla öncelikleri tartmak nasıl ayrılır?</span>
+          <span class="kart-durum" data-durum="modul-8"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-9" data-kart="modul-9">
+        <span class="kart-no">09</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Kelly ölçütü <span class="diger-ad" lang="en">(Kelly Criterion)</span></span>
+          <span class="kart-slogan">Ardışık kararlarda her seferinde ne kadarını riske atmalı?</span>
+          <span class="kart-durum" data-durum="modul-9"></span>
+        </span>
+      </a></li>
+    </ol>
+  </section>
 
+  <section id="giris-kurallar" aria-labelledby="tek-bakis-b">
+    <h2 id="tek-bakis-b" class="bolum-baslik">Yöntemleri karşılaştırın</h2>
+    <div class="ozet-tablo-kap">
+      <table>
+        <thead><tr><th scope="col">Yöntem</th><th scope="col">Nasıl çalışır?</th><th scope="col">Neye dikkat etmeli?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#/modul-1">En uygun zamanda durma</a> <span class="diger-ad" lang="en">(Optimal Stopping)</span></th><td>İlk seçeneklerle bir ölçüt oluşturun. Sonra bu ölçütü aşan ilk seçeneği alın.</td><td>Klasik kuralda seçenek sayısı bellidir, sıra rastgeledir ve geri dönüş yoktur.</td></tr>
+          <tr><th scope="row"><a href="#/modul-2">Keşif ve mevcut bilgiden yararlanma</a> <span class="diger-ad" lang="en">(Exploration–Exploitation Trade-off)</span></th><td>Yeni seçeneklerden öğrenmekle iyi sonuç veren seçeneği tekrarlamak arasında denge kurun.</td><td>Denemenin maliyeti ve kalan seçim sayısı bu dengeyi değiştirir.</td></tr>
+          <tr><th scope="row"><a href="#/modul-3">İşleri sıralama</a> <span class="diger-ad" lang="en">(Scheduling)</span></th><td>İşlerin sırasını, beklemeyi veya gecikmeyi azaltma hedefinize göre belirleyin.</td><td>Bu kurallar aynı anda hazır olan, ertelenebilir işler içindir. Acil işler kapsam dışındadır.</td></tr>
+          <tr><th scope="row"><a href="#/modul-4">Önbellekleme</a> <span class="diger-ad" lang="en">(Caching)</span></th><td>Yeniden gerekebilecek bilgiyi hazır tutun. Yer açarken ne zaman ve ne sıklıkta kullanıldığına bakın.</td><td>En iyi kural, kaynaklara hangi sırayla başvuracağınıza bağlıdır.</td></tr>
+          <tr><th scope="row"><a href="#/modul-5">Bayes güncellemesi</a> <span class="diger-ad" lang="en">(Bayesian Updating)</span></th><td>Başlangıç olasılığını, aynı bulgunun farklı durumlarda ne kadar sık görüldüğüne göre güncelleyin.</td><td>Başlangıç olasılığı değişirse aynı bulgu farklı bir sonuca götürebilir.</td></tr>
+          <tr><th scope="row"><a href="#/modul-6">Aşırı öğrenme ve erken durdurma</a> <span class="diger-ad" lang="en">(Overfitting and Early Stopping)</span></th><td>Öğrenme sırasında görmediği verilerde yöntemin ne kadar yanıldığını izleyin.</td><td>Doğrulama için kullandığınız verilerden ayrı bir grupta son değerlendirmeyi yapın.</td></tr>
+          <tr><th scope="row"><a href="#/modul-7">Benzetimli tavlama</a> <span class="diger-ad" lang="en">(Simulated Annealing)</span></th><td>Aramanın başında daha düşük puanlı bir seçeneği bazen kabul edin. Zamanla daha seçici olun.</td><td>Yöntem her denemede en iyi çözümü bulmayı garanti etmez.</td></tr>
+          <tr><th scope="row"><a href="#/modul-8">En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi</a> <span class="diger-ad" lang="en">(Minimax Regret and Multi-Criteria Decision Analysis)</span></th><td>Her koşulda en iyi seçeneğe göre kaybı hesaplayın veya ölçütleri önemlerine göre tartın.</td><td>Olası durumlar ve tercih ölçütleri farklı soruları yanıtlar.</td></tr>
+          <tr><th scope="row"><a href="#/modul-9">Kelly ölçütü</a> <span class="diger-ad" lang="en">(Kelly Criterion)</span></th><td>Kazanç ve kayıp olasılıklarını kullanarak her turda kalan toplamdan ayrılacak payı hesaplayın.</td><td>Model sabit olasılıklar ve bağımsız tekrarlar varsayar. Gerçek yaşam için bir yüzde vermez.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pusula-ana" id="giris-pusula" aria-labelledby="pusula-baslik">
+    <header><div>
+      <h2 id="pusula-baslik">Sorudan yönteme</h2>
+      <p>Sorunuzu seçip ilgili yöntemi inceleyin.</p>
+    </div></header>
+    <div class="pusula-sorular" aria-label="Karar soruları">
+      <button type="button" class="pusula-soru" aria-controls="yanit-1" aria-expanded="true" data-ara>Bir bulgu olasılığı nasıl değiştirir?</button>
+      <div class="pusula-yanit" id="yanit-1">
+        <h3>Bayes güncellemesi <span class="diger-ad" lang="en">(Bayesian Updating)</span></h3>
+        <p>Başlangıç olasılığını, aynı bulgunun farklı durumlarda ne kadar sık görüldüğüne göre güncelleyin.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-5">Yöntemi incele <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-2" aria-expanded="true" data-ara>Tahminimin güvenilirliğini nasıl sınarım?</button>
+      <div class="pusula-yanit" id="yanit-2">
+        <h3>Aşırı öğrenme ve erken durdurma <span class="diger-ad" lang="en">(Overfitting and Early Stopping)</span></h3>
+        <p>Öğrenme sırasında görmediği verilerde yöntemin ne kadar yanıldığını izleyin.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-6">Yöntemi incele <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-3" aria-expanded="true" data-ara>Öncelikler değişirse kararım değişir mi?</button>
+      <div class="pusula-yanit" id="yanit-3">
+        <h3>En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi <span class="diger-ad" lang="en">(Minimax Regret and Multi-Criteria Decision Analysis)</span></h3>
+        <p>Her koşulda en iyi seçeneğe göre kaybı hesaplayın veya ölçütleri önemlerine göre tartın.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-8">Yöntemi incele <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-4" aria-expanded="true" data-ara>Hangi işi öne almalıyım?</button>
+      <div class="pusula-yanit" id="yanit-4">
+        <h3>İşleri sıralama <span class="diger-ad" lang="en">(Scheduling)</span></h3>
+        <p>İşlerin sırasını, beklemeyi veya gecikmeyi azaltma hedefinize göre belirleyin.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-3">Yöntemi incele <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-5" aria-expanded="true" data-ara>Daha iyi bir seçeneği beklemeli miyim?</button>
+      <div class="pusula-yanit" id="yanit-5">
+        <h3>En uygun zamanda durma <span class="diger-ad" lang="en">(Optimal Stopping)</span></h3>
+        <p>İlk seçeneklerle bir ölçüt oluşturun. Sonra bu ölçütü aşan ilk seçeneği alın.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-1">Yöntemi incele <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a class="tum-konular" href="#/pusula">Diğer yöntemler için Karar Pusulası’nı açın →</a>
+  </section>
+  <nav class="kahraman-dugmeler" aria-label="Çalışma araçları">
+    <a href="#/test">18 vaka sorusu</a>
+    <a href="#/kaynakca">Kaynakça</a>
+  </nav>
+  <aside class="bilgi-not">
+    <strong>Örnekler kurgusaldır.</strong> Hasta bilgisi girmeyin. Rehber eğitim amaçlıdır. Tanı, tedavi veya triyaj için kullanılmaz.
+    <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>
+  </aside>
   <section id="ilerlemem" hidden aria-labelledby="ilerleme-b">
     <h2 id="ilerleme-b" class="bolum-baslik">İlerlemem</h2>
     <div class="arac-kutu">
       <p id="ilerleme-metin" class="kucuk"></p>
       <div class="dugme-satir">
-        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="ilerleme-sifirla">İlerlemeyi sıfırlayın</button>
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="ilerleme-sifirla">İlerlemeyi sıfırla</button>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="kat-1">
-    <h2 id="kat-1" class="bolum-baslik">I · Seçim ve deneme</h2>
-    <ol class="kartlar">
-      <li><a class="kart" href="#/modul-1" data-kart="modul-1"><span class="kart-no">1</span><span class="kart-govde">
-        <span class="kart-baslik">Ekibe katılacak uzmana ne zaman teklif götürmeli?</span>
-        <span class="kart-ust">En uygun zamanda durma <span lang="en">(Optimal Stopping)</span></span>
-        <span class="kart-meta">15 adayla görüşme</span>
-        <span class="kart-durum" data-durum="modul-1"></span>
-      </span></a></li>
-      <li><a class="kart" href="#/modul-2" data-kart="modul-2"><span class="kart-no">2</span><span class="kart-govde">
-        <span class="kart-baslik">Bu haftaki eğitimde yeni bir yöntem deneyelim mi?</span>
-        <span class="kart-ust">Keşif ve mevcut bilgiden yararlanma <span lang="en">(Exploration–Exploitation Trade-off)</span></span>
-        <span class="kart-meta">30 haftalık eğitim programı</span>
-        <span class="kart-durum" data-durum="modul-2"></span>
-      </span></a></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="kat-2">
-    <h2 id="kat-2" class="bolum-baslik">II · İş düzeni</h2>
-    <ol class="kartlar">
-      <li><a class="kart" href="#/modul-3" data-kart="modul-3"><span class="kart-no">3</span><span class="kart-govde">
-        <span class="kart-baslik">Poliklinik bitince önce hangi işi yapmalı?</span>
-        <span class="kart-ust">İşleri sıralama <span lang="en">(Scheduling)</span></span>
-        <span class="kart-meta">Beş rutin iş ve kesintilerin etkisi</span>
-        <span class="kart-durum" data-durum="modul-3"></span>
-      </span></a></li>
-      <li><a class="kart" href="#/modul-4" data-kart="modul-4"><span class="kart-no">4</span><span class="kart-govde">
-        <span class="kart-baslik">Hangi kılavuzları açık tutmalı?</span>
-        <span class="kart-ust">Önbellekleme <span lang="en">(Caching)</span></span>
-        <span class="kart-meta">İki yer ve üç kılavuz</span>
-        <span class="kart-durum" data-durum="modul-4"></span>
-      </span></a></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="kat-3">
-    <h2 id="kat-3" class="bolum-baslik">III · Yorum ve değişim</h2>
-    <ol class="kartlar">
-      <li><a class="kart" href="#/modul-5" data-kart="modul-5"><span class="kart-no">5</span><span class="kart-govde">
-        <span class="kart-baslik">Tarama sonucu pozitif. Aileye nasıl anlatırım?</span>
-        <span class="kart-ust">Bayes güncellemesi <span lang="en">(Bayesian Updating)</span></span>
-        <span class="kart-meta">1.000 çocukta aynı testin iki farklı yorumu</span>
-        <span class="kart-durum" data-durum="modul-5"></span>
-      </span></a></li>
-      <li><a class="kart" href="#/modul-6" data-kart="modul-6"><span class="kart-no">6</span><span class="kart-govde">
-        <span class="kart-baslik">İzlemde her dalgalanmayı açıklamaya çalışırsak ne olur?</span>
-        <span class="kart-ust">Aşırı öğrenme <span lang="en">(Overfitting)</span></span>
-        <span class="kart-meta">10 ölçümden 5 eksik değeri tahmin etme</span>
-        <span class="kart-durum" data-durum="modul-6"></span>
-      </span></a></li>
-      <li><a class="kart" href="#/modul-7" data-kart="modul-7"><span class="kart-no">7</span><span class="kart-govde">
-        <span class="kart-baslik">Daha çok kişinin katılabileceği bir saat bulabilir miyiz?</span>
-        <span class="kart-ust">Benzetimli tavlama <span lang="en">(Simulated Annealing)</span></span>
-        <span class="kart-meta">Eğitim toplantısı için farklı taslaklar</span>
-        <span class="kart-durum" data-durum="modul-7"></span>
-      </span></a></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="kat-4">
-    <h2 id="kat-4" class="bolum-baslik">IV · Öncelikler ve kaynaklar</h2>
-    <ol class="kartlar">
-      <li><a class="kart kart-ek" href="#/modul-8" data-kart="modul-8"><span class="kart-no">8</span><span class="kart-govde">
-        <span class="kart-baslik">İzlem saatini genç ve ailesiyle nasıl seçelim?</span>
-        <span class="kart-ust">En büyük pişmanlığı azaltma <span lang="en">(Minimax Regret)</span> ve çok ölçütlü karar analizi <span lang="en">(Multi-Criteria Decision Analysis, MCDA)</span></span>
-        <span class="kart-meta">Üç randevu saati ve dört öncelik</span>
-        <span class="kart-durum" data-durum="modul-8"></span>
-      </span></a></li>
-      <li><a class="kart kart-ek" href="#/modul-9" data-kart="modul-9"><span class="kart-no">9</span><span class="kart-govde">
-        <span class="kart-baslik">Tek bir denemeye ne kadar pay ayırmalı?</span>
-        <span class="kart-ust">Kelly ölçütü <span lang="en">(Kelly Criterion)</span></span>
-        <span class="kart-meta">100 puanla başlayan oyun</span>
-        <span class="kart-durum" data-durum="modul-9"></span>
-      </span></a></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="kat-arac">
-    <h2 id="kat-arac" class="bolum-baslik">Çalışma araçları</h2>
-    <ol class="kartlar">
-      <li><a class="kart kart-arac" href="#/pusula"><span class="kart-no" aria-hidden="true">🧭</span><span class="kart-govde"><span class="kart-baslik">Karar Pusulası</span><span class="kart-slogan">İki soruyu yanıtlayarak çalışmak istediğiniz örneğe ulaşın.</span></span></a></li>
-      <li><a class="kart kart-arac" href="#/test"><span class="kart-no" aria-hidden="true">✓</span><span class="kart-govde"><span class="kart-baslik">18 vaka sorusu</span><span class="kart-slogan">Her bölümden iki soru çözün. Her yanıtın ardından gerekçesini okuyun.</span></span></a></li>
-    </ol>
-  </section>
-
-  <section id="giris-kurallar" aria-labelledby="tek-bakis-b">
-    <h2 id="tek-bakis-b" class="bolum-baslik">Dokuz yöntemi karşılaştırın</h2>
-    <div class="ozet-tablo-kap">
-      <table>
-        <thead>
-          <tr><th scope="col">Konu</th><th scope="col">Yöntem</th><th scope="col">Ekiple tartışın</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Aday seçimi</th><td><a href="#/modul-1">En uygun zamanda durma <span lang="en">(Optimal Stopping)</span></a></td><td>Geri dönebilseydiniz karar vermeden önce daha çok aday görmek ister miydiniz?</td></tr>
-          <tr><th scope="row">Yeni yöntem denemek</th><td><a href="#/modul-2">Keşif ve mevcut bilgiden yararlanma <span lang="en">(Exploration–Exploitation Trade-off)</span></a></td><td>Son toplantıda vereceğiniz karar, dönemin ilk haftasında da aynı olur muydu?</td></tr>
-          <tr><th scope="row">Rutin işlerin sırası</th><td><a href="#/modul-3">İşleri sıralama <span lang="en">(Scheduling)</span></a></td><td>Hızlı bitirmekle zamanında teslim etmek hangi işte çatışıyor?</td></tr>
-          <tr><th scope="row">Kılavuzlara erişim</th><td><a href="#/modul-4">Önbellekleme <span lang="en">(Caching)</span></a></td><td>Bir kılavuzu ilk açtığınız zamanla ona son baktığınız zaman neden farklı kararlar doğurur?</td></tr>
-          <tr><th scope="row">Tarama sonucunu yorumlamak</th><td><a href="#/modul-5">Bayes güncellemesi <span lang="en">(Bayesian Updating)</span></a></td><td>Aynı test okulda ve poliklinikte kullanıldığında pozitif sonuçların kaçı doğrulanıyor?</td></tr>
-          <tr><th scope="row">İzlemde dalgalanma</th><td><a href="#/modul-6">Aşırı öğrenme <span lang="en">(Overfitting)</span></a></td><td>Geçmiş ölçümlere en iyi uyan eğri, saklanan beş değeri de en iyi tahmin ediyor mu?</td></tr>
-          <tr><th scope="row">Toplantı planını değiştirmek</th><td><a href="#/modul-7">Benzetimli tavlama <span lang="en">(Simulated Annealing)</span></a></td><td>Bir ara taslağı hemen elemek hangi seçeneği gözden kaçırmanıza yol açabilir?</td></tr>
-          <tr><th scope="row">Aileyle ortak karar</th><td><a href="#/modul-8">En büyük pişmanlığı azaltma <span lang="en">(Minimax Regret)</span> ve çok ölçütlü karar analizi <span lang="en">(Multi-Criteria Decision Analysis, MCDA)</span></a></td><td>Bir ölçüte daha çok önem vermekle en büyük kaybı sınırlamak aynı seçeneği mi öne çıkarıyor?</td></tr>
-          <tr><th scope="row">Sınırlı kaynakla denemek</th><td><a href="#/modul-9">Kelly ölçütü <span lang="en">(Kelly Criterion)</span></a></td><td>Üst üste birkaç kayıptan sonra bir sonraki deneme için ne kadar puan kalıyor?</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
 </section>
 
-<!-- ==================== MODÜL 1: %37 KURALI ==================== -->
-<section class="view" id="v-modul-1" data-view="modul-1" data-baslik="1. Aday seçimi" aria-labelledby="baslik-1">
+<!-- ==================== 1 · Optimal Stopping ==================== -->
+<section class="view" id="v-modul-1" data-view="modul-1" data-baslik="1. En uygun zamanda durma" aria-labelledby="baslik-1">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">1 / 9</span> En uygun zamanda durma <span lang="en">(Optimal Stopping)</span></p>
-    <h2 id="baslik-1" tabindex="-1" data-ara>Ekibe katılacak uzmana ne zaman teklif götürmeli?</h2>
-    <p class="slogan" data-ara>Önceki adaylara dönemiyorsanız ilk görüşmeler size bir karşılaştırma ölçüsü verir. Adaylara yeniden ulaşmanız mümkünse daha uzun süre bekleyebilirsiniz.</p>
-    <details class="konusma" data-ara>
-      <summary>Seçim kurulunda</summary>
-      <p>“15 adayın sırasını kura belirliyor. İlk beş kişiyi tanıdıktan sonra, bu beş kişinin hepsinden daha uygun bulduğumuz ilk adaya teklif götürsek ne olur?”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 1 / 9</p>
+    <h2 class="yontem" id="baslik-1" tabindex="-1" data-ara>En uygun zamanda durma <span class="diger-ad" lang="en">(Optimal Stopping)</span></h2>
+    <p class="slogan" data-ara>Sırayla gelen seçenekler arasında ne zaman durmalı?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-1/kural">1. Temel fikir</a>
-    <a href="#/modul-1/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-1/kural">1. Algoritma</a>
+    <a href="#/modul-1/ornekler">2. Örnek</a>
     <a href="#/modul-1/hesap" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-1/soru">4. İki soru</a>
+    <a href="#/modul-1/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-1-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Kliniğinizdeki tek kadro için 15 uzmanla rastgele sırayla görüşeceksiniz. Her görüşmenin sonunda karar vermeniz gerekiyor. Elediğiniz adaya geri dönemiyorsunuz. Çok erken seçerseniz diğer adayları tanıyamazsınız. Çok beklerseniz en uygun adayı kaçırabilirsiniz. Bu düşünce deneyi <strong>sekreter problemi</strong> (<span lang="en">Secretary Problem</span>) olarak bilinir. <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a></p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara>Seçenekler sırayla ortaya çıktığında her adımda iki olasılık vardır. Şimdi seçim yapabilir ya da daha iyisini bekleyebilirsiniz. <strong>En uygun zamanda durma</strong> (<span lang="en">Optimal Stopping</span>), beklemenin olası yararıyla elinizdeki seçeneği kaybetme riskini karşılaştırır.</p>
+    <p data-ara>Bu yöntemin klasik bir biçimi <strong>sekreter problemidir</strong> (<span lang="en">Secretary Problem</span>). Amaç, bütün seçenekler arasından en iyisini seçme olasılığını artırmaktır. Başta çok az seçenek görürseniz elinizde zayıf bir ölçüt olur. Çok beklerseniz en iyi seçenek geçmiş olabilir. <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a></p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>İlk 5 adayı karşılaştırın</strong>Bu görüşmelerde teklif vermeyin. Yalnızca adayların birbirlerine göre sırasını belirleyin.</li>
-      <li><span class="adim-no">Adım 2</span><strong>En uygun adayı ölçüt alın</strong>Altıncı görüşmeden başlayarak her aday için “İlk beşin en iyisinden daha uygun mu?” diye sorun.</li>
-      <li><span class="adim-no">Adım 3</span><strong>İlk “evet” yanıtında durun</strong>Bu adaya teklif verin. Kimse ölçütü aşmazsa ve birini seçmeniz gerekiyorsa son aday kalır.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Önce gözlemleyin</strong>Toplam seçenek sayısına göre ilk grubun büyüklüğünü baştan belirleyin. Bu grupta seçim yapmadan seçenekleri sıralayın.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Bir ölçüt belirleyin</strong>İlk grubun en iyisini ölçüt alın. Sonraki her seçeneği onunla karşılaştırın.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Ölçütü ilk aşanda durun</strong>Daha iyi bir seçenekle karşılaşınca onu seçin. Hiçbiri ölçütü aşmazsa ve seçim zorunluysa son seçenek kalır.</li>
     </ol>
-    <p data-ara><strong>%37 nereden geliyor?</strong> Aday sayısı arttıkça ilk görüşmelere ayrılacak pay yaklaşık %37’ye yaklaşır. 15 kişilik örnekte bu kural, en uygun adayı bulma olasılığını rastgele seçimdeki %6,7’den %38,9’a çıkarır.</p>
+    <p data-ara><strong>%37 kuralı.</strong> Geri dönüş yoksa ve çok sayıda seçenek varsa ilk grubun en uygun büyüklüğü, toplamın yaklaşık %37’sine yaklaşır. Seçenek sayısı azsa her olası grup büyüklüğünü ayrı ayrı karşılaştırmak gerekir.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Çok sayıda aday varsa ve geri dönüş yoksa</figcaption>
       <svg viewBox="0 0 640 96" role="img" aria-label="Önce adayların yaklaşık yüzde 37’sini karşılaştırın. Kalanlar içinde ilk grubun en iyisini geçen ilk adayı seçin.">
@@ -311,22 +274,26 @@
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Geri dönüş mümkünse ne değişir?</strong> İlk grubun en iyi adayını kimse geçmezse o adaya geri dönüp teklif yapabildiğinizi düşünün. Adayın hâlâ uygun olma olasılığı %50 ise 15 kişiden ilk 9’unu karşılaştırmaya ayırabilirsiniz. Büyük gruplarda bu pay %61’e yaklaşır. <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>
+      <strong>Bu kural ne zaman geçerli?</strong> Toplam sayı bilinir, sıra rastgeledir ve elenen seçeneklere dönülemez. Seçenekleri yalnızca kendi aralarında sıralayabilirsiniz. Hepsini aynı anda değerlendirebiliyorsanız bu bekleme kuralına gerek kalmaz.
     </div>
     <details class="formul-detay">
       <summary>Gözlem sayısı ve başarı olasılığı nasıl hesaplanıyor?</summary>
       <div class="formul-ifade">r* / N → 1/e ≈ %36,8 &nbsp;|&nbsp; Geri dönüş olasılığı p iken r* / N → e<sup>p−1</sup></div>
       <p class="formul-acik">İlk <em>r</em> adayı gözleyen stratejinin <em>N</em> aday arasından en iyiyi seçme olasılığı <em>P(N, r, p) = (r/N) · [p + ∑<sub>k=r+1..N</sub> 1/(k−1)]</em> (1 ≤ r ≤ N). İlk adayı doğrudan seçerseniz olasılık 1/N olur. Geri dönüş yoksa (p = 0) büyük gruplarda hem en iyi gözlem payı hem başarı olasılığı 1/e’ye yaklaşır.</p>
     </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-1/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-1-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
+    <h3>Ekip için 15 adayla görüşme</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Görüşme sırası sonucu değiştirir mi?</h4>
-        <p>İlk beş aday arasında en uygun bulduğunuz kişi ikinci aday. Altıncı adayı onun gerisinde, yedinciyi ise önünde görüyorsunuz. Kural yedinci adayda durur. Tüm başvuruları birlikte değerlendirebiliyorsanız bu kısıt ortadan kalkar.</p>
+        <h4>15 uzman arasından birini seçmek</h4>
+        <p>Bir kadro için 15 uzmanla rastgele sırayla görüşüyorsunuz. Her görüşmenin sonunda karar vermeniz gerekiyor. İlk 5 adayı yalnızca karşılaştırın. İkinci aday bu grubun en iyisi olsun. Altıncı aday onun gerisinde, yedinci aday önündeyse kural yedincide durur.</p>
+        <p>Bu koşullarda en iyi adayı seçme olasılığı rastgele seçimle %6,7, bu kuralla %38,9’dur.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">Günlük yaşamda</span>
@@ -334,10 +301,20 @@
         <p>İlk tanışmalar hangi özelliklere önem verdiğinizi fark etmenizi sağlayabilir. İlişkilerde iki tarafın da tercihleri vardır ve kaç kişiyle karşılaşacağınız belirsizdir. Bu yüzden %37 kuralından bir evlilik yaşı çıkarılamaz.</p>
       </article>
     </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Geri dönüş mümkünse ne değişir?</strong> Hiç kimse ölçütü aşmazsa ilk gruptaki en iyi adaya yeniden ulaşmayı deneyebildiğinizi varsayın. O adaya geri dönebilme şansınız %50 ise bu modelde 15 kişiden ilk 9’unu karşılaştırmaya ayırmak en iyi sonucu verir. Büyük gruplarda bu pay %61’e yaklaşır. <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>Seçim kurulunda</summary>
+      <p>“15 adayın sırasını kura belirliyor. İlk beş kişiyi tanıdıktan sonra, bu beş kişinin hepsinden daha uygun bulduğumuz ilk adaya teklif götürsek ne olur?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-1/hesap" data-ornek="15|aday|0">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-1-hesap">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Kaç görüşmeden sonra teklif vermeli?</h4>
@@ -402,10 +379,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Önce “Kaç seçeneğim var ve önceki seçeneklere dönebilir miyim?” diye sorun. Yanıtlar değiştiğinde beklemenin değeri de değişir.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-1/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-1-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
@@ -429,41 +409,59 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> İlk gruptaki en iyi seçeneği kaçırma riski azalır. Bu modelde amacınız en iyi staj yerini seçmekse karşılaştırma için daha çok yer görebilirsiniz (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-1" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-1" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 2: KEŞFET YA DA KAL ==================== -->
-<section class="view" id="v-modul-2" data-view="modul-2" data-baslik="2. Yeni yöntem denemek" aria-labelledby="baslik-2">
+<!-- ==================== 2 · Exploration–Exploitation Trade-off ==================== -->
+<section class="view" id="v-modul-2" data-view="modul-2" data-baslik="2. Keşif ve mevcut bilgiden yararlanma" aria-labelledby="baslik-2">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">2 / 9</span> Keşif ve mevcut bilgiden yararlanma <span lang="en">(Exploration–Exploitation Trade-off)</span></p>
-    <h2 id="baslik-2" tabindex="-1" data-ara>Bu haftaki eğitimde yeni bir yöntem deneyelim mi?</h2>
-    <p class="slogan" data-ara>Önünüzde bir dönem varsa bu hafta öğrendiklerinizi sonraki oturumlarda kullanabilirsiniz. Son toplantıda bu fırsat azalır.</p>
-    <details class="konusma" data-ara>
-      <summary>Eğitim toplantısında</summary>
-      <p>“Olgu tartışmasına altı haftadır katılım yüksek. Rol canlandırmayı bir kez denedik, az kişi söz aldı. Tek denemeyle karar verebilir miyiz?”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 2 / 9</p>
+    <h2 class="yontem" id="baslik-2" tabindex="-1" data-ara>Keşif ve mevcut bilgiden yararlanma <span class="diger-ad" lang="en">(Exploration–Exploitation Trade-off)</span></h2>
+    <p class="slogan" data-ara>Yeni bir şey denemenin sağlayacağı bilgi ne zaman değerlidir?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-2/kural">1. Temel fikir</a>
-    <a href="#/modul-2/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-2/kural">1. Algoritma</a>
+    <a href="#/modul-2/ornekler">2. Örnek</a>
     <a href="#/modul-2/sim" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-2/soru">4. İki soru</a>
+    <a href="#/modul-2/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-2-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Asistan eğitiminde olgu tartışmaları iyi gidiyor. Rol canlandırmayı bir kez denediniz ve katılım düşük kaldı. Bu tek gözlemle yöntemden vazgeçer misiniz? Yeni bir şey denemek <strong>keşif</strong> (<span lang="en">exploration</span>), iyi sonuç aldığınız yöntemi sürdürmek <strong>mevcut bilgiden yararlanma</strong> (<span lang="en">exploitation</span>) olarak adlandırılır. <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara>Aynı seçimi tekrar tekrar yaptığınızda her kararın iki etkisi vardır. O an bir sonuç alırsınız ve sonraki kararlarınız için bilgi edinirsiniz. <strong>Keşif</strong> (<span lang="en">exploration</span>), hakkında az şey bildiğiniz bir seçeneği denemektir. <strong>Mevcut bilgiden yararlanma</strong> (<span lang="en">exploitation</span>), o ana kadar en iyi sonucu veren seçeneği kullanmaktır. <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
+    <p data-ara>Hep bildiğinizi seçerseniz daha iyi bir seçeneği hiç tanımayabilirsiniz. Sürekli yeni seçenek denerseniz öğrendiklerinizden yararlanacak fırsatınız azalır. Farklı algoritmalar bu dengeyi farklı biçimlerde kurar.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Neyi karşılaştırıyorsunuz?</strong>Örneğin, her oturumda asistanların en az yarısının tartışmaya katılıp katılmadığını kaydedin.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Kaç kez denediniz?</strong>Bir yöntemle 2 oturumun 1’inde, diğeriyle 10 oturumun 5’inde hedefe ulaştınız. İkisinde de oran %50. İlk yöntem hakkında daha az bilginiz var. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a></li>
-      <li><span class="adim-no">Adım 3</span><strong>Kaç oturum kaldı?</strong>Yeni bir yöntem işe yararsa onu kaç kez kullanabilirsiniz? Denemeye ayıracağınız zamanı buna göre değerlendirin.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Başarıyı tanımlayın</strong>Sonucu nasıl değerlendireceğinizi baştan belirleyin. Her seçenek için aynı ölçütü kullanın.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Belirsizliği hesaba katın</strong>Her seçeneği kaç kez denediğinizi ve sonuçlarını kaydedin. Başarı oranları aynıysa daha az deneneni yeniden denemek size daha fazla bilgi verebilir. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a></li>
+      <li><span class="adim-no">Adım 3</span><strong>Yeniden karar verin</strong>Son sonucu da hesaba katın. Önünüzde çok sayıda seçim varsa keşiften öğrendiklerinizi daha uzun süre kullanabilirsiniz.</li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Koşullar değişirse ne olur?</strong> Buradaki model her seçeneğin başarı olasılığının sabit kaldığını varsayar. Koşullar değişirse önceki sonuçların hâlâ geçerli olup olmadığını yeniden değerlendirin.
+    </div>
+    <details class="formul-detay">
+      <summary>Keşif ve mevcut bilgiyi kullanma dengesi nasıl hesaplanır?</summary>
+      <p class="formul-acik" data-ara>Yeni bir yöntemi denemekle işe yarayanı sürdürmek arasındaki seçime <span lang="en">Explore / Exploit</span> de denir. Bu karar problemi çok kollu haydut (<span lang="en">Multi-Armed Bandit</span>) modeliyle incelenebilir. Aşağıdaki kurallar aynı soruna farklı çözümler sunar.</p>
+      <ul data-ara>
+        <li><strong>Rastgele seçim</strong> (<span lang="en">Random Selection</span>) her yönteme eşit şans verir.</li>
+        <li><strong>Ara sıra rastgele seçim</strong> (<span lang="en">ε-Greedy</span>) belirli bir olasılıkla rastgele seçim yapar. Kalan durumlarda gözlenen başarı oranı en yüksek seçeneği kullanır.</li>
+        <li><strong>Üst güven sınırı</strong> (<span lang="en">Upper Confidence Bound</span>, UCB1) her yöntemi bir kez dener. Başarı oranına, az denenmiş yöntemlerde daha büyük bir pay ekler. Ortalamalar eşitse daha az denenen yöntem öne çıkar. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a></li>
+        <li><strong>Thompson örneklemesi</strong> (<span lang="en">Thompson Sampling</span>) her yöntem için gözlemlerle uyumlu olası bir başarı oranı çeker. En yüksek değeri alan yöntemi dener ve yeni sonucu hesaba katar. <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a></li>
+      </ul>
+      <div class="formul-ifade">UCB1(i, t) = x̄<sub>i</sub> + √(2 ln t / n<sub>i</sub>) &nbsp;|&nbsp; Thompson: θ<sub>i</sub> ~ Beta(1 + başarı sayısı, 1 + başarısızlık sayısı)</div>
+      <p class="formul-acik">Burada <em>t</em> karar sırasını, <em>n<sub>i</sub></em> ilgili yöntemin kaç kez denendiğini, <em>x̄<sub>i</sub></em> ise o yöntemin gözlenen başarı oranını gösterir.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-2/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-ornekler">
+    <h3>Asistan eğitiminde yöntem seçimi</h3>
+    <p data-ara><strong>Aynı oran, farklı deneyim.</strong> Asistanların en az yarısının söz almasını hedefliyorsunuz. Rol canlandırma ile 2 oturumun 1’inde, olgu tartışmasıyla 10 oturumun 5’inde hedefe ulaştınız. İki yöntemde de başarı %50. Rol canlandırmayı daha az denediğiniz için bu oran hakkında daha az bilginiz var.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Aynı eğitim programının iki farklı haftası</figcaption>
       <svg viewBox="0 0 640 104" role="img" aria-label="Dönem başında yeni bir yöntemden öğrenilenler sonraki oturumlarda kullanılabilir. Son hafta yeni bilgiyi kullanma fırsatı azalır.">
@@ -477,30 +475,11 @@
         <text class="sema-alt" x="348" y="74">Bu grupta başka oturum kalmadı.</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Katılım neyi gösterir?</strong> Oyunda yalnızca katılım hedefine ulaşılıp ulaşılmadığını izliyorsunuz. Bu sayı, asistanların ne öğrendiğini göstermez. Her yöntemin başarı olasılığı oyunda sabittir. Gerçekte konuya ve gruba göre değişebilir.
-    </div>
-    <details class="formul-detay">
-      <summary>Bilgisayar dört seçenek arasında nasıl karar veriyor?</summary>
-      <p class="formul-acik" data-ara>Yeni bir yöntemi denemekle işe yarayanı sürdürmek arasındaki seçime <span lang="en">Explore / Exploit</span> de denir. Bu oyunda kullanılan model, çok kollu haydut (<span lang="en">Multi-Armed Bandit</span>) adıyla bilinir. Oyunda dört farklı karar kuralını karşılaştırabilirsiniz.</p>
-      <ul data-ara>
-        <li><strong>Rastgele seçim</strong> (<span lang="en">Random Selection</span>) her yönteme eşit şans verir.</li>
-        <li><strong>Ara sıra rastgele seçim</strong> (<span lang="en">ε-Greedy</span>) bu oyunda %15 olasılıkla rastgele seçim yapar. Kalan durumlarda en yüksek başarı oranını seçer. Henüz denenmemiş yöntemler için başlangıç değeri %50’dir.</li>
-        <li><strong>Üst güven sınırı</strong> (<span lang="en">Upper Confidence Bound</span>, UCB1) her yöntemi bir kez dener. Başarı oranına, az denenmiş yöntemlerde daha büyük bir pay ekler. Ortalamalar eşitse daha az denenen yöntem öne çıkar. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a></li>
-        <li><strong>Thompson örneklemesi</strong> (<span lang="en">Thompson Sampling</span>) her yöntem için gözlemlerle uyumlu olası bir başarı oranı çeker. En yüksek değeri alan yöntemi dener ve yeni sonucu hesaba katar. <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a></li>
-      </ul>
-      <div class="formul-ifade">UCB1(i, t) = x̄<sub>i</sub> + √(2 ln t / n<sub>i</sub>) &nbsp;|&nbsp; Thompson: θ<sub>i</sub> ~ Beta(1 + başarı sayısı, 1 + başarısızlık sayısı)</div>
-      <p class="formul-acik">Burada <em>t</em> hafta sayısını, <em>n<sub>i</sub></em> ilgili yöntemin kaç kez denendiğini, <em>x̄<sub>i</sub></em> ise o yöntemin gözlenen başarı oranını gösterir.</p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-2-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
         <h4>Rol canlandırmayı bir kez daha dener misiniz?</h4>
-        <p>Henüz ikinci haftadaysanız, ilk denemede katılımın düşük kalmasının o güne özgü olup olmadığını araştırabilirsiniz. Dönemin son toplantısında daha önce iyi katılım sağladığınız olgu tartışmasını seçebilirsiniz.</p>
+        <p>Dönemin başında birkaç oturumu rol canlandırmaya ayırarak katılımın nasıl değiştiğini gözleyebilirsiniz. Dönemin son toplantısında daha önce iyi katılım sağladığınız olgu tartışmasını seçebilirsiniz.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">Günlük yaşamda</span>
@@ -508,10 +487,20 @@
         <p>Yeni taşındığınız şehirde bir kulübün etkinliğine katılırsanız tanıştığınız kişilerle tekrar buluşabilirsiniz. Şehirden ayrılmadan önceki son akşamınızda ise yakın bir dostla görüşmek size daha cazip gelebilir.</p>
       </article>
     </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Katılım neyi gösterir?</strong> Bu örnekte katılım hedefine ulaşıp ulaşmadığınızı izliyorsunuz. Bu sayı, asistanların ne öğrendiğini göstermez.
+    </div>
+    <details class="konusma" data-ara>
+      <summary>Eğitim toplantısında</summary>
+      <p>“Olgu tartışmasına altı haftadır katılım yüksek. Rol canlandırmayı bir kez denedik, az kişi söz aldı. Tek denemeyle karar verebilir miyiz?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-2/sim">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-2-sim">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Her hafta hangi seçeneği denersiniz?</h4>
@@ -535,6 +524,7 @@
       <p id="m2-son-hafta" class="sade-ipucu" aria-live="polite" hidden></p>
       <div id="m2-oyun-sonuc" class="karar-ozet" hidden></div>
       <div id="m2-mc-sonuc" class="karar-ozet" hidden></div>
+      <p class="kucuk">Ara sıra rastgele seçim kuralı bu oyunda %15 olasılıkla rastgele seçim yapar. Henüz denenmemiş seçenekler için başlangıç değeri %50’dir.</p>
       <div class="grafik-kap" id="m2-mc-svg" hidden aria-label="Algoritma karşılaştırma grafiği"></div>
     </div>
 
@@ -568,10 +558,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Yeni bir yöntemi denerken ne kadar deneyiminiz olduğunu ve öğrendiklerinizi kaç kez daha kullanabileceğinizi düşünün.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-2/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-2-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-2" data-dogru="1" data-no="0" data-ara>
@@ -595,41 +588,55 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Olgu tartışmasının puanı yalnızca iki oturuma dayanıyor. Ortalamalar eşitken az denenmiş seçeneğe bir şans daha vermek, onun hakkında daha fazla bilgi sağlar (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-2" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-2" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 3: ÖNCELİK SIRALAMA ==================== -->
-<section class="view" id="v-modul-3" data-view="modul-3" data-baslik="3. Rutin işlerin sırası" aria-labelledby="baslik-3">
+<!-- ==================== 3 · Scheduling ==================== -->
+<section class="view" id="v-modul-3" data-view="modul-3" data-baslik="3. İşleri sıralama" aria-labelledby="baslik-3">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">3 / 9</span> İşleri sıralama <span lang="en">(Scheduling)</span></p>
-    <h2 id="baslik-3" tabindex="-1" data-ara>Poliklinik bitince önce hangi işi yapmalı?</h2>
-    <p class="slogan" data-ara>Önce hedefinizi seçin. İşlerin bekleme süresini kısaltan bir sıra, teslim tarihlerini kaçırmanıza yol açabilir.</p>
-    <details class="konusma" data-ara>
-      <summary>Gün sonunda</summary>
-      <p>“İki işimiz kaldı. Yazıyı göndermek beş dakika sürecek. Raporu teslim etmek için 30 dakikamız var ve yazması da 30 dakika sürüyor. Yazıyla başlarsak rapor gecikecek.”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 3 / 9</p>
+    <h2 class="yontem" id="baslik-3" tabindex="-1" data-ara>İşleri sıralama <span class="diger-ad" lang="en">(Scheduling)</span></h2>
+    <p class="slogan" data-ara>Bir işin öne alınması diğerlerini nasıl etkiler?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-3/kural">1. Temel fikir</a>
-    <a href="#/modul-3/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-3/kural">1. Algoritma</a>
+    <a href="#/modul-3/ornekler">2. Örnek</a>
     <a href="#/modul-3/hesap" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-3/soru">4. İki soru</a>
+    <a href="#/modul-3/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-3-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Poliklinik bitti. Ekibiniz toplantı notlarını bekliyor, eğitim programını da bugün teslim etmeniz gerekiyor. Önce hangisini tamamlayacaksınız? <strong>İşleri sıralarken</strong> aynı anda yalnızca bir işle uğraşabildiğinizi ve tüm işlerin başlamaya hazır olduğunu varsayın.</p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara><strong>İşleri sıralama</strong> (<span lang="en">Scheduling</span>), hazır işlerin hangi sırayla yapılacağını belirler. Bir işe ayırdığınız süre, sırada bekleyen diğer işlerin ne zaman biteceğini de etkiler. Üç kuraldan hangisini kullanacağınız hedefinize bağlıdır.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Smith</span><strong>Önemli işler az beklesin</strong>Önem puanını işin süresine bölün. Sonucu en yüksek olan işten başlayın. Eşit önemde iki iş varsa kısa olanı önce yapın. <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a></li>
-      <li><span class="adim-no">Teslim sırası</span><strong>En uzun gecikme kısalsın</strong>Teslim zamanı en yakın olan işten başlayın. Bu sıra, bir işin en fazla ne kadar gecikeceğini önemseyenler için uygundur.</li>
-      <li><span class="adim-no">Moore</span><strong>Daha çok iş zamanında bitsin</strong>İşleri teslim sırasıyla plana ekleyin. Bir iş yetişmiyorsa o ana kadar ekledikleriniz arasından en uzun işi ayırın. Ayırdığınız işleri en sona koyun. <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a></li>
+      <li><span class="adim-no">Smith</span><strong>Önemli işleri daha erken bitirin</strong>Her işin önem puanını süresine bölün. Sonucu en yüksek olan işten başlayın. İki iş eşit önemdeyse kısa olanı önce yapmak toplam bekleme süresini azaltır. <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a></li>
+      <li><span class="adim-no">Teslim sırası</span><strong>En uzun gecikmeyi kısaltın</strong>İşleri teslim tarihine göre en yakından en uzağa sıralayın. Bazı işler yine de gecikebilir. Ancak başka bir sıralama en uzun gecikmeyi daha fazla kısaltamaz.</li>
+      <li><span class="adim-no">Moore–Hodgson</span><strong>Daha çok işi zamanında bitirin</strong>İşleri teslim sırasıyla plana ekleyin. Bir iş yetişmiyorsa o ana kadar planda kalan en uzun işi ayırın. Böylece diğer işler için en fazla zamanı kazanırsınız. Ayırdığınız işleri sona koyun. <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a></li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Ne zaman kullanılır?</strong> Bu kurallar, tek kişinin süresi bilinen ve başlamaya hazır işleri bölmeden tamamladığını varsayar. Yalnızca ertelenebilir rutin işleri sıralayın. Acil değerlendirmeler, yaşamsal riskler ve intihar riski bu aracın kapsamı dışındadır.
+    </div>
+    <details class="formul-detay">
+      <summary>Üç sıralama yönteminin adları ve hesaplama biçimleri</summary>
+      <ul data-ara>
+        <li><strong>Smith kuralı</strong> (<span lang="en">Weighted Shortest Processing Time</span>, WSPT) önem puanının süreye oranı en yüksek işten başlar. Böylece işlerin önemine göre ağırlıklandırılmış toplam tamamlanma süresi en aza iner.</li>
+        <li><strong>En yakın teslim önce</strong> (<span lang="en">Earliest Due Date</span>, EDD) işleri teslim zamanına göre sıralar ve en uzun gecikmeyi en aza indirir.</li>
+        <li><strong>Moore–Hodgson algoritması</strong> (<span lang="en">Moore–Hodgson Algorithm</span>) teslim sırasına göre ilerler. Her gecikmede o ana kadar planda kalan en uzun işi sona ayırarak zamanında biten iş sayısını en yüksek düzeye çıkarır.</li>
+      </ul>
+      <p class="formul-acik">Yük puanı her işin bitimine kadar geçen süre ile önem puanının çarpımlarının toplamıdır (∑ w<sub>i</sub>C<sub>i</sub>).</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-3/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-ornekler">
+    <h3>Poliklinik sonrası rutin işler</h3>
+    <p data-ara>Biri 2, diğeri 6 saat süren iki işiniz var. İkisi de aynı önemde ve ikisi de hazır. Hangisini önce yaparsanız yapın toplam çalışma süresi değişmiyor. Değişen, diğer işin ne kadar beklediği.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Toplam süre 8 saat. İkinci iş ne kadar bekler?</figcaption>
       <svg viewBox="0 0 640 108" role="img" aria-label="Eşit önemdeki işlerden kısa olanı öne alınca toplam bekleme süresinin düşmesi">
@@ -647,22 +654,6 @@
         <text class="sema-alt" x="470" y="96">İkinci iş 6 sa bekler</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Önce güvenlik.</strong> Acil değerlendirmeleri, yaşamsal riskleri ve intihar riskini bu çizelgenin dışında tutun. Bu araç yalnızca ertelenebilir rutin işler içindir.
-    </div>
-    <details class="formul-detay">
-      <summary>Üç sıralama yönteminin adları ve hesaplama biçimleri</summary>
-      <ul data-ara>
-        <li><strong>Smith kuralı</strong> (<span lang="en">Weighted Shortest Processing Time</span>, WSPT) önem puanının süreye oranı en yüksek işten başlar. Böylece işlerin önemine göre ağırlıklandırılmış toplam tamamlanma süresi en aza iner.</li>
-        <li><strong>En yakın teslim önce</strong> (<span lang="en">Earliest Due Date</span>, EDD) işleri teslim zamanına göre sıralar ve en uzun gecikmeyi en aza indirir.</li>
-        <li><strong>Moore–Hodgson algoritması</strong> (<span lang="en">Moore–Hodgson Algorithm</span>) teslim sırasına göre ilerler. Her gecikmede o ana kadar planda kalan en uzun işi sona ayırarak zamanında biten iş sayısını en yüksek düzeye çıkarır.</li>
-      </ul>
-      <p class="formul-acik">Bu sonuçlar tüm işlerin baştan hazır olduğu, sürelerin bilindiği ve tek kişinin her işi bölmeden tamamladığı planlar için geçerlidir. Yük puanı her işin bitimine kadar geçen süre ile önem puanının çarpımlarının toplamıdır (∑ w<sub>i</sub>C<sub>i</sub>).</p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-3-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
@@ -675,10 +666,17 @@
         <p>Aileniz akşam yemeği saatini netleştirmenizi bekliyor. Hafta sonu gezisini planlamadan önce beş dakikanızı bu konuşmaya ayırırsanız herkes kendi akşamını daha erken planlayabilir.</p>
       </article>
     </div>
+    <details class="konusma" data-ara>
+      <summary>Gün sonunda</summary>
+      <p>“İki işimiz kaldı. Yazıyı göndermek beş dakika sürecek. Raporu teslim etmek için 30 dakikamız var ve yazması da 30 dakika sürüyor. Yazıyla başlarsak rapor gecikecek.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-3/hesap" data-ornek="poliklinik">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-3-hesap">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Aynı işleri üç farklı sırayla deneyin</h4>
@@ -746,10 +744,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Rutin işleri sıralarken “Bu işi şimdi yaparsam hangi iş gecikecek?” diye sorun. Hastaların değerlendirme sırasını bu araçla belirlemeyin.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-3/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-3-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="0" data-ara>
@@ -773,41 +774,53 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> İlk üç özet toplam 9 saat sürer. İkinci özeti ayırınca diğer ikisi 5 saate sığar. Dördüncü özetin süresi daha uzun olsa da bugünkü süreyi etkilemez (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-3" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-3" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 4: ZİHİNSEL ÖNBELLEK ==================== -->
-<section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Kılavuzlara erişim" aria-labelledby="baslik-4">
+<!-- ==================== 4 · Caching ==================== -->
+<section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Önbellekleme" aria-labelledby="baslik-4">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">4 / 9</span> Önbellekleme <span lang="en">(Caching)</span></p>
-    <h2 id="baslik-4" tabindex="-1" data-ara>Hangi kılavuzları açık tutmalı?</h2>
-    <p class="slogan" data-ara>Az önce kullandığınız kılavuza birazdan tekrar dönecekseniz onu açık tutmak zaman kazandırır. Sonuç, kılavuzlara hangi sırayla başvurduğunuza bağlıdır.</p>
-    <details class="konusma" data-ara>
-      <summary>Çalışma odasında</summary>
-      <p>“A ve B kılavuzları açık. Az önce A’ya yeniden baktım. C’yi açmak için en eski sekmeyi kapatırsam A, en uzun süredir kullanmadığımı kapatırsam B kapanır.”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 4 / 9</p>
+    <h2 class="yontem" id="baslik-4" tabindex="-1" data-ara>Önbellekleme <span class="diger-ad" lang="en">(Caching)</span></h2>
+    <p class="slogan" data-ara>Yer sınırlıyken neyi el altında tutmalı?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-4/kural">1. Temel fikir</a>
-    <a href="#/modul-4/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-4/kural">1. Algoritma</a>
+    <a href="#/modul-4/ornekler">2. Örnek</a>
     <a href="#/modul-4/sim" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-4/soru">4. İki soru</a>
+    <a href="#/modul-4/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-4-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Poliklinikte iki kılavuzu açık tutabiliyorsunuz. Önce A’yı, sonra B’yi açtınız. Bir sonraki görüşmede yeniden A’ya baktınız. Şimdi C gerekiyor. <strong>Hangi kılavuzu kapatırsınız?</strong></p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara><strong>Önbellekleme</strong> (<span lang="en">Caching</span>), yeniden aranması olası bilgileri hızlı erişim için hazır tutar. Yer dolduğunda yeni bir kaynak eklemek için eskilerden birini çıkarmanız gerekir. Hangisini çıkaracağınızı belirleyen üç farklı kuralı karşılaştırın.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Son kullanıma bakın</strong>A’ya yeniden baktınız. En uzun süredir kullanmadığınız kılavuz B, dolayısıyla B’yi kapatırsınız. Bu kuralın adı <span lang="en">Least Recently Used</span> (LRU). <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a></li>
-      <li><span class="adim-no">Adım 2</span><strong>Açılış sırasına bakın</strong>Önce A’yı açtığınız için bu kez A’yı kapatırsınız. A’yı yeniden okumak açılış sırasını değiştirmez. Bu kurala ilk giren ilk çıkar (<span lang="en">First In, First Out</span>, FIFO) denir.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Sıradaki ihtiyacı düşünün</strong>Bir sonraki görüşmede A gerekirse ilk yöntemde, B gerekirse ikinci yöntemde aradığınız kılavuz açık kalmış olur.</li>
+      <li><span class="adim-no">Son kullanım</span><strong>En uzun süredir kullanılmayanı çıkarın</strong>Bir kaynağı her kullandığınızda son kullanım zamanı yenilenir. Yakın zamanda kullandıklarınıza tekrar dönüyorsanız bu kural işe yarar (<span lang="en">Least Recently Used</span>, LRU). <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a></li>
+      <li><span class="adim-no">Giriş sırası</span><strong>İlk gireni önce çıkarın</strong>Yer dolunca en önce eklenen kaynağı çıkarın. O kaynağı tekrar kullanmak sırayı değiştirmez (<span lang="en">First In, First Out</span>, FIFO).</li>
+      <li><span class="adim-no">Kullanım sıklığı</span><strong>En az kullanılanı çıkarın</strong>Her kaynağın kaç kez kullanıldığını sayın. En az kullanılanı çıkarın. Bu uygulamada sayılar eşitse en uzun süredir kullanılmayan çıkar (<span lang="en">Least Frequently Used</span>, LFU).</li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Hangi kural daha iyi?</strong> Sonuç, aynı kaynaklara ne zaman ve ne sıklıkta döndüğünüze bağlıdır. Aradığınız kaynağı hazır bulduğunuzda bir “isabet” sayın. Aynı sayıda yerle aynı sırayı deneyip isabetleri karşılaştırın.
+    </div>
+    <details class="formul-detay">
+      <summary>Diğer kurallar nasıl çalışır? İsabet oranı nasıl hesaplanır?</summary>
+      <p class="formul-acik" data-ara>Rastgele seçimde (<span lang="en">Random Replacement</span>) her kaynağın çıkarılma şansı aynıdır. İsabet oranını bulmak için isabet sayısını toplam başvuru sayısına bölün.</p>
+      <p class="formul-acik" data-ara>Bélády’nin en iyi değiştirme kuralı (<span lang="en">Optimal Page Replacement</span>, MIN) gelecekteki başvuru sırasını bildiğini varsayar. Bir daha gerekmeyecek veya en geç gerekecek kaynağı çıkarır. Böylece diğer kuralları ulaşılabilecek en yüksek isabet sayısıyla karşılaştırabilirsiniz. <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a></p>
+      <p class="formul-acik">Ek hesapta Zipf yasasına (<span lang="en">Zipf’s Law</span>) göre sıralanan M kaynağın en sık kullanılan C tanesi hep açıktır. s büyüdükçe başvurular ilk birkaç kaynakta yoğunlaşır. Bu, son kullanım kuralından ayrı bir varsayımdır.</p>
+      <div class="formul-ifade">P(k) ∝ k<sup>−s</sup> &nbsp;|&nbsp; İsabet oranı = (∑<sub>k=1..C</sub> k<sup>−s</sup>) / (∑<sub>k=1..M</sub> k<sup>−s</sup>)</div>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-4/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-ornekler">
+    <h3>İki açık kılavuz ve yeni bir başvuru</h3>
+    <p data-ara>Ekranda iki kılavuza yer var. Önce A’yı, sonra B’yi açtınız. A’ya yeniden baktınız. Şimdi C gerekiyor. Son kullanımı izlerseniz B’yi, açılış sırasını izlerseniz A’yı kapatırsınız. Sırada B varsa hangi kural zaman kazandırır?</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Son kullanıma göre hangi iki kılavuz açık kalır?</figcaption>
       <svg viewBox="0 0 640 100" role="img" aria-label="A ve B açıkken A’ya tekrar baktınız. Son kullanım kuralıyla C için B kapanır. A ve C açık kalır.">
@@ -824,26 +837,11 @@
         <text class="sema-alt" x="536" y="61" text-anchor="middle">A ve C açık kalır</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Hangi kaynaklar hep görünür kalmalı?</strong> Acil müdahale yönergeleri seyrek kullanılsa da kolayca erişilebilir bir yerde kalmalı. Bu örneği rutin kaynaklarla sınırlı tutun.
-    </div>
-    <details class="formul-detay">
-      <summary>Diğer kurallar nasıl çalışır?</summary>
-      <p class="formul-acik" data-ara>Bir sonraki başvuruyu hızlandırmak için bazı kaynakları el altında tutmaya <strong>önbellekleme</strong> (<span lang="en">Caching</span>) denir. Bir kaynak zaten açıksa buna “isabet” diyoruz.</p>
-      <p class="formul-acik" data-ara>En az kullanılanı çıkarma (<span lang="en">Least Frequently Used</span>, LFU) kuralı kullanım sayısına bakar. Bu deneyde sayılar eşitse son kullanım zamanına bakılır. Rastgele seçimde her kaynağın çıkarılma şansı aynıdır.</p>
-      <p class="formul-acik" data-ara>Bélády’nin en iyi değiştirme kuralı (<span lang="en">Optimal Page Replacement</span>, MIN) gelecekteki başvuru sırasını bildiğini varsayar. Bir daha gerekmeyecek veya en geç gerekecek kaynağı çıkarır. Böylece diğer kuralları ulaşılabilecek en yüksek isabet sayısıyla karşılaştırabilirsiniz. <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a></p>
-      <p class="formul-acik">Ek hesapta Zipf yasasına (<span lang="en">Zipf’s Law</span>) göre sıralanan M kaynağın en sık kullanılan C tanesi hep açıktır. s büyüdükçe başvurular ilk birkaç kaynakta yoğunlaşır. Bu, son kullanım kuralından ayrı bir varsayımdır.</p>
-      <div class="formul-ifade">P(k) ∝ k<sup>−s</sup> &nbsp;|&nbsp; İsabet oranı = (∑<sub>k=1..C</sub> k<sup>−s</sup>) / (∑<sub>k=1..M</sub> k<sup>−s</sup>)</div>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-4-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
         <h4>Bugün hangi kılavuzu açık tutarsınız?</h4>
-        <p>Sabahki olgu toplantısında kaygı bozuklukları kılavuzuna üç kez döndünüz. Öğleden sonraki toplantının konusu uyku. Programı biliyorsanız sıradaki konuyu da hesaba katabilirsiniz.</p>
+        <p>Sabahki olgu toplantısında kaygı bozuklukları kılavuzuna üç kez döndünüz. Öğleden sonraki toplantının konusu uyku. Sıradaki konuya göre hazırlık yapabilirsiniz. Acil müdahale yönergelerini ise seyrek kullansanız bile erişilebilir tutun.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">Günlük yaşamda</span>
@@ -852,10 +850,17 @@
       </article>
     </div>
     <p class="kucuk" data-ara>İnsan belleğiyle benzerlik sınırlı. Bir bilgiyle ne zaman ve ne sıklıkta karşılaştığımız, onu ne kadar kolay hatırladığımızla ilişkili olabilir. Bu deney unutkanlığın nedenini göstermez. <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a></p>
+    <details class="konusma" data-ara>
+      <summary>Çalışma odasında</summary>
+      <p>“A ve B kılavuzları açık. Az önce A’ya yeniden baktım. C’yi açmak için en eski sekmeyi kapatırsam A, en uzun süredir kullanmadığımı kapatırsam B kapanır.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-4/sim">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-4-sim">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Aradığınız kaynak kaç kez hazırdı?</h4>
@@ -914,10 +919,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Sıradaki ihtiyacı bilmiyorsanız son kullanım zamanı bir ipucu verir. Önünüzdeki işi biliyorsanız kaynaklarınızı ona göre hazırlayabilirsiniz.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-4/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-4-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
@@ -941,41 +949,55 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Yakın zamanda kullanılan bir adı hatırlamak, aylar önce kullanılan bir adı hatırlamaktan daha kolay olabilir. Bu beklenti, tek bir kişinin hangi adı hatırlayacağını kesin olarak göstermez (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-4" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-4" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 5: BAYES VE TABAN ORANI ==================== -->
-<section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Tarama sonucunu yorumlamak" aria-labelledby="baslik-5">
+<!-- ==================== 5 · Bayesian Updating ==================== -->
+<section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Bayes güncellemesi" aria-labelledby="baslik-5">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">5 / 9</span> Bayes güncellemesi <span lang="en">(Bayesian Updating)</span></p>
-    <h2 id="baslik-5" tabindex="-1" data-ara>Tarama sonucu pozitif. Aileye nasıl anlatırım?</h2>
-    <p class="slogan" data-ara>Önce benzer çocuklarda bu durumun ne sıklıkta görüldüğünü düşünün. Ardından testi pozitif çıkan çocukların kaçında durumun gerçekten bulunduğuna bakın.</p>
-    <details class="konusma" data-ara>
-      <summary>Aileyle görüşürken</summary>
-      <p>“Bu sonuç tek başına tanı koydurmaz. Aynı sonucu alan bazı çocuklarda bu güçlük görülmüyor. Sizin ve çocuğunuzun neler fark ettiğini de konuşalım.” <a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a></p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 5 / 9</p>
+    <h2 class="yontem" id="baslik-5" tabindex="-1" data-ara>Bayes güncellemesi <span class="diger-ad" lang="en">(Bayesian Updating)</span></h2>
+    <p class="slogan" data-ara>Yeni bir bulgu, başlangıçtaki olasılığı ne kadar değiştirir?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-5/kural">1. Temel fikir</a>
-    <a href="#/modul-5/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-5/kural">1. Algoritma</a>
+    <a href="#/modul-5/ornekler">2. Örnek</a>
     <a href="#/modul-5/hesap" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-5/soru">4. İki soru</a>
+    <a href="#/modul-5/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-5-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Bir veli, “Çocuğumun taraması pozitif çıktı. Bu, hastalık olasılığının %90 olduğu anlamına mı geliyor?” diye soruyor. Duyarlılığı ve özgüllüğü %90 olan kurgusal bir test düşünün. <strong>1.000 çocukta kaç pozitif sonuç bekleriz?</strong> <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a></p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara><strong>Bayes güncellemesi</strong> (<span lang="en">Bayesian Updating</span>), yeni bir bulgu geldiğinde bir olasılığı yeniden hesaplama yöntemidir. Bir bulgunun ne kadar bilgi verdiğini anlamak için hem aradığınız durumun ne kadar sık görüldüğüne hem de o bulgunun başka nedenlerle ne sıklıkta ortaya çıktığına bakarsınız.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Testten önce</strong>Bu grupta aranan durumun sıklığını %1 varsayalım. 1.000 çocuğun 10’unda bu durum var, 990’ında yok.</li>
-      <li><span class="adim-no">Adım 2</span><strong>İki grubu ayrı sayın</strong>Aranan durumun bulunduğu 10 çocuğun 9’unda test pozitif çıkar. Diğer 990 çocuğun da %10’unda, yani 99’unda yanlış pozitif sonuç bekleriz.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Pozitif çıkanlara bakın</strong>Toplam 108 pozitif sonuçtan 9’u gerçek pozitiftir. Aranan durumun olasılığı testten önce %1 iken pozitif sonuçtan sonra %8,3 olur.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Başlangıç olasılığını belirleyin</strong>Yeni bulguyu henüz bilmiyorken durum ne kadar olasıydı? Benzer bir gruptaki sıklığı ve elinizdeki diğer bilgileri kullanın.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Aynı bulguyu iki grupta arayın</strong>Durumun bulunduğu ve bulunmadığı grupları ayrı düşünün. Her grupta kaç kişide bu bulguyu görmeyi beklersiniz?</li>
+      <li><span class="adim-no">Adım 3</span><strong>Bulguyu taşıyanlara odaklanın</strong>İki grupta bulguyu taşıyanların sayılarını toplayın. Bunların içinde aranan durumun bulunduğu kişilerin payı güncel olasılıktır.</li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Olasılık ne zaman değişmez?</strong> Bulgu iki grupta da aynı oranda görülüyorsa grupları ayırmaya yardımcı olmaz. Başlangıç olasılığı aynı kalır. Aynı bilgiyi yeni bir bulgu gibi ikinci kez hesaba katmayın.
+    </div>
+    <details class="formul-detay">
+      <summary>Duyarlılık ile pozitif öngörü değeri neden farklı?</summary>
+      <p class="formul-acik" data-ara>Duyarlılık (<span lang="en">sensitivity</span>), aranan durumun bulunduğu kişilerin ne kadarında sonucun pozitif olduğunu gösterir. Pozitif öngörü değeri (<span lang="en">positive predictive value</span>, PPV) ise sonucu pozitif olanların ne kadarında bu durumun bulunduğunu gösterir. İkinci oranı Bayes teoremiyle (<span lang="en">Bayes’ Theorem</span>) hesaplarız.</p>
+      <div class="formul-ifade">P(H | E) = [ P(E | H) · P(H) ] / [ P(E | H)·P(H) + P(E | ¬H)·P(¬H) ]</div>
+      <p class="formul-acik">H aranan durumu, E pozitif sonucu gösterir. <em>P(H)</em> gruptaki sıklık, <em>P(E|H)</em> duyarlılık, <em>P(¬E|¬H)</em> özgüllük (<span lang="en">specificity</span>) ve <em>P(H|E)</em> pozitif öngörü değeridir.</p>
+      <p class="formul-acik">Pozitif olabilirlik oranı (<span lang="en">positive likelihood ratio</span>, LR+) = duyarlılık / (1 − özgüllük). Pozitif sonucun aranan durumun bulunduğu grupta diğer gruba göre kaç kat sık görüldüğünü gösterir. LR+ = 1 olduğunda pozitif sonuç başlangıç olasılığını değiştirmez. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5950618/" target="_blank" rel="noopener">Olabilirlik oranları hakkında</a></p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-5/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-ornekler">
+    <h3>Pozitif tarama sonucunu aileye açıklama</h3>
+    <p data-ara>Bir veli, “Çocuğumun taraması pozitif çıktı. Bu, hastalık olasılığının %90 olduğu anlamına mı geliyor?” diye soruyor. Duyarlılığı ve özgüllüğü %90 olan kurgusal bir test düşünün. <strong>1.000 çocukta kaç pozitif sonuç bekleriz?</strong> <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a></p>
+    <p data-ara>Aranan durumun sıklığı %1 olsun. Bu durumda 1.000 çocuktan 10’unda aranan durum var. Bu 10 çocuğun 9’unda test pozitif çıkar. Geriye kalan 990 çocuğun da %10’unda, yani 99’unda yanlış pozitif sonuç bekleriz.</p>
+    <p data-ara>Toplam 108 pozitif sonuçtan 9’u gerçek pozitiftir. <strong>Pozitif sonuç sonrası olasılık 9/108, yani %8,3’tür.</strong> Başlangıçta bu olasılık %1’di.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">1.000 çocuktan 108’inin taraması pozitif</figcaption>
       <svg viewBox="0 0 640 162" role="img" aria-label="1.000 kişiden 10’unda durum var. Bunlardan 9’u pozitif. Diğer 990 kişiden 99’u yanlış pozitif. Toplam 108 pozitif sonucun 9’u gerçek pozitif.">
@@ -1004,17 +1026,6 @@
     <div class="uyari-kutu" data-ara>
       <strong>Aileye nasıl anlatırsınız?</strong> “Bu grupta taraması pozitif çıkan her 12 çocuktan yaklaşık birinde bu durum var. Sonuç olasılığı artırıyor. Tek başına tanı koymaya yetmiyor.”
     </div>
-    <details class="formul-detay">
-      <summary>Duyarlılık ile pozitif öngörü değeri neden farklı?</summary>
-      <p class="formul-acik" data-ara>Duyarlılık (<span lang="en">sensitivity</span>) için aranan durumun bulunduğu çocuklara bakarız. Bu çocukların 10’undan 9’u pozitif. Pozitif öngörü değeri (<span lang="en">positive predictive value</span>, PPV) için testi pozitif çıkan çocuklara bakarız. Bu kez payda 108. Yeni bilgiyle olasılığı yeniden hesaplamaya Bayes güncellemesi (<span lang="en">Bayesian Updating</span>) denir. Hesap için Bayes teoremini (<span lang="en">Bayes’ Theorem</span>) kullanırız.</p>
-      <div class="formul-ifade">P(H | E) = [ P(E | H) · P(H) ] / [ P(E | H)·P(H) + P(E | ¬H)·P(¬H) ]</div>
-      <p class="formul-acik">H aranan durumu, E pozitif sonucu gösterir. <em>P(H)</em> gruptaki sıklık, <em>P(E|H)</em> duyarlılık, <em>P(¬E|¬H)</em> özgüllük (<span lang="en">specificity</span>) ve <em>P(H|E)</em> pozitif öngörü değeridir.</p>
-      <p class="formul-acik">Pozitif olabilirlik oranı (<span lang="en">positive likelihood ratio</span>, LR+) = duyarlılık / (1 − özgüllük). Pozitif sonucun aranan durumun bulunduğu grupta diğer gruba göre kaç kat sık görüldüğünü gösterir. LR+ = 1 olduğunda pozitif sonuç başlangıç olasılığını değiştirmez. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5950618/" target="_blank" rel="noopener">Olabilirlik oranları hakkında</a></p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-5-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
@@ -1027,10 +1038,17 @@
         <p>Arkadaşınız yoğun olduğu günlerde de geç yanıt veriyor mu? İki durumda da sık görülen bir davranış, nedenini anlamanıza pek yardımcı olmaz. Tek mesajdan oran çıkarmak yerine ona nasıl olduğunu sorabilirsiniz.</p>
       </article>
     </div>
+    <details class="konusma" data-ara>
+      <summary>Aileyle görüşürken</summary>
+      <p>“Bu sonuç tek başına tanı koydurmaz. Aynı sonucu alan bazı çocuklarda bu güçlük görülmüyor. Sizin ve çocuğunuzun neler fark ettiğini de konuşalım.” <a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a></p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-5/hesap" data-ornek="ilk">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-5-hesap">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Test pozitifse aranan durum ne kadar olası?</h4>
@@ -1108,10 +1126,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>“Hastalığı olanların kaçında test pozitif?” sorusu duyarlılıkla ilgilidir. Ailenin sorusu ise “Pozitif çıkanların kaçında bu durum var?” İkinci soruyu yanıtlarken başlangıç sıklığını hesaba katın.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-5/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-5-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="0" data-ara>
@@ -1135,41 +1156,53 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Biri kısa sunumları, diğeri uzun seminerleri örnek almış olabilir. Bu durumda başlangıç beklentileri farklıdır. İkisi de aynı 10 dakikayı kendi beklentisine göre yorumlar (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-5" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-5" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 6: AŞIRI YORUMLAMA ==================== -->
-<section class="view" id="v-modul-6" data-view="modul-6" data-baslik="6. İzlemde dalgalanma" aria-labelledby="baslik-6">
+<!-- ==================== 6 · Overfitting and Early Stopping ==================== -->
+<section class="view" id="v-modul-6" data-view="modul-6" data-baslik="6. Aşırı öğrenme ve erken durdurma" aria-labelledby="baslik-6">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">6 / 9</span> Aşırı öğrenme <span lang="en">(Overfitting)</span></p>
-    <h2 id="baslik-6" tabindex="-1" data-ara>İzlemde her dalgalanmayı açıklamaya çalışırsak ne olur?</h2>
-    <p class="slogan" data-ara>Geçmişteki her iniş çıkışı izleyen bir eğri, yeni ölçümleri tahmin ederken yanılabilir. Tahmini, eğriyi çizerken kullanmadığınız ölçümlerle sınayın.</p>
-    <details class="konusma" data-ara>
-      <summary>Asistanla değerlendirmede</summary>
-      <p>“Bu eğri gördüğümüz on puanı yakından izliyor. Beş puanı baştan saklamıştık. Şimdi onları açalım ve hangi eğrinin daha az yanıldığına bakalım.”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 6 / 9</p>
+    <h2 class="yontem" id="baslik-6" tabindex="-1" data-ara>Aşırı öğrenme ve erken durdurma <span class="diger-ad" lang="en">(Overfitting and Early Stopping)</span></h2>
+    <p class="slogan" data-ara>Bir yöntem kalıcı bir örüntüyü mü, rastlantıları mı öğrendi?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-6/kural">1. Temel fikir</a>
-    <a href="#/modul-6/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-6/kural">1. Algoritma</a>
+    <a href="#/modul-6/ornekler">2. Örnek</a>
     <a href="#/modul-6/sim" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-6/soru">4. İki soru</a>
+    <a href="#/modul-6/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-6-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Olgu toplantısında bir hastanın farklı günlerdeki 15 ölçek puanını inceliyorsunuz. Asistanınız grafikte puanların her iniş çıkışını bir çizgiyle gösteriyor. <strong>Bazı puanları baştan saklasaydık bu çizgi onları ne kadar iyi tahmin ederdi?</strong></p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara>Bir tahmin yöntemi eldeki gözlemlere özgü rastlantıları da kalıcı birer kural gibi öğrenebilir. Bu hataya <strong>aşırı öğrenme</strong> (<span lang="en">Overfitting</span>) denir. Bunu fark etmenin yolu, yöntemi geliştirirken kullanmadığınız gözlemlerde ne kadar yanıldığını ölçmektir.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Beş puanı ayırın</strong>İzlem döneminin farklı günlerinden 5 puanı baştan saklayın. Geriye kalan 10 puanı grafikte gösterin.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Farklı çizgiler deneyin</strong>Aynı 10 puana bakarak önce düz bir çizgi, sonra daha kıvrımlı iki eğri çizin. En kıvrımlı eğri tesadüfi değişimleri de izleyebilir.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Sakladığınız puanları açın</strong>Hangi çizgi bu 5 puana daha yakın? Görünen puanlara çok iyi uyan çizgi, sakladıklarınızda daha çok yanılıyorsa aşırı öğrenmeden şüphelenebilirsiniz.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Verinin bir bölümünü ayırın</strong>Tahmin yapmaya başlamadan önce bazı gözlemleri ayırın. Bunları yöntemi oluştururken kullanmayın.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Aynı veride iki yöntem deneyin</strong>Basit bir yöntemle başlayın. Daha ayrıntılı bir yöntem de kurun. Her ikisinin tahminleri eldeki gözlemlere ne kadar yakın?</li>
+      <li><span class="adim-no">Adım 3</span><strong>Ayırdığınız veride sınayın</strong>Daha ayrıntılı yöntem ilk grupta daha az, ikinci grupta daha çok yanılıyorsa aşırı öğrenmeden şüphelenin.</li>
     </ol>
+    <p data-ara>Modeli adım adım geliştirirken ayırdığınız gruptaki hatayı izleyin. Bu hata belirli bir süre boyunca azalmıyorsa eğitimi durdurun. Buna <strong>erken durdurma</strong> (<span lang="en">Early Stopping</span>) denir.</p>
+    <div class="uyari-kutu" data-ara>
+      <strong>Bir karşılaştırma yeterli mi?</strong> Az sayıda gözlemde sıralama şans eseri değişebilir. Ayırdığınız veriyi yöntem seçmek için kullandıysanız son değerlendirmeyi bağımsız bir grupta yapın.
+    </div>
+    <details class="formul-detay">
+      <summary>Bir modelin rastlantıları öğrenmesi nasıl sınırlanabilir?</summary>
+      <p class="formul-acik" data-ara>Aşırı öğrenmeyi sınırlamak için modelin katsayıları da küçültülebilir. Aşağıdaki ek araçta kullanılan Ridge regresyonu (<span lang="en">Ridge Regression</span>) katsayıların kareleri toplamını, LASSO (<span lang="en">Least Absolute Shrinkage and Selection Operator</span>) ise mutlak değerleri toplamını hesaba katar. <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a></p>
+      <div class="formul-ifade">Beklenen karesel hata = Yanlılık<sup>2</sup> + Varyans + Gürültü varyansı &nbsp;|&nbsp; min ∑(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup> + λ·‖w‖<sup>2</sup></div>
+      <p class="formul-acik">Ridge formülünde w sabit terim dışındaki katsayıları gösterir. λ arttıkça büyük katsayıların maliyeti artar.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-6/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-ornekler">
+    <h3>İzlemde eksik ölçümleri tahmin etme</h3>
+    <p data-ara>Olgu toplantısında aynı kişinin farklı günlerdeki 15 ölçek puanını inceliyorsunuz. Beş puanı baştan ayırın. Kalan 10 puana bakarak bir düz çizgi ve iki eğri çizin. <strong>Ayırdığınız beş puanı hangisi daha iyi tahmin eder?</strong></p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Aynı ölçümler için üç farklı çizgi</figcaption>
       <svg viewBox="0 0 640 124" role="img" aria-label="Düz çizgi ortadaki yükselişi kaçırıyor. Ortadaki eğri yükselişi izliyor. Üçüncü çizgi ölçüm olmayan yerlerde de keskin dönüşler yapıyor.">
@@ -1195,17 +1228,6 @@
     <div class="uyari-kutu" data-ara>
       <strong>Her zaman en basit çizgiyi mi seçmeliyiz?</strong> Düz çizgi, ortadaki yükselişi gözden kaçırıyor. Buna eksik öğrenme (<span lang="en">Underfitting</span>) denir. Basit kurallar bazı durumlarda işe yarar. Hangi çizginin iyi tahmin yaptığını görmek için ayrı tuttuğunuz ölçümlere bakın. <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>
     </div>
-    <details class="formul-detay">
-      <summary>Bir modelin rastlantıları öğrenmesi nasıl sınırlanabilir?</summary>
-      <p class="formul-acik" data-ara>Bir model, geliştirildiği gruba özgü rastlantıları da kural saydığında <strong>aşırı öğrenme</strong> (<span lang="en">Overfitting</span>) görülebilir. Adım adım öğrenen modellerde ayrı bir doğrulama grubundaki hata izlenebilir. Hata artık azalmıyorsa eğitimi durdurmaya erken durdurma (<span lang="en">Early Stopping</span>) denir.</p>
-      <p class="formul-acik" data-ara>Bir başka seçenek modelin katsayılarını küçültmektir. Aşağıdaki ek araçta kullanılan Ridge regresyonu (<span lang="en">Ridge Regression</span>) katsayıların kareleri toplamını, LASSO (<span lang="en">Least Absolute Shrinkage and Selection Operator</span>) ise mutlak değerleri toplamını hesaba katar. <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a></p>
-      <div class="formul-ifade">Beklenen karesel hata = Yanlılık<sup>2</sup> + Varyans + Gürültü varyansı &nbsp;|&nbsp; min ∑(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup> + λ·‖w‖<sup>2</sup></div>
-      <p class="formul-acik">Ridge formülünde w sabit terim dışındaki katsayıları gösterir. λ arttıkça büyük katsayıların maliyeti artar. Ara değer tahmini (<span lang="en">interpolation</span>) oyununda 3. derece eğri için λ = 0,01, diğer iki çizgi için λ = 0 kullanılır.</p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-6-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
@@ -1218,10 +1240,17 @@
         <p>İki konuşmadan sonra “Artık bana değer vermiyor” diye düşündünüz. Önceki haftalarda da benzer bir durum var mıydı? O hafta neler yaşadığını arkadaşınıza sormak, ilk yorumunuzu gözden geçirmenizi sağlayabilir.</p>
       </article>
     </div>
+    <details class="konusma" data-ara>
+      <summary>Asistanla değerlendirmede</summary>
+      <p>“Bu eğri gördüğümüz on puanı yakından izliyor. Beş puanı baştan saklamıştık. Şimdi onları açalım ve hangi eğrinin daha az yanıldığına bakalım.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-6/sim">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-6-sim">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Saklanan beş puana hangi çizgi daha yakın?</h4>
@@ -1257,6 +1286,7 @@
         <div class="grafik-kap" id="m6-fit-svg" aria-label="Gerçek eğilim ve seçilen eğri"></div>
         <div class="grafik-kap" id="m6-u-svg" aria-label="Eğrinin derecesi değiştikçe eldeki ve yeni ölçümlerdeki hata"></div>
         <p class="karar-ozet" id="m6-ozet" aria-live="polite"></p>
+        <p class="kucuk">Ara değer tahmini (<span lang="en">interpolation</span>) oyununda 3. derece eğri için λ = 0,01, diğer iki çizgi için λ = 0 kullanılır.</p>
         <p class="kucuk">Hata ölçüsü, hata kareleri ortalamasının kareköküdür (<span lang="en">root mean squared error</span>, RMSE). Bu kurguda gerçek eğilim bilindiği için aynı aralıktaki 120 noktadan ve rastgele dalgalanmanın varyansından yeni ölçümlerdeki beklenen karesel hata hesaplanabilir.</p>
       </div>
     </details>
@@ -1264,10 +1294,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Bir tahmin aracını değerlendirirken “Bu başarı, modelin geliştirilmesinde hiç kullanılmamış hastalarda da görüldü mü?” diye sorun.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-6/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-6-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="0" data-ara>
@@ -1291,42 +1324,51 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Yöntemleri hazırlarken sonraki ayın sayılarını kullanmadıysanız, bu sonuç yeni günlerdeki başarıyı karşılaştırmanızı sağlar. Eski kayıtlarla uyum tek başına yeterli olmaz (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-6" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-6" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 7: KONFOR ALANINDAN ÇIKIŞ ==================== -->
-<section class="view" id="v-modul-7" data-view="modul-7" data-baslik="7. Toplantı planını değiştirmek" aria-labelledby="baslik-7">
+<!-- ==================== 7 · Simulated Annealing ==================== -->
+<section class="view" id="v-modul-7" data-view="modul-7" data-baslik="7. Benzetimli tavlama" aria-labelledby="baslik-7">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">7 / 9</span> Benzetimli tavlama <span lang="en">(Simulated Annealing)</span></p>
-    <h2 id="baslik-7" tabindex="-1" data-ara>Daha çok kişinin katılabileceği bir saat bulabilir miyiz?</h2>
-    <p class="slogan" data-ara>Sadece katılımı artıran değişikliklere izin verirseniz bazı planları hiç göremezsiniz. Taslaklar arasında geçici bir düşüşe izin vermek yeni seçenekler açabilir.</p>
-    <details class="konusma" data-ara>
-      <summary>Programı hazırlarken</summary>
-      <p>“İlk taslakta sekiz kişi gelebiliyor. Günü değiştirince sayı yediye düştü. Bu taslağı silmeden bir değişiklik daha deneyelim. Belki on kişiye uygun bir düzen buluruz.”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 7 / 9</p>
+    <h2 class="yontem" id="baslik-7" tabindex="-1" data-ara>Benzetimli tavlama <span class="diger-ad" lang="en">(Simulated Annealing)</span></h2>
+    <p class="slogan" data-ara>Küçük bir geri adım, daha iyi bir çözümü nasıl ortaya çıkarır?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-7/kural">1. Temel fikir</a>
-    <a href="#/modul-7/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-7/kural">1. Algoritma</a>
+    <a href="#/modul-7/ornekler">2. Örnek</a>
     <a href="#/modul-7/sim" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-7/soru">4. İki soru</a>
+    <a href="#/modul-7/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-7-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Kliniğin eğitim toplantısına 8 asistan katılabiliyor. Çizelgede her seferinde tek bir şeyi değiştirdiğinizi düşünün. Günü değiştirince sayı 7’ye düşüyor. Yeni günde saati de değiştirince 10’a çıkıyor. <strong>7 kişinin katılabildiği taslağı hemen elerseniz ikinci adımı göremeyebilirsiniz.</strong></p>
-    <p data-ara>Tepe tırmanma (<span lang="en">Hill Climbing</span>) puanı düşüren değişiklikleri eler. Benzetimli tavlama (<span lang="en">Simulated Annealing</span>) ise bazen daha düşük puanlı bir taslaktan devam eder. Böylece başka seçeneklere ulaşabilir <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara><strong>Benzetimli tavlama</strong> (<span lang="en">Simulated Annealing</span>), bütün seçenekleri tek tek incelemenin zor olduğu durumlarda iyi bir çözüm arar. Bazen daha iyi bir plana ulaşmanın yolu, önce puanı biraz düşüren bir değişiklikten geçer. Tepe tırmanma (<span lang="en">Hill Climbing</span>) bu adımı eler. Tavlama ise belirli bir olasılıkla kabul eder <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Bir ölçüt seçin</strong>Burada her taslağın puanı, katılabilecek asistan sayısıdır.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Değişiklikleri kâğıt üzerinde deneyin</strong>Başta küçük düşüşlere daha sık izin verin. Zamanla daha seçici olun. Yöntemde buna “soğuma” denir.</li>
-      <li><span class="adim-no">Adım 3</span><strong>En iyi taslağı saklayın</strong>Son denediğiniz saati de önceki taslaklarla karşılaştırın. En yüksek katılım hangi saatteydi?</li>
+      <li><span class="adim-no">Adım 1</span><strong>Bir planı puanlayın</strong>Neyi iyileştirmek istediğinizi belirleyin. Uygulanabilir bir planı puanlayın. Küçük bir değişiklik yapın ve yeni planı aynı ölçütle puanlayın.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Yeni planı karşılaştırın</strong>Puan aynıysa veya yükselirse yeni plandan devam edin. Puan düşerse algoritma rastgele bir seçim yapar. Düşüş büyüdükçe yeni planı kabul etme olasılığı azalır.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Giderek daha seçici olun</strong>Zamanla aynı düşüşü kabul etme olasılığını azaltın. Buna “soğuma” denir. Arama bittiğinde denediğiniz en yüksek puanlı planı alın.</li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Sınırı nedir?</strong> Yöntem en iyi çözümü bulmayı garanti etmez. Güvenli olmayan seçenekleri baştan eleyin. Rastgele değişiklikleri yalnızca kâğıt üzerinde deneyin. Bu yöntemle tedavi seçmeyin.
+    </div>
+    <details class="formul-detay">
+      <summary>Puanı düşüren taslak hangi olasılıkla kabul edilir?</summary>
+      <div class="formul-ifade">P(kabul | ΔE &gt; 0) = exp(−ΔE / T(t)) &nbsp;|&nbsp; T(t) = T<sub>0</sub> · α<sup>t</sup></div>
+      <p class="formul-acik">Metropolis kabul kuralında (<span lang="en">Metropolis acceptance criterion</span>) puan aynı kalır veya artarsa yeni adım kabul edilir. Puan kaybı <em>ΔE</em> aynıyken, sıcaklık <em>T</em> ne kadar yüksekse kaybı kabul etme olasılığı o kadar artar. Her adımda sıcaklık 0 ile 1 arasındaki <em>α</em> ile çarpılır <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-7/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-ornekler">
+    <h3>Eğitim toplantısının gününü ve saatini seçme</h3>
+    <p data-ara>Kliniğin eğitim toplantısına 8 asistan katılabiliyor. Puanı, katılabilecek kişi sayısı olarak belirleyin. Günü değiştirince sayı 7’ye düşüyor. Yeni günde saati de değiştirince 10’a çıkıyor. <strong>7 kişinin katılabildiği taslağı hemen elerseniz ikinci adımı göremeyebilirsiniz.</strong></p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">İki değişiklikle 8 kişiden 10 kişiye</figcaption>
       <svg viewBox="0 0 640 124" role="img" aria-label="İlk taslakta 8, gün değişince 7, saat de değişince 10 kişi katılabiliyor.">
@@ -1340,18 +1382,6 @@
         <text class="sema-yazi" x="496" y="13" text-anchor="middle" fill="var(--camgobegi)">Yeni gün ve saat · 10 kişi</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Sınır</strong> Yalnızca uygulanabilir ve güvenli çizelgeleri karşılaştırın. Hasta güvenliğinden ödün veren taslakları baştan eleyin. Tedavi seçimi için rastgele deneme yapılmaz.
-    </div>
-    <details class="formul-detay">
-      <summary>Puanı düşüren taslak hangi olasılıkla kabul edilir?</summary>
-      <div class="formul-ifade">P(kabul | ΔE &gt; 0) = exp(−ΔE / T(t)) &nbsp;|&nbsp; T(t) = T<sub>0</sub> · α<sup>t</sup></div>
-      <p class="formul-acik">Metropolis kabul kuralında (<span lang="en">Metropolis acceptance criterion</span>) puan aynı kalır veya artarsa yeni adım kabul edilir. Puan kaybı <em>ΔE</em> aynıyken, sıcaklık <em>T</em> ne kadar yüksekse kaybı kabul etme olasılığı o kadar artar. Her adımda sıcaklık 0 ile 1 arasındaki <em>α</em> ile çarpılır <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-7-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
@@ -1368,10 +1398,17 @@
         <p>Cumartesi akşamı iki kişi gelemiyor. Pazar akşamına geçince üç kişi katılamıyor. Pazar sabahını sorduğunuzda herkesin gelebileceğini öğreniyorsunuz.</p>
       </article>
     </div>
+    <details class="konusma" data-ara>
+      <summary>Programı hazırlarken</summary>
+      <p>“İlk taslakta sekiz kişi gelebiliyor. Günü değiştirince sayı yediye düştü. Bu taslağı silmeden bir değişiklik daha deneyelim. Belki on kişiye uygun bir düzen buluruz.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-7/sim">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-7-sim">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Hangi yöntem daha yüksek puan buluyor?</h4>
@@ -1419,10 +1456,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Bir taslakta puanın düşmesi, ondan türeteceğiniz bütün seçeneklerin kötü olacağı anlamına gelmez. Yine de hiçbir denemede en iyi sonucu bulma garantisi yoktur.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-7/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-7-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-7" data-dogru="2" data-no="0" data-ara>
@@ -1446,43 +1486,53 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> İlk adımda iki seçenek de puanı düşürüyor. Bu nedenle 70 puanda kalır, ikinci adımda ulaşılabilecek 85 puanlık planı deneyemezsiniz.</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-7" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-7" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 8 (EK 1): EN AZ PİŞMANLIK & ORTAK KARAR ==================== -->
-<section class="view" id="v-modul-8" data-view="modul-8" data-baslik="8. Aileyle ortak karar" aria-labelledby="baslik-8">
+<!-- ==================== 8 · Minimax Regret and Multi-Criteria Decision Analysis ==================== -->
+<section class="view" id="v-modul-8" data-view="modul-8" data-baslik="8. En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi" aria-labelledby="baslik-8">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">8 / 9</span> En büyük pişmanlığı azaltma <span lang="en">(Minimax Regret)</span> ve çok ölçütlü karar analizi <span lang="en">(Multi-Criteria Decision Analysis, MCDA)</span></p>
-    <h2 id="baslik-8" tabindex="-1" data-ara>İzlem saatini genç ve ailesiyle nasıl seçelim?</h2>
-    <p class="slogan" data-ara>Önce hangi saatlerin klinik açıdan uygun olduğunu belirleyin. Ardından okul, ulaşım ve aile katılımının her seçenek için ne anlama geldiğini konuşun.</p>
-    <details class="konusma" data-ara>
-      <summary>Genç ve ailesiyle görüşürken</summary>
-      <p>“Sabah gelmeniz ulaşımı kolaylaştırıyor. Okul çıkışında gelirseniz ders kaçırmayacaksınız. Bu iki seçenekten hangisi günlük hayatınızı daha az zorlar?”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 8 / 9</p>
+    <h2 class="yontem" id="baslik-8" tabindex="-1" data-ara>En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi <span class="diger-ad" lang="en">(Minimax Regret and Multi-Criteria Decision Analysis)</span></h2>
+    <p class="slogan" data-ara>En büyük olası kaybı sınırlamakla öncelikleri tartmak nasıl ayrılır?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-8/kural">1. Temel fikir</a>
-    <a href="#/modul-8/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-8/kural">1. Algoritma</a>
+    <a href="#/modul-8/ornekler">2. Örnek</a>
     <a href="#/modul-8/hesap" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-8/soru">4. İki soru</a>
+    <a href="#/modul-8/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-8-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Kontrol randevusu için klinik açıdan uygun üç saat var. Ergen ders kaçırmak istemiyor. Annesi iki araç değiştirerek geliyor. <strong>“Daha az ders kaçırmak mı, daha kolay ulaşmak mı sizin için daha önemli?”</strong> Bu sorunun yanıtı, aynı üç saatin sıralamasını değiştirebilir.</p>
-    <p data-ara>Çok ölçütlü karar analizinde (<span lang="en">Multi-Criteria Decision Analysis</span>, MCDA) okul ve ulaşım gibi öncelikler birlikte ele alınır. Burada her seçeneğe puan verirsiniz. Bir önceliğin ağırlığını artırmak, o puanın ortalamaya etkisini artırır.</p>
-    <p data-ara><strong>Peki görüşmenin nasıl başlayacağını bilmiyorsanız?</strong> Her olası durumda seçiminizin o durumdaki en iyi seçenekten ne kadar geride kalacağına bakın. Savage’ın en büyük pişmanlığı azaltma kuralı (<span lang="en">Minimax Regret</span>) bu farkı sınırlar. Buradaki “pişmanlık” bir puan farkıdır <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara><strong>Hangi durumun gerçekleşeceğini bilmiyorsanız</strong> her durumda en iyi seçeneğin ne kadar gerisinde kalacağınızı hesaplayabilirsiniz. En büyük pişmanlığı azaltma (<span lang="en">Minimax Regret</span>), bu farkın en fazla ne kadar büyüyebileceğine bakar. Burada “pişmanlık” bir puan farkıdır <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    <p data-ara><strong>Birden çok önceliği birlikte tartıyorsanız</strong> çok ölçütlü karar analizinden (<span lang="en">Multi-Criteria Decision Analysis</span>, MCDA) yararlanabilirsiniz. Burada kullanılan ağırlıklı ortalama yönteminde, daha önemli bulduğunuz ölçütler sonuca daha çok etki eder.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Bir durum seçin</strong>Ergenin konuşmak istemediğini varsayın. Örnek tabloda bu durumda en yüksek puan 90’dır.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Aradaki farkı bulun</strong>“Dinleyip birlikte planlama” 76 puan alıyor. En yüksek puanın 14 puan gerisinde kalıyor.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Diğer durumlara bakın</strong>Aynı seçeneğin diğer iki durumda farkı 0 ve 10 puan. En büyük fark 14. Her seçenek için bu sayıyı bulun ve en küçüğüne bakın.</li>
+      <li><span class="adim-no">Hazırlık</span><strong>Tabloyu kurun</strong>Her satıra bir seçenek yazın. Sütunlara, sorunuza göre ya olası durumları ya da ölçütleri yerleştirin. Puanları aynı ölçekte verin. Yüksek puan daha iyi olsun.</li>
+      <li><span class="adim-no">Olası durumlar</span><strong>En büyük farkı bulun</strong>Her sütundaki en yüksek puandan seçeneklerin puanlarını çıkarın. Her satırdaki en büyük farkı bulun. Bu farkın en küçük olduğu seçenek öne çıkar.</li>
+      <li><span class="adim-no">Ölçütler</span><strong>Önceliklerinizi tartın</strong>Sütunlar ölçütleri gösteriyorsa her birine önemine göre ağırlık verin. En yüksek ağırlıklı ortalamayı bulun. Öncelikler değişince sıralama da değişiyor mu?</li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Hangi hesabı kullanmalı?</strong> Olası durumlarda en büyük farkı sınırlamak için durumların olasılıklarını bilmeniz gerekmez. Ağırlıklı ortalamada ise verdiğiniz önem sonucu değiştirir. Önce kabul edilemez seçenekleri eleyin. Örnek puanlar kurgusaldır ve tedavi etkililiğini göstermez.
+    </div>
+    <details class="formul-detay">
+      <summary>İki kuralın hesabını inceleyin</summary>
+      <div class="formul-ifade">R<sub>ij</sub> = max<sub>k</sub>(u<sub>kj</sub>) − u<sub>ij</sub> &nbsp;|&nbsp; argmin<sub>i</sub> max<sub>j</sub> R<sub>ij</sub></div>
+      <p class="formul-acik">Ağırlıklı puan <em>∑ w<sub>j</sub>u<sub>ij</sub> / ∑ w<sub>j</sub></em> ile hesaplanır. Toplam ağırlık pozitif olmalıdır. Puan farkı her sütunun en yüksek puanı ile o sütundaki seçenek puanı arasındaki farktır. Bu farkların hesabında sütun ağırlıkları kullanılmaz <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-8/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-ornekler">
+    <h3>Genç ve ailesiyle izlem saatini seçme</h3>
+    <p data-ara><strong>Öncelikleri tartmak.</strong> Kontrol randevusu için klinik açıdan uygun üç saat var. Genç ders kaçırmak istemiyor. Annesi iki araç değiştirerek geliyor. Okula devam ve ulaşım kolaylığına verilen ağırlıklar hangi saatin öne çıkacağını değiştirebilir.</p>
+    <p data-ara><strong>En büyük farkı sınırlamak.</strong> Aile görüşmesinin nasıl başlayacağı belirsiz. Genç konuşmak istemezse en yüksek puan 90, “Dinleyip birlikte planlama” seçeneğinin puanı 76. Fark 14. Aynı seçeneğin diğer iki durumda farkı 0 ve 10 puan. En büyük farkı 14 puanla sınırlayan bu seçenek, diğer ikisinin önüne geçiyor.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Aile görüşmesinde üç farklı başlangıç</figcaption>
       <svg viewBox="0 0 640 94" role="img" aria-label="En büyük puan farkı önce gündem belirlemede 55, önce dinlemede 44, dinleyip birlikte planlamada 14.">
@@ -1494,18 +1544,6 @@
         <text class="sema-alt" x="350" y="59">En büyük fark 14 puan.</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Tabloda hangi sonuca bakmalı?</strong> Randevu saatleri için ağırlıklı puana, görüşmenin olası başlangıçları için en büyük puan farkına bakın. Tüm puanlar kurgusaldır. Görüşme yöntemlerinin etkililiğini göstermez.
-    </div>
-    <details class="formul-detay">
-      <summary>İki kuralın hesabını inceleyin</summary>
-      <div class="formul-ifade">R<sub>ij</sub> = max<sub>k</sub>(u<sub>kj</sub>) − u<sub>ij</sub> &nbsp;|&nbsp; argmin<sub>i</sub> max<sub>j</sub> R<sub>ij</sub></div>
-      <p class="formul-acik">Ağırlıklı puan <em>∑ w<sub>j</sub>u<sub>ij</sub> / ∑ w<sub>j</sub></em> ile hesaplanır. Toplam ağırlık pozitif olmalıdır. Puan farkı her sütunun en yüksek puanı ile o sütundaki seçenek puanı arasındaki farktır. Bu farkların hesabında sütun ağırlıkları kullanılmaz <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-8-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
@@ -1518,10 +1556,18 @@
         <p>İş olanakları ve aileye yakınlık aynı anda önem taşıyabilir. İkiniz de aynı şehre aynı puanları verseniz bile, aileye yakınlığın ağırlığını artırdığınızda farklı şehirler öne çıkabilir.</p>
       </article>
     </div>
+    <details class="konusma" data-ara>
+      <summary>Genç ve ailesiyle görüşürken</summary>
+      <p>“Sabah gelmeniz ulaşımı kolaylaştırıyor. Okul çıkışında gelirseniz ders kaçırmayacaksınız. Bu iki seçenekten hangisi günlük hayatınızı daha az zorlar?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a href="#/modul-8/hesap" data-ornek="bag">İlişki örneğini dene</a>
+      <a class="dugme dugme-vurgu" href="#/modul-8/hesap" data-ornek="klinik">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-8-hesap">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Hangi seçenek neden öne çıkıyor?</h4>
@@ -1577,10 +1623,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>Küçük bir öncelik değişikliği sıralamayı değiştiriyorsa o önceliği birlikte konuşun. “Bu planda sizi en çok ne zorlar?”</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-8/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-8-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-8" data-dogru="0" data-no="0" data-ara>
@@ -1604,42 +1653,54 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Planlar aynı kaldığı hâlde ulaşımın önemi değişince tercih de değişti. Görüşmelere gidip gelmenin aileyi ne ölçüde zorladığını konuşmak, öncelikleri netleştirmeye yardımcı olur.</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-8" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-8" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
-<!-- ==================== MODÜL 9 (EK 2): TÜKENMEDEN YATIRIM (KELLY) ==================== -->
-<section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Sınırlı kaynakla denemek" aria-labelledby="baslik-9">
+<!-- ==================== 9 · Kelly Criterion ==================== -->
+<section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Kelly ölçütü" aria-labelledby="baslik-9">
   <header class="oturum-bas">
-    <p class="yontem" data-ara><span class="sira">9 / 9</span> Kelly ölçütü <span lang="en">(Kelly Criterion)</span></p>
-    <h2 id="baslik-9" tabindex="-1" data-ara>Tek bir denemeye ne kadar pay ayırmalı?</h2>
-    <p class="slogan" data-ara>Bir denemede çok kazanma ihtimali kadar, birkaç kez kaybedince elinizde ne kalacağı da önemlidir. Bunu tekrarlanan bir puan oyununda görebilirsiniz.</p>
-    <details class="konusma" data-ara>
-      <summary>Araştırma ekibiyle konuşurken</summary>
-      <p>“Oyunda 100 puanımız var. Her turda yarısını kullanır ve iki kez kaybedersek 25 puan kalır. Gerçek bir projede başarı olasılığını bu kadar iyi bildiğimizi varsayabilir miyiz?”</p>
-    </details>
+    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 9 / 9</p>
+    <h2 class="yontem" id="baslik-9" tabindex="-1" data-ara>Kelly ölçütü <span class="diger-ad" lang="en">(Kelly Criterion)</span></h2>
+    <p class="slogan" data-ara>Ardışık kararlarda her seferinde ne kadarını riske atmalı?</p>
   </header>
-  <nav class="adimlar" aria-label="Bölüm içinde">
-    <a href="#/giris/pusula">← Pusula</a>
-    <a href="#/modul-9/kural">1. Temel fikir</a>
-    <a href="#/modul-9/ornekler">2. Örnekler</a>
+  <nav class="adimlar" aria-label="Bölüm adımları">
+    <a href="#/modul-9/kural">1. Algoritma</a>
+    <a href="#/modul-9/ornekler">2. Örnek</a>
     <a href="#/modul-9/hesap" data-uygulama>3. Uygulama</a>
-    <a href="#/modul-9/soru">4. İki soru</a>
+    <a href="#/modul-9/soru">4. Sorular</a>
   </nav>
 
   <section class="adim" id="modul-9-kural">
-    <h3>1. Temel fikir</h3>
-    <p data-ara>Bir araştırma projesi uzarsa ekibin diğer işlerine ne kadar zaman kalır? Bir kaybın, sonraki adımda elinizde kalanı nasıl değiştirdiğini bir puan oyunuyla inceleyin.</p>
-    <p data-ara><strong>100 puanla başlayın.</strong> İlk turda %20 kaybederseniz 80 puanınız kalır. Sonraki turda %20 kazanırsanız 16 puan eklersiniz. İki turun sonunda 96 puanınız olur. Kazanç ve kayıp yüzdeleri aynı olsa da ikinci tura daha az puanla başladınız.</p>
+    <h3>Nasıl çalışır?</h3>
+    <p data-ara><strong>Kelly ölçütü</strong> (<span lang="en">Kelly Criterion</span>), tekrarlanan bir kararda elinizdeki toplamın ne kadarını riske atacağınızı hesaplar. Amaç, çok sayıda deneme boyunca toplamın olabildiğince hızlı büyümesidir. Her kayıp bir sonraki denemeye daha az kaynak bırakır. Bu yüzden kazanma olasılığı yüksek olsa bile büyük bir pay uzun vadede büyümeyi yavaşlatabilir. <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a></p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Oyunun kuralını belirleyin</strong>Her turda kazanma şansı %60 olsun. Kazanırsanız ayırdığınız kadar puan ekleyin. Kaybederseniz o puanı çıkarın.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Her turda kalan puanı esas alın</strong>Bu koşullarda Kelly ölçütü (<span lang="en">Kelly Criterion</span>) uzun vadede en hızlı büyüme için %20 pay hesaplar <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>. Tek bir oyunda kayıp mümkündür.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Yarı payla karşılaştırın</strong>Yarım Kelly ile ilk turda 10 puan riske girer. Kayıp olursa 90 puan kalır. Kazanırsanız da daha az puan eklersiniz <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Kazanç ve kaybı tanımlayın</strong>Kazanma olasılığınızı ve kazanırsanız riske attığınız her birim başına ne kadar ek kazanç elde edeceğinizi belirleyin. Kaybederseniz ayırdığınız miktarın tamamı gider.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Payı hesaplayın</strong>Kaybetme olasılığını birim başına net kazanca bölün. Bulduğunuz değeri kazanma olasılığından çıkarın. Sonuç pozitifse bu oran tam Kelly payıdır. Aksi hâlde pay sıfırdır.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Güncel toplama uygulayın</strong>Koşullar aynı kaldıkça oranı koruyun. Her turda ayırdığınız miktarı o anki toplam üzerinden yeniden hesaplayın. Kayıptan sonra bu miktar küçülür.</li>
     </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Hangi koşullarda geçerli?</strong> Bu modelde her tur bağımsızdır. Olasılık ve kazanç oranı bilinir ve değişmez. Yanlış tahminler hesaplanan payı fazla büyük gösterebilir. Yöntem kayıpları önlemez. Projeler veya ilişkiler için bir zaman yüzdesi vermez, tükenmişlik riskini ölçmez.
+    </div>
+    <details class="formul-detay">
+      <summary>Kelly payı ve uzun vadeli büyüme nasıl hesaplanır?</summary>
+      <div class="formul-ifade">f* = max(0, p − (1 − p) / b) &nbsp;|&nbsp; g(f) = p·ln(1 + b·f) + (1 − p)·ln(1 − f)</div>
+      <p class="formul-acik">Turlar bağımsız ve olasılıklar sabittir. Başarı olasılığı <em>p</em>, ayrılan pay <em>f</em>, net kazanç katsayısı <em>b</em> olsun. Başarıda puan 1 + b·f ile, kayıpta 1 − f ile çarpılır. <em>g(f)</em> tur başına beklenen logaritmik büyümedir. Bu büyümeyi en yüksek yapan pay <em>f*</em> olur <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-9/ornekler">Örneğe geç <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-ornekler">
+    <h3>100 puanla başlayan oyun</h3>
+    <h4>100 puanlık oyun</h4>
+    <p data-ara>Her turda kazanma olasılığı %60, kaybetme olasılığı %40 olsun. Kazanırsanız ayırdığınız kadar puan ekleyin. Kaybederseniz aynı miktarı çıkarın. Kazanç ve kayıp tutarları eşit olduğu için Kelly payı iki olasılığın farkıdır. <strong>%60 − %40 = %20.</strong></p>
+    <p data-ara><strong>İlk turu kaybedip ikinciyi kazanırsanız</strong> 100 puandan önce 20 puan kaybedersiniz. Kalan 80 puanın %20’si 16 puan eder. İkinci turu kazanırsanız 96 puana ulaşırsınız. Bir kayıp ve bir kazanç birbirini tam karşılamadı, çünkü ikinci tura daha az puanla başladınız.</p>
+    <p data-ara>Yarım Kelly (<span lang="en">Half Kelly</span>) hesaplanan payın yarısını kullanır. İlk turda 10 puan ayırırsınız. Kayıp olursa 90 puan kalır. Kazanırsanız da tam Kelly’ye göre daha az puan eklersiniz. <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a></p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">100 puanla başlayıp ilk turu kaybederseniz</figcaption>
       <svg viewBox="0 0 640 104" role="img" aria-label="Kaybedilen ilk turun sonunda yüzde 10 payla 90, yüzde 20 payla 80, yüzde 50 payla 50 puan kalır.">
@@ -1655,23 +1716,11 @@
         <text class="sema-alt" x="320" y="88" text-anchor="middle">Sonraki turda yüzdeyi bu kalan puana uygulayın.</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Sınır</strong> Bu oyunda her tur bağımsızdır ve olasılıklar sabittir. Yüzdeler bir projeye ya da ilişkiye ayıracağınız zamanı belirlemez. Tükenmişlik riskini ölçmez.
-    </div>
-    <details class="formul-detay">
-      <summary>Kelly payı ve uzun vadeli büyüme nasıl hesaplanır?</summary>
-      <div class="formul-ifade">f* = max(0, p − (1 − p) / b) &nbsp;|&nbsp; g(f) = p·ln(1 + b·f) + (1 − p)·ln(1 − f)</div>
-      <p class="formul-acik">Turlar bağımsız ve olasılıklar sabittir. Başarı olasılığı <em>p</em>, ayrılan pay <em>f</em>, net kazanç katsayısı <em>b</em> olsun. Başarıda puan 1 + b·f ile, kayıpta 1 − f ile çarpılır. <em>g(f)</em> tur başına beklenen logaritmik büyümedir. Bu büyümeyi en yüksek yapan pay <em>f*</em> olur <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p>
-    </details>
-  </section>
-
-  <section class="adim" id="modul-9-ornekler">
-    <h3>2. Klinikte ve günlük yaşamda</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
         <h4>Araştırma ekibinin zamanı</h4>
-        <p>“Veri toplama iki hafta uzarsa mevcut izlem görüşmelerini kim yürütecek?” Yeni bir çalışma planlarken ekiple bu soruyu tartışın. Oyundaki puanların aksine geçen zamanı geri kazanamazsınız.</p>
+        <p>“Veri toplama iki hafta uzarsa mevcut izlem görüşmelerini kim yürütecek?” Yeni bir çalışma planlarken ekiple bu soruyu tartışın. Geçen zamanı geri kazanamazsınız. Bu nedenle puan oyunuyla benzerlik sınırlıdır.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">Günlük yaşamda</span>
@@ -1679,10 +1728,17 @@
         <p>Birlikte daha sık görüşürseniz aileniz, arkadaşlarınız ve dinlenmeniz için hangi zaman dilimlerini korumak istersiniz? İlişkilerde koşullar değiştiği için sabit bir yüzde hesaplanamaz.</p>
       </article>
     </div>
+    <details class="konusma" data-ara>
+      <summary>Araştırma ekibiyle konuşurken</summary>
+      <p>“Oyunda 100 puanımız var. Her turda yarısını kullanır ve iki kez kaybedersek 25 puan kalır. Gerçek bir projede başarı olasılığını bu kadar iyi bildiğimizi varsayabilir miyiz?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-9/hesap" data-ornek="ornek">Uygulamaya geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-9-hesap">
-    <h3>3. Siz deneyin</h3>
+    <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
         <h4>Her turda kaç puan riske giriyor?</h4>
@@ -1739,10 +1795,13 @@
       <div class="akilda-etiket">Akılda kalsın</div>
       <p>İlk kayıptan sonra elinizde ne kalıyor? Birçok oyunun ortalamasına bakarken çok düşük puanla biten oyunların oranını da kontrol edin.</p>
     </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-9/soru">Sorulara geç <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
   <section class="adim" id="modul-9-soru">
-    <h3>4. İki soruyla kendinizi sınayın</h3>
+    <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Yanıtları temizleyin</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-9" data-dogru="0" data-no="0" data-ara>
@@ -1766,20 +1825,19 @@
         <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 120 puanın yarısı 60 puandır. Kayıptan sonra elinizde 440 puan kalır. Bu oyunda yarım pay kullanmak hem olası kaybı hem de olası kazancı yarıya indirir (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>).</p></div>
       </li>
     </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-9" aria-pressed="false">Bu bölümü tamamladım</button>
+      <nav class="ileri-geri" aria-label="Bölümler arasında"></nav>
+    </div>
   </section>
-
-  <div class="oturum-son">
-    <button type="button" class="okundu" data-okundu="modul-9" aria-pressed="false">Bu bölümü tamamladım</button>
-    <nav class="ileri-geri" aria-label="Kurallar arasında"></nav>
-  </div>
 </section>
 
 <!-- ==================== KARAR PUSULASI ==================== -->
 <section class="view" id="v-pusula" data-view="pusula" data-baslik="Karar Pusulası" aria-label="Karar Pusulası">
   <header class="oturum-bas">
     <p class="ust-baslik">Karar Pusulası</p>
-    <h2 tabindex="-1">Hangi örnekle başlayayım?</h2>
-    <p class="slogan">İki soruyu yanıtlayarak örneğinize ulaşın. Yöntemin adını bilmeniz gerekmiyor.</p>
+    <h2 tabindex="-1">Hangi yöntemle başlayayım?</h2>
+    <p class="slogan">İki soruyu yanıtlayın. Pusula sizi ilgili yöntemin açıklamasına götürür.</p>
   </header>
   <div class="arac-kutu" id="pusula-kap"></div>
 </section>

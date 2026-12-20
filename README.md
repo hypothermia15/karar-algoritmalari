@@ -1,38 +1,51 @@
-# Karar Algoritmaları
+# Karar Algoritmaları · Decision Algorithms
 
-Doç. Dr. Miraç Barış Usta · Hekimler için etkileşimli rehber
+Doç. Dr. Miraç Barış Usta · Hekimler için etkileşimli rehber · An interactive guide for physicians
 
-Poliklinikte, asistan eğitiminde ve günlük yaşamda karşılaşabileceğiniz dokuz karar problemini ele alın. Her bölüm bir soruyla başlar. Kısa yanıtı okuyabilir, aileyle veya ekiple konuşma örneğini açabilir ve bir koşulu değiştirerek sonucu gözleyebilirsiniz. Formüller ve ek yöntemler isteğe bağlıdır.
+[Türkçe](index.html) · [English](en.html)
 
-## Nereden başlayabilirim?
+## Önce algoritma
 
-- **Aileye bir tarama sonucunu açıklamak için** 5. bölümü açın. Testin özelliklerini sabit tutup başlangıç sıklığını değiştirin. Testi pozitif çıkan çocukların kaçında aranan durumun bulunduğuna bakın.
-- **Makale toplantısında bir tahmin aracını tartışmak için** 6. bölümdeki ölçümleri kullanın. On puana bakarak bir eğri seçin. Sonra saklanan beş puanı açın.
-- **Ortak karar vermeyi tartışmak için** 8. bölümdeki randevu örneğini deneyin. Okula devam ile ulaşım kolaylığına farklı ağırlıklar verildiğinde sıralamayı karşılaştırın.
+Ana sayfadan bir yöntem seçin. Her bölümde dört adım var.
 
-Sayılar ve olaylar eğitim amacıyla kurgulanmıştır. Hasta bilgisi girmeyin. Rehber tanı, tedavi, acil değerlendirme, triyaj veya yatırım kararlarında kullanılmaz.
+1. **Algoritma** — Hangi soruyu yanıtladığını, nasıl çalıştığını ve hangi koşullarda geçerli olduğunu okuyun. Formülleri isterseniz açın.
+2. **Örnek** — “Örneğe geç” ile yöntemin klinikte, eğitimde veya günlük yaşamda nasıl uygulanabileceğini izleyin. Aileyle veya ekiple konuşma örneğini açabilirsiniz.
+3. **Uygulama** — Hesaplayıcıda veya benzetimde bir koşulu değiştirin ve sonucun nasıl değiştiğine bakın.
+4. **Sorular** — İki soruyu yanıtlayın ve gerekçelerini okuyun. Tüm bölümlerin 18 sorusunu karışık sırayla da çözebilirsiniz.
 
-## Dokuz bölüm
+Örneğin Bayes güncellemesinde önce yeni bir bulgunun olasılığı nasıl değiştirdiğini öğrenirsiniz. Ardından kurgusal bir taramada pozitif çıkan 108 çocuktan kaçında aranan durumun bulunduğunu hesaplarsınız.
 
-| Bölüm | Soru | Yöntem |
-| --- | --- | --- |
-| 1 | Ekibe katılacak uzmana ne zaman teklif götürmeli? | En uygun zamanda durma (Optimal Stopping) |
-| 2 | Haftalık eğitimde yeni bir yöntem denemeli mi? | Keşif ve mevcut bilgiden yararlanma (Exploration–Exploitation Trade-off) |
-| 3 | Poliklinikten sonra hangi rutin işle başlamalı? | İşleri sıralama (Scheduling) |
-| 4 | Hangi kılavuzlar açık kalmalı? | Önbellekleme (Caching) |
-| 5 | Aileye pozitif tarama sonucunu nasıl anlatırım? | Bayes güncellemesi (Bayesian Updating) |
-| 6 | İzlem puanlarındaki her dalgalanmayı açıklamak gerekir mi? | Aşırı öğrenme (Overfitting) |
-| 7 | Toplantıya katılımı artıracak bir saat bulabilir miyiz? | Benzetimli tavlama (Simulated Annealing) |
-| 8 | Genç ve ailesiyle hangi izlem saatini seçelim? | En büyük pişmanlığı azaltma (Minimax Regret) ve çok ölçütlü karar analizi (Multi-Criteria Decision Analysis, MCDA) |
-| 9 | Birkaç kez kaybedersek elimizde ne kalır? | Kelly ölçütü (Kelly Criterion) |
+Aynı bölüm ve adımda kalmak için üstteki **TR / EN** düğmelerini kullanın. Yöntem adlarını iki dilde de arayabilirsiniz. Karar Pusulası, iki soruyla bir yöntem önerir ve o yöntemin açıklamasını açmanızı sağlar.
 
-Karar Pusulası beş hazır soruyla açılır. Diğer konulara iki soruyu yanıtlayarak veya Türkçe ve İngilizce yöntem adlarını aratarak ulaşabilirsiniz. Her bölümün sonunda iki vaka sorusu vardır. 18 soruyu karışık sırayla da yanıtlayabilirsiniz.
+## Dokuz bölüm · Nine sections
+
+| # | Algoritma veya kavram | English name | Örnek |
+| --- | --- | --- | --- |
+| 1 | En uygun zamanda durma | Optimal Stopping | Ekibe katılacak uzmana teklif götürme |
+| 2 | Keşif ve mevcut bilgiden yararlanma | Exploration–Exploitation Trade-off | Asistan eğitiminde bir yöntem seçme |
+| 3 | İşleri sıralama | Scheduling | Poliklinik sonrası rutin işleri planlama |
+| 4 | Önbellekleme | Caching | Sınırlı sayıda kılavuzu açık tutma |
+| 5 | Bayes güncellemesi | Bayesian Updating | Pozitif tarama sonucunu aileye açıklama |
+| 6 | Aşırı öğrenme ve erken durdurma | Overfitting and Early Stopping | Eksik izlem puanlarını tahmin etme |
+| 7 | Benzetimli tavlama | Simulated Annealing | Eğitim toplantısı için gün ve saat seçme |
+| 8 | En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi | Minimax Regret and Multi-Criteria Decision Analysis | Genç ve ailesiyle izlem saati seçme |
+| 9 | Kelly ölçütü | Kelly Criterion | Puanla oynanan bir oyunda riski sınırlama |
+
+Tüm senaryolar kurgusaldır. Hasta bilgisi girmeyin. Rehber yalnızca eğitim amaçlıdır. Tanı, tedavi, acil değerlendirme, triyaj veya yatırım kararlarında kullanılmaz.
+
+## English
+
+Open `en.html` and choose a method. Each section explains the algorithm, its steps and its limits before introducing a case. Select **Go to the example** to see the method in context. Then change an input in the interactive exercise and answer two questions with feedback. A mixed quiz covers all 18 questions.
+
+Search for method names in either language. The **TR / EN** switch opens the same section and step in the other language. Changing languages reloads the exercise with its default values.
+
+All cases are fictional. Do not enter patient information. This guide is for education only. Do not use it to guide diagnosis, treatment, emergency assessment, triage or investment decisions.
 
 ## Çalıştırma
 
-`index.html` dosyasını aynı dizindeki `rehber.css` ve `rehber.js` ile birlikte açın. Hedef yayın adresi [miracbarisusta.com/karar-algoritmalari](https://miracbarisusta.com/karar-algoritmalari/).
+`index.html`, `en.html`, `rehber.css` ve `rehber.js` dosyalarını aynı dizinde tutun. İstediğiniz dildeki HTML dosyasını tarayıcıda açın. Derleme gerekmez.
 
-Hesaplamalar tarayıcıda çalışır. Uygulama harici JavaScript kütüphanesi kullanmaz. Yazı tipleri Google Fonts üzerinden yüklenir. Bağlantı yoksa sistem yazı tipleri kullanılır. Tarayıcıda yalnızca görünüm tercihleri, tamamlanan bölümler ve bölüm sorularının yanıtları saklanır. Yeni vaka sorularının önceki yanıtlarla işaretlenmemesi için eski yanıtlar sıfırlanır. Tamamlanan bölümler ve görünüm tercihleri korunur.
+Hesaplamalar tarayıcıda yapılır. Uygulama harici JavaScript kütüphanesi kullanmaz. Yazı tipleri Google Fonts üzerinden yüklenir. Bağlantı yoksa sistem yazı tipleri kullanılır. Tarayıcı izin veriyorsa görünüm tercihleri, tamamlanan bölümler ve bölüm sorularının yanıtları aynı site içinde paylaşılır. Dil değiştiğinde uygulamadaki geçici değerler ve karışık test sıfırlanır.
 
 ## Geliştirici testleri
 
@@ -42,12 +55,8 @@ node --check rehber.js
 node .tests/regression.mjs
 ```
 
-Testler örnek hesapları, uç değerleri, eşitlikleri, Türkçe ve İngilizce aramayı, iç bağlantıları, pusuladaki dokuz yolu ve soru anahtarlarını denetler. Gerçek cihazlardaki sayfa düzeni bu testlerin kapsamı dışındadır.
+Testler iki dilde bölüm sırasını, dil bağlantılarını, örnek hesapları, uç değerleri, eşitlikleri, aramayı, pusuladaki dokuz yolu ve soru anahtarlarını denetler. Gerçek cihazlardaki sayfa düzeni bu testlerin kapsamı dışındadır.
 
 ## Lisans
 
 © 2026 Miraç Barış Usta. Tüm hakları saklıdır. Ayrıntılar için [LICENSE](LICENSE).
-
-## About
-
-*Decision Algorithms* is an interactive Turkish guide for physicians. Nine short cases introduce decision methods through clinical communication, medical education and everyday choices. The guide includes searchable English names, optional mathematical explanations, interactive examples and 18 questions with feedback. All scenarios are fictional and intended for teaching.

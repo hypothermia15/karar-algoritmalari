@@ -1,0 +1,1900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decision Algorithms · Miraç Barış Usta, MD</title>
+<meta name="description" content="Learn how nine decision methods work in English or Turkish. Then explore clinical examples and try the interactive exercises.">
+<meta name="author" content="Miraç Barış Usta">
+<meta name="theme-color" content="#f6f5f2">
+<meta property="og:title" content="Decision Algorithms · An interactive guide for physicians">
+<meta property="og:description" content="Learn how nine decision methods work in English or Turkish. Then explore clinical examples and try the interactive exercises.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miracbarisusta.com/karar-algoritmalari/en.html">
+<link rel="canonical" href="https://miracbarisusta.com/karar-algoritmalari/en.html">
+<link rel="alternate" hreflang="tr" href="https://miracbarisusta.com/karar-algoritmalari/">
+<link rel="alternate" hreflang="en" href="https://miracbarisusta.com/karar-algoritmalari/en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,500&amp;display=swap">
+<link rel="stylesheet" href="rehber.css">
+<script src="rehber.js" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">Skip to content</a>
+
+<header class="ust">
+  <a class="geri" href="https://miracbarisusta.com/rehberler/"><span aria-hidden="true">←</span> Guides</a>
+  <a class="marka" href="#/">Decision Algorithms</a>
+  <nav class="dil" aria-label="Language">
+    <a lang="tr" hreflang="tr" href="index.html" aria-label="Türkçe" data-dil>TR</a>
+    <a lang="en" hreflang="en" href="en.html" aria-label="English" aria-current="page">EN</a>
+  </nav>
+  <div class="ara" role="search">
+    <label class="gizli" for="ara">Search the guide</label>
+    <input id="ara" type="search" placeholder="Search in either language…" autocomplete="off" aria-controls="ara-sonuc">
+    <div class="ara-sonuc" id="ara-sonuc" hidden></div>
+  </div>
+  <div class="yazi-kontrol" role="group" aria-label="Text size">
+    <button type="button" id="yazi-kucult" aria-label="Decrease text size" title="Decrease text size">A−</button>
+    <button type="button" id="yazi-buyut" aria-label="Increase text size" title="Increase text size">A+</button>
+  </div>
+  <button type="button" class="tema-dugme" id="tema-dugme" aria-label="Switch theme">Dark</button>
+  <button type="button" class="menu-dugme" id="menu-dugme" aria-controls="yan" aria-expanded="false">Contents</button>
+</header>
+
+<div class="duzen">
+<nav class="yan" id="yan" aria-label="Contents">
+  <ol class="nav-liste">
+    <li><a href="#/" data-nav="giris"><span class="nav-no" aria-hidden="true">⌂</span><span>All methods</span></a></li>
+  </ol>
+  <p class="nav-baslik">Algorithms</p>
+  <ol class="nav-liste">
+    <li><a href="#/modul-1" data-nav="modul-1"><span class="nav-no">1</span><span>Optimal Stopping</span><span class="nav-durum" data-durum-nav="modul-1"></span></a></li>
+    <li><a href="#/modul-2" data-nav="modul-2"><span class="nav-no">2</span><span>Exploration–Exploitation Trade-off</span><span class="nav-durum" data-durum-nav="modul-2"></span></a></li>
+    <li><a href="#/modul-3" data-nav="modul-3"><span class="nav-no">3</span><span>Scheduling</span><span class="nav-durum" data-durum-nav="modul-3"></span></a></li>
+    <li><a href="#/modul-4" data-nav="modul-4"><span class="nav-no">4</span><span>Caching</span><span class="nav-durum" data-durum-nav="modul-4"></span></a></li>
+    <li><a href="#/modul-5" data-nav="modul-5"><span class="nav-no">5</span><span>Bayesian Updating</span><span class="nav-durum" data-durum-nav="modul-5"></span></a></li>
+    <li><a href="#/modul-6" data-nav="modul-6"><span class="nav-no">6</span><span>Overfitting and Early Stopping</span><span class="nav-durum" data-durum-nav="modul-6"></span></a></li>
+    <li><a href="#/modul-7" data-nav="modul-7"><span class="nav-no">7</span><span>Simulated Annealing</span><span class="nav-durum" data-durum-nav="modul-7"></span></a></li>
+    <li><a href="#/modul-8" data-nav="modul-8"><span class="nav-no">8</span><span>Minimax Regret and Multi-Criteria Decision Analysis</span><span class="nav-durum" data-durum-nav="modul-8"></span></a></li>
+    <li><a href="#/modul-9" data-nav="modul-9"><span class="nav-no">9</span><span>Kelly Criterion</span><span class="nav-durum" data-durum-nav="modul-9"></span></a></li>
+  </ol>
+  <p class="nav-baslik">Tools</p>
+  <ol class="nav-liste">
+    <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">◎</span><span>Decision Compass</span></a></li>
+    <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>18 case questions</span></a></li>
+    <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>References</span></a></li>
+  </ol>
+  <p class="ilerleme" data-ilerleme></p>
+</nav>
+
+<main id="icerik" tabindex="-1">
+<section class="view aktif" id="v-giris" data-view="giris" data-baslik="Algorithms" aria-label="Algorithms">
+  <div class="kahraman">
+    <p class="ust-baslik">An interactive guide for physicians · Miraç Barış Usta, MD</p>
+    <h1 tabindex="-1">Decision Algorithms</h1>
+    <p class="kahraman-metin">An algorithm is a sequence of steps you can follow to reach a result. Choose a method, learn how it works, then try it on a concrete example.</p>
+    <nav class="dizin-link" aria-label="Shortcuts">
+      <a href="#/modul-1" class="dugme dugme-vurgu">Start with method 1 <span aria-hidden="true">→</span></a>
+      <a href="#/giris/kurallar">Compare methods</a>
+      <a href="#/pusula">Which method fits?</a>
+    </nav>
+  </div>
+  <section aria-labelledby="dizin-baslik">
+    <h2 id="dizin-baslik" class="bolum-baslik">Nine decision methods</h2>
+    <ol class="kartlar">
+      <li><a class="kart" href="#/modul-1" data-kart="modul-1">
+        <span class="kart-no">01</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Optimal Stopping <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></span>
+          <span class="kart-slogan">When should you stop looking as options appear one by one?</span>
+          <span class="kart-durum" data-durum="modul-1"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-2" data-kart="modul-2">
+        <span class="kart-no">02</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Exploration–Exploitation Trade-off <span class="diger-ad" lang="tr">(Keşif ve mevcut bilgiden yararlanma)</span></span>
+          <span class="kart-slogan">When is the information gained by trying something new worth it?</span>
+          <span class="kart-durum" data-durum="modul-2"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-3" data-kart="modul-3">
+        <span class="kart-no">03</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Scheduling <span class="diger-ad" lang="tr">(İşleri sıralama)</span></span>
+          <span class="kart-slogan">How does putting one task first affect the others?</span>
+          <span class="kart-durum" data-durum="modul-3"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-4" data-kart="modul-4">
+        <span class="kart-no">04</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Caching <span class="diger-ad" lang="tr">(Önbellekleme)</span></span>
+          <span class="kart-slogan">What should you keep close at hand when space is limited?</span>
+          <span class="kart-durum" data-durum="modul-4"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-5" data-kart="modul-5">
+        <span class="kart-no">05</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Bayesian Updating <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></span>
+          <span class="kart-slogan">How much does new evidence change the initial probability?</span>
+          <span class="kart-durum" data-durum="modul-5"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-6" data-kart="modul-6">
+        <span class="kart-no">06</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Overfitting and Early Stopping <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></span>
+          <span class="kart-slogan">Has the model learned a lasting pattern or just chance fluctuations?</span>
+          <span class="kart-durum" data-durum="modul-6"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-7" data-kart="modul-7">
+        <span class="kart-no">07</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Simulated Annealing <span class="diger-ad" lang="tr">(Benzetimli tavlama)</span></span>
+          <span class="kart-slogan">How can a small step back help you find a better solution?</span>
+          <span class="kart-durum" data-durum="modul-7"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-8" data-kart="modul-8">
+        <span class="kart-no">08</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Minimax Regret and Multi-Criteria Decision Analysis <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></span>
+          <span class="kart-slogan">How does limiting the largest possible shortfall differ from weighing priorities?</span>
+          <span class="kart-durum" data-durum="modul-8"></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/modul-9" data-kart="modul-9">
+        <span class="kart-no">09</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Kelly Criterion <span class="diger-ad" lang="tr">(Kelly ölçütü)</span></span>
+          <span class="kart-slogan">How much of the remaining total should you risk each time?</span>
+          <span class="kart-durum" data-durum="modul-9"></span>
+        </span>
+      </a></li>
+    </ol>
+  </section>
+
+  <section id="giris-kurallar" aria-labelledby="tek-bakis-b">
+    <h2 id="tek-bakis-b" class="bolum-baslik">Compare the methods</h2>
+    <div class="ozet-tablo-kap">
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">What to watch for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#/modul-1">Optimal Stopping</a> <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></th><td>Use the first options as a benchmark. Then take the first option that beats it.</td><td>The classic rule assumes a known number of options in random order, with no recall.</td></tr>
+          <tr><th scope="row"><a href="#/modul-2">Exploration–Exploitation Trade-off</a> <span class="diger-ad" lang="tr">(Keşif ve mevcut bilgiden yararlanma)</span></th><td>Balance learning about other options against using the one with the best results so far.</td><td>This balance depends on the cost of a trial and how many choices remain.</td></tr>
+          <tr><th scope="row"><a href="#/modul-3">Scheduling</a> <span class="diger-ad" lang="tr">(İşleri sıralama)</span></th><td>Choose an order based on whether you want to reduce waiting time or late finishes.</td><td>These rules cover routine tasks that are ready at the same time and can wait. They exclude urgent care.</td></tr>
+          <tr><th scope="row"><a href="#/modul-4">Caching</a> <span class="diger-ad" lang="tr">(Önbellekleme)</span></th><td>Keep information ready for reuse. When making space, consider how recently or often you used it.</td><td>The best policy depends on the order in which you need the resources.</td></tr>
+          <tr><th scope="row"><a href="#/modul-5">Bayesian Updating</a> <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></th><td>Update the initial probability by comparing how often the evidence occurs under different conditions.</td><td>The same finding can lead to different conclusions when the starting probability changes.</td></tr>
+          <tr><th scope="row"><a href="#/modul-6">Overfitting and Early Stopping</a> <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></th><td>Track the errors a model makes on observations it did not learn from.</td><td>Keep a separate test set for the final evaluation.</td></tr>
+          <tr><th scope="row"><a href="#/modul-7">Simulated Annealing</a> <span class="diger-ad" lang="tr">(Benzetimli tavlama)</span></th><td>Occasionally accept a lower score early in the search. Become more selective as you go.</td><td>A single run may miss the best solution.</td></tr>
+          <tr><th scope="row"><a href="#/modul-8">Minimax Regret and Multi-Criteria Decision Analysis</a> <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></th><td>Compare how far each choice falls short of the best in each situation, or weigh your priorities.</td><td>Possible scenarios and personal priorities answer different questions.</td></tr>
+          <tr><th scope="row"><a href="#/modul-9">Kelly Criterion</a> <span class="diger-ad" lang="tr">(Kelly ölçütü)</span></th><td>Use the chances of winning and losing and the payoff to set the fraction at risk each round.</td><td>The model assumes independent rounds with fixed odds. It cannot set a fraction for a real-life decision.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pusula-ana" id="giris-pusula" aria-labelledby="pusula-baslik">
+    <header><div>
+      <h2 id="pusula-baslik">Find a method by question</h2>
+      <p>Choose a question to find the relevant method.</p>
+    </div></header>
+    <div class="pusula-sorular" aria-label="Decision questions">
+      <button type="button" class="pusula-soru" aria-controls="yanit-1" aria-expanded="true" data-ara>How does a finding change the probability?</button>
+      <div class="pusula-yanit" id="yanit-1">
+        <h3>Bayesian Updating <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></h3>
+        <p>Update the initial probability by comparing how often the evidence occurs under different conditions.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-5">Explore the method <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-2" aria-expanded="true" data-ara>How can I check a prediction?</button>
+      <div class="pusula-yanit" id="yanit-2">
+        <h3>Overfitting and Early Stopping <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></h3>
+        <p>Track the errors a model makes on observations it did not learn from.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-6">Explore the method <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-3" aria-expanded="true" data-ara>What if my priorities change?</button>
+      <div class="pusula-yanit" id="yanit-3">
+        <h3>Minimax Regret and Multi-Criteria Decision Analysis <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></h3>
+        <p>Compare how far each choice falls short of the best in each situation, or weigh your priorities.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-8">Explore the method <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-4" aria-expanded="true" data-ara>Which task should come first?</button>
+      <div class="pusula-yanit" id="yanit-4">
+        <h3>Scheduling <span class="diger-ad" lang="tr">(İşleri sıralama)</span></h3>
+        <p>Choose an order based on whether you want to reduce waiting time or late finishes.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-3">Explore the method <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="pusula-soru" aria-controls="yanit-5" aria-expanded="true" data-ara>Should I wait for a better option?</button>
+      <div class="pusula-yanit" id="yanit-5">
+        <h3>Optimal Stopping <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></h3>
+        <p>Use the first options as a benchmark. Then take the first option that beats it.</p>
+        <a class="dugme dugme-vurgu" href="#/modul-1">Explore the method <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a class="tum-konular" href="#/pusula">Use the Decision Compass to explore all nine methods →</a>
+  </section>
+  <nav class="kahraman-dugmeler" aria-label="Study tools">
+    <a href="#/test">18 case questions</a>
+    <a href="#/kaynakca">References</a>
+  </nav>
+  <aside class="bilgi-not">
+    <strong>The examples are fictional.</strong> Do not enter patient information. This guide is for education only. Do not use it for diagnosis, treatment or triage.
+    <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>
+  </aside>
+  <section id="ilerlemem" hidden aria-labelledby="ilerleme-b">
+    <h2 id="ilerleme-b" class="bolum-baslik">My progress</h2>
+    <div class="arac-kutu">
+      <p id="ilerleme-metin" class="kucuk"></p>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="ilerleme-sifirla">Reset progress</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 1 · Optimal Stopping ==================== -->
+<section class="view" id="v-modul-1" data-view="modul-1" data-baslik="1. Optimal Stopping" aria-labelledby="baslik-1">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 1 / 9</p>
+    <h2 class="yontem" id="baslik-1" tabindex="-1" data-ara>Optimal Stopping <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></h2>
+    <p class="slogan" data-ara>When should you stop looking as options appear one by one?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-1/kural">1. Algorithm</a>
+    <a href="#/modul-1/ornekler">2. Example</a>
+    <a href="#/modul-1/hesap" data-uygulama>3. Practice</a>
+    <a href="#/modul-1/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-1-kural">
+    <h3>How does it work?</h3>
+    <p data-ara>When options appear one at a time, you can choose the one in front of you or wait for a better one. <strong>Optimal Stopping</strong> weighs the potential benefit of waiting against the risk of losing the current option.</p>
+    <p data-ara>A classic version is the <strong>Secretary Problem</strong>. The aim is to maximize the chance of picking the best option overall. Seeing too few options gives you a poor benchmark. Wait too long and the best one may have gone by. <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a></p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Step 1</span><strong>Observe first</strong>Use the total number of options to decide in advance how many to observe. Rank these options without picking any.</li>
+      <li><span class="adim-no">Step 2</span><strong>Set a benchmark</strong>Take the best option in the first group as your benchmark. Compare each new option with it.</li>
+      <li><span class="adim-no">Step 3</span><strong>Stop at the first improvement</strong>Choose the first option that beats your benchmark. If none does and you must choose, take the last one.</li>
+    </ol>
+    <p data-ara><strong>The 37% rule.</strong> If you cannot go back, the best fraction to observe approaches 37% as the number of options grows. With fewer options, compare the chance of success for each possible size of the first group.</p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Many candidates and no second chances</figcaption>
+      <svg viewBox="0 0 640 96" role="img" aria-label="Compare the first 37% of candidates, then select the first candidate who outranks everyone in that group.">
+        <rect x="12" y="20" width="228" height="38" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="126" y="43" text-anchor="middle">First 37% · Compare</text>
+        <rect x="246" y="20" width="382" height="38" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="437" y="43" text-anchor="middle">Remaining 63% · Stop at the first improvement</text>
+        <line x1="243" y1="10" x2="243" y2="68" stroke="var(--turuncu)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text class="sema-alt" x="126" y="78" text-anchor="middle">The best sets the benchmark</text>
+        <text class="sema-alt" x="470" y="78" text-anchor="middle">Choose the first person who beats it</text>
+      </svg>
+    </figure>
+    <div class="uyari-kutu" data-ara>
+      <strong>When does this rule apply?</strong> You know how many options there are. They appear in random order, and you can only rank them relative to one another. You cannot return to an option you passed over. If you can compare all options at once, you have no need for a stopping rule.
+    </div>
+    <details class="formul-detay">
+      <summary>How do we calculate the size of the first group and the chance of success?</summary>
+      <div class="formul-ifade">r* / N → 1/e ≈ 36.8% &nbsp;·&nbsp; With probability p of returning, r* / N → e<sup>p−1</sup></div>
+      <p class="formul-acik">After observing the first <em>r</em> of <em>N</em> options, the probability of choosing the best one is <em>P(N, r, p) = (r/N) · [p + ∑<sub>k=r+1..N</sub> 1/(k−1)]</em> (1 ≤ r ≤ N). Choosing the very first option gives a probability of 1/N. If you cannot return (p = 0), both the optimal fraction to observe and the chance of success approach 1/e as the group grows.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-1/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-ornekler">
+    <h3>Interviewing 15 candidates</h3>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">Clinical practice</span>
+        <h4>Choosing one of 15 specialists</h4>
+        <p>You interview 15 specialists in random order for a single post. You must decide after each interview. Use the first five for comparison. Suppose the second candidate leads this group. The sixth ranks below the second, and the seventh ranks above. The rule stops at candidate seven.</p>
+        <p>Under these assumptions, the chance of picking the best candidate is 6.7% with random selection and 38.9% with the rule.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">Everyday life</span>
+        <h4>What matters to you in a relationship?</h4>
+        <p>Meeting people can help you discover the qualities you value. Both people have preferences, and you cannot know how many potential partners you will meet. The 37% rule cannot tell you when to marry.</p>
+      </article>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>What if you can go back?</strong> Suppose nobody beats your benchmark and you can try to contact the best candidate from the first group. With a 50% chance of returning to that candidate, this model works best if you observe the first 9 of 15. In large groups, the fraction approaches 61%. <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>At the selection committee meeting</summary>
+      <p>“We’re interviewing 15 candidates in random order. What if we use the first five as a benchmark, then make an offer to the first person we prefer to all five?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-1/hesap" data-ornek="15|aday|0">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-hesap">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>How many interviews should you observe before making an offer?</h4>
+        <span class="arac-rozet">Calculator</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Choose a scenario</span>
+        <button type="button" class="chip-btn" data-m1-preset="12|yil|0">One option per year (12 years)</button>
+        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 specialists</button>
+        <button type="button" class="chip-btn" data-m1-preset="18|ay|0">One option per month (18 months)</button>
+        <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 candidates (50% chance of going back)</button>
+      </div>
+      <p class="sade-ipucu">Start with 15 candidates. Raise the chance of going back from 0% to 50% and see how the first group changes. If you choose a unit of time, the calculator assumes exactly one new option per day, month or year.</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m1-tur">What are you counting?</label>
+          <select id="m1-tur">
+            <option value="aday">Candidates</option>
+            <option value="yil">Years</option>
+            <option value="ay">Months</option>
+            <option value="gun">Days</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="m1-n">Number of candidates or time periods</label>
+          <input id="m1-n" type="number" min="3" max="500" value="15">
+        </div>
+        <div class="alan">
+          <label for="m1-geri">Chance of returning to the best in the first group <span class="deger" id="m1-geri-val">0%</span></label>
+          <input id="m1-geri" type="range" min="0" max="95" step="5" value="0">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik vurgu"><span class="m-etiket">First group</span><span class="m-deger" id="m1-esik">—</span><span class="m-alt">Options to observe before choosing</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Chance of choosing the best</span><span class="m-deger" id="m1-olasilik">—</span><span class="m-alt">Using the rule</span></div>
+        <div class="metrik"><span class="m-etiket">Random selection</span><span class="m-deger" id="m1-rastgele">—</span><span class="m-alt">Chance of choosing the best</span></div>
+      </div>
+      <span id="m1-asimp" hidden></span>
+      <p class="karar-ozet" id="m1-ozet" aria-live="polite"></p>
+      <div class="grafik-kap" id="m1-svg" aria-label="Chance of choosing the best option by number of options observed"></div>
+    </div>
+
+    <div class="arac-kutu" id="modul-1-sim">
+      <div class="arac-ust">
+        <h4>Who gets your offer?</h4>
+        <span class="arac-rozet arac-rozet-sim">15 interviews</span>
+      </div>
+      <p class="sade-ipucu">Try to choose the highest-scoring candidate. You cannot go back. You see fictional scores from 1 to 100. The rule uses ranks alone. Compare your choice with the rule at the end.</p>
+      <p class="karar-ozet" id="m1-durum" aria-live="polite"></p>
+      <div class="kutu-izgara" id="m1-kutular"></div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m1-sec-btn">Make an offer</button>
+        <button type="button" class="dugme dugme-ikincil" id="m1-gec-btn">Next candidate</button>
+        <button type="button" class="dugme dugme-ikincil" id="m1-yeni-btn">Start again</button>
+        <button type="button" class="dugme" id="m1-mc-btn">Run 1,000 trials</button>
+      </div>
+      <div id="m1-oyun-sonuc" class="karar-ozet" hidden></div>
+      <div id="m1-mc-sonuc" class="karar-ozet" hidden></div>
+      <div class="grafik-kap" id="m1-mc-svg" hidden aria-label="Comparison of results across 1,000 trials"></div>
+    </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>Ask how many options you have and whether you can return to an earlier one. The value of waiting depends on both answers.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-1/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-1-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">You interview 15 candidates for a research team, one at a time. You use the first five interviews only to set a benchmark. The highest score in that group is 82. The next three scores are 79, 86 and 91. If you choose the first candidate who beats the benchmark, when do you stop?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>At interview 5</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>At interview 6</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>At interview 7</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>At interview 8</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> The sixth candidate scores 79. The seventh scores 86, beating 82. You have to decide then, before you know that the eighth candidate will score 91 (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-1" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">You visit potential clinical placement sites in random order. Previously, once you passed up a site, you could never go back. Now you may be able to return to your favorite site from the first group if you find nothing better. Which approach does this change favor?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Visiting fewer sites before deciding</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Taking the first suitable placement</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Visiting the same number of sites</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Visiting more sites before making a choice</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> You are less likely to lose the best option from the first group. In this model, if your goal is to choose the best placement, you can afford to compare more sites before deciding (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-1" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 2 · Exploration–Exploitation Trade-off ==================== -->
+<section class="view" id="v-modul-2" data-view="modul-2" data-baslik="2. Exploration–Exploitation Trade-off" aria-labelledby="baslik-2">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 2 / 9</p>
+    <h2 class="yontem" id="baslik-2" tabindex="-1" data-ara>Exploration–Exploitation Trade-off <span class="diger-ad" lang="tr">(Keşif ve mevcut bilgiden yararlanma)</span></h2>
+    <p class="slogan" data-ara>When is the information gained by trying something new worth it?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-2/kural">1. Algorithm</a>
+    <a href="#/modul-2/ornekler">2. Example</a>
+    <a href="#/modul-2/sim" data-uygulama>3. Practice</a>
+    <a href="#/modul-2/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-2-kural">
+    <h3>How does it work?</h3>
+    <p data-ara>When you make the same choice repeatedly, each decision produces an outcome and teaches you something for next time. <strong>Exploration</strong> means trying an option you know little about. <strong>Exploitation</strong> means using the option that has worked best so far. <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
+    <p data-ara>Always choosing the familiar option can keep you from discovering a better one. Constantly trying new options leaves little time to benefit from what you learn. Algorithms differ in how they balance these goals.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Step 1</span><strong>Define success</strong>Decide how to assess the outcome before you start. Use the same measure for every option.</li>
+      <li><span class="adim-no">Step 2</span><strong>Allow for uncertainty</strong>Record both the number of attempts and the results for each option. If success rates are equal, you may learn more from another attempt with the less familiar option. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a></li>
+      <li><span class="adim-no">Step 3</span><strong>Decide again</strong>Update your assessment after each result. The more decisions you have left, the more opportunities you have to use what you learn.</li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>What if conditions change?</strong> This model assumes that each option’s probability of success stays constant. When circumstances change, reconsider whether past results still apply.
+    </div>
+    <details class="formul-detay">
+      <summary>How do the algorithms balance exploration and exploitation?</summary>
+      <p class="formul-acik" data-ara>The <strong>Explore / Exploit</strong> problem can be studied with a model called the <strong>Multi-Armed Bandit</strong>. These four rules take different approaches to the same decision.</p>
+      <ul data-ara>
+        <li><strong>Random Selection</strong> gives each option an equal chance.</li>
+        <li><strong>ε-Greedy</strong> chooses at random with a set probability. Otherwise, it chooses the option with the highest observed success rate.</li>
+        <li><strong>Upper Confidence Bound (UCB1)</strong> tries each option once. It then adds a bonus to each success rate, with a larger bonus for options tried less often. If the rates match, it favors the less-tested option. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a></li>
+        <li><strong>Thompson Sampling</strong> draws a plausible success rate for each option based on previous results. It tries the option with the highest draw and uses the outcome to update its estimates. <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a></li>
+      </ul>
+      <div class="formul-ifade">UCB1(i, t) = x̄<sub>i</sub> + √(2 ln t / n<sub>i</sub>) &nbsp;·&nbsp; Thompson θ<sub>i</sub> ~ Beta(1 + successes, 1 + failures)</div>
+      <p class="formul-acik">Here <em>t</em> is the decision number, <em>n<sub>i</sub></em> is the number of times you tried option <em>i</em>, and <em>x̄<sub>i</sub></em> is its observed success rate.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-2/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-ornekler">
+    <h3>Choosing a teaching method for residents</h3>
+    <p data-ara><strong>Same rate, different experience.</strong> You want at least half of the residents to speak during each session. You reached this goal in 1 of 2 role-play sessions and 5 of 10 case discussions. Both success rates are 50%, but fewer observations make the estimate for role-play less certain.</p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Two weeks in the same teaching program</figcaption>
+      <svg viewBox="0 0 640 104" role="img" aria-label="Early in the term, you can use what you learn from a new method in later sessions. The final week offers fewer opportunities.">
+        <rect x="12" y="14" width="296" height="74" rx="10" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="28" y="38">First week of term</text>
+        <text class="sema-alt" x="28" y="57">Try a new approach.</text>
+        <text class="sema-alt" x="28" y="74">You still have 29 sessions left.</text>
+        <rect x="332" y="14" width="296" height="74" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="348" y="38">Final week of term</text>
+        <text class="sema-alt" x="348" y="57">Choose an approach that has worked well.</text>
+        <text class="sema-alt" x="348" y="74">This is the last session for this group.</text>
+      </svg>
+    </figure>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">Clinical practice</span>
+        <h4>Would you give role-play another try?</h4>
+        <p>Early in the term, you might set aside a few sessions for role-play to see how participation changes. At the last meeting, you might choose a case discussion that has worked well before.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">Everyday life</span>
+        <h4>Meet new people or catch up with a friend?</h4>
+        <p>When you first move to a city, joining a club gives you the chance to build friendships over time. On your last evening before moving away, you may prefer to see a close friend.</p>
+      </article>
+    </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>What does participation tell you?</strong> You are tracking how often residents meet the participation target. This measure alone cannot tell you what they learned.
+    </div>
+    <details class="konusma" data-ara>
+      <summary>At a teaching meeting</summary>
+      <p>“Case discussions have drawn strong participation for six weeks. We tried role-play once and few people spoke. Can we judge it after just one session?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-2/sim">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-sim">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Which option would you try each week?</h4>
+        <span class="arac-rozet arac-rozet-sim">30-week game</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Choose a scenario</span>
+        <button type="button" class="chip-btn secili" data-m2-tema="klinik">Resident education</button>
+        <button type="button" class="chip-btn" data-m2-tema="iliski">Social life</button>
+      </div>
+      <p class="sade-ipucu" id="m2-tema-acik">Choose a teaching method each week. You meet the target if at least half of the residents speak. Each card shows how often you met the target, how many times you tried the method and your success rate. After 30 weeks you can see the probabilities the game randomly assigned to each method.</p>
+      <div class="sonuc-grid">
+        <div class="metrik"><span class="m-etiket">Weeks left</span><span class="m-deger" id="m2-tur-sayac">30 / 30</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Weeks on target</span><span class="m-deger" id="m2-toplam-puan">0 / 0</span></div>
+      </div>
+      <div class="haydut-izgara" id="m2-kollar"></div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil" id="m2-yeni-btn">New game</button>
+        <button type="button" class="dugme dugme-vurgu" id="m2-mc-btn">Compare four rules over 500 games</button>
+      </div>
+      <p id="m2-son-hafta" class="sade-ipucu" aria-live="polite" hidden></p>
+      <div id="m2-oyun-sonuc" class="karar-ozet" hidden></div>
+      <div id="m2-mc-sonuc" class="karar-ozet" hidden></div>
+      <p class="kucuk">In this game, ε-Greedy chooses at random 15% of the time. It assigns untried options an initial estimate of 50%.</p>
+      <div class="grafik-kap" id="m2-mc-svg" hidden aria-label="Comparison of the four decision rules"></div>
+    </div>
+
+    <details class="formul-detay" id="modul-2-hesap">
+      <summary>How many weeks could you spend trying new options?</summary>
+      <div class="arac-kutu" style="margin-top:10px">
+        <p class="sade-ipucu">Suppose you make one choice each week. As you spend more time exploring, see how much time remains to repeat the option you prefer. These settings do not affect the game above.</p>
+        <div class="hazir-cubuk">
+          <span>Choose a scenario</span>
+          <button type="button" class="chip-btn" data-m2-preset="4|30|1.4">30 weekends in a new city</button>
+          <button type="button" class="chip-btn" data-m2-preset="4|40|1.4">40 teaching sessions</button>
+          <button type="button" class="chip-btn" data-m2-preset="3|12|1.0">Last 12 weeks</button>
+        </div>
+        <div class="girdi-grid">
+          <div class="alan"><label for="m2-k">Number of options</label><input id="m2-k" type="number" min="2" max="12" value="4"></div>
+          <div class="alan"><label for="m2-t">Weeks left</label><input id="m2-t" type="number" min="8" max="365" value="30"></div>
+          <div class="alan"><label for="m2-c">Weight given to exploration <span class="deger" id="m2-c-val">1.4</span></label><input id="m2-c" type="range" min="0.5" max="2.5" step="0.1" value="1.4"></div>
+        </div>
+        <div class="sonuc-grid">
+          <div class="metrik vurgu"><span class="m-etiket">Time spent exploring</span><span class="m-deger" id="m2-kesif-tur">—</span></div>
+          <div class="metrik"><span class="m-etiket">If you divide the time equally</span><span class="m-deger" id="m2-kesif-oran">—</span></div>
+          <div class="metrik iyi"><span class="m-etiket">Time left for your preferred option</span><span class="m-deger" id="m2-faza">—</span></div>
+        </div>
+        <p class="karar-ozet" id="m2-ozet" aria-live="polite"></p>
+        <div class="grafik-kap" id="m2-svg" aria-label="How the exploration bonus changes with the number of attempts"></div>
+        <p class="kucuk">At the same point in time, options tried less often receive a larger bonus. The slider sets the size of this bonus. In the game above, UCB1 makes a fresh decision each week.</p>
+        <p class="kucuk">For K options, T weeks and a slider setting of c, this example rounds K × [1 + c × ln(T/K)] to the nearest whole number. If T exceeds K, at least one week remains to repeat a choice.</p>
+      </div>
+    </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>Before trying a new method, consider how much experience you already have and how many chances you will have to use what you learn.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-2/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-2-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-2" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">Residents want to try a new discussion format at their weekly journal club. The same group can change the format after each meeting. When should they try it to have the most opportunities to use what they learn?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Halfway through the term</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>In the first week of the term</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>One week before the final meeting</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>In the last week of the term</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> A trial in the first week leaves many meetings ahead. The residents can keep the format if it works well or change it if it does not (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Residents gave four teaching formats the same average rating. You want to devote the next session to the format you know the least about. Each session had the same number of residents. Which format would you choose?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Case discussion, tried twice</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Short presentation, tried eight times</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Group work, tried six times</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Question session, tried ten times</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> The rating for case discussions comes from just two sessions. When average ratings are equal, another trial can tell you more about the format you have used least (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-2" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 3 · Scheduling ==================== -->
+<section class="view" id="v-modul-3" data-view="modul-3" data-baslik="3. Scheduling" aria-labelledby="baslik-3">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 3 / 9</p>
+    <h2 class="yontem" id="baslik-3" tabindex="-1" data-ara>Scheduling <span class="diger-ad" lang="tr">(İşleri sıralama)</span></h2>
+    <p class="slogan" data-ara>How does putting one task first affect the others?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-3/kural">1. Algorithm</a>
+    <a href="#/modul-3/ornekler">2. Example</a>
+    <a href="#/modul-3/hesap" data-uygulama>3. Practice</a>
+    <a href="#/modul-3/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-3-kural">
+    <h3>How does it work?</h3>
+    <p data-ara><strong>Scheduling</strong> determines the order in which to do tasks that are ready to start. Every minute you spend on one task delays the others. Which of these three rules to use depends on your goal.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Smith</span><strong>Finish important tasks sooner</strong>Divide each task’s importance score by the time it takes. Start with the highest score per hour. When two tasks are equally important, doing the shorter one first reduces total waiting time. <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a></li>
+      <li><span class="adim-no">Due date</span><strong>Minimize the longest delay</strong>Work from the earliest deadline to the latest. Some tasks may still be late, but no other order can reduce the longest delay any further.</li>
+      <li><span class="adim-no">Moore–Hodgson</span><strong>Meet as many deadlines as possible</strong>Add tasks in order of their deadlines. If you miss a deadline, set aside the longest task in the schedule so far. This frees up the most time for the others. Do the tasks you set aside at the end. <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a></li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>When do these rules apply?</strong> They assume one person works on one task at a time without interruption. All tasks are ready to start and their durations are known. Use these rules only for routine tasks that can wait. Exclude urgent assessments, threats to life and suicide risk.
+    </div>
+    <details class="formul-detay">
+      <summary>How the three scheduling rules work</summary>
+      <ul data-ara>
+        <li><strong>Smith’s rule</strong> (Weighted Shortest Processing Time, WSPT) starts with the highest ratio of importance to duration. It minimizes the sum of completion times weighted by importance.</li>
+        <li><strong>Earliest Due Date</strong> (EDD) orders tasks by deadline to minimize the maximum delay.</li>
+        <li><strong>The Moore–Hodgson algorithm</strong> adds tasks in order of their deadlines. Whenever a task would be late, it sets aside the longest task still in the schedule. This maximizes the number of tasks completed on time.</li>
+      </ul>
+      <p class="formul-acik">To calculate the weighted score, multiply each task’s completion time, measured from the start of the schedule, by its importance. Then add these products together (∑ w<sub>i</sub>C<sub>i</sub>).</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-3/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-ornekler">
+    <h3>Routine tasks after clinic</h3>
+    <p data-ara>Two equally important tasks are ready to start. One takes 2 hours and the other takes 6. The total working time stays the same in either order. What changes is how long the second task waits.</p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Both schedules take 8 hours. How long does the second task wait?</figcaption>
+      <svg viewBox="0 0 640 108" role="img" aria-label="When two tasks are equally important, doing the shorter one first reduces total waiting time.">
+        <text class="sema-yazi" x="14" y="24">Short task first</text>
+        <rect x="14" y="31" width="110" height="22" rx="5" fill="var(--camgobegi)"/>
+        <text x="69" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 h (short)</text>
+        <rect x="128" y="31" width="330" height="22" rx="5" fill="var(--vurgu)"/>
+        <text x="293" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 h (long)</text>
+        <text class="sema-alt" x="470" y="46">Task 2 waits 2 h</text>
+        <text class="sema-yazi" x="14" y="74">Long task first</text>
+        <rect x="14" y="81" width="330" height="22" rx="5" fill="var(--soluk)" opacity="0.75"/>
+        <text x="179" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 h (long)</text>
+        <rect x="348" y="81" width="110" height="22" rx="5" fill="var(--kirmizi)"/>
+        <text x="403" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 h (short)</text>
+        <text class="sema-alt" x="470" y="96">Task 2 waits 6 h</text>
+      </svg>
+    </figure>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">In the clinic</span>
+        <h4>Paperwork after clinic</h4>
+        <p>Writing up the meeting notes takes 1 hour and scores 10 points for importance. Preparing the teaching schedule takes 2 hours and scores 8 points. That gives the notes 10 points per hour and the schedule 4. Smith’s rule puts the notes first.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">In daily life</span>
+        <h4>Making plans together</h4>
+        <p>Your family is waiting for you to confirm a time for dinner. Take five minutes to agree on a time before planning the weekend trip so everyone can get on with their day.</p>
+      </article>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>At the end of the day</summary>
+      <p>“We have two tasks left. Sending the letter will take five minutes. The report is due in 30 minutes and will take 30 minutes to write. If we send the letter first, the report will be late.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-3/hesap" data-ornek="poliklinik">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-hesap">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Try three ways to order the same tasks</h4>
+        <span class="arac-rozet">Task planner</span>
+      </div>
+      <p class="uyari-kutu"><strong>Enter only tasks that can wait.</strong> Do not use this planner for emergencies or patient triage. Leave out patient names and identifying details.</p>
+      <p class="sade-ipucu">Enter the duration and importance of each task. Measure <strong>hours until the deadline</strong> from the start of the schedule. If you start at 9 am and the deadline is 1 pm, enter 4. Change the order and compare how many tasks finish on time.</p>
+      <div class="hazir-cubuk">
+        <span>Choose an example</span>
+        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Paperwork after clinic</button>
+        <button type="button" class="chip-btn" data-m3-preset="iliski">Balancing family, relationships and work</button>
+        <button type="button" class="chip-btn" data-m3-preset="akademik">A week of research and teaching</button>
+      </div>
+      <p class="tablo-ipucu">Scroll sideways to see all columns.</p>
+      <div class="tablo-kap" tabindex="0" role="region" aria-label="Editable task list">
+        <table class="veri-tablo">
+          <thead>
+            <tr>
+              <th>Routine task</th>
+              <th>Duration (hours)</th>
+              <th>Importance (1–10)</th>
+              <th>Hours until deadline</th>
+              <th aria-label="Delete"></th>
+            </tr>
+          </thead>
+          <tbody id="m3-tablo-body"></tbody>
+        </table>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="m3-ekle-btn">+ Add task</button>
+        <label class="kucuk" for="m3-algo">Your goal</label>
+        <select id="m3-algo" style="height:34px;border-radius:8px;border:1px solid var(--cizgi-2);background:var(--bg);color:var(--murekkep);padding:0 8px;">
+          <option value="wspt">Reduce the weighted score (Smith)</option>
+          <option value="edd">Start with the earliest deadline (EDD)</option>
+          <option value="moore">Minimize late tasks (Moore)</option>
+          <option value="girilen">Keep the order I entered</option>
+        </select>
+      </div>
+      <p class="sade-ipucu">The weighted score gives more weight to the completion times of more important tasks. For the same list, a lower score means that important tasks generally finish sooner.</p>
+      <div class="sonuc-grid" id="m3-metrikler"></div>
+      <p class="karar-ozet" id="m3-ozet" aria-live="polite"></p>
+      <div class="grafik-kap" id="m3-gantt-svg" aria-label="Timeline for the selected rule"></div>
+    </div>
+
+    <div class="arac-kutu" id="modul-3-sim">
+      <div class="arac-ust">
+        <h4>How much time is left after interruptions?</h4>
+        <span class="arac-rozet arac-rozet-sim">Time estimate</span>
+      </div>
+      <p class="sade-ipucu">After an interruption, how many minutes does it take to pick up where you left off in a report? Enter your estimate. This tool assumes each interruption takes the same amount of time.</p>
+      <div class="girdi-grid">
+        <div class="alan"><label for="m3-saat">Total time (hours)</label><input id="m3-saat" type="number" min="2" max="14" value="8"></div>
+        <div class="alan"><label for="m3-gecis-maliyet">Time to refocus <span class="deger" id="m3-gecis-maliyet-val">12 min</span></label><input id="m3-gecis-maliyet" type="range" min="2" max="30" step="1" value="12"></div>
+        <div class="alan"><label for="m3-bolunme">Interruptions per hour <span class="deger" id="m3-bolunme-val">3.0 / h</span></label><input id="m3-bolunme" type="range" min="0" max="10" step="0.5" value="3"></div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik iyi"><span class="m-etiket">Time left for work</span><span class="m-deger" id="m3-verimli-saat">—</span></div>
+        <div class="metrik uyari"><span class="m-etiket">Time spent refocusing</span><span class="m-deger" id="m3-kayip-saat">—</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Percentage of time left</span><span class="m-deger" id="m3-verim-yuzde">—</span></div>
+      </div>
+      <p class="karar-ozet" id="m3-thrash-ozet"></p>
+      <div class="grafik-kap" id="m3-thrash-svg" aria-label="Time remaining by number of interruptions per hour"></div>
+    </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>When scheduling routine work, ask yourself, “If I do this now, which task will have to wait?” Never use this tool to decide which patients to assess first.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-3/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-3-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="0" data-ara>
+        <p class="soru">After clinic, you have four administrative tasks ready to start. You have assigned each task points for importance. You want to start with the one that earns the most points per hour. Which do you choose?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Writing a report (9 points, 3 hours)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Reviewing files (3 points, 1 hour)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Entering data (6 points, 4 hours)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Case summary (8 points, 2 hours)</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> The case summary earns 4 points per hour. Report writing and file review each earn 3, and data entry earns 1.5. This comparison is for tasks that can safely wait (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">You have arranged four article summaries by deadline. You have five hours today for the first three. You can write the fourth tomorrow. Which summary should you postpone so that you can finish the other two due today?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Summary 1 (2 hours)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Summary 2 (4 hours)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Summary 3 (3 hours)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Summary 4 (5 hours)</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> The first three summaries take nine hours in total. Setting aside the second leaves five hours of work. The fourth takes longer, but it does not count against today’s deadline (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-3" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 4 · Caching ==================== -->
+<section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Caching" aria-labelledby="baslik-4">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 4 / 9</p>
+    <h2 class="yontem" id="baslik-4" tabindex="-1" data-ara>Caching <span class="diger-ad" lang="tr">(Önbellekleme)</span></h2>
+    <p class="slogan" data-ara>What should you keep close at hand when space is limited?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-4/kural">1. Algorithm</a>
+    <a href="#/modul-4/ornekler">2. Example</a>
+    <a href="#/modul-4/sim" data-uygulama>3. Practice</a>
+    <a href="#/modul-4/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-4-kural">
+    <h3>How does it work?</h3>
+    <p data-ara><strong>Caching</strong> keeps information you are likely to need again within easy reach. Once the space is full, adding a new item means removing an existing one. Compare three rules for deciding which item to remove.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Recency</span><strong>Remove the least recently used item (LRU)</strong>Each time you use an item, update the time you last used it. This rule works well when you tend to return to items you used recently. <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a></li>
+      <li><span class="adim-no">Arrival order</span><strong>First In, First Out (FIFO)</strong>When space runs out, remove the item you added first. Reusing an item leaves its place in the queue unchanged.</li>
+      <li><span class="adim-no">Frequency</span><strong>Remove the least frequently used item (LFU)</strong>Count how many times you use each item. Remove the one with the lowest count. If several items tie, this tool removes the one you used least recently.</li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Which rule works best?</strong> That depends on when and how often you return to each resource. Count one “hit” whenever the item you need is already available. Compare hits for the same sequence and the same number of slots.
+    </div>
+    <details class="formul-detay">
+      <summary>How do the other rules work? How do you calculate the hit rate?</summary>
+      <p class="formul-acik" data-ara><strong>Random Replacement</strong> gives each item an equal chance of being removed. To calculate the hit rate for any rule, divide the number of hits by the total number of requests.</p>
+      <p class="formul-acik" data-ara><strong>Bélády’s Optimal Page Replacement</strong> (MIN) assumes you know every future request. Remove an item you will never need again or the one you will need furthest in the future. The result gives you the highest possible hit count for comparison. <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a></p>
+      <p class="formul-acik">The additional calculation uses Zipf’s law to rank M resources by how often you use them. The C most frequently used resources stay open. As s increases, a larger share of requests goes to the top few resources. This model uses frequency alone.</p>
+      <div class="formul-ifade">P(k) ∝ k<sup>−s</sup> &nbsp;|&nbsp; Hit rate = (∑<sub>k=1..C</sub> k<sup>−s</sup>) / (∑<sub>k=1..M</sub> k<sup>−s</sup>)</div>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-4/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-ornekler">
+    <h3>Two open guidelines and a third one to consult</h3>
+    <p data-ara>There is room for two guidelines on screen. Open A, then B, and consult A again. Now you need C. Going by recency, you close B. Going by opening order, you close A. Which rule saves time if you need B next?</p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Which two guidelines does LRU keep open?</figcaption>
+      <svg viewBox="0 0 640 100" role="img" aria-label="With A and B open, you check A again. LRU closes B to make room for C. A and C stay open.">
+        <rect x="14" y="18" width="188" height="62" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.6"/>
+        <text class="sema-vurgu" x="108" y="42" text-anchor="middle">A and B are open</text>
+        <text class="sema-alt" x="108" y="61" text-anchor="middle">Both slots are full</text>
+        <text class="sema-yazi" x="218" y="53" text-anchor="middle">→</text>
+        <rect x="234" y="18" width="180" height="62" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="324" y="42" text-anchor="middle">You check A again</text>
+        <text class="sema-alt" x="324" y="61" text-anchor="middle">You used B earlier</text>
+        <text class="sema-yazi" x="430" y="53" text-anchor="middle">→</text>
+        <rect x="446" y="18" width="180" height="62" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)" stroke-dasharray="4 3" stroke-width="1.4"/>
+        <text class="sema-yazi" x="536" y="42" text-anchor="middle">Open C and close B</text>
+        <text class="sema-alt" x="536" y="61" text-anchor="middle">A and C stay open</text>
+      </svg>
+    </figure>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">In the clinic</span>
+        <h4>Which guideline would you keep open today?</h4>
+        <p>You consulted the anxiety disorders guideline three times during morning case rounds. The afternoon meeting is about sleep. You can prepare for the next topic in advance. Keep emergency protocols within reach even if you rarely use them.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">In daily life</span>
+        <h4>Who is at the top of your messages?</h4>
+        <p>When an old friend writes to you, the conversation moves to the top. The order tells you when you last spoke. It says little about how much you value the friendship.</p>
+      </article>
+    </div>
+    <p class="kucuk" data-ara>The analogy with human memory has limits. How easily we recall information may depend on how recently and how often we encountered it. This exercise cannot explain why someone is forgetful. <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a></p>
+    <details class="konusma" data-ara>
+      <summary>In the office</summary>
+      <p>“Guidelines A and B are open. I just checked A again. To make room for C, I could close the oldest tab, A, or the one I haven’t used for the longest time, B.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-4/sim">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-sim">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>How often was the resource already available?</h4>
+        <span class="arac-rozet arac-rozet-sim">Five rules</span>
+      </div>
+      <p class="sade-ipucu">Start with <strong>Two open guidelines</strong>. At each step you need a guideline. You score a hit if it is already open. Which rule keeps B open for the final step, LRU or FIFO?</p>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m4-senaryo">Choose an example</label>
+          <select id="m4-senaryo">
+            <option value="kilavuz">Outpatient guidelines</option>
+            <option value="iliski">Messages</option>
+            <option value="karsi" selected>Two open guidelines · A, B, A, C, B</option>
+            <option value="belady">Can more space lead to fewer hits? (3 vs. 4 slots)</option>
+            <option value="ozel">Enter my own sequence</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="m4-sim-kap">Number of items you can keep open <span class="deger" id="m4-sim-kap-val">2</span></label>
+          <input id="m4-sim-kap" type="range" min="2" max="6" step="1" value="2">
+        </div>
+        <div class="alan">
+          <label for="m4-ozel-dizi">Sequence (separate up to 40 items with commas)</label>
+          <input id="m4-ozel-dizi" type="text" value="A, B, A, C, B">
+        </div>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m4-adim-btn">Next step</button>
+        <button type="button" class="dugme" id="m4-hepsi-btn">Show results</button>
+        <button type="button" class="dugme dugme-ikincil" id="m4-sifirla-btn">Start over</button>
+      </div>
+      <div class="karar-ozet mono" id="m4-dizi-gorunum" style="font-size:13px;overflow-x:auto"></div>
+      <div class="raf-izgara" id="m4-raflar"></div>
+      <p class="karar-ozet" id="m4-sim-ozet" aria-live="polite"></p>
+      <div class="grafik-kap" id="m4-sim-svg" aria-label="Hit rates for five caching rules"></div>
+    </div>
+
+    <details class="formul-detay" id="modul-4-hesap">
+      <summary>What if you keep the most frequently used guidelines open?</summary>
+      <div class="arac-kutu" style="margin-top:10px">
+        <p class="sade-ipucu">Suppose you know how often you use each guideline. Initially, the 8 most frequently used guidelines out of 60 stay open. Change the number you keep open and see how often the guideline you need is already available.</p>
+        <div class="girdi-grid">
+          <div class="alan"><label for="m4-toplam">Total guidelines</label><input id="m4-toplam" type="number" min="10" max="500" value="60"></div>
+          <div class="alan"><label for="m4-kapasite">Open guidelines</label><input id="m4-kapasite" type="number" min="2" max="40" value="8"></div>
+          <div class="alan"><label for="m4-zipf">How strongly use favors the top guidelines <span class="deger" id="m4-zipf-val">1.0</span></label><input id="m4-zipf" type="range" min="0.2" max="1.8" step="0.1" value="1.0"></div>
+        </div>
+        <div class="sonuc-grid">
+          <div class="metrik vurgu"><span class="m-etiket">Share of guidelines kept open</span><span class="m-deger" id="m4-ilk-yuzde">—</span></div>
+          <div class="metrik iyi"><span class="m-etiket">Hit rate</span><span class="m-deger" id="m4-isabet-oran">—</span></div>
+        </div>
+        <p class="karar-ozet" id="m4-raf-ozet"></p>
+        <div class="grafik-kap" id="m4-zipf-svg" aria-label="Hit rate by number of open guidelines"></div>
+      </div>
+    </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>If you are unsure what you will need next, recent use is a helpful clue. If you know what is coming up, prepare the resources you will need in advance.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-4/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-4-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">You open guidelines on nutrition, sleep, development and vaccination, in that order. Then you look at the nutrition guideline again. To free up screen space, you close the guideline you have gone the longest without consulting. Which one do you close?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Sleep</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Nutrition</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Development</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Vaccination</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Looking at nutrition again makes it the most recently used guideline. From least to most recently used, the order is now sleep, development, vaccination and nutrition (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-4" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">A resident used the names of four rating scales equally often during training. All else being equal, which name would you expect the resident to recall most easily based on when they last used it?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The one used a month ago</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The one used last week</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The one used yesterday</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>The one used three months ago</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> It may be easier to recall a name used recently than one used months ago. This pattern cannot tell us for certain which name a particular person will remember (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-4" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 5 · Bayesian Updating ==================== -->
+<section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Bayesian Updating" aria-labelledby="baslik-5">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 5 / 9</p>
+    <h2 class="yontem" id="baslik-5" tabindex="-1" data-ara>Bayesian Updating <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></h2>
+    <p class="slogan" data-ara>How much does new evidence change the initial probability?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-5/kural">1. Algorithm</a>
+    <a href="#/modul-5/ornekler">2. Example</a>
+    <a href="#/modul-5/hesap" data-uygulama>3. Practice</a>
+    <a href="#/modul-5/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-5-kural">
+    <h3>How does it work?</h3>
+    <p data-ara><strong>Bayesian updating</strong> is a way to revise a probability when new evidence comes in. How much a finding tells you depends on how common the condition is and how often the finding occurs for other reasons.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Step 1</span><strong>Estimate the starting probability</strong>How likely was the condition before you knew about this finding? Use its frequency in a similar group and any other information you already have.</li>
+      <li><span class="adim-no">Step 2</span><strong>Look for the finding in both groups</strong>Consider people with the condition and those without it separately. How many people in each group would you expect to have this finding?</li>
+      <li><span class="adim-no">Step 3</span><strong>Focus on people with the finding</strong>Add up the people with the finding in both groups. The proportion of them who have the condition is your updated probability.</li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>When does the probability stay the same?</strong> A finding that is equally common in both groups does not help distinguish them. The probability stays the same. Take care to count each piece of evidence only once.
+    </div>
+    <details class="formul-detay">
+      <summary>How do sensitivity and positive predictive value differ?</summary>
+      <p class="formul-acik" data-ara><strong>Sensitivity</strong> is the proportion of people with the condition who test positive. Among people who test positive, <strong>positive predictive value</strong> (PPV) tells us what proportion have the condition. We can calculate the second proportion using Bayes’ Theorem.</p>
+      <div class="formul-ifade">P(H | E) = [ P(E | H) · P(H) ] / [ P(E | H)·P(H) + P(E | ¬H)·P(¬H) ]</div>
+      <p class="formul-acik">H represents the condition and E a positive test. <em>P(H)</em> is the starting probability, <em>P(E|H)</em> is sensitivity, <em>P(¬E|¬H)</em> is specificity, and <em>P(H|E)</em> is positive predictive value.</p>
+      <p class="formul-acik">The positive likelihood ratio (LR+) equals sensitivity divided by (1 − specificity). It tells us how many times as common a positive result is among people with the condition as among people without it. If LR+ is 1, a positive result leaves the starting probability unchanged. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5950618/" target="_blank" rel="noopener">Learn about likelihood ratios</a></p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-5/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-ornekler">
+    <h3>Explaining a positive screening result to a family</h3>
+    <p data-ara>A parent asks, “My child screened positive. Does that mean there’s a 90% chance they have the condition?” Imagine a screening test with 90% sensitivity and 90% specificity. <strong>How many positive results would you expect among 1,000 children?</strong> <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a></p>
+    <p data-ara>Assume that 1% of the children have the condition. Of the 10 children who have it, 9 would screen positive. We would also expect 10% of the other 990 children, or 99 children, to screen positive.</p>
+    <p data-ara>Of 108 positive results, 9 are true positives. <strong>The probability after a positive result is 9/108, or 8.3%.</strong> It was 1% before the test.</p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">108 out of 1,000 children screen positive</figcaption>
+      <svg viewBox="0 0 640 162" role="img" aria-label="Of 1,000 children, 10 have the condition and 9 of these screen positive. The other 990 have 99 false positives. Of 108 positive results, 9 are true positives.">
+        <rect x="245" y="6" width="150" height="30" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="320" y="25" text-anchor="middle">1,000 children</text>
+        <line x1="285" y1="36" x2="155" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
+        <line x1="355" y1="36" x2="485" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
+        <rect x="70" y="62" width="170" height="30" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="155" y="81" text-anchor="middle">10 with the condition</text>
+        <rect x="400" y="62" width="170" height="30" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="485" y="81" text-anchor="middle">990 without it</text>
+        <line x1="120" y1="92" x2="88" y2="118" stroke="var(--yesil)" stroke-width="1.6"/>
+        <line x1="190" y1="92" x2="222" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <line x1="450" y1="92" x2="408" y2="118" stroke="var(--sari)" stroke-width="1.6"/>
+        <line x1="520" y1="92" x2="555" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <rect x="14" y="118" width="148" height="34" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.6"/>
+        <text class="sema-yazi" x="88" y="139" text-anchor="middle" fill="var(--yesil)">9 true positives</text>
+        <rect x="172" y="118" width="102" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <text class="sema-alt" x="223" y="139" text-anchor="middle">1 false negative</text>
+        <rect x="318" y="118" width="174" height="34" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.6"/>
+        <text class="sema-yazi" x="405" y="139" text-anchor="middle" fill="var(--sari)">99 false positives</text>
+        <rect x="502" y="118" width="124" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <text class="sema-alt" x="564" y="139" text-anchor="middle">891 true negatives</text>
+      </svg>
+    </figure>
+    <div class="uyari-kutu" data-ara>
+      <strong>How could you explain this to the family?</strong> “In this example, about one in twelve children who screen positive has the condition. The result makes the condition more likely. We still need more information to make a diagnosis.”
+    </div>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">In the clinic</span>
+        <h4>The same test in two different groups</h4>
+        <p>Keep sensitivity and specificity at 90%. If the condition affects 2% of children at school, the probability after a positive result is 15.5%. If it affects 30% of children seen in a clinic, this probability rises to 79.4%. Only the starting frequency changed.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">In daily life</span>
+        <h4>“My friend took a long time to reply. Are they upset with me?”</h4>
+        <p>Does your friend also reply late on busy days? A behavior that is common in both situations may tell you little about the reason. You could ask how they are doing.</p>
+      </article>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>Talking with a family</summary>
+      <p>“This result alone cannot tell us whether your child has the condition. Some children get the same result without having this difficulty. Let’s talk about what you and your child have noticed.” <a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a></p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-5/hesap" data-ornek="ilk">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-hesap">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>How likely is the condition after a positive result?</h4>
+        <span class="arac-rozet">1,000 people</span>
+      </div>
+      <p class="sade-ipucu">Choose <strong>School screening</strong> and then <strong>Outpatient clinic</strong>. Only the starting frequency changes. Choose <strong>First example</strong> to return to the original calculation. The numbers are fictional.</p>
+      <div class="hazir-cubuk">
+        <span>Examples</span>
+        <button type="button" class="chip-btn" data-m5-preset="ilk">First example (1%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="tarama">School screening (2%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="poliklinik">Outpatient clinic (30%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="iliski">Late reply analogy (10%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="yuksek">High clinical suspicion (55%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="ayirtEtmeyen">Uninformative test (80%)</button>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan">
+          <label for="m5-prior">Frequency in the group (base rate) <span class="deger" id="m5-prior-val">1.0%</span></label>
+          <input id="m5-prior" type="range" min="0.5" max="80" step="0.5" value="1">
+        </div>
+        <div class="alan">
+          <label for="m5-sens">Positive when present (sensitivity) <span class="deger" id="m5-sens-val">90.0%</span></label>
+          <input id="m5-sens" type="range" min="50" max="99.5" step="0.5" value="90">
+        </div>
+        <div class="alan">
+          <label for="m5-spec">Negative when absent (specificity) <span class="deger" id="m5-spec-val">90.0%</span></label>
+          <input id="m5-spec" type="range" min="50" max="99.5" step="0.5" value="90">
+        </div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik"><span class="m-etiket">Before the test</span><span class="m-deger" id="m5-once">—</span><span class="m-alt">Starting probability</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Probability after a positive result</span><span class="m-deger" id="m5-ppv">—</span><span class="m-alt">Positive predictive value (PPV)</span></div>
+      </div>
+      <p class="karar-ozet" id="m5-ozet" aria-live="polite" aria-atomic="true"></p>
+      <div id="m5-matris"></div>
+      <p class="kucuk">Each square represents five people. Split squares and fractional counts show the average results we expect across groups under the same assumptions.</p>
+      <details class="formul-detay">
+        <summary>What do a negative result and a likelihood ratio tell us?</summary>
+        <div class="sonuc-grid">
+          <div class="metrik iyi"><span class="m-etiket">Probability of not having the condition after a negative result</span><span class="m-deger" id="m5-npv">—</span><span class="m-alt">Negative predictive value (NPV)</span></div>
+          <div class="metrik"><span class="m-etiket">LR+</span><span class="m-deger" id="m5-lrp">—</span><span class="m-alt">Positive likelihood ratio</span></div>
+        </div>
+        <p class="formul-acik">Among people who test negative, the proportion who do not have the condition is the negative predictive value (NPV).</p>
+        <p class="formul-acik">The positive likelihood ratio (LR+) compares two groups. An LR+ of 9 means a positive result is nine times as common in people with the condition as in people without it.</p>
+      </details>
+    </div>
+
+    <details class="formul-detay" id="modul-5-sim">
+      <summary>How does knowing the elapsed time change your estimate?</summary>
+      <div class="arac-kutu" style="margin-top:10px">
+        <p class="sade-ipucu">Choose the friendship example. A friendship has lasted 10 years so far. How long do you think it will last in total? Half the durations in the model fall below the median and half above it. This fictional exercise cannot predict an individual’s lifespan, course of therapy or relationship. <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a></p>
+        <details class="formul-detay">
+          <summary>Assumptions behind the time estimates</summary>
+          <p class="formul-acik">Let t be the time elapsed and T the total duration. If we observe at a random time, the likelihood is 1/T for T ≥ t. The lifespan example assumes a normal distribution with a mean of 78 years and standard deviation of 14 years. The therapy example uses an Erlang distribution with shape 2 and a mean of 20 sessions.</p>
+          <p class="formul-acik">For friendships lasting at least one year, the prior density is proportional to 1/T². After observing the elapsed time, the density is proportional to 1/T³. Under these assumptions, the median total duration is t × √2.</p>
+        </details>
+        <div class="girdi-grid">
+          <div class="alan">
+            <label for="m5-alan">Choose an example</label>
+            <select id="m5-alan">
+              <option value="gauss">Lifespan (mean of 78 years)</option>
+              <option value="erlang">Psychotherapy (mean of 20 sessions)</option>
+              <option value="pareto">Friendship</option>
+            </select>
+          </div>
+          <div class="alan"><label for="m5-gecen">Time elapsed (<span id="m5-birim">years</span>)</label><input id="m5-gecen" type="number" min="1" max="500" value="40"></div>
+          <div class="alan"><label for="m5-tahmin">Your estimate of total duration</label><input id="m5-tahmin" type="number" min="1" max="1000" step="0.1" value="80"></div>
+        </div>
+        <div class="dugme-satir"><button type="button" class="dugme dugme-vurgu" id="m5-tahmin-btn">Compare estimates</button></div>
+        <div id="m5-gt-sonuc" class="karar-ozet" role="status" hidden></div>
+        <div class="grafik-kap" id="m5-gt-svg" hidden aria-label="Estimated duration curve"></div>
+      </div>
+    </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>Sensitivity answers “How many people with the condition test positive?” The family wants to know “How many people who test positive have the condition?” To answer the second question, take the starting probability into account.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-5/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-5-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">In a school screening exercise, 108 of 1,000 students screen positive. Further assessment confirms the condition in 10 students, nine of whom screened positive. What proportion of students who screened positive actually have the condition?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>10 out of 1,000</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>9 out of 108</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>9 out of 10</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>9 out of 1,000</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Start with the 108 students who screened positive. Nine of them have the condition. In this example, about 8.3% of the positive results are true positives (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">A case presentation has been going on for 10 minutes. Two residents know when it started. One expects it to last 15 minutes in total, the other 45 minutes. What best explains the difference in their estimates?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>One uses a watch and the other a stopwatch.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>They use different units to report the time.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>They are used to meetings of different lengths.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>One recorded the start time and the other the elapsed time.</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> One resident may be thinking of brief presentations and the other of long seminars. They interpret the same 10 minutes in light of different starting expectations (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-5" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 6 · Overfitting and Early Stopping ==================== -->
+<section class="view" id="v-modul-6" data-view="modul-6" data-baslik="6. Overfitting and Early Stopping" aria-labelledby="baslik-6">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 6 / 9</p>
+    <h2 class="yontem" id="baslik-6" tabindex="-1" data-ara>Overfitting and Early Stopping <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></h2>
+    <p class="slogan" data-ara>Has the model learned a lasting pattern or just chance fluctuations?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-6/kural">1. Algorithm</a>
+    <a href="#/modul-6/ornekler">2. Example</a>
+    <a href="#/modul-6/sim" data-uygulama>3. Practice</a>
+    <a href="#/modul-6/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-6-kural">
+    <h3>How does it work?</h3>
+    <p data-ara>A prediction model can mistake chance fluctuations in the data for lasting patterns. This error is called <strong>overfitting</strong>. To spot it, measure how often and by how much the model misses observations that played no part in building it.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Step 1</span><strong>Set some data aside</strong>Before making predictions, set aside some observations. Keep them separate while you build your models.</li>
+      <li><span class="adim-no">Step 2</span><strong>Compare two approaches</strong>Start with a simple model. Build a more complex one using the same data. How closely does each fit the observations?</li>
+      <li><span class="adim-no">Step 3</span><strong>Test both on the data you set aside</strong>Watch for overfitting if the more complex model makes smaller errors in the original group but larger ones in the second group.</li>
+    </ol>
+    <p data-ara>As you train a model in stages, track its error on the observations you set aside. Stop training if this error fails to improve for a set number of steps. This is called <strong>Early Stopping</strong>.</p>
+    <div class="uyari-kutu" data-ara>
+      <strong>Is one comparison enough?</strong> With few observations, rankings can change by chance. If you use the data you set aside to select a model, evaluate the final model in an independent group.
+    </div>
+    <details class="formul-detay">
+      <summary>How can we reduce overfitting?</summary>
+      <p class="formul-acik" data-ara>Another option is to shrink the model coefficients. The interactive example uses <strong>Ridge Regression</strong>, which penalizes the sum of squared coefficients. LASSO (Least Absolute Shrinkage and Selection Operator) penalizes the sum of their absolute values. <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a></p>
+      <div class="formul-ifade">Expected squared error = Bias<sup>2</sup> + Variance + Noise variance &nbsp;|&nbsp; min ∑(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup> + λ·‖w‖<sup>2</sup></div>
+      <p class="formul-acik">In the Ridge formula, w represents all coefficients except the intercept. A larger λ places a greater penalty on large coefficients.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-6/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-ornekler">
+    <h3>Estimating missing follow-up scores</h3>
+    <p data-ara>At a case conference, you review 15 scores from one person assessed on different days. Set aside five scores. Fit a straight line and two curves to the ten that remain. <strong>Which comes closest to the five scores you set aside?</strong></p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Three ways to fit the same observations</figcaption>
+      <svg viewBox="0 0 640 124" role="img" aria-label="The straight line misses the central rise. The middle curve follows it. The third curve makes sharp turns even where there are no measurements.">
+        <rect x="10" y="10" width="194" height="104" rx="10" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <text class="sema-yazi" x="107" y="29" text-anchor="middle">Straight line</text>
+        <line x1="28" y1="74" x2="184" y2="54" stroke="var(--soluk)" stroke-width="2.2"/>
+        <circle cx="42" cy="84" r="3.5" fill="var(--turuncu)"/><circle cx="75" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="110" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="145" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="176" cy="80" r="3.5" fill="var(--turuncu)"/>
+        <text class="sema-alt" x="107" y="104" text-anchor="middle">Misses the pattern</text>
+
+        <rect x="223" y="10" width="194" height="104" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="320" y="29" text-anchor="middle" fill="var(--yesil)">Simple curve</text>
+        <path d="M 242 84 Q 320 32 398 80" fill="none" stroke="var(--yesil)" stroke-width="2.5"/>
+        <circle cx="255" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="288" cy="56" r="3.5" fill="var(--turuncu)"/><circle cx="323" cy="49" r="3.5" fill="var(--turuncu)"/><circle cx="358" cy="59" r="3.5" fill="var(--turuncu)"/><circle cx="389" cy="79" r="3.5" fill="var(--turuncu)"/>
+        <text class="sema-alt" x="320" y="104" text-anchor="middle">Follows the pattern</text>
+
+        <rect x="436" y="10" width="194" height="104" rx="10" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="533" y="29" text-anchor="middle" fill="var(--kirmizi)">Complex curve</text>
+        <polyline fill="none" stroke="var(--kirmizi)" stroke-width="2.2" points="454,84 468,82 486,42 501,58 518,75 536,48 556,36 571,60 588,92 602,79"/>
+        <circle cx="468" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="501" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="536" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="571" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="602" cy="79" r="3.5" fill="var(--turuncu)"/>
+        <text class="sema-alt" x="533" y="104" text-anchor="middle">May follow noise</text>
+      </svg>
+    </figure>
+    <div class="uyari-kutu" data-ara>
+      <strong>Should we always choose the simplest model?</strong> The straight line misses the rise in the middle. This is called underfitting. Simple rules can work well in some situations. Check how closely each curve predicts the observations you set aside. <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>
+    </div>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">In the clinic</span>
+        <h4>“Our model was 98% accurate”</h4>
+        <p>At a journal club, start by asking “In which patients?” A model that performs well in the hospital where it was developed may perform less well elsewhere. A drop in accuracy during external validation could reflect overfitting, differences between patients or differences in measurement.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">In daily life</span>
+        <h4>Do two difficult conversations make a pattern?</h4>
+        <p>After two tense conversations you think, “My friend no longer cares about me.” Has this happened in previous weeks? Asking about their week may help you reconsider your first impression.</p>
+      </article>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>Discussing results with a resident</summary>
+      <p>“This curve follows our ten visible scores closely. We set five other scores aside at the start. Let’s reveal them and see which curve comes closest.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-6/sim">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-sim">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Which curve comes closest to the five hidden scores?</h4>
+        <span class="arac-rozet arac-rozet-sim">Prediction exercise</span>
+      </div>
+      <p class="sade-ipucu">The dots represent ten scores from a fictional follow-up period. Choose a line or curve. Five more scores from the same period will appear as squares. A smaller error means the predictions are closer to those scores.</p>
+      <div class="grafik-kap" id="m6-oyun-svg" aria-label="Three models fitted to ten measurements"></div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-1">Dashed gray line</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-3">Solid blue curve</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-8">Dashed orange curve</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-yeni">New example</button>
+      </div>
+      <div id="m6-oyun-sonuc" class="karar-ozet" aria-live="polite" hidden></div>
+    </div>
+
+    <details class="formul-detay" id="modul-6-hesap">
+      <summary>What happens to the error as the curve gets more complex?</summary>
+      <div class="arac-kutu" style="margin-top:10px">
+        <p class="sade-ipucu">First, increase only the degree of the curve. Does the error fall on the original observations but rise on new ones? Then try shrinking the coefficients with Ridge Regression.</p>
+        <div class="girdi-grid">
+          <div class="alan"><label for="m6-derece">Degree of the curve (1–9) <span class="deger" id="m6-derece-val">3</span></label><input id="m6-derece" type="range" min="1" max="9" step="1" value="3"></div>
+          <div class="alan"><label for="m6-gurultu">Random variation <span class="deger" id="m6-gurultu-val">0.25</span></label><input id="m6-gurultu" type="range" min="0.05" max="0.65" step="0.05" value="0.25"></div>
+          <div class="alan"><label for="m6-n">Number of measurements <span class="deger" id="m6-n-val">14</span></label><input id="m6-n" type="range" min="10" max="30" step="2" value="14"></div>
+          <div class="alan"><label for="m6-lambda">Coefficient shrinkage (λ) <span class="deger" id="m6-lambda-val">0.00</span></label><input id="m6-lambda" type="range" min="0" max="5" step="0.25" value="0"></div>
+        </div>
+        <div class="dugme-satir"><button type="button" class="dugme dugme-ikincil dugme-kucuk" id="m6-yenile-btn">Generate new measurements</button></div>
+        <div class="sonuc-grid">
+          <div class="metrik"><span class="m-etiket">Error on the original measurements</span><span class="m-deger" id="m6-train-rmse">—</span></div>
+          <div class="metrik vurgu"><span class="m-etiket">Expected error on new measurements</span><span class="m-deger" id="m6-test-rmse">—</span></div>
+          <div class="metrik iyi"><span class="m-etiket">Degree with the lowest expected error</span><span class="m-deger" id="m6-opt-d">—</span></div>
+        </div>
+        <div class="grafik-kap" id="m6-fit-svg" aria-label="Underlying pattern and the selected curve"></div>
+        <div class="grafik-kap" id="m6-u-svg" aria-label="Errors on original and new measurements at different degrees"></div>
+        <p class="karar-ozet" id="m6-ozet" aria-live="polite"></p>
+        <p class="kucuk">The interpolation exercise uses λ = 0.01 for the cubic curve and λ = 0 for the other two models.</p>
+        <p class="kucuk">We measure the root mean squared error (RMSE). We know the simulated underlying pattern, so we can calculate the expected squared error for new observations using 120 points in the same interval and the variance of the random fluctuations.</p>
+      </div>
+    </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>When evaluating a prediction tool, ask “Did it perform this well for patients who played no part in developing the model?”</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-6/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-6-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">A prediction tool gave the right answer for 59 of the 60 cases used to develop it. At a different hospital, it was right for only 32 of 60 cases. Which question would help you investigate the drop in performance?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Did the tool rely too heavily on patterns unique to the first group?</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Would the average across both hospitals summarize performance?</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Could the tool get one more case right in the first group?</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Would it give the same results on the original records?</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> The tool may have learned chance patterns specific to the first group. That could explain why it struggled with new cases. Patient characteristics and measurement methods may also differ between hospitals (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-6" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">You use two methods to predict daily outpatient visits. One method is simpler. Which finding gives you the strongest reason to expect the simpler method to work better on future days?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>It needs fewer pieces of information.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>It explains past peaks in attendance.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>It matches the historical average.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>It makes smaller errors on next month’s data.</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> If neither method used the next month’s data during development, those data let you compare how well the methods predict new days. A good fit to past records alone is not enough (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-6" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 7 · Simulated Annealing ==================== -->
+<section class="view" id="v-modul-7" data-view="modul-7" data-baslik="7. Simulated Annealing" aria-labelledby="baslik-7">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 7 / 9</p>
+    <h2 class="yontem" id="baslik-7" tabindex="-1" data-ara>Simulated Annealing <span class="diger-ad" lang="tr">(Benzetimli tavlama)</span></h2>
+    <p class="slogan" data-ara>How can a small step back help you find a better solution?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-7/kural">1. Algorithm</a>
+    <a href="#/modul-7/ornekler">2. Example</a>
+    <a href="#/modul-7/sim" data-uygulama>3. Practice</a>
+    <a href="#/modul-7/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-7-kural">
+    <h3>How does it work?</h3>
+    <p data-ara><strong>Simulated annealing</strong> searches for a good solution when there are too many options to check one by one. Sometimes a small drop in score is a step toward a better solution. <span lang="en">Hill climbing</span> rejects that step. Simulated annealing sometimes accepts it <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Step 1</span><strong>Score a plan</strong>Decide what you want to improve. Score a feasible plan. Make one small change, then score the new plan using the same criterion.</li>
+      <li><span class="adim-no">Step 2</span><strong>Compare the two plans</strong>Keep the new plan if the score stays the same or goes up. If it drops, the algorithm makes a random choice. The larger the drop, the less likely it is to accept the new plan.</li>
+      <li><span class="adim-no">Step 3</span><strong>Become more selective</strong>Gradually reduce the chance of accepting the same drop. This is called “cooling.” When the search ends, retrieve the highest-scoring plan you found.</li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>What are the limits?</strong> The method cannot guarantee the best solution. Rule out unsafe options up front. Try random changes only on paper. Do not use this method to select treatments.</div>
+    <details class="formul-detay">
+      <summary>How likely is the method to accept a lower score?</summary>
+      <div class="formul-ifade">P(accept | ΔE &gt; 0) = exp(−ΔE / T(t)) &nbsp;|&nbsp; T(t) = T<sub>0</sub> · α<sup>t</sup></div>
+      <p class="formul-acik">Under the <span lang="en">Metropolis acceptance criterion</span>, the method accepts any step that maintains or improves the score. For a given drop <em>ΔE</em>, a higher temperature <em>T</em> makes acceptance more likely. After each step, multiply the current temperature by <em>α</em>, a number between 0 and 1 <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-7/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-ornekler">
+    <h3>Choosing a day and time for a teaching session</h3>
+    <p data-ara>Eight residents can attend a teaching session. Use the number who can attend as the score. Changing the day brings the score down to 7. Changing the time on that day raises it to 10. <strong>If you immediately reject the draft that works for 7, you may never try the second change.</strong></p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Two changes raise attendance from 8 to 10</figcaption>
+      <svg viewBox="0 0 640 124" role="img" aria-label="Eight people can attend at first, seven after a change of day and ten after a change of time.">
+        <path d="M 16 106 Q 115 44 195 72 Q 260 98 320 96 Q 410 92 485 26 Q 550 -8 624 106 Z" fill="var(--vurgu-acik)" opacity="0.65"/>
+        <path d="M 16 106 Q 115 44 195 72 Q 260 98 320 96 Q 410 92 485 26 Q 550 -8 624 106" fill="none" stroke="var(--murekkep-2)" stroke-width="2.2"/>
+        <circle cx="136" cy="58" r="6" fill="var(--turuncu)"/>
+        <text class="sema-yazi" x="136" y="44" text-anchor="middle" fill="var(--turuncu)">Original time · 8 people</text>
+        <text class="sema-alt" x="292" y="84" text-anchor="middle">New day · 7 people</text>
+        <path d="M 150 66 Q 331 157 476 31" fill="none" stroke="var(--vurgu)" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="496" cy="22" r="6.5" fill="var(--camgobegi)"/>
+        <text class="sema-yazi" x="496" y="13" text-anchor="middle" fill="var(--camgobegi)">New day and time · 10 people</text>
+      </svg>
+    </figure>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">In the clinic</span>
+        <h4>Scheduling a case presentation</h4>
+        <p>“Fewer people can make Tuesday morning. Who could come on Tuesday afternoon?” Compare both times before ruling Tuesday out.</p>
+        <details>
+          <summary>Where does the analogy with exposure therapy end?</summary>
+          <p>A child might feel anxious during a speaking exercise planned with their therapist. The only parallel with <span lang="en">exposure therapy</span> is temporary discomfort. This algorithm does not determine treatment steps. <a href="https://www.aacap.org/App_Themes/AACAP/docs/resource_centers/resources/med_guides/anxiety-parents-medication-guide.pdf#page=16" target="_blank" rel="noopener">AACAP guide for families</a></p>
+        </details>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">In everyday life</span>
+        <h4>Finding time for the family</h4>
+        <p>Two people cannot come on Saturday evening. If you switch to Sunday evening, three cannot make it. When you ask about Sunday morning, everyone is available.</p>
+      </article>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>When planning the schedule</summary>
+      <p>“Eight people can make the original time. After changing the day, seven can come. Before we discard this draft, let’s try changing the time too. We might find a slot that works for ten.”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-7/sim">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-sim">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Which method finds a higher score?</h4>
+        <span class="arac-rozet arac-rozet-sim">Two methods</span>
+      </div>
+      <p class="sade-ipucu">Each point on the graph represents a plan. Higher points mean better scores. <strong>Hill climbing</strong> (orange) rejects steps that lower the score. <strong>Simulated annealing</strong> (blue) sometimes accepts them. Both methods start at the same point. Compare one run with the results of 200 runs.</p>
+      <div class="hazir-cubuk">
+        <span>Starting settings</span>
+        <button type="button" class="chip-btn" data-m7-mod="hizli">Fast cooling · 60 steps</button>
+        <button type="button" class="chip-btn secili" data-m7-mod="dengeli">Moderate cooling · 80 steps</button>
+        <button type="button" class="chip-btn" data-m7-mod="cesur">Slow cooling · 140 steps</button>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m7-baslat-btn">Run again</button>
+        <button type="button" class="dugme dugme-ikincil" id="m7-yeni-arazi-btn">Change the starting point</button>
+        <button type="button" class="dugme" id="m7-mc-btn">Compare 200 runs</button>
+      </div>
+      <div class="grafik-kap" id="m7-arazi-svg" aria-label="The best scores found by the two methods"></div>
+      <p class="karar-ozet" id="m7-yaris-ozet" role="status"></p>
+      <div id="m7-mc-sonuc" class="karar-ozet" aria-live="polite" hidden></div>
+    </div>
+
+    <details class="formul-detay" id="modul-7-hesap">
+      <summary>How often should the method accept a drop in score?</summary>
+      <p>Each preset changes both the temperature and the number of steps. To isolate the effect of cooling, adjust only the cooling factor. The closer it is to 1, the slower the cooling.</p>
+      <p>Changing the size of the drop updates the probabilities and curve below. It has no effect on the comparison above.</p>
+      <div class="arac-kutu" style="margin-top:10px">
+        <div class="girdi-grid">
+          <div class="alan"><label for="m7-t0">Initial temperature (T<sub>0</sub>) <span class="deger" id="m7-t0-val">25</span></label><input id="m7-t0" type="range" min="5" max="60" step="1" value="25"></div>
+          <div class="alan"><label for="m7-alfa">Cooling factor (α) <span class="deger" id="m7-alfa-val">0.95</span></label><input id="m7-alfa" type="range" min="0.85" max="0.99" step="0.01" value="0.95"></div>
+          <div class="alan"><label for="m7-adim">Number of steps <span class="deger" id="m7-adim-val">80</span></label><input id="m7-adim" type="range" min="30" max="200" step="10" value="80"></div>
+          <div class="alan"><label for="m7-delta">Drop in score (ΔE) <span class="deger" id="m7-delta-val">10 points</span></label><input id="m7-delta" type="range" min="2" max="25" step="1" value="10"></div>
+        </div>
+        <div class="sonuc-grid">
+          <div class="metrik vurgu"><span class="m-etiket">Acceptance at the start</span><span class="m-deger" id="m7-p-bas">—</span></div>
+          <div class="metrik"><span class="m-etiket">Halfway through</span><span class="m-deger" id="m7-p-orta">—</span></div>
+          <div class="metrik iyi"><span class="m-etiket">After the final step</span><span class="m-deger" id="m7-p-son">—</span></div>
+          <div class="metrik"><span class="m-etiket">Final temperature</span><span class="m-deger" id="m7-t-son">—</span></div>
+        </div>
+        <p class="karar-ozet" id="m7-ozet"></p>
+        <div class="grafik-kap" id="m7-takvim-svg" aria-label="Probability of accepting a lower score over time"></div>
+      </div>
+    </details>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key takeaway</div>
+      <p>A draft with a lower score can lead to better options. No single run guarantees you will find the best one.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-7/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-7-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-7" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">When planning a seminar schedule, you try different arrangements at first. Toward the end, you focus on keeping the best draft. For the same small drop in score, how does the chance of temporarily accepting that drop change?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>It gradually increases.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>It stays the same.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>It gradually decreases.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>It falls first and then rises.</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> Accepting a small loss early can give you a chance to explore another arrangement. In simulated annealing, the chance of accepting the same loss falls as the search nears its end (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-7" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">Your seminar schedule scores 70 points. One change would bring it to either 66 or 68. With two changes, you could first drop to 68 and then reach 85. What happens if you require the score to improve at every step?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>You switch to the 66-point plan.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>You keep the 70-point plan.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>You switch to the 68-point plan.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>You switch to the 85-point plan.</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Both possible first steps lower the score. You stay at 70 and never get to try the 85-point plan that would be possible on the second step.</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-7" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 8 · Minimax Regret and Multi-Criteria Decision Analysis ==================== -->
+<section class="view" id="v-modul-8" data-view="modul-8" data-baslik="8. Minimax Regret and Multi-Criteria Decision Analysis" aria-labelledby="baslik-8">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 8 / 9</p>
+    <h2 class="yontem" id="baslik-8" tabindex="-1" data-ara>Minimax Regret and Multi-Criteria Decision Analysis <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></h2>
+    <p class="slogan" data-ara>How does limiting the largest possible shortfall differ from weighing priorities?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-8/kural">1. Algorithm</a>
+    <a href="#/modul-8/ornekler">2. Example</a>
+    <a href="#/modul-8/hesap" data-uygulama>3. Practice</a>
+    <a href="#/modul-8/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-8-kural">
+    <h3>How does it work?</h3>
+    <p data-ara><strong>When you cannot predict which scenario will occur,</strong> compare each option with the best one in each scenario. <span lang="en">Minimax regret</span> limits the largest of these gaps. Here, “regret” is a difference in scores <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    <p data-ara><strong>When you need to balance several priorities,</strong> you can use <span lang="en">multi-criteria decision analysis</span> (MCDA). The weighted average used here gives more influence to the criteria you consider more important.</p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Preparation</span><strong>Set up the table</strong>Give each option a row. Depending on your question, use columns for possible scenarios or for criteria. Use the same scoring scale throughout, with higher scores indicating better results.</li>
+      <li><span class="adim-no">Scenarios</span><strong>Find the largest gap</strong>In each column, subtract each score from the highest score. Find the largest gap in each row. The option with the smallest of these gaps ranks first.</li>
+      <li><span class="adim-no">Criteria</span><strong>Weigh your priorities</strong>If each column represents a criterion, give it a weight based on how much it matters. Find the highest weighted average. Does the ranking change if your priorities shift?</li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>Which calculation should I use?</strong> You can limit the largest gap without knowing the probability of each scenario. A weighted average depends on the importance you assign to each criterion. Rule out unacceptable options first. The scores here are fictional and provide no evidence of treatment effectiveness.</div>
+    <details class="formul-detay">
+      <summary>How the two calculations work</summary>
+      <div class="formul-ifade">R<sub>ij</sub> = max<sub>k</sub>(u<sub>kj</sub>) − u<sub>ij</sub> &nbsp;|&nbsp; argmin<sub>i</sub> max<sub>j</sub> R<sub>ij</sub></div>
+      <p class="formul-acik">The weighted score is <em>∑ w<sub>j</sub>u<sub>ij</sub> / ∑ w<sub>j</sub></em>. The weights must add up to a positive number. The gap for an option is the highest score in that column minus the option’s score. Column weights do not enter this calculation <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-8/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-ornekler">
+    <h3>Choosing a follow-up time with a young person and their family</h3>
+    <p data-ara><strong>Weighing priorities.</strong> Three times are clinically appropriate for a follow-up visit. The teenager wants to avoid missing class. Their mother has to change buses twice. The best time may depend on how much weight they give to attending school and ease of travel.</p>
+    <p data-ara><strong>Limiting the largest gap.</strong> You cannot predict how a family meeting will begin. If the teenager is reluctant to talk, the highest score is 90. “Listen and plan together” scores 76, a gap of 14 points. Its gaps in the other scenarios are 0 and 10. Its largest gap is 14, smaller than the largest gap for either alternative.</p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Three ways to start a family meeting</figcaption>
+      <svg viewBox="0 0 640 94" role="img" aria-label="Setting the agenda first has a maximum gap of 55 points, listening first 44, and listening and planning together 14.">
+        <rect x="14" y="14" width="292" height="66" rx="10" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="30" y="38">Set the agenda first or listen first</text>
+        <text class="sema-alt" x="30" y="59">Largest gaps of 55 and 44 points.</text>
+        <rect x="334" y="14" width="292" height="66" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="350" y="38" fill="var(--yesil)">Listen and plan together</text>
+        <text class="sema-alt" x="350" y="59">Largest gap of 14 points.</text>
+      </svg>
+    </figure>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">In the clinic</span>
+        <h4>“Which time would work for you?”</h4>
+        <p>Travel is easier in the morning for the family. The teenager prefers to come after school. Ask each of them what would make the plan workable over time. Rule out any clinically unsuitable times first.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">In everyday life</span>
+        <h4>Moving to another city</h4>
+        <p>You care about both job opportunities and living near family. Two people who give each city identical scores may prefer different cities if they assign different weights to living near family.</p>
+      </article>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>Talking with a teenager and their family</summary>
+      <p>“It’s easier for you to get here in the morning. Coming after school means you won’t miss class. Which option would be easier to fit into your day?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a href="#/modul-8/hesap" data-ornek="bag">Try the relationship example</a>
+      <a class="dugme dugme-vurgu" href="#/modul-8/hesap" data-ornek="klinik">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-hesap">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>Which option ranks first and why?</h4>
+        <span class="arac-rozet">Decision table</span>
+      </div>
+      <div class="hazir-cubuk">
+        <span>Choose an example</span>
+        <button type="button" class="chip-btn" data-m8-preset="klinik">Follow-up visit</button>
+        <button type="button" class="chip-btn" data-m8-preset="ergen">Family meeting</button>
+        <button type="button" class="chip-btn" data-m8-preset="bag">Next step in a relationship</button>
+        <button type="button" class="chip-btn" data-m8-preset="iliski">Moving to another city</button>
+      </div>
+      <p class="uyari-kutu" id="m8-bag-not" hidden><strong>Should I stay in this relationship?</strong> This example compares steps you could take before deciding. Only you can decide whether to stay or leave. You cannot assign a score to safety, coercion or violence. If you feel unsafe, set this table aside and focus on your safety and getting support.</p>
+      <p class="sade-ipucu" id="m8-bilgi">You can change the example scores. Do not enter patient information. The table does not recommend treatment.</p>
+      <p class="kucuk" id="m8-tanim"></p>
+      <p class="kucuk" id="m8-girdi">Enter whole numbers from 0 to 100. A higher score means a better fit. A higher weight means that column matters more to you. Weights affect only the average.</p>
+      <p class="tablo-ipucu">Scroll sideways to see all columns.</p>
+      <div class="tablo-kap" id="m8-matris-kap" role="region" aria-label="Editable decision table" tabindex="0"></div>
+      <div class="sonuc-grid" style="overflow-wrap:anywhere">
+        <div class="metrik vurgu"><span class="m-etiket">Weighted score</span><span class="m-deger" id="m8-win-mcda" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">Highest average</span></div>
+        <div class="metrik iyi"><span class="m-etiket" id="m8-reg-baslik">Minimax regret</span><span class="m-deger" id="m8-win-regret" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">Smallest maximum gap</span></div>
+      </div>
+      <p class="karar-ozet" id="m8-ozet" role="status" style="overflow-wrap:anywhere"></p>
+
+      <details class="formul-detay">
+        <summary>See the score gaps for each option</summary>
+        <div class="tablo-kap" id="m8-pismanlik-kap" role="region" aria-label="Score gaps" tabindex="0" style="margin-top:8px"></div>
+      </details>
+      <details class="formul-detay">
+        <summary>What if we only considered the lowest or highest scores?</summary>
+        <p>Both comparisons ignore column weights.</p>
+        <div class="sonuc-grid" style="overflow-wrap:anywhere">
+          <div class="metrik"><span class="m-etiket">Worst case (<span lang="en">Maximin</span>)</span><span class="m-deger" id="m8-win-maximin" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">Compare the lowest scores in each row. Pick the highest of these.</span></div>
+          <div class="metrik"><span class="m-etiket">Best case (<span lang="en">Maximax</span>)</span><span class="m-deger" id="m8-win-maximax" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">Find the row with the highest single score in the table.</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="arac-kutu" id="modul-8-sim">
+      <div class="arac-ust">
+        <h4>Do the rankings change when your priorities shift?</h4>
+        <span class="arac-rozet arac-rozet-sim">Sensitivity analysis</span>
+      </div>
+      <p class="sade-ipucu">Adjust the weight of one column with the slider. The table above stays unchanged. The remaining weight is shared among the other columns in proportion to their original weights, or equally if they are all zero.</p>
+      <div class="girdi-grid">
+        <div class="alan"><label for="m8-duy-kriter">Which column?</label><select id="m8-duy-kriter"></select></div>
+        <div class="alan"><label for="m8-duy-agirlik">Weight for this column <span class="deger" id="m8-duy-agirlik-val"></span></label><input id="m8-duy-agirlik" type="range" min="0" max="100" step="0.1" value="30"></div>
+      </div>
+      <p class="karar-ozet" id="m8-duy-ozet" role="status" style="overflow-wrap:anywhere"></p>
+      <div class="grafik-kap" id="m8-duy-svg"></div>
+    </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key takeaway</div>
+      <p>If a small change in weight changes the ranking, discuss that priority together. “What would you find most difficult about this plan?”</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-8/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-8-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-8" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">You are choosing between two rooms for a training day. With low attendance, the small room scores 80 and the large room 65. With high attendance, the small room scores 50 and the large room 65. For each room, how many points could you lose at most by choosing it over the other room?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Small room 15, large room 15</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Small room 0, large room 15</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Small room 15, large room 0</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Small room 30, large room 0</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> With low attendance, the large room trails by 15 points. With high attendance, the small room trails by 15. Either way, the most you could lose by choosing one room over the other is 15 points (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-8" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">A family is comparing two appointment plans. When ease of travel carries 30% of the weight, the first plan comes out ahead. At 40%, the second plan leads. The plans themselves have not changed. Which question would help the family clarify its choice?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Has the visit length changed in the first plan?</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Is travel now easier with the second plan?</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Have the total scores for both plans risen?</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>How important is easy travel to you?</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Changing the importance of travel changed the preferred plan. Asking how difficult it is for the family to get to and from appointments can help clarify their priorities.</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-8" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== 9 · Kelly Criterion ==================== -->
+<section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Kelly Criterion" aria-labelledby="baslik-9">
+  <header class="oturum-bas">
+    <p class="ust-baslik"><a href="#/">All methods</a> · Section 9 / 9</p>
+    <h2 class="yontem" id="baslik-9" tabindex="-1" data-ara>Kelly Criterion <span class="diger-ad" lang="tr">(Kelly ölçütü)</span></h2>
+    <p class="slogan" data-ara>How much of the remaining total should you risk each time?</p>
+  </header>
+  <nav class="adimlar" aria-label="Section steps">
+    <a href="#/modul-9/kural">1. Algorithm</a>
+    <a href="#/modul-9/ornekler">2. Example</a>
+    <a href="#/modul-9/hesap" data-uygulama>3. Practice</a>
+    <a href="#/modul-9/soru">4. Quiz</a>
+  </nav>
+
+  <section class="adim" id="modul-9-kural">
+    <h3>How does it work?</h3>
+    <p data-ara>The <strong>Kelly criterion</strong> calculates the fraction of your current total to risk each time you face the same decision. The goal is to make that total grow as fast as possible over many rounds. Each loss leaves less for the next round. Even when a win is likely, risking too much can slow growth over time. <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a></p>
+    <ol class="uc-adim" data-ara>
+      <li><span class="adim-no">Step 1</span><strong>Define what you could gain or lose</strong>Estimate the chance of winning and how much you would gain for each unit you risk. If you lose, you give up the amount you risked.</li>
+      <li><span class="adim-no">Step 2</span><strong>Find the fraction</strong>Divide the probability of losing by the net gain per unit risked on a win. Subtract the result from the probability of winning. If the answer is positive, it is the full Kelly fraction. Otherwise, the fraction is zero.</li>
+      <li><span class="adim-no">Step 3</span><strong>Apply it to your current total</strong>Keep the fraction constant while conditions stay the same. Recalculate the amount at risk each round using your current total. The amount falls after a loss.</li>
+    </ol>
+    <div class="uyari-kutu" data-ara>
+      <strong>When does it apply?</strong> The model assumes independent rounds, a known chance of winning and a known payoff. Both stay constant. Inaccurate estimates can make the calculated fraction too large. This method cannot prevent losses, tell you how much time to spend on a project or a relationship, or measure your risk of burnout.
+    </div>
+    <details class="formul-detay">
+      <summary>How do we calculate the Kelly fraction and long-run growth?</summary>
+      <div class="formul-ifade">f* = max(0, p − (1 − p) / b) &nbsp;|&nbsp; g(f) = p·ln(1 + b·f) + (1 − p)·ln(1 − f)</div>
+      <p class="formul-acik">Assume independent rounds with fixed probabilities. Let <em>p</em> be the probability of a win, <em>f</em> the fraction at risk and <em>b</em> the net gain per unit risked. A win multiplies the total by 1 + b·f. A loss multiplies it by 1 − f. The expected logarithmic growth per round is <em>g(f)</em>. The fraction <em>f*</em> maximizes that growth. <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a></p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-9/ornekler">Go to the example <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-ornekler">
+    <h3>A game starting with 100 points</h3>
+    <h4>A game with 100 points</h4>
+    <p data-ara>In each round, you have a 60% chance of winning and a 40% chance of losing. A win adds the amount you risked to your score. A loss subtracts the same amount. Because the potential gain and loss are equal, the Kelly fraction is the difference between the two probabilities. <strong>60% − 40% = 20%.</strong></p>
+    <p data-ara><strong>Suppose you lose the first round and win the second.</strong> You lose 20 of your 100 points. In the next round, you risk 20% of the remaining 80 points, or 16 points. Winning brings you to 96 points. The win did not cancel out the loss because you started the second round with fewer points.</p>
+    <p data-ara><strong>Half Kelly</strong> uses half the calculated fraction. You risk 10 points in the first round. If you lose, you still have 90 points. If you win, you gain fewer points than with full Kelly. <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a></p>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Starting with 100 points and losing the first round</figcaption>
+      <svg viewBox="0 0 640 104" role="img" aria-label="After one loss, risking 10% leaves 90 points, risking 20% leaves 80 points and risking 50% leaves 50 points.">
+        <rect x="14" y="20" width="196" height="44" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="112" y="40" text-anchor="middle" fill="var(--yesil)">Half Kelly · 10%</text>
+        <text class="sema-alt" x="112" y="56" text-anchor="middle">90 points left</text>
+        <rect x="218" y="20" width="176" height="44" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="306" y="40" text-anchor="middle" fill="var(--sari)">Full Kelly · 20%</text>
+        <text class="sema-alt" x="306" y="56" text-anchor="middle">80 points left</text>
+        <rect x="402" y="20" width="224" height="44" rx="8" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.5"/>
+        <text class="sema-yazi" x="514" y="40" text-anchor="middle" fill="var(--kirmizi)">Higher fraction · 50%</text>
+        <text class="sema-alt" x="514" y="56" text-anchor="middle">50 points left</text>
+        <text class="sema-alt" x="320" y="88" text-anchor="middle">Apply the same percentage to your remaining points in the next round.</text>
+      </svg>
+    </figure>
+    <div class="ornek-grid" data-ara>
+      <article class="ornek-kart klinik">
+        <span class="ornek-rozet">Clinical practice</span>
+        <h4>Planning research time</h4>
+        <p>“If data collection takes two weeks longer, who will see the patients already scheduled for follow-up?” Discuss this with your team when planning a study. The analogy has limits because you cannot recover time you have already spent.</p>
+      </article>
+      <article class="ornek-kart">
+        <span class="ornek-rozet">Daily life</span>
+        <h4>Making time for a new relationship</h4>
+        <p>If you see each other more often, how much time do you want to keep for family, friends and rest? Relationships change over time, so there is no fixed percentage to calculate.</p>
+      </article>
+    </div>
+    <details class="konusma" data-ara>
+      <summary>Speaking with your research team</summary>
+      <p>“We start with 100 points. If we risk half of what we have in each round and lose twice, we have 25 points left. In a real project, how confident can we be about the chances of success?”</p>
+    </details>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-9/hesap" data-ornek="ornek">Try the exercise <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-hesap">
+    <h3>Try it yourself</h3>
+    <div class="arac-kutu">
+      <div class="arac-ust">
+        <h4>How many points are at risk in each round?</h4>
+        <span class="arac-rozet">Points game</span>
+      </div>
+      <p class="sade-ipucu">Start with 100 points and a 60% chance of winning each round. Compare how many points you would have left after one loss. This exercise offers no clinical, personal or financial advice.</p>
+      <div class="hazir-cubuk">
+        <span>Choose a game</span>
+        <button type="button" class="chip-btn" data-m9-preset="ornek">Worked example · 60%</button>
+        <button type="button" class="chip-btn" data-m9-preset="iliski">Gain of 1.2 points per point risked · 55%</button>
+        <button type="button" class="chip-btn" data-m9-preset="proje">Larger, less frequent wins · 35%</button>
+        <button type="button" class="chip-btn" data-m9-preset="denge">Almost even odds · 52%</button>
+        <button type="button" class="chip-btn" data-m9-preset="toksik">Loss more likely · 40%</button>
+      </div>
+      <div class="girdi-grid">
+        <div class="alan"><label for="m9-p">Chance of winning each round <span class="deger" id="m9-p-val">60%</span></label><input id="m9-p" type="range" min="20" max="85" step="1" value="60"></div>
+        <div class="alan"><label for="m9-b">Net gain per point risked on a win <span class="deger" id="m9-b-val">1.0</span></label><input id="m9-b" type="range" min="0.5" max="4.0" step="0.1" value="1"></div>
+        <div class="alan"><label for="m9-sermaye">Starting score</label><input id="m9-sermaye" type="number" min="100" max="1000000" step="100" value="100"></div>
+      </div>
+      <div class="sonuc-grid">
+        <div class="metrik iyi"><span class="m-etiket">Half Kelly</span><span class="m-deger" id="m9-yarim">—</span><span class="m-alt">Half the full Kelly fraction</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Full Kelly</span><span class="m-deger" id="m9-tam">—</span><span class="m-alt">Fastest long-run growth in the model</span></div>
+        <div class="metrik uyari"><span class="m-etiket">Break-even fraction</span><span class="m-deger" id="m9-esik">—</span><span class="m-alt">Above this fraction, scores tend to fall over time</span></div>
+      </div>
+      <p class="karar-ozet" id="m9-ozet" role="status"></p>
+      <details class="formul-detay">
+        <summary>How does the fraction at risk affect growth?</summary>
+        <p>The peak of the curve marks the full Kelly fraction. Below the horizontal line, expected logarithmic growth is negative.</p>
+        <p>The expected net gain for every point at risk is <strong id="m9-ev">—</strong> points.</p>
+        <p id="m9-buyume"></p>
+        <div class="grafik-kap" id="m9-egri-svg" aria-label="Long-run growth by fraction of points at risk"></div>
+      </details>
+    </div>
+
+    <div class="arac-kutu" id="modul-9-sim">
+      <div class="arac-ust">
+        <h4>Does the mean score reflect a typical game?</h4>
+        <span class="arac-rozet arac-rozet-sim">500 games</span>
+      </div>
+      <p class="sade-ipucu">All four strategies face the same sequence of wins and losses. Only the fraction at risk changes. Run 500 games. If you rank the final scores from lowest to highest, the <strong>median</strong> is the average of the two middle scores. A few very high scores can pull the mean far above the median. <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a></p>
+      <div class="girdi-grid">
+        <div class="alan"><label for="m9-tur">Rounds per game <span class="deger" id="m9-tur-val">100</span></label><input id="m9-tur" type="range" min="25" max="200" step="25" value="100"></div>
+      </div>
+      <div class="dugme-satir">
+        <button type="button" class="dugme dugme-vurgu" id="m9-sim-btn">Play again</button>
+        <button type="button" class="dugme" id="m9-mc-btn">Compare 500 games</button>
+      </div>
+      <p class="kucuk">Equal vertical distances on this chart represent equal proportional changes. Lines overlap when two strategies risk the same fraction.</p>
+      <div class="grafik-kap" id="m9-yol-svg" aria-label="Four strategies compared on a logarithmic scale"></div>
+      <p class="karar-ozet" id="m9-sim-ozet" role="status"></p>
+      <div class="tablo-kap" id="m9-mc-tablo" aria-live="polite" hidden></div>
+    </div>
+    <div class="akilda-kutu" data-ara>
+      <div class="akilda-etiket">Key point</div>
+      <p>How much is left after one loss? When you compare mean scores across many games, also check how often a game ends with a very low score.</p>
+    </div>
+    <div class="adim-gecis">
+      <a class="dugme dugme-vurgu" href="#/modul-9/soru">Go to the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="adim" id="modul-9-soru">
+    <h3>Check your understanding</h3>
+    <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Clear answers</button></p>
+    <ol class="test">
+      <li class="test-madde" data-modul="modul-9" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">A resident starts a training game with 100 points. Each round, they risk one fifth of their current points. In the first round, they lose the 20 points they set aside. How many points do they risk in the second round?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>16 points</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>20 points</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>24 points</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>80 points</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> After the loss, the resident has 80 points left. One fifth of 80 is 16. The fraction stays the same each round, while the number of points at risk changes with the remaining total (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>).</p></div>
+      </li>
+      <li class="test-madde" data-modul="modul-9" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">You have 500 points in a training game. The calculator suggests risking 120 points this round. You risk half that amount. If you lose the points you put at risk, how many points will you have left?</p>
+        <div class="secenekler" role="group" aria-label="Answer choices">
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>380 points</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>440 points</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>450 points</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>470 points</span></button>
+        </div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Half of 120 is 60. Losing those points leaves you with 440. In this game, risking half the suggested amount halves both the possible loss and the possible gain (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p></div>
+      </li>
+    </ol>
+    <div class="oturum-son">
+      <button type="button" class="okundu" data-okundu="modul-9" aria-pressed="false">Mark section complete</button>
+      <nav class="ileri-geri" aria-label="Browse sections"></nav>
+    </div>
+  </section>
+</section>
+
+<!-- ==================== KARAR PUSULASI ==================== -->
+<section class="view" id="v-pusula" data-view="pusula" data-baslik="Decision Compass" aria-label="Decision Compass">
+  <header class="oturum-bas">
+    <p class="ust-baslik">Decision Compass</p>
+    <h2 tabindex="-1">Which method should I start with?</h2>
+    <p class="slogan">Answer two questions to find a method and learn how it works.</p>
+  </header>
+  <div class="arac-kutu" id="pusula-kap"></div>
+</section>
+
+<!-- ==================== KARIŞIK TEST ==================== -->
+<section class="view" id="v-test" data-view="test" data-baslik="18 case questions" aria-label="Mixed quiz">
+  <header class="oturum-bas">
+    <p class="ust-baslik">Two questions per section</p>
+    <h2 tabindex="-1">18 case questions</h2>
+    <p class="slogan">Read the explanation after each answer. At the end, you can revisit any topics you missed.</p>
+  </header>
+  <div class="dugme-satir">
+    <span class="sina-skor" id="karisik-skor" role="status"></span>
+    <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="karisik-yenile">Shuffle and start again</button>
+  </div>
+  <ol class="test" id="karisik-liste"></ol>
+  <section id="karisik-rapor" class="arac-kutu" aria-live="polite" hidden></section>
+</section>
+
+<!-- ==================== KAYNAKÇA ==================== -->
+<section class="view" id="v-kaynakca" data-view="kaynakca" data-baslik="References" aria-label="References">
+  <header class="oturum-bas">
+    <p class="ust-baslik">Background reading</p>
+    <h2 tabindex="-1">References</h2>
+    <p class="slogan">Each section links to its sources. The numbers in the examples are for teaching only.</p>
+  </header>
+  <ol class="kaynak-liste">
+    <li id="k-anderson1991"><span class="kaynak-etiket">Anderson &amp; Schooler 1991</span> Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. DOI: <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x" target="_blank" rel="noopener">10.1111/j.1467-9280.1991.tb00174.x</a></li>
+    <li id="k-auer2002"><span class="kaynak-etiket">Auer et al. 2002</span> Auer, P., Cesa-Bianchi, N., &amp; Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. <em>Machine Learning</em>, 47, 235–256. DOI: <a href="https://doi.org/10.1023/A:1013689704352" target="_blank" rel="noopener">10.1023/A:1013689704352</a></li>
+    <li id="k-belady1966"><span class="kaynak-etiket">Belady 1966</span> Belady, L. A. (1966). A study of replacement algorithms for a virtual-storage computer. <em>IBM Systems Journal</em>, 5(2), 78–101. DOI: <a href="https://doi.org/10.1147/sj.52.0078" target="_blank" rel="noopener">10.1147/sj.52.0078</a></li>
+    <li id="k-christian2016"><span class="kaynak-etiket">Christian &amp; Griffiths 2016</span> Christian, B., &amp; Griffiths, T. (2016). <em>Algorithms to Live By: The Computer Science of Human Decisions</em>. New York: Henry Holt and Company. ISBN: 978-1-62779-036-9.</li>
+    <li id="k-ferguson1989"><span class="kaynak-etiket">Ferguson 1989</span> Ferguson, T. S. (1989). Who solved the secretary problem? <em>Statistical Science</em>, 4(3), 282–289. DOI: <a href="https://doi.org/10.1214/ss/1177012493" target="_blank" rel="noopener">10.1214/ss/1177012493</a></li>
+    <li id="k-gigerenzer1995"><span class="kaynak-etiket">Gigerenzer &amp; Hoffrage 1995</span> Gigerenzer, G., &amp; Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review</em>, 102(4), 684–704. DOI: <a href="https://doi.org/10.1037/0033-295X.102.4.684" target="_blank" rel="noopener">10.1037/0033-295X.102.4.684</a></li>
+    <li id="k-gigerenzer2009"><span class="kaynak-etiket">Gigerenzer &amp; Brighton 2009</span> Gigerenzer, G., &amp; Brighton, H. (2009). Homo heuristicus: Why biased minds make better inferences. <em>Topics in Cognitive Science</em>, 1(1), 107–143. DOI: <a href="https://doi.org/10.1111/j.1756-8765.2008.01006.x" target="_blank" rel="noopener">10.1111/j.1756-8765.2008.01006.x</a></li>
+    <li id="k-gittins1979"><span class="kaynak-etiket">Gittins 1979</span> Gittins, J. C. (1979). Bandit processes and dynamic allocation indices. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, 41(2), 148–164. DOI: <a href="https://doi.org/10.1111/j.2517-6161.1979.tb01068.x" target="_blank" rel="noopener">10.1111/j.2517-6161.1979.tb01068.x</a></li>
+    <li id="k-griffiths2006"><span class="kaynak-etiket">Griffiths &amp; Tenenbaum 2006</span> Griffiths, T. L., &amp; Tenenbaum, J. B. (2006). Optimal predictions in everyday cognition. <em>Psychological Science</em>, 17(9), 767–773. DOI: <a href="https://doi.org/10.1111/j.1467-9280.2006.01780.x" target="_blank" rel="noopener">10.1111/j.1467-9280.2006.01780.x</a></li>
+    <li id="k-kelly1956"><span class="kaynak-etiket">Kelly 1956</span> Kelly, J. L., Jr. (1956). A new interpretation of information rate. <em>The Bell System Technical Journal</em>, 35(4), 917–926. DOI: <a href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x" target="_blank" rel="noopener">10.1002/j.1538-7305.1956.tb03809.x</a></li>
+    <li id="k-kirkpatrick1983"><span class="kaynak-etiket">Kirkpatrick et al. 1983</span> Kirkpatrick, S., Gelatt, C. D., Jr., &amp; Vecchi, M. P. (1983). Optimization by simulated annealing. <em>Science</em>, 220(4598), 671–680. DOI: <a href="https://doi.org/10.1126/science.220.4598.671" target="_blank" rel="noopener">10.1126/science.220.4598.671</a></li>
+    <li id="k-maclean2010"><span class="kaynak-etiket">MacLean et al. 2010</span> MacLean, L. C., Thorp, E. O., &amp; Ziemba, W. T. (2010). Long-term capital growth: The good and bad properties of the Kelly and fractional Kelly capital growth criteria. <em>Quantitative Finance</em>, 10(7), 681–687. DOI: <a href="https://doi.org/10.1080/14697688.2010.506108" target="_blank" rel="noopener">10.1080/14697688.2010.506108</a></li>
+    <li id="k-moore1968"><span class="kaynak-etiket">Moore 1968</span> Moore, J. M. (1968). An n job, one machine sequencing algorithm for minimizing the number of late jobs. <em>Management Science</em>, 15(1), 102–109. DOI: <a href="https://doi.org/10.1287/mnsc.15.1.102" target="_blank" rel="noopener">10.1287/mnsc.15.1.102</a></li>
+    <li id="k-peters2019"><span class="kaynak-etiket">Peters 2019</span> Peters, O. (2019). The ergodicity problem in economics. <em>Nature Physics</em>, 15(12), 1216–1221. DOI: <a href="https://doi.org/10.1038/s41567-019-0732-0" target="_blank" rel="noopener">10.1038/s41567-019-0732-0</a></li>
+    <li id="k-savage1951"><span class="kaynak-etiket">Savage 1951</span> Savage, L. J. (1951). The theory of statistical decision. <em>Journal of the American Statistical Association</em>, 46(253), 55–67. DOI: <a href="https://doi.org/10.1080/01621459.1951.10500768" target="_blank" rel="noopener">10.1080/01621459.1951.10500768</a></li>
+    <li id="k-sleator1985"><span class="kaynak-etiket">Sleator &amp; Tarjan 1985</span> Sleator, D. D., &amp; Tarjan, R. E. (1985). Amortized efficiency of list update and paging rules. <em>Communications of the ACM</em>, 28(2), 202–208. DOI: <a href="https://doi.org/10.1145/2786.2793" target="_blank" rel="noopener">10.1145/2786.2793</a></li>
+    <li id="k-smith1956"><span class="kaynak-etiket">Smith 1956</span> Smith, W. E. (1956). Various optimizers for single-stage production. <em>Naval Research Logistics Quarterly</em>, 3(1–2), 59–66. DOI: <a href="https://doi.org/10.1002/nav.3800030106" target="_blank" rel="noopener">10.1002/nav.3800030106</a></li>
+    <li id="k-thompson1933"><span class="kaynak-etiket">Thompson 1933</span> Thompson, W. R. (1933). On the likelihood that one unknown probability exceeds another in view of the evidence of two samples. <em>Biometrika</em>, 25(3–4), 285–294. DOI: <a href="https://doi.org/10.1093/biomet/25.3-4.285" target="_blank" rel="noopener">10.1093/biomet/25.3-4.285</a></li>
+    <li id="k-tibshirani1996"><span class="kaynak-etiket">Tibshirani 1996</span> Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, 58(1), 267–288. DOI: <a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x" target="_blank" rel="noopener">10.1111/j.2517-6161.1996.tb02080.x</a></li>
+    <li id="k-uknsc"><span class="kaynak-etiket">UK NSC 2026</span> UK National Screening Committee. (2026, May 15). <a href="https://www.gov.uk/guidance/nhs-screening-explained" lang="en">NHS screening explained</a>. GOV.UK. Explaining screening results and false positives to families.</li>
+    <li id="k-yang1974"><span class="kaynak-etiket">Yang 1974</span> Yang, M. C. K. (1974). Recognizing the maximum of a random sequence based on relative rank with backward solicitation. <em>Journal of Applied Probability</em>, 11(3), 504–512. DOI: <a href="https://doi.org/10.2307/3212694" target="_blank" rel="noopener">10.2307/3212694</a></li>
+  </ol>
+</section>
+
+<footer class="altbilgi">
+  <p>© 2026 Miraç Barış Usta, MD · Ondokuz Mayıs University Faculty of Medicine · All rights reserved.</p>
+  <p>For education only. This guide does not offer diagnostic, treatment or investment advice. <a href="https://miracbarisusta.com/rehberler/">More guides →</a></p>
+</footer>
+
+</main>
+</div>
+
+<div class="atif-balon" id="atif-balon" hidden role="dialog" aria-label="Reference details"></div>
+</body>
+</html>
