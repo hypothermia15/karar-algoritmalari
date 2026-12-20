@@ -102,12 +102,13 @@
 
   /* ==================== TEMA & MOBİL MENÜ ==================== */
   var temaBtn = $("#tema-dugme");
+  var temaSecBtns = $$("[data-tema-sec]");
   var TEMA_SIRASI = ["light", "sepia", "dark"];
   function aktifTema() {
     if (kok.dataset.theme === "dark" || kok.dataset.theme === "sepia" || kok.dataset.theme === "light") {
       return kok.dataset.theme;
     }
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "sepia";
   }
   function temaEtiket(sonraki) {
     if (sonraki === "sepia") return dil("Sepya", "Sepia");
@@ -116,15 +117,31 @@
   }
   function temaUygula(t) {
     if (t === "dark" || t === "sepia" || t === "light") kok.dataset.theme = t;
-    else delete kok.dataset.theme;
+    else {
+      var varsayilan = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "sepia";
+      kok.dataset.theme = varsayilan;
+    }
+    var cur = aktifTema();
+    var metaRenk = $('meta[name="theme-color"]');
+    if (metaRenk) metaRenk.setAttribute("content", cur === "dark" ? "#0f1218" : cur === "sepia" ? "#f3ecdd" : "#f6f5f2");
+    temaSecBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.temaSec === cur ? "true" : "false");
+    });
     if (temaBtn) {
-      var cur = aktifTema();
       var next = TEMA_SIRASI[(TEMA_SIRASI.indexOf(cur) + 1) % TEMA_SIRASI.length];
       temaBtn.textContent = temaEtiket(next);
       temaBtn.setAttribute("title", dil("Tema: ", "Theme: ") + temaEtiket(cur) + " → " + temaEtiket(next));
     }
   }
   if (durum.tema) temaUygula(durum.tema); else temaUygula(null);
+  temaSecBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var yeni = b.dataset.temaSec;
+      durum.tema = yeni;
+      yazDurum();
+      temaUygula(yeni);
+    });
+  });
   if (temaBtn) {
     temaBtn.addEventListener("click", function () {
       var cur = aktifTema();
@@ -195,12 +212,21 @@
     var hedef = alt ? document.getElementById(ad + "-" + alt) : null;
     var bolumler = $$(".adim", v);
     var adim = (hedef && hedef.closest(".adim")) || bolumler[0];
+    var ustCubuk = $("[data-ust-ilerleme]");
     if (adim) {
-      bolumler.forEach(function (x) { x.hidden = x !== adim; });
+      var aktifAdimIdx = 0;
+      bolumler.forEach(function (x, idx) {
+        x.hidden = x !== adim;
+        if (x === adim) aktifAdimIdx = idx;
+      });
       $$(".adimlar a", v).forEach(function (a, i) {
         if (bolumler[i] === adim) a.setAttribute("aria-current", "step");
         else a.removeAttribute("aria-current");
       });
+      if (ustCubuk && bolumler.length) ustCubuk.style.width = Math.round(((aktifAdimIdx + 1) / bolumler.length) * 100) + "%";
+    } else if (ustCubuk) {
+      var topOk = moduller.filter(function (m) { return !!durum.okundu[m.dataset.view]; }).length;
+      ustCubuk.style.width = (moduller.length ? Math.round((topOk / moduller.length) * 100) : 0) + "%";
     }
     // Keep the current method and the requested step when switching languages.
     var dilBag = $("a[data-dil]");
@@ -284,6 +310,8 @@
     });
     var yanP = $("[data-ilerleme]");
     if (yanP) yanP.textContent = dil("Tamamlanan: ", "Completed: ") + tamam + " / " + moduller.length + dil(" bölüm", " sections");
+    var yanBar = $("[data-ilerleme-bar]");
+    if (yanBar) yanBar.style.width = (moduller.length ? Math.round((tamam / moduller.length) * 100) : 0) + "%";
 
     var testSayisi = Object.keys(durum.test || {}).length;
     var ilKutu = $("#ilerlemem");
@@ -699,16 +727,22 @@
       var ox = padL + (enIyiR / N) * (W - padL - padR);
       var oy = H - padB - (enIyiP / maxY) * (H - padT - padB);
       var ry = H - padB - ((1 / N) / maxY) * (H - padT - padB);
+      var midY = H - padB - 0.5 * (H - padT - padB);
+      var alanPts = padL + "," + (H - padB) + " " + pts + " " + (W - padR) + "," + (H - padB);
 
       svgKap.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
+        (enIyiR > 0 ? '<rect x="' + padL + '" y="' + padT + '" width="' + Math.max(0, ox - padL).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="var(--vurgu-acik)" opacity="0.55"/>' : "") +
+        '<line class="svg-izgara" x1="' + padL + '" y1="' + midY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + midY.toFixed(1) + '" stroke-dasharray="2 4"/>' +
         '<line class="svg-izgara" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"/>' +
         '<line class="svg-izgara" x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '"/>' +
+        '<polygon points="' + alanPts + '" fill="var(--vurgu)" opacity="0.11"/>' +
         '<line x1="' + padL + '" y1="' + ry.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ry.toFixed(1) + '" stroke="var(--soluk)" stroke-dasharray="4 4" stroke-width="1.2"/>' +
         '<text class="svg-etiket" x="' + (W - padR - 4) + '" y="' + (ry - 5).toFixed(1) + '" text-anchor="end">' + dil("Rastgele", "Random") + ' (' + trYuzde(1 / N, 1) + ")</text>" +
-        '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts + '"/>' +
-        '<line x1="' + ox.toFixed(1) + '" y1="' + oy.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + (H - padB) + '" stroke="var(--camgobegi)" stroke-dasharray="3 3" stroke-width="1.5"/>' +
-        '<circle cx="' + ox.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="5.5" fill="var(--camgobegi)"/>' +
-        '<text class="svg-deger" x="' + sinirla(ox + 8, padL + 4, W - 165).toFixed(1) + '" y="' + Math.max(padT + 12, oy - 8).toFixed(1) + '">' + dil("En iyi eşik", "Best cutoff") + ' · ' + enIyiR + " (" + trYuzde(enIyiP, 1) + ")</text>" +
+        '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.6" stroke-linejoin="round" points="' + pts + '"/>' +
+        '<line x1="' + ox.toFixed(1) + '" y1="' + oy.toFixed(1) + '" x2="' + ox.toFixed(1) + '" y2="' + (H - padB) + '" stroke="var(--camgobegi)" stroke-dasharray="3 3" stroke-width="1.6"/>' +
+        '<circle cx="' + ox.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="10" fill="var(--camgobegi)" opacity="0.18"/>' +
+        '<circle cx="' + ox.toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="5.5" fill="var(--camgobegi)" stroke="var(--kart)" stroke-width="1.5"/>' +
+        '<text class="svg-deger" x="' + sinirla(ox + 10, padL + 4, W - 170).toFixed(1) + '" y="' + Math.max(padT + 12, oy - 8).toFixed(1) + '">' + dil("En iyi eşik", "Best cutoff") + ' · ' + enIyiR + " (" + trYuzde(enIyiP, 1) + ")</text>" +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">0</text>' +
         '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + dil("İlk grubun büyüklüğü (" + birim, "First group size (" + birim + "s") + ")</text>" +
         '<text class="svg-etiket" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">' + N + "</text>" +
@@ -759,7 +793,8 @@
         if (bitti && i === enIyiIdx) btn.classList.add("en-iyi");
         btn.disabled = true;
         btn.innerHTML = '<span class="k-no">' + dil("Görüşme ", "Interview ") + (i + 1) + "</span>" +
-          '<span class="k-puan">' + (gorunur ? puanlar[i] : "?") + "</span>";
+          '<span class="k-puan">' + (gorunur ? puanlar[i] : "?") + "</span>" +
+          '<span class="k-bar" aria-hidden="true"><i style="width:' + (gorunur ? puanlar[i] : 0) + '%"></i></span>';
         kutularKap.appendChild(btn);
       }
       if (!bitti) {
@@ -890,9 +925,11 @@
         var y = H - padB - (bonus / (maxB * 1.1)) * (H - padT - padB);
         pts.push(x.toFixed(1) + "," + y.toFixed(1));
       }
+      var alanM2 = padL + "," + (H - padB) + " " + pts.join(" ") + " " + (W - padR) + "," + (H - padB);
       svgKap.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
         '<line class="svg-izgara" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"/>' +
         '<line class="svg-izgara" x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '"/>' +
+        '<polygon points="' + alanM2 + '" fill="var(--vurgu)" opacity="0.1"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         '<text class="svg-etiket" x="' + padL + '" y="' + (H - 8) + '">n=1</text>' +
         '<text class="svg-etiket" x="' + ((padL + W - padR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + dil("Bir yöntemin denenme sayısı · Toplam hafta ", "Times an option was tried · Total weeks ") + T + "</text>" +
@@ -967,8 +1004,10 @@
         if (kalan === 0 && i === enIyiIdx) btn.classList.add("en-iyi-kol");
         btn.disabled = kalan <= 0;
         var gozOran = deneme[i] ? trYuzde(basari[i] / deneme[i], 0) : "—";
+        var gozYuzde = deneme[i] ? Math.round((basari[i] / deneme[i]) * 100) : 0;
         btn.innerHTML = '<span class="h-ad">' + adlar[i] + "</span>" +
           '<span class="h-oran">' + gozOran + "</span>" +
+          '<span class="h-bar" aria-hidden="true"><i style="width:' + gozYuzde + '%"></i></span>' +
           '<span class="h-deneme">' + basari[i] + " / " + deneme[i] + dil(" deneme", deneme[i] === 1 ? " attempt" : " attempts") + "</span>" +
           (kalan === 0 ? '<span class="kucuk mono">' + dil("Oyundaki olasılık ", "Probability in this game ") + trYuzde(gercekP[i], 0) + "</span>" : "");
         (function (idx) {
@@ -1277,11 +1316,14 @@
         pts.push(x.toFixed(1) + "," + y.toFixed(1));
       }
       var cx = pL + (s / 10) * (W - pL - pR), cy = h - pB - verimOran * (h - pT - pB);
+      var thrAlan = pL + "," + (h - pB) + " " + pts.join(" ") + " " + (W - pR) + "," + (h - pB);
       thrSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + h + '" role="img" aria-label="' + kacis(thrSvg.getAttribute("aria-label")) + '">' +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + (h - pB) + '" x2="' + (W - pR) + '" y2="' + (h - pB) + '"/>' +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (h - pB) + '"/>' +
+        '<polygon points="' + thrAlan + '" fill="var(--turuncu)" opacity="0.1"/>' +
         '<polyline fill="none" stroke="var(--turuncu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
-        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)"/>' +
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="var(--vurgu)" opacity="0.18"/>' +
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)" stroke="var(--kart)" stroke-width="1.5"/>' +
         '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 135).toFixed(1) + '" y="' + Math.max(pT + 12, cy - 8).toFixed(1) + '">' + trYuzde(verimOran, 0) + dil(" süre kalır</text>", " left</text>") +
         '<text class="svg-etiket" x="' + pL + '" y="' + (h - 7) + '">0</text>' +
         '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (h - 7) + '" text-anchor="middle">' + dil("Saatteki kesinti sayısı", "Interruptions per hour") + '</text>' +
@@ -1322,12 +1364,16 @@
         pts.push(x.toFixed(1) + "," + y.toFixed(1));
       }
       var cx = pL + (C / M) * (W - pL - pR), cy = H - pB - isabet * (H - pT - pB);
+      var zipfAlan = pL + "," + (H - pB) + " " + pts.join(" ") + " " + (W - pR) + "," + (H - pB);
       zipfSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + kacis(zipfSvg.getAttribute("aria-label")) + '">' +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + (H - pB) + '"/>' +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + (H - pB) + '"/>' +
+        '<polygon points="' + zipfAlan + '" fill="var(--camgobegi)" opacity="0.11"/>' +
         '<line x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + pT + '" stroke="var(--soluk)" stroke-dasharray="4 4" stroke-width="1"/>' +
+        '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (H - pB) + '" stroke="var(--vurgu)" stroke-dasharray="3 3" stroke-width="1.3"/>' +
         '<polyline fill="none" stroke="var(--camgobegi)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
-        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)"/>' +
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="var(--vurgu)" opacity="0.18"/>' +
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)" stroke="var(--kart)" stroke-width="1.5"/>' +
         '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 140).toFixed(1) + '" y="' + Math.max(pT + 14, cy + 4).toFixed(1) + '">' + C + dil(" açık → ", " open → ") + trYuzde(isabet, 0) + "</text>" +
         '<text class="svg-etiket" x="' + pL + '" y="' + (H - 7) + '">1</text>' +
         '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + dil("Açık kılavuz sayısı", "Open guidelines") + '</text>' +
@@ -1542,7 +1588,12 @@
           bas += pay;
         }
       });
-      return '<div class="ikon-matris" aria-hidden="true">' + kareler + '</div><div class="lejant-satir">' + lejant + "</div>";
+      var onceOran = v.varN / 1000;
+      var kiyasCubuk = '<div class="bayes-karsilastir" aria-hidden="true">' +
+        '<div class="bayes-satir"><span class="soluk">' + dil("Test öncesi", "Pre-test") + '</span><span class="bayes-iz"><i style="width:' + Math.max(1, onceOran * 100).toFixed(1) + '%"></i></span><strong class="mono">' + trYuzde(onceOran, 1) + '</strong></div>' +
+        '<div class="bayes-satir"><span>' + dil("Pozitif sonrası (PPV)", "Post-positive (PPV)") + '</span><span class="bayes-iz sonra"><i style="width:' + Math.max(1, v.ppv * 100).toFixed(1) + '%"></i></span><strong class="mono" style="color:var(--vurgu)">' + trYuzde(v.ppv, 1) + '</strong></div>' +
+        "</div>";
+      return kiyasCubuk + '<div class="ikon-matris" aria-hidden="true">' + kareler + '</div><div class="lejant-satir">' + lejant + "</div>";
     }
 
     function hesaplaBayes() {
@@ -2001,8 +2052,10 @@
         var y = H - pB - pr * (H - pT - pB);
         pts.push(x.toFixed(1) + "," + y.toFixed(1));
       }
+      var takAlan = pL + "," + (H - pB) + " " + pts.join(" ") + " " + (W - pR) + "," + (H - pB);
       takSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + (H - pB) + '" x2="' + (W - pR) + '" y2="' + (H - pB) + '"/>' +
+        '<polygon points="' + takAlan + '" fill="var(--vurgu)" opacity="0.11"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         '<text class="svg-etiket" x="' + pL + '" y="' + (H - 6) + '">' + dil("Başlangıç", "Start") + '</text>' +
         '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + dil("Adım sayısı", "Steps") + '</text>' +
@@ -2524,13 +2577,17 @@
         pts.push(xm(f).toFixed(1) + "," + ym(logBuyume(f, p, b)).toFixed(1));
       }
       var y0 = ym(0);
+      var kPozAlan = fStar > 0 ? '<rect x="' + pL + '" y="' + pT + '" width="' + Math.max(0, xm(Math.min(maxF, fZero)) - pL).toFixed(1) + '" height="' + Math.max(0, y0 - pT).toFixed(1) + '" fill="var(--yesil-z)" opacity="0.45"/>' : "";
+      var kNegAlan = fZero < maxF ? '<rect x="' + xm(fZero).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + Math.max(0, (W - pR) - xm(fZero)).toFixed(1) + '" height="' + Math.max(0, (H - pB) - y0).toFixed(1) + '" fill="var(--kirmizi-z)" opacity="0.45"/>' : "";
       var isaret = fStar > 0
-        ? '<circle cx="' + xm(fHalf).toFixed(1) + '" cy="' + ym(logBuyume(fHalf, p, b)).toFixed(1) + '" r="5" fill="var(--camgobegi)"/>' +
-          '<circle cx="' + xm(fStar).toFixed(1) + '" cy="' + ym(logBuyume(fStar, p, b)).toFixed(1) + '" r="5.5" fill="var(--vurgu)"/>' +
-          '<circle cx="' + xm(fZero).toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="5" fill="var(--kirmizi)"/>' +
+        ? '<line x1="' + xm(fStar).toFixed(1) + '" y1="' + ym(logBuyume(fStar, p, b)).toFixed(1) + '" x2="' + xm(fStar).toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="var(--vurgu)" stroke-dasharray="3 3" stroke-width="1.3"/>' +
+          '<circle cx="' + xm(fHalf).toFixed(1) + '" cy="' + ym(logBuyume(fHalf, p, b)).toFixed(1) + '" r="5" fill="var(--camgobegi)" stroke="var(--kart)" stroke-width="1.3"/>' +
+          '<circle cx="' + xm(fStar).toFixed(1) + '" cy="' + ym(logBuyume(fStar, p, b)).toFixed(1) + '" r="6" fill="var(--vurgu)" stroke="var(--kart)" stroke-width="1.5"/>' +
+          '<circle cx="' + xm(fZero).toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="5" fill="var(--kirmizi)" stroke="var(--kart)" stroke-width="1.3"/>' +
           '<text class="svg-etiket" x="' + sinirla(xm(fStar) + 6, pL + 4, W - 130).toFixed(1) + '" y="' + Math.max(pT + 11, ym(logBuyume(fStar, p, b)) - 6).toFixed(1) + '">' + dil("Tam Kelly", "Full Kelly") + " (" + trYuzde(fStar, 1) + ")</text>"
         : "";
       egSvg.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">' +
+        kPozAlan + kNegAlan +
         '<line class="svg-izgara" x1="' + pL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y0.toFixed(1) + '"/>' +
         '<polyline fill="none" stroke="var(--vurgu)" stroke-width="2.5" points="' + pts.join(" ") + '"/>' +
         isaret +

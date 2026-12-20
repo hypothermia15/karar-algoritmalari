@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "karar-algoritmalari-v1";
+const CACHE = "karar-algoritmalari-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -9,6 +9,10 @@ const CORE = [
   "./favicon.svg",
   "./manifest.webmanifest",
   "./kapak-levha.jpg",
+  "./levha-secim.jpg",
+  "./levha-zaman.jpg",
+  "./levha-kanit.jpg",
+  "./levha-denge.jpg",
   "./og-image.jpg"
 ];
 

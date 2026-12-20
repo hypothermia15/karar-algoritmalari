@@ -48,8 +48,13 @@
     <button type="button" id="yazi-kucult" aria-label="Decrease text size" title="Decrease text size">A−</button>
     <button type="button" id="yazi-buyut" aria-label="Increase text size" title="Increase text size">A+</button>
   </div>
-  <button type="button" class="tema-dugme" id="tema-dugme" aria-label="Switch theme">Dark</button>
+  <div class="tema-grup" role="group" aria-label="Reading theme">
+    <button type="button" data-tema-sec="light" aria-pressed="false">Light</button>
+    <button type="button" data-tema-sec="sepia" aria-pressed="true">Sepia</button>
+    <button type="button" data-tema-sec="dark" aria-pressed="false">Dark</button>
+  </div>
   <button type="button" class="menu-dugme" id="menu-dugme" aria-controls="yan" aria-expanded="false">Contents</button>
+  <div class="ust-ilerleme" aria-hidden="true"><span data-ust-ilerleme></span></div>
 </header>
 
 <div class="duzen">
@@ -76,6 +81,7 @@
     <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>References</span></a></li>
   </ol>
   <p class="ilerleme" data-ilerleme></p>
+  <div class="ilerleme-cubuk" aria-hidden="true"><span data-ilerleme-bar></span></div>
 </nav>
 
 <main id="icerik" tabindex="-1">
@@ -94,82 +100,98 @@
       </div>
       <figure class="kahraman-levha">
         <img src="kapak-levha.jpg" width="1280" height="720" fetchpriority="high" decoding="async" alt="Editorial watercolor bookplate depicting decision trees, Bayesian curves, a brass compass, and a balance scale">
+        <figcaption class="levha-altyazi">Sequential Choice · Time &amp; Memory · Bayesian Evidence · Risk &amp; Balance</figcaption>
       </figure>
+    </div>
+    <div class="kahraman-kpi" aria-label="Guide overview">
+      <div class="kpi"><span class="kpi-deger">9 methods</span><span class="kpi-alt">Step-by-step rules and limits across 4 families</span></div>
+      <div class="kpi"><span class="kpi-deger">4 stages</span><span class="kpi-alt">Algorithm · Clinical example · Practice · Quiz</span></div>
+      <div class="kpi"><span class="kpi-deger">16 tools</span><span class="kpi-alt">Interactive calculators &amp; Monte Carlo sims</span></div>
+      <div class="kpi"><span class="kpi-deger">18 cases</span><span class="kpi-alt">Clinical &amp; teaching questions with rationales</span></div>
     </div>
   </div>
   <section aria-labelledby="dizin-baslik">
     <h2 id="dizin-baslik" class="bolum-baslik">Nine decision methods</h2>
     <ol class="kartlar">
-      <li><a class="kart" href="#/modul-1" data-kart="modul-1">
+      <li><a class="kart" href="#/modul-1" data-kart="modul-1" data-aile="secim">
         <span class="kart-no">01</span>
         <span class="kart-govde">
           <span class="kart-baslik">Optimal Stopping <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></span>
           <span class="kart-slogan">When should you stop looking as options appear one by one?</span>
           <span class="kart-durum" data-durum="modul-1"></span>
+          <span class="kart-alt"><span class="kart-etiket">Sequential choice · Simulator</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><rect x="2" y="14" width="5" height="11" rx="1.5" fill="currentColor" opacity="0.3"/><rect x="10" y="9" width="5" height="16" rx="1.5" fill="currentColor" opacity="0.55"/><rect x="18" y="16" width="5" height="9" rx="1.5" fill="currentColor" opacity="0.3"/><line x1="26.5" y1="3" x2="26.5" y2="26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/><line x1="2" y1="9" x2="54" y2="9" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/><rect x="30" y="12" width="5" height="13" rx="1.5" fill="currentColor" opacity="0.35"/><rect x="38" y="4" width="6" height="21" rx="1.5" fill="currentColor"/><circle cx="41" cy="2.5" r="1.6" fill="currentColor"/><rect x="47" y="11" width="5" height="14" rx="1.5" fill="currentColor" opacity="0.18"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-2" data-kart="modul-2">
+      <li><a class="kart" href="#/modul-2" data-kart="modul-2" data-aile="secim">
         <span class="kart-no">02</span>
         <span class="kart-govde">
           <span class="kart-baslik">Exploration–Exploitation Trade-off <span class="diger-ad" lang="tr">(Keşif ve mevcut bilgiden yararlanma)</span></span>
           <span class="kart-slogan">When is the information gained by trying something new worth it?</span>
           <span class="kart-durum" data-durum="modul-2"></span>
+          <span class="kart-alt"><span class="kart-etiket">Explore/Exploit · 30-week sim</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><line x1="6" y1="9" x2="48" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.35"/><line x1="27" y1="9" x2="48" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="9" r="3.5" fill="currentColor"/><line x1="18" y1="20" x2="36" y2="20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/><circle cx="27" cy="20" r="3.5" fill="currentColor" opacity="0.7"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-3" data-kart="modul-3">
+      <li><a class="kart" href="#/modul-3" data-kart="modul-3" data-aile="zaman">
         <span class="kart-no">03</span>
         <span class="kart-govde">
           <span class="kart-baslik">Scheduling <span class="diger-ad" lang="tr">(İşleri sıralama)</span></span>
           <span class="kart-slogan">How does putting one task first affect the others?</span>
           <span class="kart-durum" data-durum="modul-3"></span>
+          <span class="kart-alt"><span class="kart-etiket">Task ordering · Gantt chart</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="5.5" rx="2" fill="currentColor"/><rect x="19" y="11.5" width="18" height="5.5" rx="2" fill="currentColor" opacity="0.7"/><rect x="39" y="19" width="13" height="5.5" rx="2" fill="currentColor" opacity="0.42"/><line x1="38" y1="2" x2="38" y2="26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-4" data-kart="modul-4">
+      <li><a class="kart" href="#/modul-4" data-kart="modul-4" data-aile="zaman">
         <span class="kart-no">04</span>
         <span class="kart-govde">
           <span class="kart-baslik">Caching <span class="diger-ad" lang="tr">(Önbellekleme)</span></span>
           <span class="kart-slogan">What should you keep close at hand when space is limited?</span>
           <span class="kart-durum" data-durum="modul-4"></span>
+          <span class="kart-alt"><span class="kart-etiket">Memory shelf · 5-policy race</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><rect x="4" y="7" width="12" height="15" rx="2.5" fill="currentColor"/><rect x="19" y="7" width="12" height="15" rx="2.5" fill="currentColor" opacity="0.55"/><rect x="34" y="7" width="12" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18"/><path d="M49 9c3 2.5 3 7.5 0 10M49 9l3-.5M49 9l.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-5" data-kart="modul-5">
+      <li><a class="kart" href="#/modul-5" data-kart="modul-5" data-aile="kanit">
         <span class="kart-no">05</span>
         <span class="kart-govde">
           <span class="kart-baslik">Bayesian Updating <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></span>
           <span class="kart-slogan">How much does new evidence change the initial probability?</span>
           <span class="kart-durum" data-durum="modul-5"></span>
+          <span class="kart-alt"><span class="kart-etiket">1,000-person grid · PPV</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M3 24 Q 16 12 29 24" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2" opacity="0.55"/><path d="M15 24 Q 34 -2 53 24 Z" fill="currentColor" fill-opacity="0.18"/><path d="M15 24 Q 34 -2 53 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-6" data-kart="modul-6">
+      <li><a class="kart" href="#/modul-6" data-kart="modul-6" data-aile="kanit">
         <span class="kart-no">06</span>
         <span class="kart-govde">
           <span class="kart-baslik">Overfitting and Early Stopping <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></span>
           <span class="kart-slogan">Has the model learned a lasting pattern or just chance fluctuations?</span>
           <span class="kart-durum" data-durum="modul-6"></span>
+          <span class="kart-alt"><span class="kart-etiket">Curve fitting · Error U-curve</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M4 22 Q 28 4 52 20" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><polyline points="4,21 12,11 19,22 27,6 35,19 43,5 52,22" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.5"/><line x1="31" y1="3" x2="31" y2="25" stroke="currentColor" stroke-width="1.5"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-7" data-kart="modul-7">
+      <li><a class="kart" href="#/modul-7" data-kart="modul-7" data-aile="denge">
         <span class="kart-no">07</span>
         <span class="kart-govde">
           <span class="kart-baslik">Simulated Annealing <span class="diger-ad" lang="tr">(Benzetimli tavlama)</span></span>
           <span class="kart-slogan">How can a small step back help you find a better solution?</span>
           <span class="kart-durum" data-durum="modul-7"></span>
+          <span class="kart-alt"><span class="kart-etiket">Rugged landscape · 200 runs</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M2 24 Q 13 10 22 18 Q 28 23 34 15 Q 42 2 54 24" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="14" r="2.3" fill="currentColor" opacity="0.5"/><circle cx="42" cy="8.5" r="3" fill="currentColor"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-8" data-kart="modul-8">
+      <li><a class="kart" href="#/modul-8" data-kart="modul-8" data-aile="denge">
         <span class="kart-no">08</span>
         <span class="kart-govde">
           <span class="kart-baslik">Minimax Regret and Multi-Criteria Decision Analysis <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></span>
           <span class="kart-slogan">How does limiting the largest possible shortfall differ from weighing priorities?</span>
           <span class="kart-durum" data-durum="modul-8"></span>
+          <span class="kart-alt"><span class="kart-etiket">Decision matrix · Sensitivity</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><line x1="28" y1="5" x2="28" y2="24" stroke="currentColor" stroke-width="1.8"/><line x1="12" y1="10" x2="44" y2="8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 17 h8 l-4 5 z" fill="currentColor" opacity="0.65"/><path d="M40 15 h8 l-4 5 z" fill="currentColor"/><line x1="21" y1="24" x2="35" y2="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-9" data-kart="modul-9">
+      <li><a class="kart" href="#/modul-9" data-kart="modul-9" data-aile="denge">
         <span class="kart-no">09</span>
         <span class="kart-govde">
           <span class="kart-baslik">Kelly Criterion <span class="diger-ad" lang="tr">(Kelly ölçütü)</span></span>
           <span class="kart-slogan">How much of the remaining total should you risk each time?</span>
           <span class="kart-durum" data-durum="modul-9"></span>
+          <span class="kart-alt"><span class="kart-etiket">Risk fraction · 500 games</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><line x1="3" y1="20" x2="53" y2="20" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.55"/><path d="M5 20 Q 24 1 41 20 T 52 26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="10.5" r="3" fill="currentColor"/><circle cx="15" cy="14" r="2.2" fill="currentColor" opacity="0.6"/></svg></span>
         </span>
       </a></li>
     </ol>
@@ -196,7 +218,7 @@
   </section>
 
   <section class="pusula-ana" id="giris-pusula" aria-labelledby="pusula-baslik">
-    <header><div>
+    <header><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="currentColor"/><polygon points="18,6 21.5,18 18,15.5 14.5,18" fill="currentColor"/><polygon points="18,30 21.5,18 18,20.5 14.5,18" fill="currentColor" opacity="0.38"/></svg><div>
       <h2 id="pusula-baslik">Find a method by question</h2>
       <p>Choose a question to find the relevant method.</p>
     </div></header>
@@ -255,10 +277,17 @@
 
 <!-- ==================== 1 · Optimal Stopping ==================== -->
 <section class="view" id="v-modul-1" data-view="modul-1" data-baslik="1. Optimal Stopping" aria-labelledby="baslik-1">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 1 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="secim">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Sequential Choice · 37% Rule</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 1 / 9</p>
     <h2 class="yontem" id="baslik-1" tabindex="-1" data-ara>Optimal Stopping <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></h2>
     <p class="slogan" data-ara>When should you stop looking as options appear one by one?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-secim.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of sequential arched doors, a brass plumb-line threshold, and a sunlit standout archway">
+      <figcaption class="levha-altyazi">Observation cutoff · Stop at first above benchmark</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-1/kural">1. Algorithm</a>
@@ -278,15 +307,23 @@
     </ol>
     <p data-ara><strong>The 37% rule.</strong> If you cannot go back, the best fraction to observe approaches 37% as the number of options grows. With fewer options, compare the chance of success for each possible size of the first group.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Many candidates and no second chances</figcaption>
-      <svg viewBox="0 0 640 96" role="img" aria-label="Compare the first 37% of candidates, then select the first candidate who outranks everyone in that group.">
-        <rect x="12" y="20" width="228" height="38" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="126" y="43" text-anchor="middle">First 37% · Compare</text>
-        <rect x="246" y="20" width="382" height="38" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
-        <text class="sema-vurgu" x="437" y="43" text-anchor="middle">Remaining 63% · Stop at the first improvement</text>
-        <line x1="243" y1="10" x2="243" y2="68" stroke="var(--turuncu)" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <text class="sema-alt" x="126" y="78" text-anchor="middle">The best sets the benchmark</text>
-        <text class="sema-alt" x="470" y="78" text-anchor="middle">Choose the first person who beats it</text>
+      <figcaption class="ozet-sema-baslik">15 sequential options · First 37% sets the benchmark, then stop at the first to beat it</figcaption>
+      <svg viewBox="0 0 640 138" role="img" aria-label="Observe the first 5 candidates to set a benchmark. Among the rest, pick the first candidate (7th) that exceeds it; the curve on the right peaks near 37%.">
+        <rect x="14" y="14" width="126" height="90" rx="9" fill="var(--camgobegi-acik)" opacity="0.65"/>
+        <rect x="146" y="14" width="246" height="90" rx="9" fill="var(--vurgu-acik)" opacity="0.45"/>
+        <rect x="22" y="68" width="16" height="30" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="46" y="46" width="16" height="52" rx="3.5" fill="var(--camgobegi)" opacity="0.95"/><rect x="70" y="74" width="16" height="24" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="94" y="57" width="16" height="41" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="118" y="63" width="16" height="35" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="152" y="54" width="16" height="44" rx="3.5" fill="var(--cizgi-2)" opacity="0.65"/><rect x="176" y="32" width="16" height="66" rx="3.5" fill="var(--vurgu)" opacity="1"/><rect x="200" y="60" width="16" height="38" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="224" y="26" width="16" height="72" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="248" y="69" width="16" height="29" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="272" y="50" width="16" height="48" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="296" y="65" width="16" height="33" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="320" y="43" width="16" height="55" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="344" y="72" width="16" height="26" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="368" y="58" width="16" height="40" rx="3.5" fill="var(--cizgi)" opacity="0.42"/>
+        <line x1="20" y1="46" x2="386" y2="46" stroke="var(--camgobegi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="143" y1="10" x2="143" y2="108" stroke="var(--turuncu)" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <circle cx="184" cy="24" r="4" fill="var(--vurgu)"/>
+        <text class="sema-vurgu" x="193" y="28">Stop!</text>
+        <text class="sema-yazi" x="77" y="122" text-anchor="middle">First 37% · Observe</text>
+        <text class="sema-vurgu" x="269" y="122" text-anchor="middle">Next 63% · First above benchmark</text>
+        <rect x="410" y="14" width="216" height="90" rx="10" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <path d="M 424 92 Q 468 20 500 32 Q 552 52 612 88" fill="none" stroke="var(--vurgu)" stroke-width="2.4"/>
+        <line x1="490" y1="30" x2="490" y2="94" stroke="var(--turuncu)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="490" cy="30" r="4.5" fill="var(--turuncu)"/>
+        <text class="sema-vurgu" x="518" y="31">Best cutoff ≈ 37%</text>
+        <text class="sema-alt" x="518" y="122" text-anchor="middle">Success probability curve (1/e)</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
@@ -434,10 +471,17 @@
 
 <!-- ==================== 2 · Exploration–Exploitation Trade-off ==================== -->
 <section class="view" id="v-modul-2" data-view="modul-2" data-baslik="2. Exploration–Exploitation Trade-off" aria-labelledby="baslik-2">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 2 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="secim">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Sequential Choice · Multi-Armed Bandit</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 2 / 9</p>
     <h2 class="yontem" id="baslik-2" tabindex="-1" data-ara>Exploration–Exploitation Trade-off <span class="diger-ad" lang="tr">(Keşif ve mevcut bilgiden yararlanma)</span></h2>
     <p class="slogan" data-ara>When is the information gained by trying something new worth it?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-secim.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate symbolizing exploration and exploitation across arched passages and branching garden paths">
+      <figcaption class="levha-altyazi">Uncertainty bonus · UCB1 &amp; Thompson</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-2/kural">1. Algorithm</a>
@@ -455,6 +499,25 @@
       <li><span class="adim-no">Step 2</span><strong>Allow for uncertainty</strong>Record both the number of attempts and the results for each option. If success rates are equal, you may learn more from another attempt with the less familiar option. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a></li>
       <li><span class="adim-no">Step 3</span><strong>Decide again</strong>Update your assessment after each result. The more decisions you have left, the more opportunities you have to use what you learn.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Same observed rate (50%), different sample size · Fewer trials carry a wider uncertainty bonus</figcaption>
+      <svg viewBox="0 0 640 124" role="img" aria-label="An option with 1 of 2 successes has a wide uncertainty interval and larger exploration bonus than an option with 5 of 10 successes.">
+        <line x1="250" y1="16" x2="250" y2="100" stroke="var(--cizgi-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text class="sema-alt" x="250" y="115" text-anchor="middle">Observed mean 50%</text>
+        <text class="sema-yazi" x="18" y="42">Rarely tried (1 / 2)</text>
+        <rect x="160" y="28" width="90" height="20" rx="5" fill="var(--vurgu)" opacity="0.82"/>
+        <rect x="250" y="28" width="142" height="20" rx="5" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="321" y="42" text-anchor="middle" fill="var(--camgobegi)">+ Uncertainty bonus (Explore)</text>
+        <text class="sema-yazi" x="18" y="82">Often tried (5 / 10)</text>
+        <rect x="160" y="68" width="90" height="20" rx="5" fill="var(--vurgu)" opacity="0.82"/>
+        <rect x="250" y="68" width="54" height="20" rx="5" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <text class="sema-alt" x="314" y="82">Narrow band (Exploit)</text>
+        <rect x="424" y="22" width="202" height="74" rx="10" fill="var(--vurgu-acik)" opacity="0.65"/>
+        <text class="sema-vurgu" x="438" y="46">Many turns left → Explore</text>
+        <text class="sema-alt" x="438" y="66">New information pays off repeatedly.</text>
+        <text class="sema-yazi" x="438" y="85">Final turn → Pick current best</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>What if conditions change?</strong> This model assumes that each option’s probability of success stays constant. When circumstances change, reconsider whether past results still apply.
     </div>
@@ -613,10 +676,17 @@
 
 <!-- ==================== 3 · Scheduling ==================== -->
 <section class="view" id="v-modul-3" data-view="modul-3" data-baslik="3. Scheduling" aria-labelledby="baslik-3">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 3 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="zaman">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Time Ordering · Scheduling</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 3 / 9</p>
     <h2 class="yontem" id="baslik-3" tabindex="-1" data-ara>Scheduling <span class="diger-ad" lang="tr">(İşleri sıralama)</span></h2>
     <p class="slogan" data-ara>How does putting one task first affect the others?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-zaman.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of a brass chronometer and modular wooden time-blocks ordered along a rail">
+      <figcaption class="levha-altyazi">Smith (w/p) · EDD · Moore–Hodgson</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-3/kural">1. Algorithm</a>
@@ -633,6 +703,31 @@
       <li><span class="adim-no">Due date</span><strong>Minimize the longest delay</strong>Work from the earliest deadline to the latest. Some tasks may still be late, but no other order can reduce the longest delay any further.</li>
       <li><span class="adim-no">Moore–Hodgson</span><strong>Meet as many deadlines as possible</strong>Add tasks in order of their deadlines. If you miss a deadline, set aside the longest task in the schedule so far. This frees up the most time for the others. Do the tasks you set aside at the end. <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a></li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Three goals on the same task list · Which metric do you want to minimize?</figcaption>
+      <svg viewBox="0 0 640 126" role="img" aria-label="Smith orders by importance-per-hour; EDD orders by earliest due date; Moore-Hodgson defers the longest job whenever a deadline slips.">
+        <text class="sema-yazi" x="14" y="30">Smith (w / p)</text>
+        <rect x="146" y="16" width="66" height="20" rx="5" fill="var(--vurgu)"/><text x="179" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Short·High</text>
+        <rect x="218" y="16" width="104" height="20" rx="5" fill="var(--camgobegi)"/><text x="270" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Medium</text>
+        <rect x="328" y="16" width="142" height="20" rx="5" fill="var(--soluk)" opacity="0.72"/><text x="399" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Long task</text>
+        <text class="sema-alt" x="482" y="30">Lowest weighted wait</text>
+
+        <text class="sema-yazi" x="14" y="68">Due date (EDD)</text>
+        <rect x="146" y="54" width="92" height="20" rx="5" fill="var(--camgobegi)"/>
+        <line x1="244" y1="50" x2="244" y2="78" stroke="var(--turuncu)" stroke-width="2" stroke-dasharray="3 2"/>
+        <rect x="250" y="54" width="112" height="20" rx="5" fill="var(--vurgu)"/>
+        <line x1="368" y1="50" x2="368" y2="78" stroke="var(--turuncu)" stroke-width="2" stroke-dasharray="3 2"/>
+        <rect x="374" y="54" width="96" height="20" rx="5" fill="var(--vurgu)" opacity="0.75"/>
+        <text class="sema-alt" x="482" y="68">Caps maximum lateness</text>
+
+        <text class="sema-yazi" x="14" y="106">Moore–Hodgson</text>
+        <rect x="146" y="92" width="76" height="20" rx="5" fill="var(--yesil)"/>
+        <rect x="228" y="92" width="96" height="20" rx="5" fill="var(--yesil)"/>
+        <rect x="348" y="92" width="122" height="20" rx="5" fill="var(--turuncu-acik)" stroke="var(--turuncu)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="409" y="106" text-anchor="middle" fill="var(--turuncu)">Longest → end</text>
+        <text class="sema-alt" x="482" y="106">Most tasks on time</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>When do these rules apply?</strong> They assume one person works on one task at a time without interruption. All tasks are ready to start and their durations are known. Use these rules only for routine tasks that can wait. Exclude urgent assessments, threats to life and suicide risk.
     </div>
@@ -799,10 +894,17 @@
 
 <!-- ==================== 4 · Caching ==================== -->
 <section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Caching" aria-labelledby="baslik-4">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 4 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="zaman">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Memory Ordering · Caching</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 4 / 9</p>
     <h2 class="yontem" id="baslik-4" tabindex="-1" data-ara>Caching <span class="diger-ad" lang="tr">(Önbellekleme)</span></h2>
     <p class="slogan" data-ara>What should you keep close at hand when space is limited?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-zaman.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of a three-slot desktop handbook stand with older volumes on a receding shelf">
+      <figcaption class="levha-altyazi">LRU · FIFO · LFU · Zipf Access</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-4/kural">1. Algorithm</a>
@@ -819,6 +921,27 @@
       <li><span class="adim-no">Arrival order</span><strong>First In, First Out (FIFO)</strong>When space runs out, remove the item you added first. Reusing an item leaves its place in the queue unchanged.</li>
       <li><span class="adim-no">Frequency</span><strong>Remove the least frequently used item (LFU)</strong>Count how many times you use each item. Remove the one with the lowest count. If several items tie, this tool removes the one you used least recently.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">A limited 3-slot desk shelf · When a new item (D) arrives, which one is evicted?</figcaption>
+      <svg viewBox="0 0 640 118" role="img" aria-label="On a 3-slot shelf, reusing A refreshes its recency; when D arrives, LRU evicts least-recently-used B whereas FIFO evicts earliest-arrived A.">
+        <rect x="14" y="20" width="184" height="76" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="106" y="40" text-anchor="middle">Full shelf (3 slots)</text>
+        <rect x="30" y="52" width="44" height="30" rx="6" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/><text class="sema-vurgu" x="52" y="71" text-anchor="middle">A ↻</text>
+        <rect x="84" y="52" width="44" height="30" rx="6" fill="var(--kart)" stroke="var(--cizgi-2)"/><text class="sema-yazi" x="106" y="71" text-anchor="middle">B</text>
+        <rect x="138" y="52" width="44" height="30" rx="6" fill="var(--kart)" stroke="var(--cizgi-2)"/><text class="sema-yazi" x="160" y="71" text-anchor="middle">C</text>
+
+        <text class="sema-vurgu" x="228" y="54" text-anchor="middle">+ D</text>
+        <text class="sema-yazi" x="228" y="72" text-anchor="middle">→</text>
+
+        <rect x="260" y="14" width="178" height="40" rx="9" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="274" y="38" fill="var(--yesil)">LRU → [ D · A · C ]</text>
+        <text class="sema-alt" x="450" y="38">A was reused, so B leaves</text>
+
+        <rect x="260" y="64" width="178" height="40" rx="9" fill="var(--turuncu-acik)" stroke="var(--turuncu)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="274" y="88" fill="var(--turuncu)">FIFO → [ B · C · D ]</text>
+        <text class="sema-alt" x="450" y="88">First-in A leaves</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Which rule works best?</strong> That depends on when and how often you return to each resource. Count one “hit” whenever the item you need is already available. Compare hits for the same sequence and the same number of slots.
     </div>
@@ -974,10 +1097,17 @@
 
 <!-- ==================== 5 · Bayesian Updating ==================== -->
 <section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Bayesian Updating" aria-labelledby="baslik-5">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 5 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="kanit">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Evidence Updating · Probability</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 5 / 9</p>
     <h2 class="yontem" id="baslik-5" tabindex="-1" data-ara>Bayesian Updating <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></h2>
     <p class="slogan" data-ara>How much does new evidence change the initial probability?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-kanit.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of a cut-glass prism filtering scattered light beads into focused emerald signal beads">
+      <figcaption class="levha-altyazi">Base Rate · Sensitivity · PPV</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-5/kural">1. Algorithm</a>
@@ -994,6 +1124,31 @@
       <li><span class="adim-no">Step 2</span><strong>Look for the finding in both groups</strong>Consider people with the condition and those without it separately. How many people in each group would you expect to have this finding?</li>
       <li><span class="adim-no">Step 3</span><strong>Focus on people with the finding</strong>Add up the people with the finding in both groups. The proportion of them who have the condition is your updated probability.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Bayesian updating · True positives versus false positives inside the positive pool</figcaption>
+      <svg viewBox="0 0 640 120" role="img" aria-label="When base rate is low, false positives from the large unaffected group join true positives in the positive pool; posterior probability is true positives divided by all positives.">
+        <rect x="14" y="20" width="172" height="78" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="100" y="40" text-anchor="middle">1. Prior (Base rate)</text>
+        <rect x="28" y="52" width="20" height="22" rx="4" fill="var(--yesil)"/>
+        <rect x="52" y="52" width="120" height="22" rx="4" fill="var(--cizgi)"/>
+        <text class="sema-alt" x="100" y="90" text-anchor="middle">Present · Absent</text>
+
+        <text class="sema-yazi" x="204" y="63" text-anchor="middle">→</text>
+
+        <rect x="222" y="20" width="186" height="78" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="315" y="40" text-anchor="middle">2. All positive results</text>
+        <rect x="238" y="52" width="28" height="22" rx="4" fill="var(--yesil)"/>
+        <rect x="270" y="52" width="122" height="22" rx="4" fill="var(--sari)"/>
+        <text class="sema-alt" x="315" y="90" text-anchor="middle">True (+) + False (+)</text>
+
+        <text class="sema-yazi" x="426" y="63" text-anchor="middle">→</text>
+
+        <rect x="444" y="20" width="182" height="78" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="535" y="42" text-anchor="middle">3. Updated probability</text>
+        <text class="sema-yazi" x="535" y="66" text-anchor="middle">True (+) / All (+) results</text>
+        <text class="sema-alt" x="535" y="88" text-anchor="middle">PPV shifts with the base rate</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>When does the probability stay the same?</strong> A finding that is equally common in both groups does not help distinguish them. The probability stays the same. Take care to count each piece of evidence only once.
     </div>
@@ -1181,10 +1336,17 @@
 
 <!-- ==================== 6 · Overfitting and Early Stopping ==================== -->
 <section class="view" id="v-modul-6" data-view="modul-6" data-baslik="6. Overfitting and Early Stopping" aria-labelledby="baslik-6">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 6 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="kanit">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Model Checking · Generalization</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 6 / 9</p>
     <h2 class="yontem" id="baslik-6" tabindex="-1" data-ara>Overfitting and Early Stopping <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></h2>
     <p class="slogan" data-ara>Has the model learned a lasting pattern or just chance fluctuations?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-kanit.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of a smooth curve threading noisy dots beside an antique brass early-stopping bookmark">
+      <figcaption class="levha-altyazi">Train/Validation · Early Stopping</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-6/kural">1. Algorithm</a>
@@ -1201,6 +1363,23 @@
       <li><span class="adim-no">Step 2</span><strong>Compare two approaches</strong>Start with a simple model. Build a more complex one using the same data. How closely does each fit the observations?</li>
       <li><span class="adim-no">Step 3</span><strong>Test both on the data you set aside</strong>Watch for overfitting if the more complex model makes smaller errors in the original group but larger ones in the second group.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">As complexity grows, training error falls—but validation error eventually turns upward</figcaption>
+      <svg viewBox="0 0 640 132" role="img" aria-label="Training error keeps falling while validation error forms a U-curve; the vertical line at minimum validation error marks early stopping.">
+        <rect x="48" y="14" width="242" height="90" fill="var(--kart-2)" opacity="0.5"/>
+        <rect x="290" y="14" width="320" height="90" fill="var(--kirmizi-z)" opacity="0.32"/>
+        <line x1="48" y1="104" x2="610" y2="104" stroke="var(--cizgi-2)" stroke-width="1.4"/>
+        <line x1="48" y1="14" x2="48" y2="104" stroke="var(--cizgi-2)" stroke-width="1.4"/>
+        <path d="M 64 28 Q 220 76 594 96" fill="none" stroke="var(--camgobegi)" stroke-width="2.3" stroke-dasharray="5 3"/>
+        <path d="M 64 34 Q 255 96 310 64 Q 420 44 594 22" fill="none" stroke="var(--kirmizi)" stroke-width="2.6"/>
+        <line x1="290" y1="14" x2="290" y2="104" stroke="var(--vurgu)" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="290" cy="69" r="5" fill="var(--vurgu)"/>
+        <text class="sema-alt" x="155" y="30" text-anchor="middle">Underfitting</text>
+        <text class="sema-vurgu" x="290" y="121" text-anchor="middle">Early stopping (lowest validation error)</text>
+        <text class="sema-yazi" x="485" y="30" text-anchor="middle" fill="var(--kirmizi)">Overfitting (memorizes noise)</text>
+        <text class="sema-alt" x="515" y="90" fill="var(--camgobegi)">Training error</text>
+      </svg>
+    </figure>
     <p data-ara>As you train a model in stages, track its error on the observations you set aside. Stop training if this error fails to improve for a set number of steps. This is called <strong>Early Stopping</strong>.</p>
     <div class="uyari-kutu" data-ara>
       <strong>Is one comparison enough?</strong> With few observations, rankings can change by chance. If you use the data you set aside to select a model, evaluate the final model in an independent group.
@@ -1349,10 +1528,17 @@
 
 <!-- ==================== 7 · Simulated Annealing ==================== -->
 <section class="view" id="v-modul-7" data-view="modul-7" data-baslik="7. Simulated Annealing" aria-labelledby="baslik-7">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 7 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="denge">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Solution Search · Optimization</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 7 / 9</p>
     <h2 class="yontem" id="baslik-7" tabindex="-1" data-ara>Simulated Annealing <span class="diger-ad" lang="tr">(Benzetimli tavlama)</span></h2>
     <p class="slogan" data-ara>How can a small step back help you find a better solution?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-denge.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of topographic mountain ridges where a trail dips through a saddle to reach the highest peak">
+      <figcaption class="levha-altyazi">Cooling Schedule · Escaping Local Peaks</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-7/kural">1. Algorithm</a>
@@ -1369,6 +1555,21 @@
       <li><span class="adim-no">Step 2</span><strong>Compare the two plans</strong>Keep the new plan if the score stays the same or goes up. If it drops, the algorithm makes a random choice. The larger the drop, the less likely it is to accept the new plan.</li>
       <li><span class="adim-no">Step 3</span><strong>Become more selective</strong>Gradually reduce the chance of accepting the same drop. This is called “cooling.” When the search ends, retrieve the highest-scoring plan you found.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Hill climbing stops at a local peak; simulated annealing accepts early dips to reach a higher summit</figcaption>
+      <svg viewBox="0 0 640 128" role="img" aria-label="While temperature is high early on, small score drops are accepted to escape a local hill, gradually cooling toward the taller summit.">
+        <path d="M 20 102 Q 120 38 196 74 Q 250 100 310 72 Q 418 4 510 54 Q 565 84 620 102 Z" fill="var(--vurgu-acik)" opacity="0.5"/>
+        <path d="M 20 102 Q 120 38 196 74 Q 250 100 310 72 Q 418 4 510 54 Q 565 84 620 102" fill="none" stroke="var(--murekkep-2)" stroke-width="2"/>
+        <circle cx="126" cy="57" r="5.5" fill="var(--turuncu)"/>
+        <text class="sema-yazi" x="126" y="43" text-anchor="middle" fill="var(--turuncu)">Hill climbing stops here</text>
+        <path d="M 134 58 Q 245 108 416 28" fill="none" stroke="var(--vurgu)" stroke-width="2.3" stroke-dasharray="5 3"/>
+        <circle cx="422" cy="27" r="6" fill="var(--yesil)"/>
+        <text class="sema-vurgu" x="422" y="16" text-anchor="middle" fill="var(--yesil)">Annealing · Global peak</text>
+        <rect x="44" y="110" width="552" height="8" rx="4" fill="var(--kart-2)"/>
+        <rect x="44" y="110" width="220" height="8" rx="4" fill="var(--turuncu)" opacity="0.75"/>
+        <rect x="264" y="110" width="332" height="8" rx="4" fill="var(--vurgu)" opacity="0.75"/>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>What are the limits?</strong> The method cannot guarantee the best solution. Rule out unsafe options up front. Try random changes only on paper. Do not use this method to select treatments.</div>
     <details class="formul-detay">
@@ -1510,10 +1711,17 @@
 
 <!-- ==================== 8 · Minimax Regret and Multi-Criteria Decision Analysis ==================== -->
 <section class="view" id="v-modul-8" data-view="modul-8" data-baslik="8. Minimax Regret and Multi-Criteria Decision Analysis" aria-labelledby="baslik-8">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 8 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="denge">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Uncertainty &amp; Priorities · Matrix</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 8 / 9</p>
     <h2 class="yontem" id="baslik-8" tabindex="-1" data-ara>Minimax Regret and Multi-Criteria Decision Analysis <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></h2>
     <p class="slogan" data-ara>How does limiting the largest possible shortfall differ from weighing priorities?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-denge.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of a balanced brass scale, priority weights, and a topographic decision landscape">
+      <figcaption class="levha-altyazi">Minimax Regret · Weighted MCDA</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-8/kural">1. Algorithm</a>
@@ -1531,6 +1739,20 @@
       <li><span class="adim-no">Scenarios</span><strong>Find the largest gap</strong>In each column, subtract each score from the highest score. Find the largest gap in each row. The option with the smallest of these gaps ranks first.</li>
       <li><span class="adim-no">Criteria</span><strong>Weigh your priorities</strong>If each column represents a criterion, give it a weight based on how much it matters. Find the highest weighted average. Does the ranking change if your priorities shift?</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Two distinct decision lenses · Limiting worst-case regret vs. weighing known priorities</figcaption>
+      <svg viewBox="0 0 640 122" role="img" aria-label="On the left, under uncertain states, pick the option with the smallest maximum shortfall; on the right, multiply criterion scores by priority weights.">
+        <rect x="14" y="12" width="294" height="96" rx="10" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="28" y="34" fill="var(--sari)">Uncertain scenarios → Minimax Regret</text>
+        <rect x="28" y="48" width="160" height="14" rx="4" fill="var(--kirmizi)" opacity="0.75"/><text class="sema-alt" x="196" y="59">Max gap: 55</text>
+        <rect x="28" y="72" width="52" height="14" rx="4" fill="var(--yesil)"/><text class="sema-yazi" x="88" y="83" fill="var(--yesil)">Max gap: 14 ✓</text>
+
+        <rect x="332" y="12" width="294" height="96" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.3"/>
+        <text class="sema-vurgu" x="346" y="34">Known priorities → Weighted MCDA</text>
+        <rect x="346" y="50" width="84" height="18" rx="4" fill="var(--vurgu)"/><rect x="434" y="50" width="66" height="18" rx="4" fill="var(--camgobegi)"/><rect x="504" y="50" width="52" height="18" rx="4" fill="var(--mor)"/>
+        <text class="sema-alt" x="346" y="88">Criterion scores × priority weights = Weighted average</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Which calculation should I use?</strong> You can limit the largest gap without knowing the probability of each scenario. A weighted average depends on the importance you assign to each criterion. Rule out unacceptable options first. The scores here are fictional and provide no evidence of treatment effectiveness.</div>
     <details class="formul-detay">
@@ -1676,10 +1898,17 @@
 
 <!-- ==================== 9 · Kelly Criterion ==================== -->
 <section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Kelly Criterion" aria-labelledby="baslik-9">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">All methods</a> · Section 9 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="denge">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Sequential Risk · Proportional Stake</span>
+      <p class="ust-baslik"><a href="#/">All methods</a> · Section 9 / 9</p>
     <h2 class="yontem" id="baslik-9" tabindex="-1" data-ara>Kelly Criterion <span class="diger-ad" lang="tr">(Kelly ölçütü)</span></h2>
     <p class="slogan" data-ara>How much of the remaining total should you risk each time?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-denge.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Watercolor bookplate of proportional stacked tokens, brass scales, and a long-horizon summit">
+      <figcaption class="levha-altyazi">Full &amp; Half Kelly · Log Growth</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Section steps">
     <a href="#/modul-9/kural">1. Algorithm</a>
@@ -1696,6 +1925,21 @@
       <li><span class="adim-no">Step 2</span><strong>Find the fraction</strong>Divide the probability of losing by the net gain per unit risked on a win. Subtract the result from the probability of winning. If the answer is positive, it is the full Kelly fraction. Otherwise, the fraction is zero.</li>
       <li><span class="adim-no">Step 3</span><strong>Apply it to your current total</strong>Keep the fraction constant while conditions stay the same. Recalculate the amount at risk each round using your current total. The amount falls after a loss.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Fraction risked per round vs. long-term growth · Overbetting erodes capital even with favorable odds</figcaption>
+      <svg viewBox="0 0 640 128" role="img" aria-label="Expected logarithmic growth peaks at Full Kelly; Half Kelly captures most of the growth with smaller drawdowns; beyond the threshold long-term growth turns negative.">
+        <rect x="44" y="14" width="356" height="66" fill="var(--yesil-z)" opacity="0.45"/>
+        <rect x="400" y="80" width="212" height="34" fill="var(--kirmizi-z)" opacity="0.48"/>
+        <line x1="44" y1="80" x2="612" y2="80" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <path d="M 44 80 Q 220 -12 400 80 Q 495 126 596 112" fill="none" stroke="var(--vurgu)" stroke-width="2.6"/>
+        <circle cx="136" cy="44" r="5" fill="var(--camgobegi)"/>
+        <text class="sema-yazi" x="136" y="31" text-anchor="middle" fill="var(--camgobegi)">Half Kelly</text>
+        <circle cx="224" cy="34" r="5.5" fill="var(--vurgu)"/>
+        <text class="sema-vurgu" x="224" y="21" text-anchor="middle">Full Kelly (Peak)</text>
+        <circle cx="400" cy="80" r="5" fill="var(--kirmizi)"/>
+        <text class="sema-yazi" x="506" y="102" text-anchor="middle" fill="var(--kirmizi)">Overbetting → long-run decay</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>When does it apply?</strong> The model assumes independent rounds, a known chance of winning and a known payoff. Both stay constant. Inaccurate estimates can make the calculated fraction too large. This method cannot prevent losses, tell you how much time to spend on a project or a relationship, or measure your risk of burnout.
     </div>

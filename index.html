@@ -48,8 +48,13 @@
     <button type="button" id="yazi-kucult" aria-label="Yazıyı küçült" title="Yazıyı küçült">A−</button>
     <button type="button" id="yazi-buyut" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A+</button>
   </div>
-  <button type="button" class="tema-dugme" id="tema-dugme" aria-label="Temayı değiştir">Koyu</button>
+  <div class="tema-grup" role="group" aria-label="Okuma teması">
+    <button type="button" data-tema-sec="light" aria-pressed="false">Açık</button>
+    <button type="button" data-tema-sec="sepia" aria-pressed="true">Sepya</button>
+    <button type="button" data-tema-sec="dark" aria-pressed="false">Koyu</button>
+  </div>
   <button type="button" class="menu-dugme" id="menu-dugme" aria-controls="yan" aria-expanded="false">Bölümler</button>
+  <div class="ust-ilerleme" aria-hidden="true"><span data-ust-ilerleme></span></div>
 </header>
 
 <div class="duzen">
@@ -76,6 +81,7 @@
     <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>Kaynakça</span></a></li>
   </ol>
   <p class="ilerleme" data-ilerleme></p>
+  <div class="ilerleme-cubuk" aria-hidden="true"><span data-ilerleme-bar></span></div>
 </nav>
 
 <main id="icerik" tabindex="-1">
@@ -94,82 +100,98 @@
       </div>
       <figure class="kahraman-levha">
         <img src="kapak-levha.jpg" width="1280" height="720" fetchpriority="high" decoding="async" alt="Karar ağaçları, Bayes eğrileri, pusula ve denge terazisi içeren suluboya editoryal kitap levhası">
+        <figcaption class="levha-altyazi">Sıralı Seçim · Zaman ve Bellek · Bayes Kanıtı · Pişmanlık ve Risk</figcaption>
       </figure>
+    </div>
+    <div class="kahraman-kpi" aria-label="Rehber özeti">
+      <div class="kpi"><span class="kpi-deger">9 yöntem</span><span class="kpi-alt">4 karar ailesinde adım adım kuram ve sınırlar</span></div>
+      <div class="kpi"><span class="kpi-deger">4 aşama</span><span class="kpi-alt">Algoritma · Klinik örnek · Uygulama · Sorular</span></div>
+      <div class="kpi"><span class="kpi-deger">16 araç</span><span class="kpi-alt">Canlı hesaplayıcı ve Monte Carlo simülatörü</span></div>
+      <div class="kpi"><span class="kpi-deger">18 vaka</span><span class="kpi-alt">Gerekçeli klinik ve eğitim karar sorusu</span></div>
     </div>
   </div>
   <section aria-labelledby="dizin-baslik">
     <h2 id="dizin-baslik" class="bolum-baslik">Dokuz karar yöntemi</h2>
     <ol class="kartlar">
-      <li><a class="kart" href="#/modul-1" data-kart="modul-1">
+      <li><a class="kart" href="#/modul-1" data-kart="modul-1" data-aile="secim">
         <span class="kart-no">01</span>
         <span class="kart-govde">
           <span class="kart-baslik">En uygun zamanda durma <span class="diger-ad" lang="en">(Optimal Stopping)</span></span>
           <span class="kart-slogan">Sırayla gelen seçenekler arasında ne zaman durmalı?</span>
           <span class="kart-durum" data-durum="modul-1"></span>
+          <span class="kart-alt"><span class="kart-etiket">Sıralı seçim · Simülatör</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><rect x="2" y="14" width="5" height="11" rx="1.5" fill="currentColor" opacity="0.3"/><rect x="10" y="9" width="5" height="16" rx="1.5" fill="currentColor" opacity="0.55"/><rect x="18" y="16" width="5" height="9" rx="1.5" fill="currentColor" opacity="0.3"/><line x1="26.5" y1="3" x2="26.5" y2="26" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/><line x1="2" y1="9" x2="54" y2="9" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/><rect x="30" y="12" width="5" height="13" rx="1.5" fill="currentColor" opacity="0.35"/><rect x="38" y="4" width="6" height="21" rx="1.5" fill="currentColor"/><circle cx="41" cy="2.5" r="1.6" fill="currentColor"/><rect x="47" y="11" width="5" height="14" rx="1.5" fill="currentColor" opacity="0.18"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-2" data-kart="modul-2">
+      <li><a class="kart" href="#/modul-2" data-kart="modul-2" data-aile="secim">
         <span class="kart-no">02</span>
         <span class="kart-govde">
           <span class="kart-baslik">Keşif ve mevcut bilgiden yararlanma <span class="diger-ad" lang="en">(Exploration–Exploitation Trade-off)</span></span>
           <span class="kart-slogan">Yeni bir şey denemenin sağlayacağı bilgi ne zaman değerlidir?</span>
           <span class="kart-durum" data-durum="modul-2"></span>
+          <span class="kart-alt"><span class="kart-etiket">Keşif dengesi · 30 tur oyun</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><line x1="6" y1="9" x2="48" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.35"/><line x1="27" y1="9" x2="48" y2="9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="9" r="3.5" fill="currentColor"/><line x1="18" y1="20" x2="36" y2="20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/><circle cx="27" cy="20" r="3.5" fill="currentColor" opacity="0.7"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-3" data-kart="modul-3">
+      <li><a class="kart" href="#/modul-3" data-kart="modul-3" data-aile="zaman">
         <span class="kart-no">03</span>
         <span class="kart-govde">
           <span class="kart-baslik">İşleri sıralama <span class="diger-ad" lang="en">(Scheduling)</span></span>
           <span class="kart-slogan">Bir işin öne alınması diğerlerini nasıl etkiler?</span>
           <span class="kart-durum" data-durum="modul-3"></span>
+          <span class="kart-alt"><span class="kart-etiket">Zaman çizelgesi · Gantt</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="5.5" rx="2" fill="currentColor"/><rect x="19" y="11.5" width="18" height="5.5" rx="2" fill="currentColor" opacity="0.7"/><rect x="39" y="19" width="13" height="5.5" rx="2" fill="currentColor" opacity="0.42"/><line x1="38" y1="2" x2="38" y2="26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-4" data-kart="modul-4">
+      <li><a class="kart" href="#/modul-4" data-kart="modul-4" data-aile="zaman">
         <span class="kart-no">04</span>
         <span class="kart-govde">
           <span class="kart-baslik">Önbellekleme <span class="diger-ad" lang="en">(Caching)</span></span>
           <span class="kart-slogan">Yer sınırlıyken neyi el altında tutmalı?</span>
           <span class="kart-durum" data-durum="modul-4"></span>
+          <span class="kart-alt"><span class="kart-etiket">Bellek rafı · 5 kural yarışı</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><rect x="4" y="7" width="12" height="15" rx="2.5" fill="currentColor"/><rect x="19" y="7" width="12" height="15" rx="2.5" fill="currentColor" opacity="0.55"/><rect x="34" y="7" width="12" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.18"/><path d="M49 9c3 2.5 3 7.5 0 10M49 9l3-.5M49 9l.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-5" data-kart="modul-5">
+      <li><a class="kart" href="#/modul-5" data-kart="modul-5" data-aile="kanit">
         <span class="kart-no">05</span>
         <span class="kart-govde">
           <span class="kart-baslik">Bayes güncellemesi <span class="diger-ad" lang="en">(Bayesian Updating)</span></span>
           <span class="kart-slogan">Yeni bir bulgu, başlangıçtaki olasılığı ne kadar değiştirir?</span>
           <span class="kart-durum" data-durum="modul-5"></span>
+          <span class="kart-alt"><span class="kart-etiket">1.000 kişi matrisi · PPV</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M3 24 Q 16 12 29 24" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2" opacity="0.55"/><path d="M15 24 Q 34 -2 53 24 Z" fill="currentColor" fill-opacity="0.18"/><path d="M15 24 Q 34 -2 53 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-6" data-kart="modul-6">
+      <li><a class="kart" href="#/modul-6" data-kart="modul-6" data-aile="kanit">
         <span class="kart-no">06</span>
         <span class="kart-govde">
           <span class="kart-baslik">Aşırı öğrenme ve erken durdurma <span class="diger-ad" lang="en">(Overfitting and Early Stopping)</span></span>
           <span class="kart-slogan">Bir yöntem kalıcı bir örüntüyü mü, rastlantıları mı öğrendi?</span>
           <span class="kart-durum" data-durum="modul-6"></span>
+          <span class="kart-alt"><span class="kart-etiket">Eğri uyumu · U-hatası</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M4 22 Q 28 4 52 20" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><polyline points="4,21 12,11 19,22 27,6 35,19 43,5 52,22" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.5"/><line x1="31" y1="3" x2="31" y2="25" stroke="currentColor" stroke-width="1.5"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-7" data-kart="modul-7">
+      <li><a class="kart" href="#/modul-7" data-kart="modul-7" data-aile="denge">
         <span class="kart-no">07</span>
         <span class="kart-govde">
           <span class="kart-baslik">Benzetimli tavlama <span class="diger-ad" lang="en">(Simulated Annealing)</span></span>
           <span class="kart-slogan">Küçük bir geri adım, daha iyi bir çözümü nasıl ortaya çıkarır?</span>
           <span class="kart-durum" data-durum="modul-7"></span>
+          <span class="kart-alt"><span class="kart-etiket">Engebeli arazi · 200 koşu</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M2 24 Q 13 10 22 18 Q 28 23 34 15 Q 42 2 54 24" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="14" r="2.3" fill="currentColor" opacity="0.5"/><circle cx="42" cy="8.5" r="3" fill="currentColor"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-8" data-kart="modul-8">
+      <li><a class="kart" href="#/modul-8" data-kart="modul-8" data-aile="denge">
         <span class="kart-no">08</span>
         <span class="kart-govde">
           <span class="kart-baslik">En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi <span class="diger-ad" lang="en">(Minimax Regret and Multi-Criteria Decision Analysis)</span></span>
           <span class="kart-slogan">En büyük olası kaybı sınırlamakla öncelikleri tartmak nasıl ayrılır?</span>
           <span class="kart-durum" data-durum="modul-8"></span>
+          <span class="kart-alt"><span class="kart-etiket">Karar matrisi · Duyarlılık</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><line x1="28" y1="5" x2="28" y2="24" stroke="currentColor" stroke-width="1.8"/><line x1="12" y1="10" x2="44" y2="8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 17 h8 l-4 5 z" fill="currentColor" opacity="0.65"/><path d="M40 15 h8 l-4 5 z" fill="currentColor"/><line x1="21" y1="24" x2="35" y2="24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
         </span>
       </a></li>
-      <li><a class="kart" href="#/modul-9" data-kart="modul-9">
+      <li><a class="kart" href="#/modul-9" data-kart="modul-9" data-aile="denge">
         <span class="kart-no">09</span>
         <span class="kart-govde">
           <span class="kart-baslik">Kelly ölçütü <span class="diger-ad" lang="en">(Kelly Criterion)</span></span>
           <span class="kart-slogan">Ardışık kararlarda her seferinde ne kadarını riske atmalı?</span>
           <span class="kart-durum" data-durum="modul-9"></span>
+          <span class="kart-alt"><span class="kart-etiket">Puan payı · 500 oyun</span><svg class="kart-ikon" viewBox="0 0 56 28" fill="none" aria-hidden="true"><line x1="3" y1="20" x2="53" y2="20" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.55"/><path d="M5 20 Q 24 1 41 20 T 52 26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="10.5" r="3" fill="currentColor"/><circle cx="15" cy="14" r="2.2" fill="currentColor" opacity="0.6"/></svg></span>
         </span>
       </a></li>
     </ol>
@@ -196,7 +218,7 @@
   </section>
 
   <section class="pusula-ana" id="giris-pusula" aria-labelledby="pusula-baslik">
-    <header><div>
+    <header><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="currentColor"/><polygon points="18,6 21.5,18 18,15.5 14.5,18" fill="currentColor"/><polygon points="18,30 21.5,18 18,20.5 14.5,18" fill="currentColor" opacity="0.38"/></svg><div>
       <h2 id="pusula-baslik">Sorudan yönteme</h2>
       <p>Sorunuzu seçip ilgili yöntemi inceleyin.</p>
     </div></header>
@@ -255,10 +277,17 @@
 
 <!-- ==================== 1 · Optimal Stopping ==================== -->
 <section class="view" id="v-modul-1" data-view="modul-1" data-baslik="1. En uygun zamanda durma" aria-labelledby="baslik-1">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 1 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="secim">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Sıralı Seçim · %37 Kuralı</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 1 / 9</p>
     <h2 class="yontem" id="baslik-1" tabindex="-1" data-ara>En uygun zamanda durma <span class="diger-ad" lang="en">(Optimal Stopping)</span></h2>
     <p class="slogan" data-ara>Sırayla gelen seçenekler arasında ne zaman durmalı?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-secim.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Sıralı kemerli kapılar, pirinç eşik çekülü ve ölçütü aşan aydınlık kemer suluboya levhası">
+      <figcaption class="levha-altyazi">Gözlem eşiği · Ölçütü ilk aşanda durma</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-1/kural">1. Algoritma</a>
@@ -278,15 +307,23 @@
     </ol>
     <p data-ara><strong>%37 kuralı.</strong> Geri dönüş yoksa ve çok sayıda seçenek varsa ilk grubun en uygun büyüklüğü, toplamın yaklaşık %37’sine yaklaşır. Seçenek sayısı azsa her olası grup büyüklüğünü ayrı ayrı karşılaştırmak gerekir.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Çok sayıda aday varsa ve geri dönüş yoksa</figcaption>
-      <svg viewBox="0 0 640 96" role="img" aria-label="Önce adayların yaklaşık yüzde 37’sini karşılaştırın. Kalanlar içinde ilk grubun en iyisini geçen ilk adayı seçin.">
-        <rect x="12" y="20" width="228" height="38" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="126" y="43" text-anchor="middle">İlk %37 · Karşılaştırın</text>
-        <rect x="246" y="20" width="382" height="38" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
-        <text class="sema-vurgu" x="437" y="43" text-anchor="middle">Kalan %63 · Ölçütü ilk aşanı seçin</text>
-        <line x1="243" y1="10" x2="243" y2="68" stroke="var(--turuncu)" stroke-width="2.5" stroke-dasharray="4 3"/>
-        <text class="sema-alt" x="126" y="78" text-anchor="middle">İlk grubun en iyisi ölçüt olur</text>
-        <text class="sema-alt" x="470" y="78" text-anchor="middle">Daha uygun birini görürseniz durun</text>
+      <figcaption class="ozet-sema-baslik">15 ardışık seçenek · İlk %37 ölçüt kurar, sonrasında ölçütü ilk aşanda durulur</figcaption>
+      <svg viewBox="0 0 640 138" role="img" aria-label="İlk 5 aday gözlemlenir ve en yüksek puan ölçüt olur. Kalan adaylar içinde bu ölçütü ilk aşan 7. aday seçilir; sağdaki eğri başarı olasılığının yüzde 37 civarında zirve yaptığını gösterir.">
+        <rect x="14" y="14" width="126" height="90" rx="9" fill="var(--camgobegi-acik)" opacity="0.65"/>
+        <rect x="146" y="14" width="246" height="90" rx="9" fill="var(--vurgu-acik)" opacity="0.45"/>
+        <rect x="22" y="68" width="16" height="30" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="46" y="46" width="16" height="52" rx="3.5" fill="var(--camgobegi)" opacity="0.95"/><rect x="70" y="74" width="16" height="24" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="94" y="57" width="16" height="41" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="118" y="63" width="16" height="35" rx="3.5" fill="var(--cizgi-2)" opacity="0.7"/><rect x="152" y="54" width="16" height="44" rx="3.5" fill="var(--cizgi-2)" opacity="0.65"/><rect x="176" y="32" width="16" height="66" rx="3.5" fill="var(--vurgu)" opacity="1"/><rect x="200" y="60" width="16" height="38" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="224" y="26" width="16" height="72" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="248" y="69" width="16" height="29" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="272" y="50" width="16" height="48" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="296" y="65" width="16" height="33" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="320" y="43" width="16" height="55" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="344" y="72" width="16" height="26" rx="3.5" fill="var(--cizgi)" opacity="0.42"/><rect x="368" y="58" width="16" height="40" rx="3.5" fill="var(--cizgi)" opacity="0.42"/>
+        <line x1="20" y1="46" x2="386" y2="46" stroke="var(--camgobegi)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="143" y1="10" x2="143" y2="108" stroke="var(--turuncu)" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <circle cx="184" cy="24" r="4" fill="var(--vurgu)"/>
+        <text class="sema-vurgu" x="193" y="28">Dur!</text>
+        <text class="sema-yazi" x="77" y="122" text-anchor="middle">İlk %37 · Gözlem (ölçüt)</text>
+        <text class="sema-vurgu" x="269" y="122" text-anchor="middle">Kalan %63 · Ölçütü ilk aşanı seçin</text>
+        <rect x="410" y="14" width="216" height="90" rx="10" fill="var(--bg)" stroke="var(--cizgi)"/>
+        <path d="M 424 92 Q 468 20 500 32 Q 552 52 612 88" fill="none" stroke="var(--vurgu)" stroke-width="2.4"/>
+        <line x1="490" y1="30" x2="490" y2="94" stroke="var(--turuncu)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="490" cy="30" r="4.5" fill="var(--turuncu)"/>
+        <text class="sema-vurgu" x="518" y="31">En iyi eşik ≈ %37</text>
+        <text class="sema-alt" x="518" y="122" text-anchor="middle">Başarı olasılığı eğrisi (1/e)</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
@@ -434,10 +471,17 @@
 
 <!-- ==================== 2 · Exploration–Exploitation Trade-off ==================== -->
 <section class="view" id="v-modul-2" data-view="modul-2" data-baslik="2. Keşif ve mevcut bilgiden yararlanma" aria-labelledby="baslik-2">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 2 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="secim">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Sıralı Seçim · Çok Kollu Haydut</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 2 / 9</p>
     <h2 class="yontem" id="baslik-2" tabindex="-1" data-ara>Keşif ve mevcut bilgiden yararlanma <span class="diger-ad" lang="en">(Exploration–Exploitation Trade-off)</span></h2>
     <p class="slogan" data-ara>Yeni bir şey denemenin sağlayacağı bilgi ne zaman değerlidir?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-secim.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Keşif ve mevcut bilgiden yararlanma dengesini simgeleyen kemerli geçit ve bahçe patikaları levhası">
+      <figcaption class="levha-altyazi">Belirsizlik payı · UCB1 &amp; Thompson</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-2/kural">1. Algoritma</a>
@@ -455,6 +499,25 @@
       <li><span class="adim-no">Adım 2</span><strong>Belirsizliği hesaba katın</strong>Her seçeneği kaç kez denediğinizi ve sonuçlarını kaydedin. Başarı oranları aynıysa daha az deneneni yeniden denemek size daha fazla bilgi verebilir. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a></li>
       <li><span class="adim-no">Adım 3</span><strong>Yeniden karar verin</strong>Son sonucu da hesaba katın. Önünüzde çok sayıda seçim varsa keşiften öğrendiklerinizi daha uzun süre kullanabilirsiniz.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Aynı gözlenen oran (%50), farklı deneyim düzeyi · Az denenende belirsizlik payı daha geniştir</figcaption>
+      <svg viewBox="0 0 640 124" role="img" aria-label="İki oturumda bir başarı gösteren seçeneğin belirsizlik aralığı geniş olduğu için keşif ek puanı yüksektir; on oturumda beş başarı gösteren seçenekte belirsizlik dardır.">
+        <line x1="250" y1="16" x2="250" y2="100" stroke="var(--cizgi-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text class="sema-alt" x="250" y="115" text-anchor="middle">Gözlenen ortalama %50</text>
+        <text class="sema-yazi" x="18" y="42">Az denenen (1 / 2)</text>
+        <rect x="160" y="28" width="90" height="20" rx="5" fill="var(--vurgu)" opacity="0.82"/>
+        <rect x="250" y="28" width="142" height="20" rx="5" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="321" y="42" text-anchor="middle" fill="var(--camgobegi)">+ Belirsizlik payı (Keşif)</text>
+        <text class="sema-yazi" x="18" y="82">Çok denenen (5 / 10)</text>
+        <rect x="160" y="68" width="90" height="20" rx="5" fill="var(--vurgu)" opacity="0.82"/>
+        <rect x="250" y="68" width="54" height="20" rx="5" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.3"/>
+        <text class="sema-alt" x="314" y="82">Dar aralık (Yararlanma)</text>
+        <rect x="424" y="22" width="202" height="74" rx="10" fill="var(--vurgu-acik)" opacity="0.65"/>
+        <text class="sema-vurgu" x="438" y="46">Kalan seçim çoksa → Keşfet</text>
+        <text class="sema-alt" x="438" y="66">Öğrenilen bilgi tekrar kullanılır.</text>
+        <text class="sema-yazi" x="438" y="85">Son seçimdeyse → En iyiyi seç</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Koşullar değişirse ne olur?</strong> Buradaki model her seçeneğin başarı olasılığının sabit kaldığını varsayar. Koşullar değişirse önceki sonuçların hâlâ geçerli olup olmadığını yeniden değerlendirin.
     </div>
@@ -613,10 +676,17 @@
 
 <!-- ==================== 3 · Scheduling ==================== -->
 <section class="view" id="v-modul-3" data-view="modul-3" data-baslik="3. İşleri sıralama" aria-labelledby="baslik-3">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 3 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="zaman">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Zaman Düzeni · Çizelgeleme</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 3 / 9</p>
     <h2 class="yontem" id="baslik-3" tabindex="-1" data-ara>İşleri sıralama <span class="diger-ad" lang="en">(Scheduling)</span></h2>
     <p class="slogan" data-ara>Bir işin öne alınması diğerlerini nasıl etkiler?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-zaman.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Pirinç kronometre ve sürelerine göre dizilmiş ahşap zaman blokları suluboya levhası">
+      <figcaption class="levha-altyazi">Smith (w/p) · EDD · Moore–Hodgson</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-3/kural">1. Algoritma</a>
@@ -633,6 +703,31 @@
       <li><span class="adim-no">Teslim sırası</span><strong>En uzun gecikmeyi kısaltın</strong>İşleri teslim tarihine göre en yakından en uzağa sıralayın. Bazı işler yine de gecikebilir. Ancak başka bir sıralama en uzun gecikmeyi daha fazla kısaltamaz.</li>
       <li><span class="adim-no">Moore–Hodgson</span><strong>Daha çok işi zamanında bitirin</strong>İşleri teslim sırasıyla plana ekleyin. Bir iş yetişmiyorsa o ana kadar planda kalan en uzun işi ayırın. Böylece diğer işler için en fazla zamanı kazanırsınız. Ayırdığınız işleri sona koyun. <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a></li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Aynı iş havuzunda üç farklı hedef · Hangi ölçütü küçültmek istiyorsunuz?</figcaption>
+      <svg viewBox="0 0 640 126" role="img" aria-label="Smith kuralı önem bölü süre oranı yüksek kısa işleri öne alır; EDD teslim tarihine göre sıralar; Moore-Hodgson gecikme oluşunca en uzun işi sona ayırır.">
+        <text class="sema-yazi" x="14" y="30">Smith (w / p)</text>
+        <rect x="146" y="16" width="66" height="20" rx="5" fill="var(--vurgu)"/><text x="179" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Kısa·Önemli</text>
+        <rect x="218" y="16" width="104" height="20" rx="5" fill="var(--camgobegi)"/><text x="270" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Orta iş</text>
+        <rect x="328" y="16" width="142" height="20" rx="5" fill="var(--soluk)" opacity="0.72"/><text x="399" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">Uzun iş</text>
+        <text class="sema-alt" x="482" y="30">Toplam bekleme yükü en az</text>
+
+        <text class="sema-yazi" x="14" y="68">Teslim sırası (EDD)</text>
+        <rect x="146" y="54" width="92" height="20" rx="5" fill="var(--camgobegi)"/>
+        <line x1="244" y1="50" x2="244" y2="78" stroke="var(--turuncu)" stroke-width="2" stroke-dasharray="3 2"/>
+        <rect x="250" y="54" width="112" height="20" rx="5" fill="var(--vurgu)"/>
+        <line x1="368" y1="50" x2="368" y2="78" stroke="var(--turuncu)" stroke-width="2" stroke-dasharray="3 2"/>
+        <rect x="374" y="54" width="96" height="20" rx="5" fill="var(--vurgu)" opacity="0.75"/>
+        <text class="sema-alt" x="482" y="68">En uzun gecikme en kısa</text>
+
+        <text class="sema-yazi" x="14" y="106">Moore–Hodgson</text>
+        <rect x="146" y="92" width="76" height="20" rx="5" fill="var(--yesil)"/>
+        <rect x="228" y="92" width="96" height="20" rx="5" fill="var(--yesil)"/>
+        <rect x="348" y="92" width="122" height="20" rx="5" fill="var(--turuncu-acik)" stroke="var(--turuncu)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="409" y="106" text-anchor="middle" fill="var(--turuncu)">En uzun → sona</text>
+        <text class="sema-alt" x="482" y="106">Zamanında biten iş en çok</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman kullanılır?</strong> Bu kurallar, tek kişinin süresi bilinen ve başlamaya hazır işleri bölmeden tamamladığını varsayar. Yalnızca ertelenebilir rutin işleri sıralayın. Acil değerlendirmeler, yaşamsal riskler ve intihar riski bu aracın kapsamı dışındadır.
     </div>
@@ -799,10 +894,17 @@
 
 <!-- ==================== 4 · Caching ==================== -->
 <section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Önbellekleme" aria-labelledby="baslik-4">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 4 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="zaman">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Bellek Düzeni · Önbellekleme</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 4 / 9</p>
     <h2 class="yontem" id="baslik-4" tabindex="-1" data-ara>Önbellekleme <span class="diger-ad" lang="en">(Caching)</span></h2>
     <p class="slogan" data-ara>Yer sınırlıyken neyi el altında tutmalı?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-zaman.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Üç bölmeli masaüstü kılavuz rafı ve arka kitaplık suluboya levhası">
+      <figcaption class="levha-altyazi">LRU · FIFO · LFU · Zipf Erişimi</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-4/kural">1. Algoritma</a>
@@ -819,6 +921,27 @@
       <li><span class="adim-no">Giriş sırası</span><strong>İlk gireni önce çıkarın</strong>Yer dolunca en önce eklenen kaynağı çıkarın. O kaynağı tekrar kullanmak sırayı değiştirmez (<span lang="en">First In, First Out</span>, FIFO).</li>
       <li><span class="adim-no">Kullanım sıklığı</span><strong>En az kullanılanı çıkarın</strong>Her kaynağın kaç kez kullanıldığını sayın. En az kullanılanı çıkarın. Bu uygulamada sayılar eşitse en uzun süredir kullanılmayan çıkar (<span lang="en">Least Frequently Used</span>, LFU).</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Sınırlı 3 kişilik masa rafı · Yeni kaynak (D) geldiğinde hangisi raftan kalkar?</figcaption>
+      <svg viewBox="0 0 640 118" role="img" aria-label="Üç bölmeli rafta A tekrar kullanıldığında son kullanım zamanı yenilenir; D geldiğinde LRU en eski kullanılan B'yi, FIFO ise ilk giren A'yı çıkarır.">
+        <rect x="14" y="20" width="184" height="76" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="106" y="40" text-anchor="middle">Dolu raf (3 bölme)</text>
+        <rect x="30" y="52" width="44" height="30" rx="6" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/><text class="sema-vurgu" x="52" y="71" text-anchor="middle">A ↻</text>
+        <rect x="84" y="52" width="44" height="30" rx="6" fill="var(--kart)" stroke="var(--cizgi-2)"/><text class="sema-yazi" x="106" y="71" text-anchor="middle">B</text>
+        <rect x="138" y="52" width="44" height="30" rx="6" fill="var(--kart)" stroke="var(--cizgi-2)"/><text class="sema-yazi" x="160" y="71" text-anchor="middle">C</text>
+
+        <text class="sema-vurgu" x="228" y="54" text-anchor="middle">+ D</text>
+        <text class="sema-yazi" x="228" y="72" text-anchor="middle">→</text>
+
+        <rect x="260" y="14" width="178" height="40" rx="9" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="274" y="38" fill="var(--yesil)">LRU → [ D · A · C ]</text>
+        <text class="sema-alt" x="450" y="38">A yenilendiği için B çıkar</text>
+
+        <rect x="260" y="64" width="178" height="40" rx="9" fill="var(--turuncu-acik)" stroke="var(--turuncu)" stroke-width="1.4"/>
+        <text class="sema-yazi" x="274" y="88" fill="var(--turuncu)">FIFO → [ B · C · D ]</text>
+        <text class="sema-alt" x="450" y="88">İlk giren A çıkar</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Hangi kural daha iyi?</strong> Sonuç, aynı kaynaklara ne zaman ve ne sıklıkta döndüğünüze bağlıdır. Aradığınız kaynağı hazır bulduğunuzda bir “isabet” sayın. Aynı sayıda yerle aynı sırayı deneyip isabetleri karşılaştırın.
     </div>
@@ -974,10 +1097,17 @@
 
 <!-- ==================== 5 · Bayesian Updating ==================== -->
 <section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Bayes güncellemesi" aria-labelledby="baslik-5">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 5 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="kanit">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Kanıt Güncelleme · Olasılık</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 5 / 9</p>
     <h2 class="yontem" id="baslik-5" tabindex="-1" data-ara>Bayes güncellemesi <span class="diger-ad" lang="en">(Bayesian Updating)</span></h2>
     <p class="slogan" data-ara>Yeni bir bulgu, başlangıçtaki olasılığı ne kadar değiştirir?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-kanit.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Cam prizmadan süzülen gerçek ve yanlış pozitif olasılık tanecikleri suluboya levhası">
+      <figcaption class="levha-altyazi">Taban Oranı · Duyarlılık · PPV</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-5/kural">1. Algoritma</a>
@@ -994,6 +1124,31 @@
       <li><span class="adim-no">Adım 2</span><strong>Aynı bulguyu iki grupta arayın</strong>Durumun bulunduğu ve bulunmadığı grupları ayrı düşünün. Her grupta kaç kişide bu bulguyu görmeyi beklersiniz?</li>
       <li><span class="adim-no">Adım 3</span><strong>Bulguyu taşıyanlara odaklanın</strong>İki grupta bulguyu taşıyanların sayılarını toplayın. Bunların içinde aranan durumun bulunduğu kişilerin payı güncel olasılıktır.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Bayes güncellemesi · Pozitif sonuç havuzunda gerçek ve yanlış pozitiflerin payı</figcaption>
+      <svg viewBox="0 0 640 120" role="img" aria-label="Başlangıç sıklığı düşük olduğunda durum olmayan geniş gruptan gelen yanlış pozitifler, gerçek pozitiflerle aynı havuzda toplanır; güncel olasılık gerçek pozitiflerin tüm pozitiflere oranıdır.">
+        <rect x="14" y="20" width="172" height="78" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="100" y="40" text-anchor="middle">1. Başlangıç (Taban oranı)</text>
+        <rect x="28" y="52" width="20" height="22" rx="4" fill="var(--yesil)"/>
+        <rect x="52" y="52" width="120" height="22" rx="4" fill="var(--cizgi)"/>
+        <text class="sema-alt" x="100" y="90" text-anchor="middle">Durum var · Durum yok</text>
+
+        <text class="sema-yazi" x="204" y="63" text-anchor="middle">→</text>
+
+        <rect x="222" y="20" width="186" height="78" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="315" y="40" text-anchor="middle">2. Pozitif çıkanlar</text>
+        <rect x="238" y="52" width="28" height="22" rx="4" fill="var(--yesil)"/>
+        <rect x="270" y="52" width="122" height="22" rx="4" fill="var(--sari)"/>
+        <text class="sema-alt" x="315" y="90" text-anchor="middle">Gerçek (+) + Yanlış (+)</text>
+
+        <text class="sema-yazi" x="426" y="63" text-anchor="middle">→</text>
+
+        <rect x="444" y="20" width="182" height="78" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
+        <text class="sema-vurgu" x="535" y="42" text-anchor="middle">3. Güncel olasılık (PPV)</text>
+        <text class="sema-yazi" x="535" y="66" text-anchor="middle">Gerçek (+) / Tüm (+)’lar</text>
+        <text class="sema-alt" x="535" y="88" text-anchor="middle">Taban oranı değişirse PPV değişir</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Olasılık ne zaman değişmez?</strong> Bulgu iki grupta da aynı oranda görülüyorsa grupları ayırmaya yardımcı olmaz. Başlangıç olasılığı aynı kalır. Aynı bilgiyi yeni bir bulgu gibi ikinci kez hesaba katmayın.
     </div>
@@ -1181,10 +1336,17 @@
 
 <!-- ==================== 6 · Overfitting and Early Stopping ==================== -->
 <section class="view" id="v-modul-6" data-view="modul-6" data-baslik="6. Aşırı öğrenme ve erken durdurma" aria-labelledby="baslik-6">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 6 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="kanit">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Model Sınaması · Genelleme</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 6 / 9</p>
     <h2 class="yontem" id="baslik-6" tabindex="-1" data-ara>Aşırı öğrenme ve erken durdurma <span class="diger-ad" lang="en">(Overfitting and Early Stopping)</span></h2>
     <p class="slogan" data-ara>Bir yöntem kalıcı bir örüntüyü mü, rastlantıları mı öğrendi?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-kanit.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Gürültülü noktalar arasından geçen yalın eğri ve erken durdurma ayracı suluboya levhası">
+      <figcaption class="levha-altyazi">Eğitim/Doğrulama · Erken Durdurma</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-6/kural">1. Algoritma</a>
@@ -1201,6 +1363,23 @@
       <li><span class="adim-no">Adım 2</span><strong>Aynı veride iki yöntem deneyin</strong>Basit bir yöntemle başlayın. Daha ayrıntılı bir yöntem de kurun. Her ikisinin tahminleri eldeki gözlemlere ne kadar yakın?</li>
       <li><span class="adim-no">Adım 3</span><strong>Ayırdığınız veride sınayın</strong>Daha ayrıntılı yöntem ilk grupta daha az, ikinci grupta daha çok yanılıyorsa aşırı öğrenmeden şüphelenin.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Karmaşıklık arttıkça eldeki veride hata düşer; ayrılan veride hata bir noktadan sonra yükselir</figcaption>
+      <svg viewBox="0 0 640 132" role="img" aria-label="Eğitim hatası sürekli azalırken doğrulama hatası U biçimi çizer; doğrulama hatasının en düşük olduğu düşey çizgi erken durdurma noktasıdır.">
+        <rect x="48" y="14" width="242" height="90" fill="var(--kart-2)" opacity="0.5"/>
+        <rect x="290" y="14" width="320" height="90" fill="var(--kirmizi-z)" opacity="0.32"/>
+        <line x1="48" y1="104" x2="610" y2="104" stroke="var(--cizgi-2)" stroke-width="1.4"/>
+        <line x1="48" y1="14" x2="48" y2="104" stroke="var(--cizgi-2)" stroke-width="1.4"/>
+        <path d="M 64 28 Q 220 76 594 96" fill="none" stroke="var(--camgobegi)" stroke-width="2.3" stroke-dasharray="5 3"/>
+        <path d="M 64 34 Q 255 96 310 64 Q 420 44 594 22" fill="none" stroke="var(--kirmizi)" stroke-width="2.6"/>
+        <line x1="290" y1="14" x2="290" y2="104" stroke="var(--vurgu)" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="290" cy="69" r="5" fill="var(--vurgu)"/>
+        <text class="sema-alt" x="155" y="30" text-anchor="middle">Eksik öğrenme</text>
+        <text class="sema-vurgu" x="290" y="121" text-anchor="middle">Erken durdurma (en az dış hata)</text>
+        <text class="sema-yazi" x="485" y="30" text-anchor="middle" fill="var(--kirmizi)">Aşırı öğrenme (rastlantıyı ezberler)</text>
+        <text class="sema-alt" x="515" y="90" fill="var(--camgobegi)">Eldeki veri hatası</text>
+      </svg>
+    </figure>
     <p data-ara>Modeli adım adım geliştirirken ayırdığınız gruptaki hatayı izleyin. Bu hata belirli bir süre boyunca azalmıyorsa eğitimi durdurun. Buna <strong>erken durdurma</strong> (<span lang="en">Early Stopping</span>) denir.</p>
     <div class="uyari-kutu" data-ara>
       <strong>Bir karşılaştırma yeterli mi?</strong> Az sayıda gözlemde sıralama şans eseri değişebilir. Ayırdığınız veriyi yöntem seçmek için kullandıysanız son değerlendirmeyi bağımsız bir grupta yapın.
@@ -1349,10 +1528,17 @@
 
 <!-- ==================== 7 · Simulated Annealing ==================== -->
 <section class="view" id="v-modul-7" data-view="modul-7" data-baslik="7. Benzetimli tavlama" aria-labelledby="baslik-7">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 7 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="denge">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Çözüm Araması · Optimizasyon</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 7 / 9</p>
     <h2 class="yontem" id="baslik-7" tabindex="-1" data-ara>Benzetimli tavlama <span class="diger-ad" lang="en">(Simulated Annealing)</span></h2>
     <p class="slogan" data-ara>Küçük bir geri adım, daha iyi bir çözümü nasıl ortaya çıkarır?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-denge.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Vadiden geçerek en yüksek zirveye ulaşan iz ve topoğrafik dağ sırtları suluboya levhası">
+      <figcaption class="levha-altyazi">Sıcaklık Takvimi · Yerel Tepe Aşımı</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-7/kural">1. Algoritma</a>
@@ -1369,6 +1555,21 @@
       <li><span class="adim-no">Adım 2</span><strong>Yeni planı karşılaştırın</strong>Puan aynıysa veya yükselirse yeni plandan devam edin. Puan düşerse algoritma rastgele bir seçim yapar. Düşüş büyüdükçe yeni planı kabul etme olasılığı azalır.</li>
       <li><span class="adim-no">Adım 3</span><strong>Giderek daha seçici olun</strong>Zamanla aynı düşüşü kabul etme olasılığını azaltın. Buna “soğuma” denir. Arama bittiğinde denediğiniz en yüksek puanlı planı alın.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Tepe tırmanma yerel tepede durur; benzetimli tavlama başta geçici düşüşü kabul edip ana zirveyi arar</figcaption>
+      <svg viewBox="0 0 640 128" role="img" aria-label="Başlangıçta sıcaklık yüksekken küçük puan düşüşleri kabul edilerek sığ tepeden çıkılır ve zamanla soğuyarak yüksek zirvede kararlılaşılır.">
+        <path d="M 20 102 Q 120 38 196 74 Q 250 100 310 72 Q 418 4 510 54 Q 565 84 620 102 Z" fill="var(--vurgu-acik)" opacity="0.5"/>
+        <path d="M 20 102 Q 120 38 196 74 Q 250 100 310 72 Q 418 4 510 54 Q 565 84 620 102" fill="none" stroke="var(--murekkep-2)" stroke-width="2"/>
+        <circle cx="126" cy="57" r="5.5" fill="var(--turuncu)"/>
+        <text class="sema-yazi" x="126" y="43" text-anchor="middle" fill="var(--turuncu)">Tepe tırmanma burada kalır</text>
+        <path d="M 134 58 Q 245 108 416 28" fill="none" stroke="var(--vurgu)" stroke-width="2.3" stroke-dasharray="5 3"/>
+        <circle cx="422" cy="27" r="6" fill="var(--yesil)"/>
+        <text class="sema-vurgu" x="422" y="16" text-anchor="middle" fill="var(--yesil)">Tavlama · Ana zirve</text>
+        <rect x="44" y="110" width="552" height="8" rx="4" fill="var(--kart-2)"/>
+        <rect x="44" y="110" width="220" height="8" rx="4" fill="var(--turuncu)" opacity="0.75"/>
+        <rect x="264" y="110" width="332" height="8" rx="4" fill="var(--vurgu)" opacity="0.75"/>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Sınırı nedir?</strong> Yöntem en iyi çözümü bulmayı garanti etmez. Güvenli olmayan seçenekleri baştan eleyin. Rastgele değişiklikleri yalnızca kâğıt üzerinde deneyin. Bu yöntemle tedavi seçmeyin.
     </div>
@@ -1511,10 +1712,17 @@
 
 <!-- ==================== 8 · Minimax Regret and Multi-Criteria Decision Analysis ==================== -->
 <section class="view" id="v-modul-8" data-view="modul-8" data-baslik="8. En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi" aria-labelledby="baslik-8">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 8 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="denge">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Belirsizlik &amp; Öncelik · Matris</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 8 / 9</p>
     <h2 class="yontem" id="baslik-8" tabindex="-1" data-ara>En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi <span class="diger-ad" lang="en">(Minimax Regret and Multi-Criteria Decision Analysis)</span></h2>
     <p class="slogan" data-ara>En büyük olası kaybı sınırlamakla öncelikleri tartmak nasıl ayrılır?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-denge.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Dengeli pirinç terazi, öncelik ağırlıkları ve topoğrafik karar haritası suluboya levhası">
+      <figcaption class="levha-altyazi">Minimax Pişmanlık · Ağırlıklı ÇÖKA</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-8/kural">1. Algoritma</a>
@@ -1532,6 +1740,20 @@
       <li><span class="adim-no">Olası durumlar</span><strong>En büyük farkı bulun</strong>Her sütundaki en yüksek puandan seçeneklerin puanlarını çıkarın. Her satırdaki en büyük farkı bulun. Bu farkın en küçük olduğu seçenek öne çıkar.</li>
       <li><span class="adim-no">Ölçütler</span><strong>Önceliklerinizi tartın</strong>Sütunlar ölçütleri gösteriyorsa her birine önemine göre ağırlık verin. En yüksek ağırlıklı ortalamayı bulun. Öncelikler değişince sıralama da değişiyor mu?</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">İki farklı karar sorusu · Belirsiz durumlarda pişmanlığı sınırlamak vs. bilinen öncelikleri tartmak</figcaption>
+      <svg viewBox="0 0 640 122" role="img" aria-label="Solda hangi durumun gerçekleşeceği belirsizken en büyük puan kaybını en küçük tutan seçenek seçilir; sağda ölçütler önem ağırlıklarıyla çarpılıp toplanır.">
+        <rect x="14" y="12" width="294" height="96" rx="10" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
+        <text class="sema-yazi" x="28" y="34" fill="var(--sari)">Olası durumlar belirsiz → Minimax Pişmanlık</text>
+        <rect x="28" y="48" width="160" height="14" rx="4" fill="var(--kirmizi)" opacity="0.75"/><text class="sema-alt" x="196" y="59">En büyük fark: 55</text>
+        <rect x="28" y="72" width="52" height="14" rx="4" fill="var(--yesil)"/><text class="sema-yazi" x="88" y="83" fill="var(--yesil)">En büyük fark: 14 ✓</text>
+
+        <rect x="332" y="12" width="294" height="96" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.3"/>
+        <text class="sema-vurgu" x="346" y="34">Öncelikler biliniyor → Çok Ölçütlü (ÇÖKA)</text>
+        <rect x="346" y="50" width="84" height="18" rx="4" fill="var(--vurgu)"/><rect x="434" y="50" width="66" height="18" rx="4" fill="var(--camgobegi)"/><rect x="504" y="50" width="52" height="18" rx="4" fill="var(--mor)"/>
+        <text class="sema-alt" x="346" y="88">Ölçüt puanları × önem ağırlıkları = Ağırlıklı ortalama</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Hangi hesabı kullanmalı?</strong> Olası durumlarda en büyük farkı sınırlamak için durumların olasılıklarını bilmeniz gerekmez. Ağırlıklı ortalamada ise verdiğiniz önem sonucu değiştirir. Önce kabul edilemez seçenekleri eleyin. Örnek puanlar kurgusaldır ve tedavi etkililiğini göstermez.
     </div>
@@ -1678,10 +1900,17 @@
 
 <!-- ==================== 9 · Kelly Criterion ==================== -->
 <section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Kelly ölçütü" aria-labelledby="baslik-9">
-  <header class="oturum-bas">
-    <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 9 / 9</p>
+  <header class="oturum-bas oturum-kapak" data-aile="denge">
+    <div class="oturum-metin">
+      <span class="aile-rozet">Ardışık Risk · Orantılı Pay</span>
+      <p class="ust-baslik"><a href="#/">Tüm yöntemler</a> · Bölüm 9 / 9</p>
     <h2 class="yontem" id="baslik-9" tabindex="-1" data-ara>Kelly ölçütü <span class="diger-ad" lang="en">(Kelly Criterion)</span></h2>
     <p class="slogan" data-ara>Ardışık kararlarda her seferinde ne kadarını riske atmalı?</p>
+    </div>
+    <figure class="oturum-levha">
+      <img src="levha-denge.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Orantılı ayrılmış ahşap pullar, pirinç terazi ve uzun vadeli büyüme zirvesi suluboya levhası">
+      <figcaption class="levha-altyazi">Tam &amp; Yarım Kelly · Logaritmik Büyüme</figcaption>
+    </figure>
   </header>
   <nav class="adimlar" aria-label="Bölüm adımları">
     <a href="#/modul-9/kural">1. Algoritma</a>
@@ -1698,6 +1927,21 @@
       <li><span class="adim-no">Adım 2</span><strong>Payı hesaplayın</strong>Kaybetme olasılığını birim başına net kazanca bölün. Bulduğunuz değeri kazanma olasılığından çıkarın. Sonuç pozitifse bu oran tam Kelly payıdır. Aksi hâlde pay sıfırdır.</li>
       <li><span class="adim-no">Adım 3</span><strong>Güncel toplama uygulayın</strong>Koşullar aynı kaldıkça oranı koruyun. Her turda ayırdığınız miktarı o anki toplam üzerinden yeniden hesaplayın. Kayıptan sonra bu miktar küçülür.</li>
     </ol>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Her turda ayrılan pay ve uzun vadeli büyüme · Fazla büyük pay, avantajlı oyunda bile puanı eritir</figcaption>
+      <svg viewBox="0 0 640 128" role="img" aria-label="Beklenen logaritmik büyüme eğrisi Tam Kelly payında zirve yapar; Yarım Kelly daha az dalgalanmayla büyümenin büyük kısmını korur; eşik aşılırsa uzun vadeli büyüme sıfırın altına iner.">
+        <rect x="44" y="14" width="356" height="66" fill="var(--yesil-z)" opacity="0.45"/>
+        <rect x="400" y="80" width="212" height="34" fill="var(--kirmizi-z)" opacity="0.48"/>
+        <line x1="44" y1="80" x2="612" y2="80" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <path d="M 44 80 Q 220 -12 400 80 Q 495 126 596 112" fill="none" stroke="var(--vurgu)" stroke-width="2.6"/>
+        <circle cx="136" cy="44" r="5" fill="var(--camgobegi)"/>
+        <text class="sema-yazi" x="136" y="31" text-anchor="middle" fill="var(--camgobegi)">Yarım Kelly</text>
+        <circle cx="224" cy="34" r="5.5" fill="var(--vurgu)"/>
+        <text class="sema-vurgu" x="224" y="21" text-anchor="middle">Tam Kelly (Zirve)</text>
+        <circle cx="400" cy="80" r="5" fill="var(--kirmizi)"/>
+        <text class="sema-yazi" x="506" y="102" text-anchor="middle" fill="var(--kirmizi)">Aşırı pay → uzun vadede erime</text>
+      </svg>
+    </figure>
     <div class="uyari-kutu" data-ara>
       <strong>Hangi koşullarda geçerli?</strong> Bu modelde her tur bağımsızdır. Olasılık ve kazanç oranı bilinir ve değişmez. Yanlış tahminler hesaplanan payı fazla büyük gösterebilir. Yöntem kayıpları önlemez. Projeler veya ilişkiler için bir zaman yüzdesi vermez, tükenmişlik riskini ölçmez.
     </div>
