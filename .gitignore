@@ -5,3 +5,4 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+node_modules/

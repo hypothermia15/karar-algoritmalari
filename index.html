@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karar Algoritmaları · Doç. Dr. Miraç Barış Usta</title>
-<meta name="description" content="İnsan ilişkileri, yaşam seçimleri ve klinik kararlar için 9 temel karar algoritması: sade anlatım, klinik ve günlük örnekler, etkileşimli araçlar ve 20 doğrulanmış kaynak.">
+<meta name="description" content="İlişkiler, gündelik seçimler ve klinik eğitim için Karar Pusulası. Beş sorudan birini seçin, dokuz karar kuralını örneklerle deneyin.">
 <meta name="author" content="Miraç Barış Usta">
 <meta name="theme-color" content="#f6f5f2">
 <meta property="og:title" content="Karar Algoritmaları · İlişkiler, Seçimler ve Klinik İçin Sade Rehber">
-<meta property="og:description" content="Hekimler ve okurlar için teknik jargonsuz 9 karar algoritması: önce sade kural, sonra insan ilişkileri ve klinik örnekleri, ardından etkileşimli deney.">
+<meta property="og:description" content="Gündelik bir soruyla başlayın. Dokuz karar kuralını hesaplayıcılarda deneyin ve 18 soruyla kendinizi sınayın.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miracbarisusta.com/karar-algoritmalari/">
 <link rel="canonical" href="https://miracbarisusta.com/karar-algoritmalari/">
@@ -62,10 +62,10 @@
     <li><a href="#/modul-7" data-nav="modul-7"><span class="nav-no">7</span><span>Konfor Alanından Çıkış</span><span class="nav-durum" data-durum-nav="modul-7"></span></a></li>
   </ol>
 
-  <p class="nav-baslik">IV · Ek İki Karar Kuralı</p>
+  <p class="nav-baslik">IV · Öncelikler ve kaynaklar</p>
   <ol class="nav-liste">
     <li class="nav-ek"><a href="#/modul-8" data-nav="modul-8"><span class="nav-no">8</span><span>En Az Pişmanlık &amp; Ortak Karar</span><span class="nav-durum" data-durum-nav="modul-8"></span></a></li>
-    <li class="nav-ek"><a href="#/modul-9" data-nav="modul-9"><span class="nav-no">9</span><span>Tükenmeden Yatırım (Kelly)</span><span class="nav-durum" data-durum-nav="modul-9"></span></a></li>
+    <li class="nav-ek"><a href="#/modul-9" data-nav="modul-9"><span class="nav-no">9</span><span>Kaynak Payı (Kelly)</span><span class="nav-durum" data-durum-nav="modul-9"></span></a></li>
   </ol>
 
   <p class="nav-baslik">Araçlar</p>
@@ -83,26 +83,70 @@
 <!-- ==================== GİRİŞ ==================== -->
 <section class="view aktif" id="v-giris" data-view="giris" data-baslik="Giriş" aria-label="Giriş">
   <div class="kahraman">
-    <p class="ust-baslik">Sade Etkileşimli Rehber · Aralık 2026</p>
+    <p class="ust-baslik">Etkileşimli rehber · Doç. Dr. Miraç Barış Usta</p>
     <h1 tabindex="-1">Karar Algoritmaları</h1>
-    <p class="alt-baslik">İnsan ilişkileri, yaşam seçimleri ve klinik pratik için dokuz yalın kural</p>
-    <p class="kahraman-metin" data-ara>Hekimler de herkes gibi her gün eksik bilgiyle karar verir: Bir tarama testi pozitif çıktığında gerçekten ne kadar kaygılanmalı? Ne zaman aramayı bırakıp karar vermeli? Yoğun bir poliklinik gününde ya da aile yaşamında hangi işi öne almalı? Bu rehber, bilgisayar bilimi ve karar kuramının en yararlı <strong>dokuz kuralını</strong> ağır matematik jargonu olmadan, önce <strong>sade anlatımla</strong>, sonra <strong>ilişki ve klinik örnekleriyle</strong>, ardından <strong>etkileşimli denemelerle</strong> sunar.</p>
+    <p class="alt-baslik" data-ara>İnsan ilişkilerinde, günlük yaşamda ve klinik eğitimde dokuz karar kuralı</p>
 
-    <div class="kahraman-dugmeler">
-      <a class="dugme dugme-vurgu" href="#/modul-1">1. Kuraldan Başla <span aria-hidden="true">→</span></a>
-      <a class="dugme dugme-ikincil" href="#/pusula">Hangi Kural Bana Uygun?</a>
-      <a class="dugme dugme-ikincil" href="#/test">18 Soruluk Test</a>
-    </div>
-
-    <div class="kahraman-kpi">
-      <div class="kpi"><span class="kpi-deger">9 Kural</span><span class="kpi-alt">Her biri 3 adımda okunabilir sade anlatım</span></div>
-      <div class="kpi"><span class="kpi-deger">İlişki &amp; Klinik</span><span class="kpi-alt">Her kuralda bir insan ilişkisi, bir klinik örnek</span></div>
-      <div class="kpi"><span class="kpi-deger">Etkileşimli</span><span class="kpi-alt">Kendi verinizle hemen deneyebileceğiniz araçlar</span></div>
-      <div class="kpi"><span class="kpi-deger">20 Kaynak</span><span class="kpi-alt">DOI ve ISBN ile doğrulanmış bilimsel temel</span></div>
-    </div>
-
+    <section class="pusula-ana" id="giris-pusula" aria-labelledby="pusula-baslik">
+      <header>
+        <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="22" cy="22" r="19"/><path d="M22 4v4m18 14h-4M22 40v-4M4 22h4"/>
+          <path d="m31 12-5 14-14 6 6-14z"/><path d="m31 12-5 14-8-8z" fill="currentColor"/>
+          <circle cx="22" cy="22" r="2" fill="var(--kart)"/>
+        </svg>
+        <div><h2 id="pusula-baslik">Karar Pusulası</h2><p>Bugün aklınızda hangi soru var?</p></div>
+      </header>
+      <div class="pusula-sorular" aria-label="Örnek sorular">
+        <button type="button" class="pusula-soru" aria-controls="yanit-1" aria-expanded="true" data-ara>İlişkime devam etmeli miyim?</button>
+        <div class="pusula-yanit" id="yanit-1">
+          <p class="ust-baslik">Kural 8 · Ortak karar</p>
+          <h3>Bir sonraki adımı düşünün</h3>
+          <p>Konuşmak, beklentileri yazmak veya destek aramak arasında kalabilirsiniz. Örnekte önceliklerinizi değiştirin ve sıralamaya bakın. Bir ilişkiyi sürdürme kararını puana bağlamayın.</p>
+          <a class="dugme dugme-vurgu" href="#/modul-8/hesap" data-ornek="bag">Seçenekleri karşılaştır <span aria-hidden="true">→</span></a>
+          <a class="incele" href="#/modul-8">Önce kuralı oku</a>
+        </div>
+        <button type="button" class="pusula-soru" aria-controls="yanit-2" aria-expanded="true" data-ara>Daha iyi bir seçenek beklemeli miyim?</button>
+        <div class="pusula-yanit" id="yanit-2">
+          <p class="ust-baslik">Kural 1 · Optimum durdurma</p>
+          <h3>Ne zaman karar vermeli?</h3>
+          <p>15 adayla sırayla görüşeceğinizi düşünün. Önceki adaylara geri dönme olasılığını değiştirin. Kaç görüşmeyi gözleme ayırmak mantıklı olur?</p>
+          <a class="dugme dugme-vurgu" href="#/modul-1/hesap" data-ornek="15|aday|0">15 adayla dene <span aria-hidden="true">→</span></a>
+          <a class="incele" href="#/modul-1">Önce kuralı oku</a>
+        </div>
+        <button type="button" class="pusula-soru" aria-controls="yanit-3" aria-expanded="true" data-ara>Çocuğumun tarama sonucu ne anlama geliyor?</button>
+        <div class="pusula-yanit" id="yanit-3">
+          <p class="ust-baslik">Kural 5 · Bayes</p>
+          <h3>Pozitif sonucu yorumlayın</h3>
+          <p>Aynı test okulda ve poliklinikte neden farklı sonuç verir? İki örnekte 1.000 kişiden kaçının doğru ve yanlış pozitif çıktığını karşılaştırın. Bu örnekler kişisel tanı koymaz.</p>
+          <a class="dugme dugme-vurgu" href="#/modul-5/hesap" data-ornek="tarama">Tarama örneğini aç <span aria-hidden="true">→</span></a>
+          <a class="incele" href="#/modul-5">Önce kuralı oku</a>
+        </div>
+        <button type="button" class="pusula-soru" aria-controls="yanit-4" aria-expanded="true" data-ara>Bugün hangi sorumluluğumu önce ele almalıyım?</button>
+        <div class="pusula-yanit" id="yanit-4">
+          <p class="ust-baslik">Kural 3 · Sıralama</p>
+          <h3>Zamanı ve önemi tartın</h3>
+          <p>Rutin aile ve iş görevlerinin sürelerini değiştirin. Bekleme yükünü azaltmakla işleri zamanında bitirmek aynı sırayı mı veriyor? Acil durumları bu karşılaştırmaya katmayın.</p>
+          <a class="dugme dugme-vurgu" href="#/modul-3/hesap" data-ornek="iliski">Günümü planla <span aria-hidden="true">→</span></a>
+          <a class="incele" href="#/modul-3">Önce kuralı oku</a>
+        </div>
+        <button type="button" class="pusula-soru" aria-controls="yanit-5" aria-expanded="true" data-ara>Bir davranış değişikliğine fazla mı anlam yüklüyorum?</button>
+        <div class="pusula-yanit" id="yanit-5">
+          <p class="ust-baslik">Kural 6 · Aşırı öğrenme</p>
+          <h3>Tek bir değişim mi, eğilim mi?</h3>
+          <p>On gözleme uyan üç eğri göreceksiniz. Hangisinin gizli beş ölçümü daha iyi tahmin edeceğini seçin, ardından tahmin hatalarını karşılaştırın.</p>
+          <a class="dugme dugme-vurgu" href="#/modul-6/sim">Tahmin oyununu aç <span aria-hidden="true">→</span></a>
+          <a class="incele" href="#/modul-6">Önce kuralı oku</a>
+        </div>
+      </div>
+      <a class="tum-konular" href="#/pusula">Başka bir karar için iki soruyla kural bul <span aria-hidden="true">→</span></a>
+    </section>
+    <nav class="kahraman-dugmeler" aria-label="Kısa yollar">
+      <a href="#/giris/kurallar">9 kuralı karşılaştır</a>
+      <a href="#/test">18 soruyla kendini sına</a>
+      <a href="#/kaynakca">20 kaynağı incele</a>
+    </nav>
     <aside class="bilgi-not">
-      <strong>Hazırlayan:</strong> Doç. Dr. Miraç Barış Usta (Ondokuz Mayıs Üniversitesi Tıp Fakültesi). Eğitim ve karar okuryazarlığı amaçlıdır; klinik tanı ya da tedavi yerine geçmez. Kuramsal çerçeve <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a> ve birincil makalelere dayanır; teknik formüller her modülde “Meraklısına” başlığı altında katlı tutulmuştur.
+      Bu rehber eğitim amaçlıdır. Klinik örnekler ve ilişki puanları kurgusaldır. Acil durumlarda bu araçları kullanmayın. Kuramsal çerçeve <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a> ve ilgili araştırmalara dayanır.
     </aside>
   </div>
 
@@ -119,7 +163,7 @@
   <section aria-labelledby="kat-1">
     <h2 id="kat-1" class="bolum-baslik">I · Seçmek ve Denemek</h2>
     <ol class="kartlar">
-      <li><a class="kart" href="#/modul-1" data-kart="modul-1"><span class="kart-no">1</span><span class="kart-govde"><span class="kart-ust">Kural 1 · Optimum Durdurma</span><span class="kart-baslik">%37 Kuralı: Ne Zaman Aramayı Bırakmalı?</span><span class="kart-slogan">Eş, terapist ya da ekip arkadaşı seçerken önce ölçüt belirle, sonra en iyiyi geçen ilk kişiyi seç.</span><span class="kart-meta">Seçim hesaplayıcı + 15 görüşme oyunu</span><span class="kart-durum" data-durum="modul-1"></span></span></a></li>
+      <li><a class="kart" href="#/modul-1" data-kart="modul-1"><span class="kart-no">1</span><span class="kart-govde"><span class="kart-ust">Kural 1 · Optimum Durdurma</span><span class="kart-baslik">%37 Kuralı: Ne Zaman Aramayı Bırakmalı?</span><span class="kart-slogan">Sırayla gelen adayları değerlendirmek için önce kaç görüşme ayırmak gerekir?</span><span class="kart-meta">Seçim hesaplayıcı + 15 görüşme oyunu</span><span class="kart-durum" data-durum="modul-1"></span></span></a></li>
       <li><a class="kart" href="#/modul-2" data-kart="modul-2"><span class="kart-no">2</span><span class="kart-govde"><span class="kart-ust">Kural 2 · Çok Kollu Haydut</span><span class="kart-baslik">Keşfet ya da Kal</span><span class="kart-slogan">Zamanın çoksa yeni bağlar ve yöntemler dene; zamanın azaldıkça iyi gelende derinleş.</span><span class="kart-meta">Sosyal çevre ve klinik başa çıkma deneyi</span><span class="kart-durum" data-durum="modul-2"></span></span></a></li>
     </ol>
   </section>
@@ -127,8 +171,8 @@
   <section aria-labelledby="kat-2">
     <h2 id="kat-2" class="bolum-baslik">II · Zaman ve Bellek</h2>
     <ol class="kartlar">
-      <li><a class="kart" href="#/modul-3" data-kart="modul-3"><span class="kart-no">3</span><span class="kart-govde"><span class="kart-ust">Kural 3 · Çizelgeleme</span><span class="kart-baslik">Öncelik Sıralama ve Dikkat Bölünmesi</span><span class="kart-slogan">Poliklinik ve aile yükünde kısa ama kritik işi öne al; hepsi yetişmiyorsa en uzun tek işi bırak.</span><span class="kart-meta">Poliklinik &amp; aile planlayıcı + kesinti ölçer</span><span class="kart-durum" data-durum="modul-3"></span></span></a></li>
-      <li><a class="kart" href="#/modul-4" data-kart="modul-4"><span class="kart-no">4</span><span class="kart-govde"><span class="kart-ust">Kural 4 · Önbellekleme (LRU)</span><span class="kart-baslik">Zihinsel Önbellek: Neden Unuturuz?</span><span class="kart-slogan">En son görüştüğün kişi veya en son baktığın tanı, yakında yine karşına çıkacak en güçlü adaydır.</span><span class="kart-meta">İlişki halkası ve poliklinik bellek deneyi</span><span class="kart-durum" data-durum="modul-4"></span></span></a></li>
+      <li><a class="kart" href="#/modul-3" data-kart="modul-3"><span class="kart-no">3</span><span class="kart-govde"><span class="kart-ust">Kural 3 · Çizelgeleme</span><span class="kart-baslik">Öncelik Sıralama ve Dikkat Bölünmesi</span><span class="kart-slogan">Rutin işler için bekleme süresiyle teslim tarihini gözeten farklı sıralamaları karşılaştırın.</span><span class="kart-meta">Poliklinik &amp; aile planlayıcı + kesinti ölçer</span><span class="kart-durum" data-durum="modul-3"></span></span></a></li>
+      <li><a class="kart" href="#/modul-4" data-kart="modul-4"><span class="kart-no">4</span><span class="kart-govde"><span class="kart-ust">Kural 4 · Önbellekleme (LRU)</span><span class="kart-baslik">Zihinsel Önbellek: Neden Unuturuz?</span><span class="kart-slogan">Yakın zamanda kullandığınız bilgileri el altında tutmak hangi koşullarda işe yarar?</span><span class="kart-meta">İlişki halkası ve poliklinik bellek deneyi</span><span class="kart-durum" data-durum="modul-4"></span></span></a></li>
     </ol>
   </section>
 
@@ -136,16 +180,16 @@
     <h2 id="kat-3" class="bolum-baslik">III · Kanıt ve Değişim</h2>
     <ol class="kartlar">
       <li><a class="kart" href="#/modul-5" data-kart="modul-5"><span class="kart-no">5</span><span class="kart-govde"><span class="kart-ust">Kural 5 · Bayes Güncellemesi</span><span class="kart-baslik">Taban Oranı: Tek Bir İşaret Ne Söyler?</span><span class="kart-slogan">Tarama testinde de ilişkide de tek bir işareti yorumlamadan önce başlangıç sıklığına bak.</span><span class="kart-meta">1.000 kişilik tarama ve ilişki matrisi</span><span class="kart-durum" data-durum="modul-5"></span></span></a></li>
-      <li><a class="kart" href="#/modul-6" data-kart="modul-6"><span class="kart-no">6</span><span class="kart-govde"><span class="kart-ust">Kural 6 · Aşırı Öğrenme</span><span class="kart-baslik">Aşırı Yorumlama: Gürültüyü Kural Sanmak</span><span class="kart-slogan">Anlık ruh hâli dalgalanmalarına ya da az hastalı veriye karmaşık hikâyeler uydurma tuzağı.</span><span class="kart-meta">Belirti gürültüsü ve 5 hafta tahmin oyunu</span><span class="kart-durum" data-durum="modul-6"></span></span></a></li>
+      <li><a class="kart" href="#/modul-6" data-kart="modul-6"><span class="kart-no">6</span><span class="kart-govde"><span class="kart-ust">Kural 6 · Aşırı Öğrenme</span><span class="kart-baslik">Aşırı Yorumlama: Gürültüyü Kural Sanmak</span><span class="kart-slogan">Anlık ruh hâli dalgalanmalarına ya da az hastalı veriye karmaşık hikâyeler uydurma tuzağı.</span><span class="kart-meta">10 gözlemden 5 gizli ölçümü tahmin et</span><span class="kart-durum" data-durum="modul-6"></span></span></a></li>
       <li><a class="kart" href="#/modul-7" data-kart="modul-7"><span class="kart-no">7</span><span class="kart-govde"><span class="kart-ust">Kural 7 · Tavlama Benzetimi</span><span class="kart-baslik">Konfor Alanından Çıkış</span><span class="kart-slogan">Tıkanmış bir ilişkide ya da alışkanlıkta daha iyi bir denge için başta küçük bir rahatsızlığı göze al.</span><span class="kart-meta">Konfor alanından çıkış yarışı</span><span class="kart-durum" data-durum="modul-7"></span></span></a></li>
     </ol>
   </section>
 
   <section aria-labelledby="kat-4">
-    <h2 id="kat-4" class="bolum-baslik">IV · Koleksiyonu Tamamlayan 2 Ek Kural</h2>
+    <h2 id="kat-4" class="bolum-baslik">IV · Öncelikler ve Kaynaklar</h2>
     <ol class="kartlar">
       <li><a class="kart kart-ek" href="#/modul-8" data-kart="modul-8"><span class="kart-no">8</span><span class="kart-govde"><span class="kart-ust">Ek Kural 8 · Minimax Regret</span><span class="kart-baslik">En Az Pişmanlık ve Ortak Karar</span><span class="kart-slogan">Gelecek belirsizken en büyük olası pişmanlığı küçük tut; aileyle öncelikleri birlikte tart.</span><span class="kart-meta">Tedavi ve yaşam kararı matrisi</span><span class="kart-durum" data-durum="modul-8"></span></span></a></li>
-      <li><a class="kart kart-ek" href="#/modul-9" data-kart="modul-9"><span class="kart-no">9</span><span class="kart-govde"><span class="kart-ust">Ek Kural 9 · Kelly Ölçütü</span><span class="kart-baslik">Tükenmeden Yatırım (Ölçülü Bağlanma)</span><span class="kart-slogan">Enerjinin ve güveninin tamamını tek bir belirsiz yere bağlama; tükenmişlik sınırını bil.</span><span class="kart-meta">Duygusal enerji payı ve tükenmişlik deneyi</span><span class="kart-durum" data-durum="modul-9"></span></span></a></li>
+      <li><a class="kart kart-ek" href="#/modul-9" data-kart="modul-9"><span class="kart-no">9</span><span class="kart-govde"><span class="kart-ust">Ek Kural 9 · Kelly Ölçütü</span><span class="kart-baslik">Belirsizlikte Kaynak Payı</span><span class="kart-slogan">Belirsiz bir simülasyonda ayırdığınız pay, kalan bütçenizi nasıl değiştirir?</span><span class="kart-meta">Farklı paylarla bütçe simülasyonu</span><span class="kart-durum" data-durum="modul-9"></span></span></a></li>
     </ol>
   </section>
 
@@ -157,23 +201,23 @@
     </ol>
   </section>
 
-  <section aria-labelledby="tek-bakis-b">
+  <section id="giris-kurallar" aria-labelledby="tek-bakis-b">
     <h2 id="tek-bakis-b" class="bolum-baslik">Tek Bakışta 9 Kural</h2>
     <div class="ozet-tablo-kap">
       <table>
         <thead>
-          <tr><th>Önündeki Durum</th><th>Kural</th><th>Tek Cümlede Yapacağın Şey</th></tr>
+          <tr><th>Önündeki Durum</th><th>Kural</th><th>Deneyde neye bakmalı?</th></tr>
         </thead>
         <tbody>
-          <tr><td>Sırayla gelen kişiler/seçenekler</td><td><a href="#/modul-1">1. %37 Kuralı</a></td><td>İlk %37’de yalnızca ölçüt belirle; sonra o çıtayı geçen ilk adayı seç.</td></tr>
+          <tr><td>Sırayla gelen kişiler/seçenekler</td><td><a href="#/modul-1">1. %37 Kuralı</a></td><td>Geri dönüş yoksa çok sayıda rastgele adayın yaklaşık ilk %37’sini gözleyip eşiği geçen ilk adayı seçmeyi dene.</td></tr>
           <tr><td>Yeni denemek mi, bildiğinle kalmak mı?</td><td><a href="#/modul-2">2. Keşfet ya da Kal</a></td><td>Önünde uzun zaman varsa keşfet; süre daraldıkça en iyi bildiğinle derinleş.</td></tr>
-          <tr><td>Biriken işler ve sürekli kesintiler</td><td><a href="#/modul-3">3. Öncelik Sıralama</a></td><td>Kısa ve kritik işi öne al; hepsi yetişmiyorsa en uzun tek işi bırak.</td></tr>
+          <tr><td>Biriken işler ve sürekli kesintiler</td><td><a href="#/modul-3">3. Öncelik Sıralama</a></td><td>Rutin işlerde süreyi, önemi ve teslim zamanını karşılaştır. Acilleri ayrı tut.</td></tr>
           <tr><td>Dolu zihin, masa ve ilişki çevresi</td><td><a href="#/modul-4">4. Zihinsel Önbellek</a></td><td>En son kullandığını en üste al; uzun süredir dokunmadığını arşive kaldır.</td></tr>
           <tr><td>Pozitif tarama testi / soğuk bir mesaj</td><td><a href="#/modul-5">5. Taban Oranı (Bayes)</a></td><td>Önce sıklığı sor ve 1.000 kişide kaç gerçek, kaç yanlış alarm olduğunu say.</td></tr>
-          <tr><td>Az veride anlık iniş çıkışlar</td><td><a href="#/modul-6">6. Aşırı Yorumlama</a></td><td>Her günlük dalgalanmaya hikâye yazma; 2–3 temel eğilime bak.</td></tr>
+          <tr><td>Az veride anlık iniş çıkışlar</td><td><a href="#/modul-6">6. Aşırı Yorumlama</a></td><td>Bir açıklamayı, modeli kurarken görmediğin ölçümlerde sına.</td></tr>
           <tr><td>Tıkanmış konfor alanı / rutin</td><td><a href="#/modul-7">7. Konfor Alanından Çıkış</a></td><td>Başta geçici zorlanmayı göze al, daha iyi dengeye geçince durul.</td></tr>
-          <tr><td>Aynı anda duran 2–3 zor seçenek</td><td><a href="#/modul-8">8. En Az Pişmanlık</a></td><td>Hiçbir senaryoda ağır pişmanlık bırakmayan seçeneği bul; önceliği tart.</td></tr>
-          <tr><td>Umutlu ama belirsiz büyük yatırım</td><td><a href="#/modul-9">9. Tükenmeden Yatırım</a></td><td>Avantaj sende olsa da tüm enerjini tek yere bağlama; güvenlik payı bırak.</td></tr>
+          <tr><td>Aynı anda duran 2–3 zor seçenek</td><td><a href="#/modul-8">8. En Az Pişmanlık</a></td><td>En büyük puan farklarını karşılaştır, eşit kalan seçenekleri birlikte değerlendir.</td></tr>
+          <tr><td>Umutlu ama belirsiz büyük yatırım</td><td><a href="#/modul-9">9. Kaynak Payı</a></td><td>Ayrılan pay değişince simülasyondaki kayıpların nasıl değiştiğine bak.</td></tr>
         </tbody>
       </table>
     </div>
@@ -185,10 +229,11 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Kural 1 · Optimum Durdurma (Sekreter / Evlilik Problemi)</p>
     <h2 tabindex="-1">%37 Kuralı: Ne Zaman Aramayı Bırakıp Seçmeli?</h2>
-    <p class="slogan">Çok erken karar verirsen daha iyisini kaçırırsın; çok beklersen en iyisini geride bırakırsın.</p>
+    <p class="slogan">İlk görüşmelerden ne öğrenirsin? Kararı ertelemenin bedeli ne zaman artar?</p>
     <p class="okuma-bilgi">~3 dk okuma · 1 hesaplayıcı + 15 görüşme oyunu</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-1/kural">1. Kural Nedir?</a>
     <a href="#/modul-1/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-1/hesap">3. Kendin Dene</a>
@@ -197,11 +242,11 @@
 
   <section class="adim" id="modul-1-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Karşınıza seçenekler aynı anda değil de <strong>sırayla</strong> çıkıyorsa ve pas geçtiğiniz seçeneğe geri dönmek zorsa, en büyük soru şudur: <em>“Yeterince gördüm mü, artık karar vermeli miyim?”</em> Matematik bu ikileme şaşırtıcı derecede yalın bir yanıt verir <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>:</p>
+    <p data-ara>Bir ekip kuruyorsun. Kaç kişiyle görüşeceğini biliyorsun, adaylar rastgele sırayla geliyor. Yalnızca o ana kadar görüştüklerini sıralayabiliyorsun. Geri dönüş yoksa en yüksek sıradaki adayı seçme olasılığını nasıl artırırsın? <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a></p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>İlk %37’yi yalnızca izle</strong>Toplam sürenin ya da aday sayısının ilk üçte birinde (%37) hiç karar verme; sadece standardını öğren.</li>
-      <li><span class="adim-no">Adım 2</span><strong>En iyiyi aklında tut</strong>İlk %37’de karşılaştığın en uyumlu kişiyi ya da en iyi seçeneği ölçüt (çıta) olarak belirle.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Çıtayı geçen ilk adayı seç</strong>Kalan dönemde bu çıtayı aşan <em>ilk</em> seçenekle karşılaştığında bekleme, hemen karar ver.</li>
+      <li><span class="adim-no">Adım 1</span><strong>İlk bölümü gözleme ayır</strong>Aday sayısı çok büyükse yaklaşık %37’sini gözle. Küçük gruplarda eşiği aşağıdaki araç hesaplar.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Ölçütünü belirle</strong>Gözlem grubunda en iyi bulduğun aday, sonraki karşılaştırmalar için ölçüt olsun.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Çıtayı geçen ilk adayı seç</strong>Kimse çıtayı geçmezse ve seçim zorunluysa son adayı alırsın.</li>
     </ol>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Tek Bakışta %37 Kuralı</figcaption>
@@ -217,12 +262,12 @@
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> Bu kural reddedilen adaya geri dönülemeyeceğini varsayar. Eğer eski bir seçeneğe geri dönme şansınız varsa (örneğin yarı yarıya), daha uzun süre bekleyip %60’a kadar keşif yapmak daha kârlıdır <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>.
+      <strong>Geri dönüş mümkünse ne değişir?</strong> Hesaplayıcı, kimse çıtayı geçmezse ilk gruptaki en iyi adaya bir kez dönme şansı tanır. Bu şans %50 ise büyük gruplarda gözlem payı yaklaşık %61’e çıkar. <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel formül</summary>
       <div class="formul-ifade">r* / N → 1/e ≈ %36,8 &nbsp;|&nbsp; Geri dönüş olasılığı p iken r* / N → e<sup>p−1</sup></div>
-      <p class="formul-acik">Sonlu <em>N</em> adayda tam başarı olasılığı: <em>P(N, r, p) = (r/N) · [p + ∑<sub>k=r+1..N</sub> 1/(k−1)]</em>. N büyüdükçe optimum keşif oranı <em>1/e ≈ %36,8</em>, en iyiyi bulma olasılığı da %36,8 olur.</p>
+      <p class="formul-acik">İlk <em>r</em> adayı gözleyen stratejinin <em>N</em> aday arasından en iyiyi seçme olasılığı <em>P(N, r, p) = (r/N) · [p + ∑<sub>k=r+1..N</sub> 1/(k−1)]</em> (1 ≤ r ≤ N). İlk adayı doğrudan seçersen olasılık 1/N olur. Geri dönüş yoksa (p = 0) büyük gruplarda hem en iyi gözlem payı hem başarı olasılığı 1/e’ye yaklaşır.</p>
     </details>
   </section>
 
@@ -232,12 +277,12 @@
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
         <h4>Evlilik ve eş seçimi (“Evlilik Problemi”)</h4>
-        <p>Matematikte bu problem yıllarca “evlilik problemi” diye anıldı. 18–30 yaş arasındaki 12 yıllık bir dönemi düşünürsek, ilk %37’lik kısım (~4,4 yıl, yani 22–23 yaş) kişinin ne istediğini ve kimlerle uyum sağladığını tanıdığı dönemdir. Elbette gerçek sevgi tek bir sabit puan değildir, zamanla birlikte kurulur; ama kuralın dersi nettir: ne hiç tanımadan ilk adaya bağlan, ne de “daha iyisi çıkar” diye ömür boyu bekle.</p>
+        <p>İlk tanışmalar, bir ilişkide senin için neyin önemli olduğunu fark etmene yardımcı olabilir. Karşına kaç kişinin çıkacağını önceden bilmek ise çoğu zaman mümkün olmaz. İki tarafın tercihleri ve zaman içinde gelişen uyum da sonucu etkiler. Buradaki benzetme, beklentilerini nasıl şekillendirdiğini düşünmen içindir. Evlilik için bir yaş sınırı vermez.</p>
       </article>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Psikoterapist veya klinik ekip üyesi seçimi</h4>
-        <p>Bir hasta birkaç terapist adayıyla ön görüşme yaparken ya da bir klinik bölümü yeni bir psikolog/asistan ararken, ilk görüşmelerde beklenti çıtası oluşur. Adayların başka yerlerden teklif alıp hızla çekildiği bir süreçte ilk %37’yi tanıma amaçlı kullanıp ardından o çıtayı geçen ilk adayla ilerlemek, hem erken karar pişmanlığını hem de sonsuz kararsızlığı önler.</p>
+        <h4>Klinik ekibe yeni bir uzman seçmek</h4>
+        <p>Bir ekip 15 uzmanla görüşecek ve her görüşmenin sonunda teklif kararı verecek. Model ilk 5 görüşmeyi karşılaştırma için ayırır. Peki eski bir adaya tekrar teklif götürmek mümkün olsaydı bu sayı nasıl değişirdi?</p>
       </article>
     </div>
   </section>
@@ -246,16 +291,17 @@
     <h3>3. Kendin Dene</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Karar Hesaplayıcı: Kaçıncı Kişide / Yılda Karar Vermeli?</h4>
+        <h4>Hesaplayıcı hangi gözlem eşiğini buluyor?</h4>
         <span class="arac-rozet">Hızlı Hesaplayıcı</span>
       </div>
       <div class="hazir-cubuk">
         <span>Hazır örnek:</span>
-        <button type="button" class="chip-btn" data-m1-preset="12|yil|0">Eş arayışı (12 yıl)</button>
-        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 terapist / uzman</button>
-        <button type="button" class="chip-btn" data-m1-preset="18|ay|0">18 aylık yaşam kararı</button>
+        <button type="button" class="chip-btn" data-m1-preset="12|yil|0">Yılda bir seçenek (12 yıl)</button>
+        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 uzman adayı</button>
+        <button type="button" class="chip-btn" data-m1-preset="18|ay|0">Ayda bir seçenek (18 ay)</button>
         <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 ekip adayı (%50 geri dönüş)</button>
       </div>
+      <p class="sade-ipucu">Süre seçersen araç her yıl, ay veya gün başına tam bir yeni seçenek varsayar. Karşılaşmalar düzensizse aday sayısını kullan. Sonuç yalnızca bu modelin koşulları için geçerlidir.</p>
       <div class="girdi-grid">
         <div class="alan">
           <label for="m1-tur">Ne sayıyorsunuz?</label>
@@ -281,7 +327,7 @@
         <div class="metrik"><span class="m-etiket">Rastgele Seçseydin</span><span class="m-deger" id="m1-rastgele">—</span><span class="m-alt">Hiç kural olmadan</span></div>
       </div>
       <span id="m1-asimp" hidden></span>
-      <p class="karar-ozet" id="m1-ozet"></p>
+      <p class="karar-ozet" id="m1-ozet" aria-live="polite"></p>
       <div class="grafik-kap" id="m1-svg" aria-label="Bekleme süresine göre en iyiyi bulma olasılığı"></div>
     </div>
 
@@ -290,7 +336,7 @@
         <h4>Mini Oyun: 15 Görüşmede En Uyumlu Kişiyi Yakala</h4>
         <span class="arac-rozet arac-rozet-sim">Etkileşimli Oyun</span>
       </div>
-      <p class="sade-ipucu">Sırayla 15 kişiyle görüşüyorsunuz (ör. terapist veya eş adayı). Her kişinin <strong>uyum puanı</strong> (1–100) ancak görüştüğünüzde açılır; pas geçtiğiniz kişiye geri dönemezsiniz. Bakalım sezginiz mi, %37 kuralı mı kazanacak?</p>
+      <p class="sade-ipucu">15 görüşmede en yüksek puanı bulmaya çalış. Puanlar kurgusaldır ve tekrar etmez. Geçtiğin kişiye geri dönemezsin. Oyun sana sayısal puanı da gösterir. Karşılaştırma kuralı sadece sıralamayı kullanır.</p>
       <p class="karar-ozet" id="m1-durum" aria-live="polite"></p>
       <div class="kutu-izgara" id="m1-kutular"></div>
       <div class="dugme-satir">
@@ -305,7 +351,7 @@
     </div>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Sırayla gelen seçeneklerde ilk üçte birlik dilim karar verme değil, ölçüt belirleme dönemidir; sonrasında çıtayı geçen ilk iyi adayda dur.</p>
+      <p>Bir seçeneği değerlendirirken ilk görüşmelerin sana ne öğrettiğini düşün. %37, geri dönüşün olmadığı büyük gruplar için yaklaşık bir eşiktir.</p>
     </div>
   </section>
 
@@ -314,24 +360,24 @@
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Yanıtları sil</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">18–30 yaş arasındaki 12 yıllık bir tanışma döneminde geri dönme şansı olmadığı varsayılırsa, %37 kuralı yaklaşık kaçıncı yıldan sonra “o güne dek tanınan en uyumlu kişiyi geçen ilk kişiyle” karar vermeyi önerir?</p>
+        <p class="soru">Bir ekip için yapılan 15 görüşmenin kayıtlarını inceliyorsunuz. Yalnızca gözlem için ayrılan ilk 5 görüşmede en yüksek puan 82. Sonraki üç puan sırasıyla 79, 86 ve 91. Önceki adaylara dönülemiyorsa eşik kuralı hangi görüşmede seçimi sonlandırır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>1. yıldan sonra, çünkü erken karar her zaman daha güvenlidir</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>6. yıldan sonra (tam ortada)</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Yaklaşık 4,4 yıl sonra (ilk %37’lik tanıma döneminin ardından)</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>10. yıldan sonra, neredeyse herkes görüldüğünde</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>5. görüşmede</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>6. görüşmede</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>7. görüşmede</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>8. görüşmede</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> 12 yılın %36,8’i yaklaşık 4,4 yıldır. Kural, hiç ölçüt belirlemeden erken bağlanmak ile sonsuza dek aramak arasındaki en dengeli eşiği gösterir <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Altıncı aday 82 puanı geçemez. Yedinci aday 86 puanla eşiği aşınca seçim yapılır. O anda sekizinci adayın puanı henüz bilinmez (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-1" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">Bir klinik ekip üyesi seçerken, daha önce görüştüğünüz adaylara döndüğünüzde %50 olasılıkla hâlâ müsait olduklarını biliyorsunuz. Bekleme eşiği %37’ye göre nasıl değişir?</p>
+      <li class="test-madde" data-modul="modul-1" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Çok sayıda adayın rastgele sırayla geldiği ekip seçimi modelinde, gözlem dönemindeki en iyi adayı kimse geçemezse bu adaya %50 olasılıkla geri dönülebiliyor. Adayların yaklaşık ne kadarı yalnızca gözlemlenir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Aşağı iner (~%20); daha erken karar vermek gerekir</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yukarı çıkar (~%61); geri dönme güvencesi daha uzun süre tanımaya izin verir</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Hiç değişmez; her koşulda %37’dir</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Rastgele seçimle aynı olur</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>%22</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%37</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%50</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%61</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Geri dönme şansı %50 olduğunda optimum keşif eşiği yaklaşık %61’e çıkar <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Geri dönüş olasılığı p olduğunda bu modelin büyük örneklemdeki gözlem payı yaklaşık exp(p − 1) olur. p = 0,50 için sonuç %60,7’dir (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -347,10 +393,11 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Kural 2 · Çok Kollu Haydut (Explore / Exploit)</p>
     <h2 tabindex="-1">Keşfet ya da Kal: Yeniyi Denemek mi, Bildiğinle Devam Etmek mi?</h2>
-    <p class="slogan">Önünde uzun zaman varsa yeni şeyler dene; kalan süren kısaldıkça iyi geldiğini bildiğinle kal.</p>
+    <p class="slogan">Yeni bir denemeden öğreneceklerini kaç kez kullanabileceksin?</p>
     <p class="okuma-bilgi">~3 dk okuma · 30 haftalık ilişki &amp; klinik deneyi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-2/kural">1. Kural Nedir?</a>
     <a href="#/modul-2/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-2/sim">3. Kendin Dene</a>
@@ -359,11 +406,11 @@
 
   <section class="adim" id="modul-2-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Aynı seçimi defalarca yapacağınız durumlarda iki istek çatışır: daha iyisi var mı diye <strong>yeni bir seçeneği denemek (keşfet)</strong> ve iyi geldiğini zaten bildiğiniz <strong>güvenilir seçeneğin tadını çıkarmak (kal / sömür)</strong>. Bu ikilemin çözümü tek bir değişkene bakar: <strong>önünüzde ne kadar zaman kaldı?</strong> <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
+    <p data-ara>Bir seçimi defalarca yaparken bazen <strong>yeni bir olasılığı araştırırsın (keşif)</strong>, bazen de <strong>iyi sonuç veren seçeneği tekrarlarsın</strong>. Kalan süre, henüz ne kadar az şey bildiğin ve denemenin maliyeti bu dengeyi etkiler. <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Başta her seçeneği tanı</strong>Zamanın bolken henüz az denediğin seçeneklere şans ver; çünkü edindiğin bilgiyi gelecekte çok kez kullanacaksın.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Denemeye yer aç</strong>Zamanın ve koşulların elveriyorsa az tanıdığın seçenekleri araştır.</li>
       <li><span class="adim-no">Adım 2</span><strong>İyi olana yavaşça ağırlık ver</strong>Zayıf kalanları bırakıp işe yarayanlara daha sık yönel; ama az denenmiş umutlu seçenekleri hemen eleme <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Süre daralınca bildiğinle kal</strong>Önündeki süre kısaldığında yeni denemelerin getirisi azalır; bildiğin en iyi ilişkide ya da yöntemde derinleş.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Kalan zamanı değerlendir</strong>Süre kısaldıkça yeni bilgilerden yararlanma fırsatın azalır. İyi sonuç veren bir seçeneği tekrarlamayı düşünebilirsin.</li>
     </ol>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Tek Bakışta Zaman Ufku Dengesi</figcaption>
@@ -371,20 +418,20 @@
         <rect x="12" y="14" width="296" height="74" rx="10" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)" stroke-width="1.3"/>
         <text class="sema-yazi" x="28" y="38">Önünde Uzun Zaman Varsa</text>
         <text class="sema-alt" x="28" y="57">→ Yeni çevreler, yeni yöntemler dene (Keşfet)</text>
-        <text class="sema-alt" x="28" y="74">Öğrendiğin iyi seçeneği yıllarca yaşayacaksın.</text>
+        <text class="sema-alt" x="28" y="74">Yeni bilgiyi birçok kez kullanabilirsin.</text>
         <rect x="332" y="14" width="296" height="74" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.3"/>
         <text class="sema-yazi" x="348" y="38">Kalan Süren Kısaldıkça</text>
         <text class="sema-alt" x="348" y="57">→ İyi geldiğini bildiğinle kal (Derinleş)</text>
-        <text class="sema-alt" x="348" y="74">Yeni denemeden çok mevcut en iyinin tadı değerlidir.</text>
+        <text class="sema-alt" x="348" y="74">Öğrendiğini kullanacak az zaman kalır.</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> İnsanlar, ilişkiler ve tedavi yanıtları zamanla değişebilir. Hayat durağan olmadığı için çok uzun süre hiç yeni şey denememek de kişiyi değişen koşullara kör bırakır; küçük bir keşif payı her zaman canlı tutulmalıdır.
+      <strong>Ne zaman değişir?</strong> Oyunda her seçeneğin başarı olasılığı sabittir. İlişkiler ve koşullar değiştikçe daha önce iyi sonuç veren seçimleri yeniden değerlendirmek gerekebilir.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel formül (UCB1 &amp; Thompson Örneklemesi)</summary>
       <div class="formul-ifade">UCB1(i, t) = x̄<sub>i</sub> + c · √(ln t / n<sub>i</sub>) &nbsp;|&nbsp; Thompson: θ<sub>i</sub> ~ Beta(α<sub>i</sub>, β<sub>i</sub>)</div>
-      <p class="formul-acik">UCB1, az denenmiş seçeneklere belirsizlik primi ekler <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>. Thompson Örneklemesi ise her seçeneği o ana kadarki başarı olasılığına göre rastgele seçerek özellikle uyarlamalı klinik çalışmalarda kullanılır <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a>.</p>
+      <p class="formul-acik">UCB1, ortalama ödüle az denenmiş seçenekler için daha büyük bir belirsizlik primi ekler. Klasik katsayı c = √2’dir. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a> Thompson örneklemesinde her seçeneğin başarı olasılığı için güncellenen dağılımdan birer değer çekilir. En yüksek değeri alan seçenek denenir. <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a></p>
     </details>
   </section>
 
@@ -393,13 +440,13 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
-        <h4>Yaş ilerledikçe sosyal çevrenin küçülüp derinleşmesi</h4>
-        <p>20’li yaşlarda yeni insanlarla tanışmak, farklı çevrelere girmek rasyoneldir; çünkü iyi bir dostluk bulursanız onu on yıllar boyunca yaşarsınız. 60’lı ve 70’li yaşlarda sosyal çevrenin daralıp en sevilen birkaç kişiye odaklanması bir “sosyal geri çekilme” değil, kalan zaman ufkunda bilgece bir “sömür” (derinleşme) stratejisidir.</p>
+        <h4>Yeni bir çevre mi, eski bir dostla sohbet mi?</h4>
+        <p>Bir şehre yeni taşındıysan ilgi alanına uygun bir kulübün ilk etkinliğine gidebilirsin. Şehirden ayrılmadan önce tek bir akşamın kaldıysa yakın bir dostunla görüşmeyi seçebilirsin. Değişen şey, yeni bir tanışıklığı sürdürmek için kalan fırsatlardır.</p>
       </article>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Uyarlamalı tedavi seçimi (Thompson, 1933)</h4>
-        <p>Bu algoritmalardan biri doğrudan tıp etiği için doğdu: William Thompson 1933’te, iki tedaviyi karşılaştıran bir klinisyenin her yeni hastayı körlemesine yarı yarıya dağıtmak yerine, biriken sonuçlar bir tedaviyi öne çıkardıkça sonraki hastaları daha yüksek olasılıkla daha etkili kola yönlendirmesini önerdi <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a>. Aynı mantık tek bir hastada en iyi yanıt veren başa çıkma tekniğini bulurken de işler.</p>
+        <h4>Uyarlamalı araştırma tasarımı</h4>
+        <p>İki yaklaşımı karşılaştıran kurgusal bir çalışmada, yeni gözlemler geldikçe her yaklaşımın daha başarılı olma olasılığı güncellenebilir. Thompson örneklemesi, bu belirsizliği sonraki seçimde kullanmanın bir yoludur. <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a> Buradaki oyun kişisel tedavi seçimi için kullanılamaz.</p>
       </article>
     </div>
   </section>
@@ -434,6 +481,7 @@
     <details class="formul-detay" id="modul-2-hesap">
       <summary>Ek araç: Kalan zamanına göre keşif bütçesi hesaplayıcısı</summary>
       <div class="arac-kutu" style="margin-top:10px">
+        <p class="sade-ipucu">Her turda bir seçim yapıldığını varsay. Bu araç, keşfe kaç tur ayrılabileceğini gösteren sezgisel bir örnektir. Yukarıdaki 30 haftalık oyundan bağımsız çalışır.</p>
         <div class="hazir-cubuk">
           <span>Hazır senaryo:</span>
           <button type="button" class="chip-btn" data-m2-preset="4|30|1.4">Yeni çevrede 30 hafta sonu</button>
@@ -443,20 +491,21 @@
         <div class="girdi-grid">
           <div class="alan"><label for="m2-k">Seçenek sayısı</label><input id="m2-k" type="number" min="2" max="12" value="4"></div>
           <div class="alan"><label for="m2-t">Kalan hafta / seans</label><input id="m2-t" type="number" min="8" max="365" value="30"></div>
-          <div class="alan"><label for="m2-c">Keşif isteği <span class="deger" id="m2-c-val">1,4</span></label><input id="m2-c" type="range" min="0.5" max="2.5" step="0.1" value="1.4"></div>
+          <div class="alan"><label for="m2-c">Keşif katsayısı (c) <span class="deger" id="m2-c-val">1,4</span></label><input id="m2-c" type="range" min="0.5" max="2.5" step="0.1" value="1.4"></div>
         </div>
         <div class="sonuc-grid">
           <div class="metrik vurgu"><span class="m-etiket">İlk Keşif Payı</span><span class="m-deger" id="m2-kesif-tur">—</span></div>
           <div class="metrik"><span class="m-etiket">Seçenek Başına Süre</span><span class="m-deger" id="m2-kesif-oran">—</span></div>
-          <div class="metrik iyi"><span class="m-etiket">Önerilen Denge</span><span class="m-deger" id="m2-faza">—</span></div>
+          <div class="metrik iyi"><span class="m-etiket">Kalan fırsat</span><span class="m-deger" id="m2-faza">—</span></div>
         </div>
-        <p class="karar-ozet" id="m2-ozet"></p>
+        <p class="karar-ozet" id="m2-ozet" aria-live="polite"></p>
         <div class="grafik-kap" id="m2-svg" aria-label="Keşif primi eğrisi"></div>
+        <p class="kucuk">Grafik, bir seçenek denendikçe belirsizlik priminin nasıl azaldığını gösterir. Örnek bütçede K seçenek, T tur için K × [1 + c × ln(T/K)] yuvarlanır. Mümkünse tekrara en az bir tur ayrılır. Bu yaklaşık bütçe, UCB1’in hesapladığı bir optimum değildir.</p>
       </div>
     </details>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Keşfetmenin değeri, bulduğun iyiyi gelecekte kaç kez yaşayabileceğine bağlıdır: başta genişçe dene, zaman daraldıkça en güvendiklerine odaklan.</p>
+      <p>Yeni bilgi, sonraki seçimlerini değiştirebildiği ölçüde değerlidir. Önündeki süreyi ve denemenin maliyetini birlikte düşün.</p>
     </div>
   </section>
 
@@ -464,25 +513,25 @@
     <h3>4. Kendini Sına</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Yanıtları sil</button></p>
     <ol class="test">
-      <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Üniversiteye yeni başlamış 19 yaşındaki bir genç ile ilerleyen yaşlarda zaman ufkunu daha sınırlı algılayan bir erişkinin “keşfet / kal” dengesi kuramsal olarak nasıl ayrışır?</p>
+      <li class="test-madde" data-modul="modul-2" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">Yeni bir kulübü denemek, bir öğrencinin gelecek hafta sonlarını nerede geçireceğine karar vermesine yardımcı olacak. Diğer koşullar aynıysa denemeden edinilen bilgiyi kullanmak için en çok fırsat hangi durumda vardır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Önünde uzun zaman olan gençte yeni bağlar keşfetmek, zaman ufku daraldıkça en derin ve güvenilir yakın bağlara yönelmek rasyoneldir</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Gençlikte yalnızca tek bir arkadaş grubunda kalmak, ileri yaşta sürekli yeni çevre aramak daha verimlidir</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Her iki yaş döneminde de tercihler tamamen rastgele yapılmalıdır</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Kalan zaman ufkunun keşif kararı üzerinde etkisi yoktur</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Dönemin bitmesine 10 hafta kaldığında</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Dönemin bitmesine 20 hafta kaldığında</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Dönemin bitmesine 5 hafta kaldığında</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Dönemin bitmesine 2 hafta kaldığında</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Keşfin getirisi, kazanılan yeni bağın ya da bilginin gelecekte ne kadar uzun süre yaşanabileceğine bağlıdır <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Öğrenci yeni kulübü beğenirse kalan hafta sonlarında da oraya gidebilir. Önünde daha uzun bir dönem olması keşfin olası getirisini artırır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-2" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">İki farklı psikoterapi ya da başa çıkma yöntemini denerken, az denenmiş bir yönteme neden fazladan şans tanınır?</p>
+      <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Bir asistanın denediği dört çalışma yönteminin ortalama puanları eşit. UCB1 kuralı bu yöntemlerden hangisine en yüksek keşif bonusunu verir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>En kötü sonucu veren yöntemi zorla sürdürmek için</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Geçmiş deneyimleri tamamen unutmak için</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Henüz az denendiği için gerçek etkisini bilmiyoruz; şans vermeden iyi bir yöntemi erkenden eleyebiliriz</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Bütün yöntemleri sonsuza kadar eşit sayıda uygulamak için</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>2 kez denediği yönteme</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>4 kez denediği yönteme</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>8 kez denediği yönteme</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>16 kez denediği yönteme</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> UCB1 ve Thompson Örneklemesi, az denenmiş seçeneklerin belirsizliğini hesaba katarak potansiyel olarak iyi bir yöntemin tek kötü şansla erkenden elenmesini engeller <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Eşit ortalamalarda daha az gözlem, daha büyük belirsizlik payı getirir. UCB1 bu örnekte iki kez denenmiş yöntemi öne alır (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -498,10 +547,11 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Kural 3 · Çizelgeleme (Smith &amp; Moore Kuralları)</p>
     <h2 tabindex="-1">Öncelik Sıralama: Hangi İşi Öne Almalı, Bölünmeden Nasıl Korunmalı?</h2>
-    <p class="slogan">Her şeyi aynı anda yapmaya çalışan hiçbirini bitiremez; sırayı neyi korumak istediğin belirler.</p>
+    <p class="slogan">Bekleme yükünü azaltmak ve daha çok işi zamanında bitirmek farklı sıralamalar gerektirebilir.</p>
     <p class="okuma-bilgi">~3 dk okuma · öncelik planlayıcı + dikkat bölünmesi ölçeri</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-3/kural">1. Kural Nedir?</a>
     <a href="#/modul-3/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-3/hesap">3. Kendin Dene</a>
@@ -510,31 +560,31 @@
 
   <section class="adim" id="modul-3-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Aynı gün içinde birden çok hasta, rapor ya da aile sorumluluğu biriktiğinde tek bir sihirli sıralama yoktur; ama iki yalın kural işlerin büyük çoğunluğunu çözer <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a> <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>:</p>
+    <p data-ara>Rutin işlerin hepsi başlamak için hazırsa ve aynı anda tek bir iş yapabiliyorsan, önce hangi sonucu önemsediğini belirle. <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a> <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a></p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Kural A</span><strong>Önemi yüksek, süresi kısa olanı öne al</strong>İki iş eşit önemdeyse kısa olanı önce bitir; her işin önemini süresine bölerek sıralamak toplam beklemeyi en aza indirir.</li>
-      <li><span class="adim-no">Kural B</span><strong>Hepsi yetişmiyorsa en uzun tek işi çıkar</strong>Teslim tarihleri sıkıştığında takvim taşıyorsa, o ana kadarki en çok zaman yiyen tek işi ertelemek kalan tüm işleri kurtarır.</li>
-      <li><span class="adim-no">Kural C</span><strong>Sık geçiş yapma, işleri blokla</strong>Bir görüşmeden telefona, oradan rapora atlamak zihnin yeniden odaklanma süresini büyütür ve günü eritir.</li>
+      <li><span class="adim-no">Kural A</span><strong>Bekleme yükünü azalt</strong>Her işin önemini süresine böl. Oranı yüksek olanı önce bitir. Eşit önemdeki iki işten kısa olan öne geçer.</li>
+      <li><span class="adim-no">Kural B</span><strong>Zamanında biten iş sayısını artır</strong>İşleri teslim sırasına koy. Bir iş yetişmediğinde o ana kadar plana aldıkların arasındaki en uzun işi ayır. Her taşmada bunu tekrarla. Ayırdıklarını en sona bırak.</li>
+      <li><span class="adim-no">Kural C</span><strong>Kesintilerin etkisini hesapla</strong>İşler arasında her geçişte yeniden odaklanmak ne kadar zamanını alıyor? Benzer işleri birlikte yapmayı dene.</li>
     </ol>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Tek Bakışta Neden Kısa ve Kritik Olan Önce?</figcaption>
-      <svg viewBox="0 0 640 108" role="img" aria-label="Kısa ve kritik işi öne alınca toplam bekleme süresinin düşmesi">
-        <text class="sema-yazi" x="14" y="24">✓ Doğru sıra (kısa &amp; kritik önce)</text>
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Neden Eşit Önemdeki İki İşten Kısa Olan Önce?</figcaption>
+      <svg viewBox="0 0 640 108" role="img" aria-label="Eşit önemdeki işlerden kısa olanı öne alınca toplam bekleme süresinin düşmesi">
+        <text class="sema-yazi" x="14" y="24">Kısa iş önce</text>
         <rect x="14" y="31" width="110" height="22" rx="5" fill="var(--camgobegi)"/>
-        <text x="69" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 sa (kritik)</text>
+        <text x="69" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 sa (kısa iş)</text>
         <rect x="128" y="31" width="330" height="22" rx="5" fill="var(--vurgu)"/>
         <text x="293" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 sa (uzun iş)</text>
-        <text class="sema-alt" x="470" y="46">Kısa iş hiç beklemedi!</text>
-        <text class="sema-yazi" x="14" y="74">✗ Ters sıra (uzun iş önce)</text>
+        <text class="sema-alt" x="470" y="46">Toplam bekleme 2 sa</text>
+        <text class="sema-yazi" x="14" y="74">Uzun iş önce</text>
         <rect x="14" y="81" width="330" height="22" rx="5" fill="var(--soluk)" opacity="0.75"/>
         <text x="179" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 sa (uzun iş)</text>
         <rect x="348" y="81" width="110" height="22" rx="5" fill="var(--kirmizi)"/>
-        <text x="403" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 sa (kritik)</text>
-        <text class="sema-alt" x="470" y="96">Kritik iş 6 saat bekledi</text>
+        <text x="403" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 sa (kısa iş)</text>
+        <text class="sema-alt" x="470" y="96">Toplam bekleme 6 sa</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> Acil yaşamsal risk ya da intihar değerlendirmesi gibi durumlar süre hesabı yapılmadan her zaman en öne alınır; burada matematiksel sıralama acil olmayan rutin yükler içindir.
+      <strong>Önce güvenlik.</strong> Acil değerlendirmeleri, yaşamsal riskleri ve intihar riskini bu çizelgenin dışında tutun. Bu araç yalnızca ertelenebilir rutin işler içindir.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel formül (Smith &amp; Moore–Hodgson)</summary>
@@ -548,13 +598,13 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Poliklinik triyajı ve bitmeyen bildirim kesintileri</h4>
-        <p>Poliklinikte 15 dakikalık kritik bir aile geri bildirimi veya acil konsültasyon notu, 4 saatlik arşiv epikrizinden önce bitirildiğinde hem klinik risk hem bekleyenlerin yükü dramatik biçimde azalır. Görüşme aralarında sürekli e-posta ve mesaja bakmak yerine bunları günde iki sabit pencereye toplamak, hekimin empatik odağını korur.</p>
+        <h4>Poliklinik sonrası idari işler</h4>
+        <p>Bir saatlik toplantı notu ile dört saatlik dosya düzenlemesi aynı önemdeyse kısa işi önce tamamlamak toplam beklemeyi azaltır. Dosya teslimi yaklaştıysa en yakın teslim saatine göre sıralamayı da deneyebilirsin.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
-        <h4>Ertelenmiş kısa ama kritik konuşmalar</h4>
-        <p>Eşle ya da çocukla yapılması gereken 20 dakikalık önemli bir konuşma çoğu kez “büyük işler bitince konuşuruz” diye ertelenir. Oysa önem/süre oranı çok yüksektir: kısa bir konuşmayı öne almak, günlerce sürecek gerginliği (ağırlıklı bekleme maliyetini) ortadan kaldırır. Aileyle geçirilen saatte telefona sık bakmak ise kaliteli birlikte var olma süresini yarıdan fazla tüketir.</p>
+        <h4>Birlikte zaman planlamak</h4>
+        <p>Akşam için ortak bir plan yapmak ile hafta sonu gezisinin ayrıntılarını araştırmak arasında seçim yapıyorsun. Kısa bir konuşmayla ilk işi bitirmek, diğerlerinin de kendi planını yapmasını kolaylaştırabilir.</p>
       </article>
     </div>
   </section>
@@ -563,12 +613,14 @@
     <h3>3. Kendin Dene</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Poliklinik ve Aile Öncelik Sıralayıcısı</h4>
+        <h4>Rutin İş Planlayıcısı</h4>
         <span class="arac-rozet">Etkileşimli Planlayıcı</span>
       </div>
+      <p class="uyari-kutu"><strong>Yalnızca ertelenebilir işleri girin.</strong> Acil durumlar ve hasta önceliklendirmesi bu planın kapsamı dışındadır. Hasta adı veya tanımlayıcı bilgi kullanmayın.</p>
+      <p class="sade-ipucu">Son saat, başlangıçtan teslim zamanına kadar geçen süredir. Örneğin 09.00’da başlıyor ve 13.00’te teslim ediyorsan 4 gir. Yük, her işin bitiş saati ile önem puanının çarpımlarının toplamıdır.</p>
       <div class="hazir-cubuk">
         <span>Hazır senaryo:</span>
-        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Poliklinik ve kriz günü</button>
+        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Poliklinik sonrası idari işler</button>
         <button type="button" class="chip-btn" data-m3-preset="iliski">İlişki, aile ve iş dengesi</button>
         <button type="button" class="chip-btn" data-m3-preset="akademik">Araştırma ve ders haftası</button>
       </div>
@@ -576,7 +628,7 @@
         <table class="veri-tablo">
           <thead>
             <tr>
-              <th>İş / Görüşme</th>
+              <th>Rutin iş</th>
               <th>Süre (saat)</th>
               <th>Önem (1–10)</th>
               <th>Son saat</th>
@@ -590,14 +642,14 @@
         <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="m3-ekle-btn">+ İş Ekle</button>
         <label class="kucuk" for="m3-algo">Sıralama kuralı:</label>
         <select id="m3-algo" style="height:34px;border-radius:8px;border:1px solid var(--cizgi-2);background:var(--bg);color:var(--murekkep);padding:0 8px;">
-          <option value="wspt">Önem / Süre (Kısa &amp; Kritik Önce)</option>
+          <option value="wspt">Önem / Süre (Smith)</option>
           <option value="edd">En Yakın Teslim Önce</option>
-          <option value="moore">En Çok İşi Kurtar (Moore Kuralı)</option>
+          <option value="moore">En Çok İşi Zamanında Bitir (Moore)</option>
           <option value="girilen">Kendi Girdiğim Sıra</option>
         </select>
       </div>
       <div class="sonuc-grid" id="m3-metrikler"></div>
-      <p class="karar-ozet" id="m3-ozet"></p>
+      <p class="karar-ozet" id="m3-ozet" aria-live="polite"></p>
       <div class="grafik-kap" id="m3-gantt-svg" aria-label="Seçilen kurala göre zaman çizelgesi"></div>
     </div>
 
@@ -606,23 +658,23 @@
         <h4>Dikkat Bölünmesi Ölçeri: Kesintiler Gününün Ne Kadarını Yiyor?</h4>
         <span class="arac-rozet arac-rozet-sim">Hızlı Deney</span>
       </div>
-      <p class="sade-ipucu">Poliklinikte ya da ailenizle vakit geçirirken telefon bildirimi veya başka bir işle her bölündüğünüzde yeniden odaklanmak zaman alır. Aşağıdaki kaydırıcılarla kaybı anında görün.</p>
+      <p class="sade-ipucu">Her kesintinin aynı süreyi aldığı ve kesintilerin çakışmadığı basit bir model deneyin. Süreleri siz belirliyorsunuz. Sonuçlar gerçek dikkat düzeyini ölçmez.</p>
       <div class="girdi-grid">
         <div class="alan"><label for="m3-saat">Toplam süre (saat)</label><input id="m3-saat" type="number" min="2" max="14" value="8"></div>
         <div class="alan"><label for="m3-gecis-maliyet">Her kesintide odak kaybı <span class="deger" id="m3-gecis-maliyet-val">12 dk</span></label><input id="m3-gecis-maliyet" type="range" min="2" max="30" step="1" value="12"></div>
         <div class="alan"><label for="m3-bolunme">Saatte kaç kez bölünüyorsun? <span class="deger" id="m3-bolunme-val">3,0 / sa</span></label><input id="m3-bolunme" type="range" min="0" max="10" step="0.5" value="3"></div>
       </div>
       <div class="sonuc-grid">
-        <div class="metrik iyi"><span class="m-etiket">Gerçek Odak Süresi</span><span class="m-deger" id="m3-verimli-saat">—</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Tahmini Odak Süresi</span><span class="m-deger" id="m3-verimli-saat">—</span></div>
         <div class="metrik uyari"><span class="m-etiket">Kesintilerde Kayıp</span><span class="m-deger" id="m3-kayip-saat">—</span></div>
-        <div class="metrik vurgu"><span class="m-etiket">Kalan Verim</span><span class="m-deger" id="m3-verim-yuzde">—</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Kalan Süre Oranı</span><span class="m-deger" id="m3-verim-yuzde">—</span></div>
       </div>
       <p class="karar-ozet" id="m3-thrash-ozet"></p>
       <div class="grafik-kap" id="m3-thrash-svg" aria-label="Bölünme sayısına göre verimlilik eğrisi"></div>
     </div>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Kısa ama yüksek etkili konuşmayı ya da klinik işlemi öne al; takvim taşıyorsa herkesi geciktirmek yerine en uzun tek işi ertele.</p>
+      <p>Rutin işlerde amacını seç. Önem ve süreyi birlikte tartmak bekleme yükünü, teslim sırasındaki taşmaları yönetmek geciken iş sayısını azaltabilir.</p>
     </div>
   </section>
 
@@ -630,25 +682,25 @@
     <h3>4. Kendini Sına</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Yanıtları sil</button></p>
     <ol class="test">
-      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">Biri 2 saatlik (önem: 8), diğeri 6 saatlik (önem: 9) iki klinik raporunuz var. Toplam bekleme yükünü en aza indiren Smith kuralı hangisini öne alır?</p>
+      <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="0" data-ara>
+        <p class="soru">Dört rutin iş aynı anda hazır. Önem puanları ve süreleri aşağıda. Smith kuralına göre ilk sıraya hangi iş gelir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>6 saatlik raporu, çünkü önemi biraz daha yüksek (9 &gt; 8)</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>2 saatlik raporu, çünkü saat başına önemi çok daha yüksek (8/2 = 4 &gt; 9/6 = 1,5)</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>İkisini 15’er dakika arayla dönüşümlü yazmayı</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Sıralama sonucu değiştirmez</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Rapor yazımı (9 puan, 3 saat)</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Dosya tarama (3 puan, 1 saat)</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Veri girişi (6 puan, 4 saat)</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Vaka özeti (8 puan, 2 saat)</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 2 saatlik iş öne alındığında diğer iş yalnızca 2 saat bekler; 6 saatlik iş öne alınırsa acil kısa iş 6 saat boyunca bekletilmiş olur <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Önem puanını süreye bölünce sırasıyla 3, 3, 1,5 ve 4 bulunur. En yüksek oran vaka özetine aittir. Bu sıralama yalnızca rutin işler içindir (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Yoğun bir haftada bütün işlere yetişmenin imkânsız olduğu anlaşıldı. Zamanında biten iş sayısını en çok yapmak için Moore kuralı ne önerir?</p>
+      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">Teslim sırasına göre dizilen dört rutin işin süreleri 2, 4, 3 ve 5 saattir. Plan ilk kez üçüncü iş eklendiğinde teslim saatini aşıyor. Moore kuralı hangi işi erteler?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>En kısa işi iptal etmek</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Her işe eşit süre bölüştürmek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Teslimi en uzak işi öne almak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Teslim sırasıyla gidip takvim taştığında o ana kadarki en uzun tek işi sona atmak</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>2 saatlik ilk işi</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>4 saatlik ikinci işi</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>3 saatlik üçüncü işi</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>5 saatlik dördüncü işi</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> En uzun tek işi feda etmek kalan zaman bütçesinde en geniş boşluğu açar ve diğer tüm işleri kurtarır <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> İlk üç iş içinde en uzun süreyi ikinci iş alır. Dördüncü iş daha uzun sürse de henüz değerlendirilen gruba girmemiştir (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -662,12 +714,13 @@
 <!-- ==================== MODÜL 4: ZİHİNSEL ÖNBELLEK ==================== -->
 <section class="view" id="v-modul-4" data-view="modul-4" data-baslik="4. Zihinsel Önbellek (LRU)" aria-label="Modül 4: Zihinsel Önbellek">
   <header class="oturum-bas">
-    <p class="ust-baslik">Kural 4 · Önbellekleme (En Son Kullanılan / LRU)</p>
+    <p class="ust-baslik">Kural 4 · Önbellekleme (Least Recently Used, LRU)</p>
     <h2 tabindex="-1">Zihinsel Önbellek: Neyi El Altında Tutmalı, İnsan Neden Unutur?</h2>
-    <p class="slogan">En yakın zamanda görüştüğün kişi veya en son baktığın klinik bilgi, yakında yine gerekecek en güçlü adaydır.</p>
+    <p class="slogan">Bir bilgiye az önce ihtiyaç duyman, yakında yine gerekeceğine dair bir ipucu olabilir.</p>
     <p class="okuma-bilgi">~3 dk okuma · poliklinik ve ilişki belleği deneyi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-4/kural">1. Kural Nedir?</a>
     <a href="#/modul-4/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-4/sim">3. Kendin Dene</a>
@@ -676,11 +729,11 @@
 
   <section class="adim" id="modul-4-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Zihnimizin çalışma belleği de, masamız da, bir insanın yakın ilişki kapasitesi de sınırlıdır. Bu küçük ve hızlı alan dolduğunda hangisini arşive kaldıracağımızı seçmenin geleceği bilmeden en iyi yolu <strong>“En Uzun Süredir Kullanılmayanı Çıkar” (LRU)</strong> kuralıdır <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>.</p>
+    <p data-ara>Masanda üç kılavuza yer var. Dördüncüyü açmak için hangisini kaldırırsın? <strong>En uzun süredir kullanılmayanı çıkarma (Least Recently Used, LRU)</strong> kuralı son erişim zamanına bakar. Hangi kuralın daha çok isabet sağlayacağı, başvuruların sırasına bağlıdır. <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a></p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Yakın olanı en üste koy</strong>Az önce konuştuğun kişiyi ya da az önce kullandığın klinik kılavuzu el altındaki listenin en başına al.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Yer kalmayınca en eskisini arkaya it</strong>Sınırlı yerin dolduğunda, en uzun süredir hiç gerekmemiş olanı arşive kaldır.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Unutmayı bozukluk sanma</strong>Zihnin uzun süredir karşılaşmadığı bir adı yavaş hatırlaması, belleğin bozulması değil arşivin büyümesidir <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Kullandığını öne al</strong>Kılavuz zaten masadaysa bir isabet kazandın. Kılavuzu listenin başına taşı.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Yer kalmadığında seçim yap</strong>Yeni bir kılavuz gerekiyorsa ve masa doluysa en uzun süredir kullanmadığını kaldır.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Benzetmenin sınırını bil</strong>Yakın zamanda karşılaşma ve tekrar sıklığı hatırlamayla ilişkili olabilir. Bu oyun bir kişinin unutkanlığının nedenini göstermez. <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a></li>
     </ol>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Tek Bakışta Bellek ve Yakın İlişki Halkaları</figcaption>
@@ -699,12 +752,12 @@
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> Acil müdahale protokolleri (ör. anafilaksi veya acil intihar riski yönergesi) seyrek kullanılsa da arşive kaldırılamaz; hayati bilgiler önbelleğe her zaman sabitlenmelidir.
+      <strong>Hangi bilgiyi ayrı tutmalı?</strong> Acil müdahale yönergeleri gibi kritik kaynaklara erişim, son kullanım zamanından bağımsız olarak güvence altına alınmalıdır.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel arka plan (Bélády MIN &amp; Zipf Yasası)</summary>
       <div class="formul-ifade">P(k) ∝ k<sup>−s</sup> &nbsp;|&nbsp; İsabet oranı ≈ (∑<sub>k=1..C</sub> k<sup>−s</sup>) / (∑<sub>k=1..M</sub> k<sup>−s</sup>)</div>
-      <p class="formul-acik">Geleceği bilen kuramsal üst sınır <strong>Bélády MIN</strong> algoritmasıdır <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>. LRU, çevrim içi kurallar içinde ona en yakın performansı verir. Ayrıca ilk giren ilk çıkar (FIFO) kuralında kapasiteyi büyütmek bile bazen ıska sayısını artırabilir (<em>Bélády anomalisi</em>).</p>
+      <p class="formul-acik">Geleceği bilen kuramsal üst sınır <strong>Bélády MIN</strong> algoritmasıdır <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>. LRU bazı dizilerde bu sınıra ulaşırken bazılarında başka bir kural daha çok isabet sağlar. Ayrıca ilk giren ilk çıkar (FIFO) kuralında kapasiteyi büyütmek bile bazen ıska sayısını artırabilir (<em>Bélády anomalisi</em>).</p>
     </details>
   </section>
 
@@ -713,13 +766,13 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
-        <h4>Yakın ilişki halkaları ve “görüşmeyince uzaklaşma”</h4>
-        <p>Bir insanın yaşamı boyunca yüzlerce tanıdığı olur ama günlük duygusal iletişimimizin çok büyük kısmı en yakın 5–15 kişiyle döner. Eski bir arkadaşı aylarca aramadığımızda aradaki bağın soğuması her zaman sevgisizlik değil, zihinsel önbellekte en son temas edilenlerin öne geçmesidir; tek bir buluşma o kişiyi hızla en ön sıraya geri taşır.</p>
+        <h4>Mesaj listesindeki sıralama</h4>
+        <p>Uzun süredir görüşmediğin bir arkadaşın mesaj attığında sohbeti listenin en üstüne gelir. Bu sıralama, son temas zamanını gösterir. Arkadaşlığın değeri ve yakınlığı hakkında tek başına bilgi vermez.</p>
       </article>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Hekimin belleği, unutma eğrisi ve poliklinik kılavuzları</h4>
-        <p>Psikologlar Anderson ve Schooler (1991), insan unutma eğrisinin bir kusur değil, çevredeki bilgilerin yeniden karşılaşılmaya başlama olasılığına uyum sağlayan bir önbellek olduğunu gösterdi <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>. Poliklinikte en sık görülen birkaç tanının (DEHB, OSB, kaygı) güncel kılavuzlarını ve doz tablolarını el altında tutmak başvuruların büyük çoğunluğunu anında karşılar.</p>
+        <h4>Poliklinik kılavuzlarını el altında tutmak</h4>
+        <p>Bir eğitim oturumunda aynı kılavuza sık sık dönüyorsan onu açık tutmak işini kolaylaştırır. Oturumun konusu değiştiğinde başka bir kılavuz öne çıkabilir. Bellek araştırmalarında da bilginin çevrede tekrarlanma örüntüleri incelenmiştir. <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a></p>
       </article>
     </div>
   </section>
@@ -731,14 +784,15 @@
         <h4>Etkileşimli Deney: Zihinsel Bellek / Poliklinik Rafı Yarışı</h4>
         <span class="arac-rozet arac-rozet-sim">Adım Adım Deney</span>
       </div>
-      <p class="sade-ipucu">Aynı poliklinik başvuru dizisinde ya da sosyal iletişim döngüsünde <strong>En Son Kullanılan (LRU)</strong> kuralı ile <strong>İlk Giren İlk Çıkar (FIFO)</strong> ve <strong>Rastgele</strong> düzeni yarıştırın; hangisi bilgiyi arşive gitmeden daha sık “anında” yakalıyor?</p>
+      <p class="sade-ipucu">Aradığın öğe raftaysa bir isabet kazanırsın. <strong>İki yuvalı örnekte</strong> A, B, A, C, B sırasını dene. C geldiğinde LRU son kullanılan A’yı tutar. İlk giren ilk çıkar (FIFO) ise B’yi tutar. Son adımda hangi kural kazanıyor?</p>
       <div class="girdi-grid">
         <div class="alan">
           <label for="m4-senaryo">Senaryo seç</label>
           <select id="m4-senaryo">
             <option value="kilavuz">Poliklinik tanı ve kılavuz başvuruları (DEHB, OSB, Kaygı…)</option>
             <option value="iliski">İlişki ve sosyal temas döngüsü (Eş, Çocuk, Dost…)</option>
-            <option value="belady">İlginç paradoks: Bélády Anomalisi (kapasite 3 vs. 4 dene!)</option>
+            <option value="karsi">İki yuvalı örnek · A, B, A, C, B</option>
+            <option value="belady">Bélády anomalisi (3 ve 4 yuvayı karşılaştır)</option>
             <option value="ozel">Kendi listemi yazacağım</option>
           </select>
         </div>
@@ -747,7 +801,7 @@
           <input id="m4-sim-kap" type="range" min="2" max="6" step="1" value="3">
         </div>
         <div class="alan">
-          <label for="m4-ozel-dizi">Başvuru / temas sırası</label>
+          <label for="m4-ozel-dizi">Başvuru / temas sırası (en fazla 40)</label>
           <input id="m4-ozel-dizi" type="text" value="DEHB, OSB, DEHB, KAYGI, DEHB, OSB, TİK, DEHB, DEHB, OSB, OKB, DEHB, OSB, KAYGI, DEHB, OSB">
         </div>
       </div>
@@ -758,7 +812,7 @@
       </div>
       <div class="karar-ozet mono" id="m4-dizi-gorunum" style="font-size:13px;overflow-x:auto"></div>
       <div class="raf-izgara" id="m4-raflar"></div>
-      <p class="karar-ozet" id="m4-sim-ozet"></p>
+      <p class="karar-ozet" id="m4-sim-ozet" aria-live="polite"></p>
       <div class="grafik-kap" id="m4-sim-svg" aria-label="Önbellek kurallarının isabet oranı karşılaştırması"></div>
     </div>
 
@@ -780,7 +834,7 @@
     </details>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Hem masada hem zihinde en pratik düzen “en son kullandığını en üste koy” kuralıdır; unutma ise beynin arşivi verimli yönetme biçimidir.</p>
+      <p>LRU son erişimi, FIFO geliş sırasını izler. Aynı kapasitede bile erişim sırası değiştiğinde kazanan değişebilir.</p>
     </div>
   </section>
 
@@ -789,24 +843,24 @@
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Yanıtları sil</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Poliklinik masanızdaki sınırlı kılavuz rafı dolduğunda hangi kaynağı arşive kaldırmak gelecekte en az arama zahmeti çıkarır?</p>
+        <p class="soru">Boş bir rafa sırayla A, B, C ve D kılavuzlarını koydunuz. Raf dolduktan sonra A’yı yeniden açtınız. Yeni bir kaynağa yer açmak için LRU kuralı hangi kılavuzu kaldırır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>En uzun süredir hiç açmadığınız kılavuzu (LRU)</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Rafa ilk konan kılavuzu, bugün 5 kez kullanmış olsanız bile (FIFO)</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Az önce baktığınız kılavuzu</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Alfabetik olarak en sondakini</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>B kılavuzunu</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>A kılavuzunu</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>C kılavuzunu</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>D kılavuzunu</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> En yakın zamanda kullandığınız bilgi yakında yeniden gerekme olasılığı en yüksek olandır <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Son kullanım sırası eskiden yeniye B, C, D, A oldu. A rafa ilk giren kaynaktır, ancak en uzun süredir açılmayan kaynak B’dir (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>).</p></div>
       </li>
       <li class="test-madde" data-modul="modul-4" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">Anderson ve Schooler’a (1991) göre, yıllardır karşılaşmadığımız bir ismi ya da bilgiyi zihnin daha yavaş hatırlaması nasıl yorumlanır?</p>
+        <p class="soru">Bir asistan iki terimle geçmişte aynı sıklıkta karşılaştı. Birini dün, diğerini altı ay önce kullandı. Diğer koşullar aynıysa Anderson ve Schooler’ın bellek modeli hangi beklentiyi destekler?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Her zaman nörolojik bir yıkım işaretidir</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yalnızca uykusuzlukla ilgilidir</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Yakın zamanda yeniden gerekme olasılığı düşük bilgileri arka rafa iten uyumsal bir bellek düzenidir</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Belleğin tamamen rastgele çalıştığını gösterir</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>İki terimi de benzer hızda hatırlamasını</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Altı ay önceki terimi daha hızlı hatırlamasını</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Dün kullandığı terimi daha hızlı hatırlamasını</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>İlk öğrendiği terimi daha hızlı hatırlamasını</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> İnsan belleği, çevredeki bilgilerin tekrarlanma istatistiklerine uyum sağlayan akıllı bir önbellek gibi çalışır <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Son kullanım zamanı da hatırlama hızını etkileyebilir. Model, yakın zamanda kullanılan bilginin yeniden gerekme olasılığının genellikle daha yüksek olduğunu varsayar (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -820,12 +874,13 @@
 <!-- ==================== MODÜL 5: BAYES VE TABAN ORANI ==================== -->
 <section class="view" id="v-modul-5" data-view="modul-5" data-baslik="5. Taban Oranı ve Bayes" aria-label="Modül 5: Taban Oranı ve Bayes">
   <header class="oturum-bas">
-    <p class="ust-baslik">Kural 5 · Bayes Güncellemesi (Tıbbın En Temel Karar Kuralı)</p>
+    <p class="ust-baslik">Kural 5 · Bayes Güncellemesi</p>
     <h2 tabindex="-1">Taban Oranı ve Bayes: Tek Bir Test ya da İşaret Ne Anlama Gelir?</h2>
     <p class="slogan">Yeni bir sonucun ne söylediği, o sonuca bakmadan önce durumun ne kadar sık olduğuna bağlıdır.</p>
     <p class="okuma-bilgi">~3 dk okuma · 1.000 kişilik tarama &amp; ilişki matrisi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-5/kural">1. Kural Nedir?</a>
     <a href="#/modul-5/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-5/hesap">3. Kendin Dene</a>
@@ -834,23 +889,23 @@
 
   <section class="adim" id="modul-5-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Hekimlerin de toplumun da en sık düştüğü mantık tuzağı, <strong>bir testin ya da davranışın tek başına kesin hüküm verdiğini</strong> sanmaktır. Bayes kuralı bunu üç basit adımda düzeltir ve yüzde hesabı yerine <strong>“1.000 kişide kaç kişi?”</strong> diye düşünmeyi önerir <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>:</p>
+    <p data-ara>Bir testin pozitif çıkması olasılığı ne kadar değiştirir? Bayes kuralı, başlangıç olasılığı ile testin ayırt etme gücünü birleştirir. Hesabı kolaylaştırmak için <strong>“1.000 kişide kaç kişi?”</strong> diye sorabilirsiniz <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Önce sıklığı sor (taban oranı)</strong>Bu durum toplumda, bu poliklinikte ya da bu ilişkide zaten yüzde kaç görülüyor?</li>
-      <li><span class="adim-no">Adım 2</span><strong>Yanlış alarm sayısını hesapla</strong>Durum nadir olduğunda sağlam grup çok kalabalıktır; küçük bir hata payı bile çok sayıda yanlış alarm üretir.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Gerçek + ile Yanlış +’ı kıyasla</strong>Pozitif çıkanların içinde gerçekten kaç kişi hasta? Yanıt, testin duyarlılığından çok bu orana bağlıdır.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Başlangıç olasılığını belirle</strong>Bu grupta 1.000 kişinin kaçında aradığın durum var?</li>
+      <li><span class="adim-no">Adım 2</span><strong>İki gruptaki pozitifleri say</strong>Durumun bulunduğu grupta kaç gerçek pozitif, diğer grupta kaç yanlış pozitif beklenir?</li>
+      <li><span class="adim-no">Adım 3</span><strong>Sonucu başlangıçla kıyasla</strong>Gerçek pozitif sayısını toplam pozitif sayısına böl. Pozitif sonuç olasılığı ne kadar değiştirdi?</li>
     </ol>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Tek Bakışta 1.000 Kişilik Doğal Frekans Ağacı (%1 sıklık, %90 duyarlı/özgül test)</figcaption>
-      <svg viewBox="0 0 640 162" role="img" aria-label="1000 kişiden 10 hasta 9 pozitif, 990 sağlamdan 99 yanlış pozitif; toplam 108 pozitifin yalnızca 9u gerçek hasta">
+      <svg viewBox="0 0 640 162" role="img" aria-label="1.000 kişiden 10’unda durum var. Bunlardan 9’u pozitif. Diğer 990 kişiden 99’u yanlış pozitif. Toplam 108 pozitif sonucun 9’u gerçek pozitif.">
         <rect x="245" y="6" width="150" height="30" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
         <text class="sema-vurgu" x="320" y="25" text-anchor="middle">1.000 Kişi</text>
         <line x1="285" y1="36" x2="155" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
         <line x1="355" y1="36" x2="485" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
         <rect x="70" y="62" width="170" height="30" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="155" y="81" text-anchor="middle">10 Gerçek Hasta (%1)</text>
+        <text class="sema-yazi" x="155" y="81" text-anchor="middle">10 Kişide Var (%1)</text>
         <rect x="400" y="62" width="170" height="30" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="485" y="81" text-anchor="middle">990 Sağlam (%99)</text>
+        <text class="sema-yazi" x="485" y="81" text-anchor="middle">990 Kişide Yok (%99)</text>
         <line x1="120" y1="92" x2="88" y2="118" stroke="var(--yesil)" stroke-width="1.6"/>
         <line x1="190" y1="92" x2="222" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
         <line x1="450" y1="92" x2="408" y2="118" stroke="var(--sari)" stroke-width="1.6"/>
@@ -858,20 +913,21 @@
         <rect x="14" y="118" width="148" height="34" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.6"/>
         <text class="sema-yazi" x="88" y="139" text-anchor="middle" fill="var(--yesil)">9 Gerçek Pozitif ★</text>
         <rect x="172" y="118" width="102" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
-        <text class="sema-alt" x="223" y="139" text-anchor="middle">1 Kaçan (−)</text>
+        <text class="sema-alt" x="223" y="139" text-anchor="middle">1 Yanlış (−)</text>
         <rect x="318" y="118" width="174" height="34" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.6"/>
         <text class="sema-yazi" x="405" y="139" text-anchor="middle" fill="var(--sari)">99 Yanlış Alarm ⚠</text>
         <rect x="502" y="118" width="124" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
-        <text class="sema-alt" x="564" y="139" text-anchor="middle">891 Temiz (−)</text>
+        <text class="sema-alt" x="564" y="139" text-anchor="middle">891 Gerçek (−)</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>En büyük klinik tuzak:</strong> Toplumda %1 görülen bir hastalık için %90 duyarlı, %90 özgül bir tarama testi pozitif çıktığında o kişinin gerçekten hasta olma olasılığı %90 değil, yalnızca <strong>%8,3</strong>’tür! Çünkü 990 sağlıklı kişiden 99’u yanlış alarm verir.
+      <strong>Olasılık %1’den %8,3’e yükseldi.</strong> Örnekteki 108 pozitif sonucun 9’u gerçek, 99’u yanlış pozitif. Bu test, durumun bulunduğu kişilerin %90’ını yakalıyor. Pozitif sonuçların ne kadarının doğru olduğunu bulmak için ise 9’u 108’e bölüyoruz.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel formül (Bayes Teoremi &amp; Olabilirlik Oranı)</summary>
       <div class="formul-ifade">P(H | E) = [ P(E | H) · P(H) ] / [ P(E | H)·P(H) + P(E | ¬H)·P(¬H) ]</div>
-      <p class="formul-acik">Klinikte <em>P(H)</em> prevalans, <em>P(E|H)</em> duyarlılık, <em>P(¬E|¬H)</em> özgüllük ve <em>P(H|E)</em> pozitif öngörü değeridir (PPV). Doğal frekanslar (1.000 kişi üzerinden sayma) hekimlerin Bayes tahmin doğruluğunu belirgin biçimde artırır <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>.</p>
+      <p class="formul-acik">H aranan durumu, E pozitif sonucu gösterir. Bu örnekte <em>P(H)</em> gruptaki sıklık, <em>P(E|H)</em> duyarlılık, <em>P(¬E|¬H)</em> özgüllük ve <em>P(H|E)</em> pozitif öngörü değeridir (PPV).</p>
+      <p class="formul-acik">Pozitif olabilirlik oranı (positive likelihood ratio, LR+) = duyarlılık / (1 − özgüllük). Pozitif sonucun aranan durumun bulunduğu grupta diğer gruba göre kaç kat sık görüldüğünü gösterir. LR+ = 1 olduğunda pozitif sonuç başlangıç olasılığını değiştirmez. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5950618/" target="_blank" rel="noopener">Olabilirlik oranları hakkında</a></p>
     </details>
   </section>
 
@@ -880,13 +936,13 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Okul taraması ile uzman polikliniğindeki aynı DEHB / OSB ölçeği</h4>
-        <p>Aynı tarama ölçeği bütün bir okulda (%2–5 taban oranı) uygulandığında pozitif çıkan çocukların çoğu yanlış pozitif olur; bu yüzden tarama ölçeğiyle tanı konmaz. Aynı ölçek çocuk psikiyatrisi polikliniğine zaten belirgin yakınmalarla başvurmuş çocuklarda (%30+ taban oranı) kullanıldığında pozitif öngörü değeri hızla yükselir.</p>
+        <h4>Okulda ve poliklinikte aynı tarama aracı</h4>
+        <p>Duyarlılığı ve özgüllüğü %90 olan örnek bir test düşünün. Başlangıç sıklığı okulda %2 ise pozitif sonuç sonrası olasılık %15,5 olur. Poliklinikte başlangıç sıklığı %30 ise aynı değer %79,4’e çıkar. Bu sayılar taban oranının etkisini görmek için seçildi. Tarama sonucu tek başına tanı koydurmaz.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
         <h4>“Mesaja kısa ve geç döndü; benden soğudu mu?”</h4>
-        <p>Sağlam giden bir ilişkide gerçekten soğuma olasılığı düşükse (%10), tek bir soğuk/kısa mesaj çoğunlukla yorgunluk veya iş yoğunluğu kaynaklı <strong>yanlış alarmdır</strong>. Taban oranını (ilişkinin genel güvenini) unutup tek işarete %80 anlam yüklemek, ilişkilerde gereksiz krizlerin en yaygın nedenidir.</p>
+        <p>Geç yanıt veren arkadaşınız size kırılmış olabilir. Yoğun bir günde de aynı mesajı yazabilir. Daha önce kırgın olduğu ve olmadığı zamanlarda bu davranışı ne sıklıkla gördünüz? Bunu bilmiyorsanız tek bir mesajdan güvenilir bir olasılık çıkaramazsınız. “Bugün nasılsın, konuşmak ister misin?” diye sorabilirsiniz.</p>
       </article>
     </div>
   </section>
@@ -895,15 +951,17 @@
     <h3>3. Kendin Dene</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>1.000 Kişide Gerçekte Kaç Kişi? (Klinik ve İlişki Matrisi)</h4>
-        <span class="arac-rozet">En Çok Kullanılan Araç</span>
+        <h4>Pozitif sonuç olasılığı ne kadar değiştirir?</h4>
+        <span class="arac-rozet">1.000 kişilik model</span>
       </div>
+      <p class="sade-ipucu">Tüm değerler eğitim için seçildi. Belirli bir ölçeğe veya kişiye ait değildir. Okul ve poliklinik arasında geçiş yaparak aynı testin farklı gruplardaki sonuçlarını karşılaştırın.</p>
       <div class="hazir-cubuk">
         <span>Hazır senaryo seç:</span>
-        <button type="button" class="chip-btn" data-m5-preset="tarama">Okulda DEHB / OSB taraması (%2)</button>
+        <button type="button" class="chip-btn" data-m5-preset="tarama">Okul taraması (%2)</button>
         <button type="button" class="chip-btn" data-m5-preset="poliklinik">ÇRS polikliniği başvurusu (%30)</button>
-        <button type="button" class="chip-btn" data-m5-preset="iliski">İlişkide soğuk mesaj / yanlış alarm (%10)</button>
+        <button type="button" class="chip-btn" data-m5-preset="iliski">Geç yanıt örneği (%10)</button>
         <button type="button" class="chip-btn" data-m5-preset="yuksek">Yüksek klinik şüphe (%55)</button>
+        <button type="button" class="chip-btn" data-m5-preset="ayirtEtmeyen">Test bilgi katmazsa (%80)</button>
       </div>
       <div class="girdi-grid">
         <div class="alan">
@@ -911,28 +969,34 @@
           <input id="m5-prior" type="range" min="0.5" max="80" step="0.5" value="5">
         </div>
         <div class="alan">
-          <label for="m5-sens">Testin yakalama gücü (Duyarlılık) <span class="deger" id="m5-sens-val">%90,0</span></label>
+          <label for="m5-sens">Durum varken pozitif sonuç (duyarlılık) <span class="deger" id="m5-sens-val">%90,0</span></label>
           <input id="m5-sens" type="range" min="50" max="99.5" step="0.5" value="90">
         </div>
         <div class="alan">
-          <label for="m5-spec">Sağlamı temiz çıkarma (Özgüllük) <span class="deger" id="m5-spec-val">%90,0</span></label>
+          <label for="m5-spec">Durum yokken negatif sonuç (özgüllük) <span class="deger" id="m5-spec-val">%90,0</span></label>
           <input id="m5-spec" type="range" min="50" max="99.5" step="0.5" value="90">
         </div>
       </div>
       <div class="sonuc-grid">
-        <div class="metrik vurgu"><span class="m-etiket">Pozitif Çıktıysa Gerçek Olasılık</span><span class="m-deger" id="m5-ppv">—</span><span class="m-alt">Pozitif öngörü değeri (PPV)</span></div>
-        <div class="metrik iyi"><span class="m-etiket">Negatif Çıktıysa Temiz Olasılık</span><span class="m-deger" id="m5-npv">—</span><span class="m-alt">Negatif öngörü değeri (NPV)</span></div>
-        <div class="metrik"><span class="m-etiket">1.000 Kişide Gerçek + / Yanlış +</span><span class="m-deger" id="m5-tp-fp">—</span><span class="m-alt">Yeşil vs. sarı kareler</span></div>
+        <div class="metrik"><span class="m-etiket">Test öncesi</span><span class="m-deger" id="m5-once">—</span><span class="m-alt">Başlangıç olasılığı</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Pozitifse durumun bulunma olasılığı</span><span class="m-deger" id="m5-ppv">—</span><span class="m-alt">Pozitif öngörü değeri (PPV)</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Negatifse durumun bulunmama olasılığı</span><span class="m-deger" id="m5-npv">—</span><span class="m-alt">Negatif öngörü değeri (NPV)</span></div>
+        <div class="metrik"><span class="m-etiket">LR+</span><span class="m-deger" id="m5-lrp">—</span><span class="m-alt">Pozitif olabilirlik oranı</span></div>
       </div>
-      <span id="m5-lrp" hidden></span>
-      <div id="m5-matris" aria-label="1000 kişiyi temsil eden görsel matris"></div>
-      <p class="karar-ozet" id="m5-ozet"></p>
+      <p class="karar-ozet" id="m5-ozet" aria-live="polite" aria-atomic="true"></p>
+      <div id="m5-matris"></div>
+      <p class="kucuk">Her kare 5 kişiyi temsil eder. Bölünmüş kareler ve kesirli sayılar, aynı koşullardaki gruplarda ortalama kaç sonuç beklendiğini gösterir.</p>
     </div>
 
     <details class="formul-detay" id="modul-5-sim">
       <summary>Ek oyun: “Ne kadar daha sürer?” (İnsan ömrü, psikoterapi ve uzun dostluk tahmini)</summary>
       <div class="arac-kutu" style="margin-top:10px">
-        <p class="sade-ipucu">Bir durumun şu ana kadar ne kadar sürdüğünü biliyorsanız toplamda ne kadar süreceğini tahmin edin; Bayes önsel tahminiyle karşılaştırın <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>.</p>
+        <p class="sade-ipucu">Aşağıdaki süreler birer kurgu. Oyun, bir süreci rastgele bir anda gözlediğimizde toplam sürenin ortancasının nasıl değiştiğini gösteriyor. Kişisel ömür, tedavi veya ilişki tahmini için kullanılamaz. <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a></p>
+        <details class="formul-detay">
+          <summary>Modelin varsayımları</summary>
+          <p class="formul-acik">Geçen süre t, toplam süre T olsun. Rastgele gözlem anında T ≥ t için olabilirlik 1/T’dir. Ömür örneğinde normal dağılım (ortalama 78, standart sapma 14 yıl), terapi örneğinde Erlang dağılımı (şekil 2, ortalama 20 seans) varsayılır.</p>
+          <p class="formul-acik">Dostluk örneğinde bir yıldan başlayan önsel yoğunluk 1/T² ile orantılıdır. Gözlem sonrası yoğunluk 1/T³ ile orantılı olur. Bu varsayımla ortanca toplam süre t × √2 olur.</p>
+        </details>
         <div class="girdi-grid">
           <div class="alan">
             <label for="m5-alan">Örnek alan</label>
@@ -943,16 +1007,16 @@
             </select>
           </div>
           <div class="alan"><label for="m5-gecen">Şimdiye kadar geçen (<span id="m5-birim">yıl</span>)</label><input id="m5-gecen" type="number" min="1" max="500" value="40"></div>
-          <div class="alan"><label for="m5-tahmin">Sizin toplam tahmininiz</label><input id="m5-tahmin" type="number" min="2" max="1000" value="80"></div>
+          <div class="alan"><label for="m5-tahmin">Sizin toplam tahmininiz</label><input id="m5-tahmin" type="number" min="1" max="1000" step="0.1" value="80"></div>
         </div>
         <div class="dugme-satir"><button type="button" class="dugme dugme-vurgu" id="m5-tahmin-btn">Bayes Tahminiyle Karşılaştır</button></div>
-        <div id="m5-gt-sonuc" class="karar-ozet" hidden></div>
+        <div id="m5-gt-sonuc" class="karar-ozet" role="status" hidden></div>
         <div class="grafik-kap" id="m5-gt-svg" hidden aria-label="Tahmin eğrisi"></div>
       </div>
     </details>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Tek bir test sonucu ya da tek bir soğuk davranış hüküm vermez; önce “bu durum zaten ne kadar sık?” diye sor ve 1.000 kişi üzerinden gerçek ile yanlış alarmı karşılaştır.</p>
+      <p>Önce başlangıç olasılığını belirleyin. Sonra pozitif sonucun bu olasılığı ne kadar değiştirdiğine bakın. Başlangıç olasılığı zaten yüksekse bilgi katmayan bir testten sonra da yüksek kalır.</p>
     </div>
   </section>
 
@@ -960,25 +1024,25 @@
     <h3>4. Kendini Sına</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Yanıtları sil</button></p>
     <ol class="test">
-      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">Toplumda %1 görülen bir bozuklukta %90 duyarlı, %90 özgül bir tarama testi pozitif çıktı. Bu kişinin gerçekten bozukluğa sahip olma olasılığı yaklaşık kaçtır?</p>
+      <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">Bir okul taraması örneğinde incelenen durumun sıklığı %1, testin duyarlılığı ve özgüllüğü %90’dır. Testi pozitif çıkan bir öğrencide bu durumun bulunma olasılığı yaklaşık kaçtır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>%90</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>%50</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>%8,3 (1.000 kişide 9 gerçek pozitif, 99 yanlış pozitif)</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>%1</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>%1,0</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%8,3</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%10,0</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%90,0</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> 1.000 kişide 10 hasta vardır (9’u pozitif çıkar), 990 sağlıklı vardır (99’u yanlış pozitif çıkar). 9 / (9 + 99) = %8,3 <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 1.000 öğrencide 9 gerçek pozitif ve 99 yanlış pozitif beklenir. Pozitif öngörü değeri 9 / (9 + 99) ≈ %8,3 olur (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">10 yıldır sağlıklı biçimde süren yakın bir dostlukta, çarpımsal Bayes kuralı toplam süre için sezgisel olarak ne öngörür?</p>
+      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Süre oyununda 10 yıldır devam eden bir dostluk ele alınıyor. Toplam süre T için önsel yoğunluk 1/T² ile orantılı ve gözlem anı süre içinden rastgele seçiliyor. Bu modelde toplam sürenin ortancası yaklaşık kaç yıldır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>11 yıl (yakında biter)</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yaklaşık 20 yıl (şu ana kadar sürdüğü kadar daha sürmesi beklenir)</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Her zaman sabit 78 yıl</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Geçen süre hiç bilgi vermez</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>10,0 yıl</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>12,5 yıl</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>14,1 yıl</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>20,0 yıl</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Ölçekten bağımsız uzun ömürlü süreçlerde ortanca beklenti, şimdiye kadar geçen sürenin iki katıdır <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Rastgele gözlem, yoğunluğu 1/T ile çarpar. T ≥ 10 için sonsal yoğunluk 1/T³ ile orantılıdır. Ortanca 10 × √2 ≈ 14,1 yıldır. Bu sonuç yalnızca örnek modelin varsayımlarıyla geçerlidir (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -994,10 +1058,11 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Kural 6 · Aşırı Öğrenme (Overfitting) ve Basitlik Kuralı</p>
     <h2 tabindex="-1">Aşırı Yorumlama: Gürültüyü Kural Sanmak</h2>
-    <p class="slogan">Geçmişteki her küçük iniş çıkışı açıklayan karmaşık teori, yarınki yeni durumda basit kurala yenilir.</p>
-    <p class="okuma-bilgi">~3 dk okuma · gelecek 5 haftayı tahmin oyunu</p>
+    <p class="slogan">Bir eğri bilinen noktaları yakından izleyebilir. Peki aradaki eksik ölçümleri de doğru tahmin eder mi?</p>
+    <p class="okuma-bilgi">~3 dk okuma · 5 gizli ölçümü tahmin oyunu</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-6/kural">1. Kural Nedir?</a>
     <a href="#/modul-6/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-6/sim">3. Kendin Dene</a>
@@ -1006,14 +1071,14 @@
 
   <section class="adim" id="modul-6-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>İnsan zihni de bilgisayar modelleri de örüntü aramayı sever. Ama elimizdeki veri az ve gündelik dalgalanma (gürültü) yüksekken her küçük olayı açıklayan karmaşık kurallar uydurmak, <strong>gerçek sinyali değil rastgele gürültüyü ezberlemek</strong> demektir <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>.</p>
+    <p data-ara>Bir model, az sayıdaki gözlemde rastlantısal dalgalanmaları da öğrenebilir. Bu yüzden eğitim verisine çok iyi uysa bile yeni gözlemlerde daha çok yanılabilir. Buna <strong>aşırı öğrenme</strong> (overfitting) denir. Basit kurallar bazı belirsiz durumlarda avantaj sağlayabilir <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Az veride basit kal</strong>Elinde az gözlem varsa en önemli 2–3 işarete bak; her ayrıntıyı hesaba katmak tahmini iyileştirmez, bozar.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Yeni vakada sına</strong>Bir kuralın gücü geçmişi kusursuz açıklamasında değil, henüz görmediğin <em>yeni haftayı veya yeni hastayı</em> doğru öngörmesindedir.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Erken durdur</strong>Belirsizlik yüksekken saatlerce ek ayrıntı toplamak çoğu zaman gürültü toplamak demektir; temel eğilim netleşince dur.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Basit bir modelle başla</strong>Önce ana eğilime bak. Daha karmaşık bir modelin ne kazandırdığını ölç.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Yeni veride sına</strong>Modeli kurarken kullanmadığın ölçümleri ayır. Tahminleri bu ölçümlerle karşılaştır.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Hatanın değişimini izle</strong>Eğitim hatası düşerken doğrulama hatası artıyorsa model rastlantısal ayrıntılara fazla uyum sağlıyor olabilir.</li>
     </ol>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Tek Bakışta Gürültüyü Ezberlemek vs. Eğilimi Görmek</figcaption>
+      <figcaption class="ozet-sema-baslik">Tek Bakışta Gürültü ve Eğilim</figcaption>
       <svg viewBox="0 0 640 124" role="img" aria-label="Çok basit çizgi eğilimi kaçırır, dengeli eğri ana yönü yakalar, aşırı kıvrımlı eğri gürültüyü ezberler">
         <rect x="10" y="10" width="194" height="104" rx="10" fill="var(--bg)" stroke="var(--cizgi)"/>
         <text class="sema-yazi" x="107" y="29" text-anchor="middle">Çok Basit</text>
@@ -1025,22 +1090,22 @@
         <text class="sema-yazi" x="320" y="29" text-anchor="middle" fill="var(--yesil)">Dengeli Eğilim ✓</text>
         <path d="M 242 84 Q 320 32 398 80" fill="none" stroke="var(--yesil)" stroke-width="2.5"/>
         <circle cx="255" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="288" cy="56" r="3.5" fill="var(--turuncu)"/><circle cx="323" cy="49" r="3.5" fill="var(--turuncu)"/><circle cx="358" cy="59" r="3.5" fill="var(--turuncu)"/><circle cx="389" cy="79" r="3.5" fill="var(--turuncu)"/>
-        <text class="sema-alt" x="320" y="104" text-anchor="middle">Yeni haftayı en iyi öngörür</text>
+        <text class="sema-alt" x="320" y="104" text-anchor="middle">Ana eğilimi yakalar</text>
 
         <rect x="436" y="10" width="194" height="104" rx="10" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.3"/>
         <text class="sema-yazi" x="533" y="29" text-anchor="middle" fill="var(--kirmizi)">Aşırı Ayrıntılı ✗</text>
         <polyline fill="none" stroke="var(--kirmizi)" stroke-width="2.2" points="454,84 468,82 486,42 501,58 518,75 536,48 556,36 571,60 588,92 602,79"/>
         <circle cx="468" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="501" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="536" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="571" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="602" cy="79" r="3.5" fill="var(--turuncu)"/>
-        <text class="sema-alt" x="533" y="104" text-anchor="middle">Gürültüyü ezberler, yarın yanılır</text>
+        <text class="sema-alt" x="533" y="104" text-anchor="middle">Gürültüyü öğrenebilir</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> Elinde binlerce temiz gözlem varsa fazla basit bir kural gerçek örüntüyü kaçırır (“eksik öğrenme”). Basitlik kuralı özellikle <strong>veri az, belirsizlik yüksek</strong> olduğunda en güçlüdür.
+      <strong>Ne zaman değişir?</strong> Çok basit bir model de ana eğilimi kaçırabilir. Buna eksik öğrenme (underfitting) denir. Hangi modelin daha iyi olduğunu ayırdığınız gözlemlerde sınayın.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel arka plan (Yanlılık–Varyans &amp; Ridge/LASSO)</summary>
-      <div class="formul-ifade">Toplam Hata = Yanlılık<sup>2</sup> + Varyans + Gürültü &nbsp;|&nbsp; min ∑(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup> + λ·‖w‖<sup>2</sup></div>
-      <p class="formul-acik">Karmaşıklığı cezalandıran düzenlileştirme (Ridge / LASSO) ağırlıkları küçülterek aşırı kıvrılmayı önler ve yeni veride genelleme hatasını düşürür <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>.</p>
+      <div class="formul-ifade">Beklenen karesel hata = Yanlılık<sup>2</sup> + Varyans + Gürültü varyansı &nbsp;|&nbsp; min ∑(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup> + λ·‖w‖<sup>2</sup></div>
+      <p class="formul-acik">Laboratuvarda Ridge yöntemi, sabit terim dışındaki katsayıların kareleri toplamına ceza uygular. LASSO ise mutlak değerleri kullanır <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>. Bu yöntemler aşırı öğrenmeyi azaltabilir.</p>
     </details>
   </section>
 
@@ -1050,12 +1115,12 @@
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
         <h4>Bir günlük huysuzluktan büyük ilişki hikâyeleri çıkarmak</h4>
-        <p>Eşinizin ya da ergen çocuğunuzun bir haftalık yorgunluğunu, uykusuzluğunu ve iki gergin cümlesini birleştirip “artık bana değer vermiyor” diye kusursuz görünen bir senaryo kurmak tam bir <strong>aşırı öğrenmedir</strong>. Kısa dönemin gürültüsünü ezberlemek yerine aylara yayılan genel eğilime bakmak çok daha doğru sonuç verir.</p>
+        <p>Bir hafta içinde iki gergin konuşmadan “Artık bana değer vermiyor” sonucuna varmak, kısa bir döneme fazla anlam yüklemek olabilir. Bu yorumunuzu daha uzun süreli gözlemlerle karşılaştırın. Karşınızdaki kişiye o hafta neler yaşadığını da sorabilirsiniz.</p>
       </article>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>Küçük örneklemde %99 doğruluk veren yapay zekâ çalışmaları</h4>
-        <p>Tıp literatüründe 60–80 hastadan 30 biyobelirteç veya MR ölçümü toplayıp dış doğrulama (yeni hastane örneklemi) yapmadan %95+ başarı bildiren modellerin çoğu, yeni hastalarda yazı–tura düzeyine düşer. Benzer biçimde bir hastanın haftalık belirti günlüğündeki her iniş çıkışı ilaç değişikliğine bağlamak da klinik aşırı yorumlamadır.</p>
+        <h4>Bir hastanede başarılı model başka birinde de başarılı olur mu?</h4>
+        <p>Bir modelin geliştirildiği hasta grubundaki yüksek doğruluğu, başka bir hastanede de aynı sonucu vereceğini garanti etmez. Dış doğrulamada (external validation) başarı düşerse aşırı öğrenme, hasta gruplarındaki farklılıklar ve ölçüm yöntemleri incelenmelidir.</p>
       </article>
     </div>
   </section>
@@ -1064,18 +1129,18 @@
     <h3>3. Kendin Dene</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Mini Oyun: Son 10 Haftadan Gelecek 5 Haftayı Kim Daha İyi Öngörür?</h4>
+        <h4>10 Ölçüm Arasındaki 5 Gizli Değeri Hangi Eğri Daha İyi Tahmin Eder?</h4>
         <span class="arac-rozet arac-rozet-sim">Tahmin Oyunu</span>
       </div>
-      <p class="sade-ipucu">Aşağıdaki noktalar, bir hastanın (ya da ilişkinin) son 10 haftalık inişli çıkışlı izlem puanları. Üç farklı yorum eğrisi çizildi: <strong>Çok Basit (düz çizgi)</strong>, <strong>Dengeli Eğilim</strong> ve <strong>Her Noktayı Ezberleyen Kıvrımlı Yorum</strong>. Önümüzdeki gizli 5 haftayı hangisi en az hatayla tahmin eder? Seçin ve gizli haftaları açın.</p>
+      <p class="sade-ipucu">Siyah noktalar kurgusal bir izlemdeki 10 ölçümü gösteriyor. Aynı zaman aralığındaki 5 ek ölçümü sakladık. Bu bir <strong>ara değer tahmini</strong> (interpolation) oyunu. Üç eğriden birini seçin ve gizli ölçümlerle karşılaştırın.</p>
       <div class="grafik-kap" id="m6-oyun-svg" aria-label="Üç yorum eğrisi karşılaştırması"></div>
       <div class="dugme-satir">
-        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-1">Çok Basit (Düz Çizgi)</button>
-        <button type="button" class="dugme dugme-vurgu" id="m6-oyun-btn-3">Dengeli Eğilim</button>
-        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-8">Aşırı Ayrıntılı (Kıvrımlı)</button>
-        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-yeni">Yeni 10 Hafta Üret</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-1">Doğru (1. derece)</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-3">Eğri (3. derece)</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-8">Eğri (8. derece)</button>
+        <button type="button" class="dugme dugme-ikincil" id="m6-oyun-yeni">Yeni Örnek Üret</button>
       </div>
-      <div id="m6-oyun-sonuc" class="karar-ozet" hidden></div>
+      <div id="m6-oyun-sonuc" class="karar-ozet" aria-live="polite" hidden></div>
     </div>
 
     <details class="formul-detay" id="modul-6-hesap">
@@ -1084,23 +1149,23 @@
         <div class="girdi-grid">
           <div class="alan"><label for="m6-derece">Yorum karmaşıklığı (1–9) <span class="deger" id="m6-derece-val">3</span></label><input id="m6-derece" type="range" min="1" max="9" step="1" value="3"></div>
           <div class="alan"><label for="m6-gurultu">Gündelik gürültü <span class="deger" id="m6-gurultu-val">0,25</span></label><input id="m6-gurultu" type="range" min="0.05" max="0.65" step="0.05" value="0.25"></div>
-          <div class="alan"><label for="m6-n">Gözlem sayısı (hafta) <span class="deger" id="m6-n-val">14</span></label><input id="m6-n" type="range" min="10" max="30" step="2" value="14"></div>
+          <div class="alan"><label for="m6-n">Gözlem sayısı <span class="deger" id="m6-n-val">14</span></label><input id="m6-n" type="range" min="10" max="30" step="2" value="14"></div>
           <div class="alan"><label for="m6-lambda">Sadeleştirme freni (λ) <span class="deger" id="m6-lambda-val">0,00</span></label><input id="m6-lambda" type="range" min="0" max="5" step="0.25" value="0"></div>
         </div>
         <div class="dugme-satir"><button type="button" class="dugme dugme-ikincil dugme-kucuk" id="m6-yenile-btn">Yeni Veri Üret</button></div>
         <div class="sonuc-grid">
-          <div class="metrik"><span class="m-etiket">Geçmişe Uyum Hatası</span><span class="m-deger" id="m6-train-rmse">—</span></div>
-          <div class="metrik vurgu"><span class="m-etiket">Yeni Veride Hata</span><span class="m-deger" id="m6-test-rmse">—</span></div>
-          <div class="metrik iyi"><span class="m-etiket">En Dengeli Düzey</span><span class="m-deger" id="m6-opt-d">—</span></div>
+          <div class="metrik"><span class="m-etiket">Eğitim Hatası</span><span class="m-deger" id="m6-train-rmse">—</span></div>
+          <div class="metrik vurgu"><span class="m-etiket">Beklenen Yeni Veri Hatası</span><span class="m-deger" id="m6-test-rmse">—</span></div>
+          <div class="metrik iyi"><span class="m-etiket">En Düşük Beklenen Hata</span><span class="m-deger" id="m6-opt-d">—</span></div>
         </div>
         <div class="grafik-kap" id="m6-fit-svg" aria-label="Gerçek eğilim ve yorum eğrisi"></div>
-        <div class="grafik-kap" id="m6-u-svg" aria-label="Karmaşıklığa göre geçmiş ve gelecek hatası"></div>
+        <div class="grafik-kap" id="m6-u-svg" aria-label="Karmaşıklığa göre eğitim ve beklenen yeni veri hatası"></div>
         <p class="karar-ozet" id="m6-ozet"></p>
       </div>
     </details>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Veri az ve gündelik gürültü yüksekken her ayrıntıya bir anlam yükleme; basit ve dengeli eğilim, yeni günde karmaşık teoriden daha az yanılır.</p>
+      <p>Bir modelin mevcut veriyi açıklama gücü ile yeni verideki başarısını ayrı ayrı değerlendirin.</p>
     </div>
   </section>
 
@@ -1108,25 +1173,25 @@
     <h3>4. Kendini Sına</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Yanıtları sil</button></p>
     <ol class="test">
-      <li class="test-madde" data-modul="modul-6" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">60 hastadan toplanan bir veri setinde 25 değişkenli bir model kendi grubunda %99 doğruluk, başka hastaneden gelen 60 yeni hastada ise %54 doğruluk veriyor. Temel sorun nedir?</p>
+      <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">Bir model eğitimde 60 hastanın 59’unu (%98,3), başka bir hastanede 60 hastanın 32’sini (%53,3) doğru sınıflandırdı. Yalnızca bu bulgularla hangi sonuca varılabilir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Model fazla basittir; daha çok değişken eklenmelidir</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Aşırı öğrenme: model küçük örneklemdeki rastgele gürültüyü ezberlemiştir</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Taban oranı sıfırdır</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Bellek önbelleği dolmuştur</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Aşırı öğrenme olasılığı değerlendirilmeli.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Modelin yetersiz öğrendiği kanıtlandı.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Düşüşün merkez farkından doğduğu kesinleşti.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Yeni başarı oranı şans düzeyinde kabul edilmeli.</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Eğitim ile yeni hasta grubu arasındaki keskin düşüş aşırı öğrenmenin en belirgin işaretidir <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Modelin yeni örneklemde başarısı düştü. Aşırı öğrenme bir olasılıktır. Hasta dağılımı ve ölçüm koşulları da incelenmelidir. Şans düzeyi ise sınıfların dağılımına ve tahmin yöntemine bağlıdır (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="1" data-ara>
-        <p class="soru">Belirsizliğin ve gündelik dalgalanmanın yüksek olduğu bir durumda karmaşıklığı frenlemek (daha az ve temel ölçüte odaklanmak) neden işe yarar?</p>
+      <li class="test-madde" data-modul="modul-6" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Bir ilişkinin günlük duygu puanlarına iki farklı eğri uydurdunuz. Hangisi daha yalın eğrinin yeni gözlemlere daha iyi genellendiğini destekler?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Rastgele gürültüye aşırı tepki vermeyi önleyerek yeni durumlarda daha tutarlı öngörü sağlar</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Geçmişteki her tekil noktayı sıfır hatayla açıklar</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Gürültüyü fiziksel olarak yok eder</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Yalnızca bilgisayarlarda çalışır, insan kararlarında geçersizdir</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Eğitimdeki uç değerlere daha yakın geçmesi</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Eğitimde daha az değişkene ihtiyaç duyması</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Eğitimdeki puanları daha iyi açıklaması</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Ayrı tutulan puanlarda daha az hata yapması</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Gürültü yüksekken temel 2–3 işarete odaklanan yalın kurallar yeni durumlarda daha az yanılır <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Model kurulurken kullanılmayan puanlar, yeni gözlemlerdeki başarıyı sınamaya yarar. Yalın bir eğri, rastgele dalgalanmaları daha az izlediğinde avantaj sağlayabilir (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -1142,10 +1207,11 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Kural 7 · Tavlama Benzetimi (Simulated Annealing)</p>
     <h2 tabindex="-1">Konfor Alanından Çıkış: Tıkanan Rutini Nasıl Kırarsın?</h2>
-    <p class="slogan">Yalnızca anlık rahatlığa giden kişi, yakınındaki küçük tepede takılı kalır; daha iyi bir denge için başta geçici zorlanmayı göze almak gerekir.</p>
+    <p class="slogan">Kısa vadede biraz zorlanmayı göze almak hangi durumlarda daha iyi bir çözüme ulaşmaya yardımcı olur?</p>
     <p class="okuma-bilgi">~3 dk okuma · konfor alanından çıkış yarışı</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-7/kural">1. Kural Nedir?</a>
     <a href="#/modul-7/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-7/sim">3. Kendin Dene</a>
@@ -1154,11 +1220,11 @@
 
   <section class="adim" id="modul-7-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Her adımda yalnızca “hemen şimdi daha rahat hissettiren” seçeneğe gitmek (tepe tırmanma), insanı çoğu zaman fena olmayan ama tatmin de etmeyen bir <strong>konfor alanında</strong> hapseder. Metalurjiden esinlenen <strong>Tavlama Benzetimi</strong> (Kirkpatrick ve ark., 1983) bu tıkanmayı aşmanın yolunu gösterir <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>:</p>
+    <p data-ara>Tepe tırmanma (hill climbing) yalnızca mevcut puanı koruyan veya artıran adımları kabul eder. Bu yüzden yakın bir tepede kalabilir. <strong>Tavlama benzetimi</strong> (simulated annealing) kimi zaman daha düşük puanlı bir adımı da kabul ederek başka bölgeleri araştırır <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Başta cesur adımlara izin ver</strong>Değişimin başlangıcında (“yüksek sıcaklık”) geçici gerginlik yaratan yeni yolları denemekten kaçma; yoksa vadinin ötesindeki daha yüksek zirveyi hiç göremezsin.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Zamanla yavaşça sakinleş</strong>Yeni yollar arasında hangisinin gerçekten iyi geldiği ortaya çıktıkça büyük sıçramaları azalt (“soğutma”).</li>
-      <li><span class="adim-no">Adım 3</span><strong>İyi bölgede yerleş</strong>Sona doğru artık yalnızca küçük ince ayarlar yap; kurduğun yeni ve daha sağlıklı dengeyi koru.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Bir adım dene</strong>Yeni bir konum öner ve puanını bulunduğun konumla karşılaştır.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Sıcaklığı düşür</strong>Başlangıçta geçici puan kayıplarına daha sık izin ver. Sıcaklık azaldıkça aynı kaybı kabul etme olasılığını azalt.</li>
+      <li><span class="adim-no">Adım 3</span><strong>En iyi sonucu sakla</strong>Aramanın sonunda, yol boyunca ulaştığın en yüksek puanı kontrol et.</li>
     </ol>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Tek Bakışta Konfor Alanı ve Geçici Zorlanma Vadisi</figcaption>
@@ -1174,7 +1240,7 @@
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> Geçici geri adımın bedeli geri döndürülemezse (ör. klinik güvenlik riski veya ağır zarar) rastgele deneme yapılamaz; bu kural yalnızca güvenli biçimde geri dönülebilecek iletişim, alışkanlık ve terapi süreçleri içindir.
+      <strong>Uygulama sınırı</strong> Bu örnekler birer benzetmedir. Güvenlik riski olan durumlarda veya klinik tedavi seçiminde rastgele denemeler yapılmaz.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel formül (Metropolis Kabul Kuralı)</summary>
@@ -1189,12 +1255,12 @@
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
         <h4>Tıkanmış iletişim alışkanlığını kırmak</h4>
-        <p>Bir çift ya da aile her tartışmada susup konuyu kapatıyorsa anlık olarak rahatlar (küçük konfor tepesi), ama temel sorun hiç çözülmez. İlk kez açık ve dürüst konuşmak o akşam geçici bir gerginlik yaratır; ancak o vadiyi göze almadan daha yüksek bir karşılıklı anlayış tepesine geçilemez.</p>
+        <p>Bir aile her tartışmada konuyu kapatınca o an rahatlayabilir. İki tarafın da istediği kısa ve sakin bir konuşma başlangıçta zorlayıcı olsa da soruna farklı bir çözüm bulma fırsatı verebilir.</p>
       </article>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
         <h4>Kaygı bozukluğunda maruz bırakma (exposure)</h4>
-        <p>Kaçınma davranışı anında kaygıyı düşürdüğü için hastayı dar bir yerel tepede tutar. Maruz bırakma temelli psikoterapide hasta başta geçici bir kaygı artışını (“vadiyi”) güvenli bir çerçevede göze alır; zamanla alışma geliştikçe yaşam alanı çok daha yüksek bir işlevsellik zirvesine çıkar.</p>
+        <p>Bir çocuk sınıfta konuşmaktan kaçındığında kısa süreli bir rahatlama yaşayabilir. Terapistiyle birlikte planladığı küçük adımlarda kaygı hissetse de konuşmayı deneyebilir. Buradaki benzerlik, geçici zorlanmaya alan açmakla sınırlıdır. <a href="https://www.aacap.org/App_Themes/AACAP/docs/resource_centers/resources/med_guides/anxiety-parents-medication-guide.pdf#page=16" target="_blank" rel="noopener">AACAP aile rehberi</a></p>
       </article>
     </div>
   </section>
@@ -1203,15 +1269,15 @@
     <h3>3. Kendin Dene</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Etkileşimli Yarış: Yalnızca Konfor Arayan vs. Kontrollü Değişim</h4>
+        <h4>Tepe Tırmanma ve Tavlama Yarışı</h4>
         <span class="arac-rozet arac-rozet-sim">Canlı Yarış</span>
       </div>
-      <p class="sade-ipucu">Aynı başlangıç noktasından iki yaklaşım yola çıkar: <strong>Turuncu (Tepe Tırmanma)</strong> en ufak rahatsızlığa bile katlanmaz; <strong>Mavi (Tavlama Benzetimi)</strong> başta geçici düşüşleri göze alıp zamanla durulur. Farkı tek tıkla görün.</p>
+      <p class="sade-ipucu">İki yöntem aynı noktadan başlar. Her adımda ikisi de kendi konumundan aynı yönde ve aynı uzaklıkta bir hareket dener. <strong>Turuncu</strong> puan düşerse yerinde kalır. <strong>Mavi</strong> düşüşü bir olasılıkla kabul edebilir. Grafikte iki yöntemin bulduğu en iyi noktaları karşılaştırın.</p>
       <div class="hazir-cubuk">
         <span>Değişim hızı seç:</span>
-        <button type="button" class="chip-btn" data-m7-mod="hizli">Çok Acele Soğuma (hemen donar)</button>
-        <button type="button" class="chip-btn secili" data-m7-mod="dengeli">Dengeli Değişim (önerilen)</button>
-        <button type="button" class="chip-btn" data-m7-mod="cesur">Geniş ve Sabırlı Keşif</button>
+        <button type="button" class="chip-btn" data-m7-mod="hizli">Hızlı soğuma</button>
+        <button type="button" class="chip-btn secili" data-m7-mod="dengeli">Orta hızda soğuma</button>
+        <button type="button" class="chip-btn" data-m7-mod="cesur">Yavaş soğuma</button>
       </div>
       <div class="dugme-satir">
         <button type="button" class="dugme dugme-vurgu" id="m7-baslat-btn">Yarışı Çalıştır</button>
@@ -1220,17 +1286,17 @@
       </div>
       <div class="grafik-kap" id="m7-arazi-svg" aria-label="Konfor alanı ve yüksek uyum zirvesi yarışı"></div>
       <p class="karar-ozet" id="m7-yaris-ozet"></p>
-      <div id="m7-mc-sonuc" class="karar-ozet" hidden></div>
+      <div id="m7-mc-sonuc" class="karar-ozet" aria-live="polite" hidden></div>
     </div>
 
     <details class="formul-detay" id="modul-7-hesap">
       <summary>Ek araç: Sıcaklık ve soğuma takvimi ince ayarı</summary>
       <div class="arac-kutu" style="margin-top:10px">
         <div class="girdi-grid">
-          <div class="alan"><label for="m7-t0">Başlangıç cesareti (T<sub>0</sub>) <span class="deger" id="m7-t0-val">25</span></label><input id="m7-t0" type="range" min="5" max="60" step="1" value="25"></div>
-          <div class="alan"><label for="m7-alfa">Yavaşlama oranı (α) <span class="deger" id="m7-alfa-val">0,95</span></label><input id="m7-alfa" type="range" min="0.85" max="0.99" step="0.01" value="0.95"></div>
+          <div class="alan"><label for="m7-t0">Başlangıç sıcaklığı (T<sub>0</sub>) <span class="deger" id="m7-t0-val">25</span></label><input id="m7-t0" type="range" min="5" max="60" step="1" value="25"></div>
+          <div class="alan"><label for="m7-alfa">Soğutma çarpanı (α) <span class="deger" id="m7-alfa-val">0,95</span></label><input id="m7-alfa" type="range" min="0.85" max="0.99" step="0.01" value="0.95"></div>
           <div class="alan"><label for="m7-adim">Adım sayısı <span class="deger" id="m7-adim-val">80</span></label><input id="m7-adim" type="range" min="30" max="200" step="10" value="80"></div>
-          <div class="alan"><label for="m7-delta">Geçici zorlanma (ΔE) <span class="deger" id="m7-delta-val">10 puan</span></label><input id="m7-delta" type="range" min="2" max="25" step="1" value="10"></div>
+          <div class="alan"><label for="m7-delta">Örnek puan kaybı (ΔE) <span class="deger" id="m7-delta-val">10 puan</span></label><input id="m7-delta" type="range" min="2" max="25" step="1" value="10"></div>
         </div>
         <div class="sonuc-grid">
           <div class="metrik vurgu"><span class="m-etiket">Başta Kabul</span><span class="m-deger" id="m7-p-bas">—</span></div>
@@ -1244,7 +1310,7 @@
     </details>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Kısa vadeli rahatsızlıktan hiç ödün vermemek insanı dar bir konfor tepesinde kilitler; güvenli bir başlangıç cesaretiyle vadiyi aş, sonra durul.</p>
+      <p>Geçici düşüşlere izin vermek farklı bir tepeye ulaşmayı kolaylaştırabilir. Sonuç başlangıç noktasına, soğuma hızına ve deneme sayısına bağlıdır.</p>
     </div>
   </section>
 
@@ -1253,24 +1319,24 @@
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Yanıtları sil</button></p>
     <ol class="test">
       <li class="test-madde" data-modul="modul-7" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">Değişim sürecinin başında kontrollü zorlanmalara izin verip zamanla durulmanın (tavlama benzetimi) temel amacı nedir?</p>
+        <p class="soru">Tavlama deneyinde aynı büyüklükte puan kaybına yol açan iki değişiklik öneriliyor. İlkinde sıcaklık yüksek, ikincisinde düşük. İlk değişikliğin kabul olasılığı ikinciye göre nasıldır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Son aşamada her şeyi rastgele bozmak</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Her kötü seçeneği sonsuza kadar kabul etmek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Başta dar konfor alanından çıkıp daha yüksek bir uyum bölgesine ulaşmak, sonra orada yerleşmek</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Hiçbir zaman tek bir rutinde durmamak</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>İki aşamada da aynı kalır.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>İlk aşamada daha düşüktür.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İlk aşamada daha yüksektir.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Kayıp bilinmeden sıralanamaz.</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Yüksek başlangıç esnekliği yerel tepelerden çıkışı sağlar; kademeli durulma ise ulaşılan iyi dengeyi kalıcı kılar <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Aynı kayıp için sıcaklık arttıkça kabul olasılığı artar. Geçici bir düşüşü kabul etmek yakın çevredeki en iyi noktanın ötesine geçmeyi mümkün kılar (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-7" data-dogru="0" data-no="1" data-ara>
-        <p class="soru">Kaygı bozukluğunda kaçınma davranışı, bu algoritma gözüyle neden kişiyi kısıtlı bir yaşama hapseder?</p>
+      <li class="test-madde" data-modul="modul-7" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">Bir çiftin mevcut hafta sonu düzeni 70 puan alıyor. Tek adımda ulaşılabilen iki düzen 66 ve 68 puan. 68 puanlık düzenin ardından 85 puanlık bir seçeneğe ulaşılabiliyor. Yalnızca iyileşmeyi kabul eden tepe tırmanma kuralı ilk adımda ne yapar?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Yalnızca anlık rahatlamaya (tepe tırmanmaya) gittiği için geçici kaygı vadisinin ötesindeki daha özgür yaşama geçemez</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Başlangıç sıcaklığı çok yüksek olduğu için</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Hiçbir zaman anlık rahatlama sağlamadığı için</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Tüm seçenekleri aynı anda denediği için</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>66 puanlık düzene geçer.</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>70 puanlık düzende kalır.</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>68 puanlık düzene geçer.</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>85 puanlık düzene geçer.</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Kaçınma kısa vadeli rahatlama (yerel zirve) sunar ama uzun vadede daha yüksek işlevsellik zirvesine geçişi kilitler.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> İki komşu seçeneğin de puanı 70’in altındadır. Tepe tırmanma bu adımları reddeder. Daha yüksek puanlı düzene ulaşmak için önce geçici bir düşüş gerekir.</p></div>
       </li>
     </ol>
   </section>
@@ -1286,10 +1352,11 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Ek Kural 8 · En Az Pişmanlık (Savage) &amp; Ortak Karar Matrisi</p>
     <h2 tabindex="-1">En Az Pişmanlık: Belirsizlikte Ortak Karar Nasıl Verilir?</h2>
-    <p class="slogan">Geleceği bilemediğinde “en çok hangi senaryoda pişman olurum?” diye sor; öncelik değişince kararın ne kadar sağlam kaldığını gör.</p>
+    <p class="slogan">Bir seçeneğin hangi durumda ne kadar geride kalacağını ve öncelikler değişince sıralamanın nasıl etkilendiğini gör.</p>
     <p class="okuma-bilgi">~3 dk okuma · ortak karar tablosu + öncelik duyarlılık testi</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-8/kural">1. Kural Nedir?</a>
     <a href="#/modul-8/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-8/hesap">3. Kendin Dene</a>
@@ -1298,11 +1365,11 @@
 
   <section class="adim" id="modul-8-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Önünüzde aynı anda duran 2–3 büyük seçenek varsa ve yarının ne getireceğini kesin bilmiyorsanız, istatistikçi Leonard Savage (1951) insan sezgisine çok yakın bir kural önerdi: <strong>En büyük olası pişmanlığı en aza indir</strong> <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+    <p data-ara>Bir kararda gelecekteki koşulları bilemediğinizi düşünün. Her koşul için seçiminizin o durumda en iyi seçeneğe kıyasla kaç puan kaybettireceğini hesaplayabilirsiniz. Savage’ın en az pişmanlık kuralı (minimax regret), <strong>en büyük olası kaybı en düşük olan</strong> seçenekleri bulur <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Seçenekleri ve öncelikleri yaz</strong>2–3 seçeneği satırlara, senin (ya da ailenin) için önemli olan 3–4 ölçütü sütunlara yerleştir.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Pişmanlık farkını gör</strong>Her sütunda en iyi seçenekten ne kadar geri kalındığına bak; hiçbir sütunda ağır pişmanlık bırakmayan seçenek öne çıkar.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Öncelik kayınca ne oluyor sına</strong>Tek bir önceliğin (ör. yan etki kaygısının) ağırlığını oynat; karar hâlâ aynı kalıyorsa seçimin sağlamdır.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Durumları tanımla</strong>Seçenekleri satırlara, olası gelecek senaryolarını sütunlara yerleştir. Her hücreye aynı ölçekle bir puan ver.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Farkı hesapla</strong>Her puanı kendi sütunundaki en yüksek puandan çıkar. Her satırda en büyük farkı bul.</li>
+      <li><span class="adim-no">Adım 3</span><strong>En büyük farkları karşılaştır</strong>En küçük farkı veren satırları birlikte değerlendir. Birden fazla seçenek aynı sonucu verebilir.</li>
     </ol>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Tek Bakışta En Az Pişmanlık Mantığı</figcaption>
@@ -1312,16 +1379,16 @@
         <text class="sema-alt" x="30" y="59">Ters senaryoda ağır pişmanlık bırakır.</text>
         <rect x="334" y="14" width="292" height="66" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
         <text class="sema-yazi" x="350" y="38" fill="var(--yesil)">En Az Pişmanlık Seçeneği ✓</text>
-        <text class="sema-alt" x="350" y="59">Hangi senaryo gelirse gelsin büyük pişmanlık yaratmaz.</text>
+        <text class="sema-alt" x="350" y="59">En büyük farkı en düşük olan seçenek.</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>Ne zaman değişir?</strong> Çok ölçütlü tablolarda puanları ve ağırlıkları veren yine insandır. Bu araç “doğru yanıtı dayatmak” için değil, bir hekim ile ailenin ya da iki eşin <strong>tam olarak hangi öncelikte ayrıştığını görünür kılmak</strong> içindir.
+      <strong>Ölçüt ve senaryo nasıl ayrılır?</strong> Şehir seçerken aileye yakınlık ve kariyer aynı anda önem taşıyan iki ölçüttür. Ağırlıklı ortalama bu öncelikleri birleştirir. Sütunlar ölçüt olduğunda pişmanlık hesabı, bir ölçütte oluşabilecek en büyük puan açığını gösteren bir benzetmedir. Savage’ın kuralını olası durumlarla denemek için aile görüşmesi örneğini seçin.
     </div>
     <details class="formul-detay">
-      <summary>Meraklısına: Matematiksel formül (Savage Minimax Regret &amp; Ağırlıklı MCDA)</summary>
-      <div class="formul-ifade">Pişmanlık R<sub>ij</sub> = max<sub>k</sub>(u<sub>kj</sub>) − u<sub>ij</sub> &nbsp;|&nbsp; Seç: argmin<sub>i</sub> max<sub>j</sub> R<sub>ij</sub></div>
-      <p class="formul-acik">Ağırlıklı çok ölçütlü karar puanı: <em>MCDA<sub>i</sub> = ∑ w<sub>j</sub>u<sub>ij</sub> / ∑ w<sub>j</sub></em>. Karşılaştırma için <em>Maximin</em> en kötü senaryoyu en iyiler; <em>Maximax</em> en yüksek tavan puana odaklanır <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+      <summary>Pişmanlık ve çok ölçütlü karar analizi (MCDA) nasıl hesaplanır?</summary>
+      <div class="formul-ifade">R<sub>ij</sub> = max<sub>k</sub>(u<sub>kj</sub>) − u<sub>ij</sub> &nbsp;|&nbsp; argmin<sub>i</sub> max<sub>j</sub> R<sub>ij</sub></div>
+      <p class="formul-acik">Ağırlıklı puan <em>∑ w<sub>j</sub>u<sub>ij</sub> / ∑ w<sub>j</sub></em> ile hesaplanır. Toplam ağırlık pozitif olmalıdır. En düşük puanı en yüksek olan seçenekler <em>maximin</em>, en yüksek puanı en yüksek olanlar <em>maximax</em> kuralında öne çıkar. Bu iki kural ve en az pişmanlık hesabı tüm sütunları ağırlıklardan bağımsız karşılaştırır <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
     </details>
   </section>
 
@@ -1331,12 +1398,12 @@
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
         <h4>Çocuk psikiyatrisinde aileyle ortak tedavi kararı</h4>
-        <p>Orta–ağır düzeyde kaygı ya da DEHB’si olan bir çocukta “yalnızca psikoterapi”, “ilaç + psikoeğitim” ve “kombine tedavi” kıyaslanırken bir aile hızlı okul rahatlamasına, diğer aile en düşük yan etki riskine daha yüksek ağırlık verir. Öncelik kaydırıcısı, kararın hangi kaygı düzeyinde değiştiğini aileyle şeffaf biçimde konuşmayı sağlar.</p>
+        <p>Bir aile belirtilerin azalmasını, çocuk ise günlük düzeninin korunmasını öncelikli görebilir. Kurgu puanlarla hangi önceliğin sıralamayı değiştirdiğini tartışın. Gerçek tedavi kararında çocuğun görüşü, ailesinin tercihleri, klinik değerlendirme ve bilimsel kanıtlar birlikte ele alınır.</p>
       </article>
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
         <h4>Büyük yaşam dönemeçleri ve zor aile konuşmaları</h4>
-        <p>Yeni bir şehre taşınmak mı, mevcut düzende kalmak mı, yoksa hibrit bir yol mu? Ya da savunmacı bir ergenle görüşmede keskin sınır mı, empatik dinleme mi, ortak sözleşme mi? En az pişmanlık kuralı, tek bir parlak senaryonun büyüsüne kapılmadan her olasılıkta ayakta kalabilen dengeli yolu bulur.</p>
+        <p>Ailenin yakınına taşınma kararı için kariyer ve günlük huzur gibi ölçütleri tartın. Bir aile görüşmesi içinse ergenin konuşmak istememesi, ailenin kaygısının öne çıkması veya herkesin görüşmeye hazır olması gibi farklı koşulları karşılaştırın.</p>
       </article>
     </div>
   </section>
@@ -1351,23 +1418,26 @@
       <div class="hazir-cubuk">
         <span>Hazır senaryo:</span>
         <button type="button" class="chip-btn" data-m8-preset="klinik">Klinik Tedavi Planı (Ortak Karar)</button>
-        <button type="button" class="chip-btn" data-m8-preset="iliski">İlişki / Şehir Dönüm Noktası</button>
+        <button type="button" class="chip-btn" data-m8-preset="bag">İlişkimde sonraki adım</button>
+        <button type="button" class="chip-btn" data-m8-preset="iliski">Şehir değiştirme</button>
         <button type="button" class="chip-btn" data-m8-preset="ergen">Zor Aile / Ergen Görüşmesi</button>
       </div>
-      <p class="sade-ipucu">Tablodaki puanları (0–100) ve öncelik ağırlıklarını kendinize ya da hastanızın ailesine göre değiştirin; en yüksek ağırlıklı seçenek ile en az pişmanlık bırakan seçenek anında güncellenir.</p>
-      <div class="tablo-kap" id="m8-matris-kap"></div>
-
-      <div class="sonuc-grid">
-        <div class="metrik vurgu"><span class="m-etiket">Önceliklere Göre Lider</span><span class="m-deger" id="m8-win-mcda">—</span><span class="m-alt">Ağırlıklı puan kazananı</span></div>
-        <div class="metrik iyi"><span class="m-etiket">En Az Pişmanlık (Savage)</span><span class="m-deger" id="m8-win-regret">—</span><span class="m-alt">En güvenli dengeli yol</span></div>
-        <div class="metrik"><span class="m-etiket">En Temkinli (Maximin)</span><span class="m-deger" id="m8-win-maximin">—</span><span class="m-alt">En kötü durumda en iyi</span></div>
+      <p class="uyari-kutu" id="m8-bag-not" hidden><strong>İlişkime devam etmeli miyim?</strong> Bu örnek, karar vermeden önce deneyebileceğiniz adımları karşılaştırır. İlişkiyi sürdürme ya da bitirme kararı size aittir. Güvenlik, baskı ve şiddet puanlanamaz. Kendinizi güvende hissetmiyorsanız bu tabloyu kullanmayın. Önce güvenliğinizi ve destek almayı önemseyin.</p>
+      <p class="sade-ipucu" id="m8-bilgi">Bu puanlar eğitim için oluşturulmuştur. Tedavi etkinliğini veya yan etki sıklığını göstermez. Bu araç tedavi önerisi vermez.</p>
+      <p class="kucuk" id="m8-tanim"></p>
+      <p class="kucuk" id="m8-girdi">Puan ve ağırlıklar için 0 ile 100 arasında tam sayılar girin. Yüksek puan daha olumlu bir sonucu gösterir. Ağırlıklar yalnızca ağırlıklı ortalamayı etkiler.</p>
+      <div class="tablo-kap" id="m8-matris-kap" role="region" aria-label="Düzenlenebilir karar tablosu" tabindex="0"></div>
+      <div class="sonuc-grid" style="overflow-wrap:anywhere">
+        <div class="metrik vurgu"><span class="m-etiket">Ağırlıklı puan</span><span class="m-deger" id="m8-win-mcda" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">En yüksek ortalama</span></div>
+        <div class="metrik iyi"><span class="m-etiket" id="m8-reg-baslik">En az pişmanlık</span><span class="m-deger" id="m8-win-regret" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">En büyük farkı en küçük olan</span></div>
+        <div class="metrik"><span class="m-etiket">Maximin</span><span class="m-deger" id="m8-win-maximin" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">En düşük puanı en yüksek olan</span></div>
+        <div class="metrik"><span class="m-etiket">Maximax</span><span class="m-deger" id="m8-win-maximax" style="font:600 1rem/1.45 var(--sans)">—</span><span class="m-alt">En yüksek tekil puan</span></div>
       </div>
-      <span id="m8-win-maximax" hidden></span>
-      <p class="karar-ozet" id="m8-ozet"></p>
+      <p class="karar-ozet" id="m8-ozet" role="status" style="overflow-wrap:anywhere"></p>
 
       <details class="formul-detay">
-        <summary>Ayrıntı: Sütun sütun pişmanlık tablosunu göster</summary>
-        <div class="tablo-kap" id="m8-pismanlik-kap" style="margin-top:8px"></div>
+        <summary>Her sütunda en iyi puana olan farkı göster</summary>
+        <div class="tablo-kap" id="m8-pismanlik-kap" role="region" aria-label="Puan farkları" tabindex="0" style="margin-top:8px"></div>
       </details>
     </div>
 
@@ -1376,17 +1446,17 @@
         <h4>Öncelik Değişirse Karar Ne Zaman Değişir? (Duyarlılık Testi)</h4>
         <span class="arac-rozet arac-rozet-sim">Canlı Eşik</span>
       </div>
-      <p class="sade-ipucu">Ailenin ya da sizin bir ölçüte (ör. “Düşük Yan Etki” veya “Eş / Aile Yakınlığı”) verdiği önemi kaydırın; hangi noktada lider seçeneğin değiştiğini görün.</p>
+      <p class="sade-ipucu">Kaydırıcı, üstteki tabloyu değiştirmeden tek bir sütunun ağırlığını sınar. Kalan pay, diğer ağırlıkların oranına göre dağılır. Diğer ağırlıkların tümü sıfırsa kalan pay eşit bölünür.</p>
       <div class="girdi-grid">
-        <div class="alan"><label for="m8-duy-kriter">Hangi önceliği test edelim?</label><select id="m8-duy-kriter"></select></div>
-        <div class="alan"><label for="m8-duy-agirlik">Bu önceliğin ağırlığı <span class="deger" id="m8-duy-agirlik-val">%35</span></label><input id="m8-duy-agirlik" type="range" min="0" max="100" step="1" value="35"></div>
+        <div class="alan"><label for="m8-duy-kriter">Hangi sütun?</label><select id="m8-duy-kriter"></select></div>
+        <div class="alan"><label for="m8-duy-agirlik">Deneme ağırlığı <span class="deger" id="m8-duy-agirlik-val"></span></label><input id="m8-duy-agirlik" type="range" min="0" max="100" step="0.1" value="30"></div>
       </div>
-      <p class="karar-ozet" id="m8-duy-ozet"></p>
-      <div class="grafik-kap" id="m8-duy-svg" aria-label="Öncelik ağırlığına göre seçenek puanları"></div>
+      <p class="karar-ozet" id="m8-duy-ozet" role="status" style="overflow-wrap:anywhere"></p>
+      <div class="grafik-kap" id="m8-duy-svg"></div>
     </div>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Olasılıkların belirsiz olduğu ortak kararlarda tek bir parlak ihtimale değil, hiçbir senaryoda ağır pişmanlık bırakmayan ve öncelik kaymalarına dayanan seçeneğe bak.</p>
+      <p>Puanlar ve ağırlıklar varsayımlara dayanır. Sıralamanın hangi koşullarda değiştiğini birlikte inceleyin. Eşit sonuçlar varsa hepsini konuşun.</p>
     </div>
   </section>
 
@@ -1394,25 +1464,25 @@
     <h3>4. Kendini Sına</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Yanıtları sil</button></p>
     <ol class="test">
-      <li class="test-madde" data-modul="modul-8" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">İki olasılıkta A seçeneği (80, 50), B seçeneği (65, 65) puan alıyor. Olasılıklar bilinmiyorsa En Az Pişmanlık (Savage) kuralı ne bulur?</p>
+      <li class="test-madde" data-modul="modul-8" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">İki şehir seçeneğinin iki olası gelecek senaryosundaki puanları sırasıyla A için (80, 50), B için (65, 65). Her senaryoda yüksek puan daha iyi. A ve B’nin en büyük pişmanlıkları sırasıyla kaç puandır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>A açık ara kazanır çünkü en yüksek tekil puan 80’dir</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>İkisi eşit kalır: her iki seçeneğin de olası en büyük pişmanlığı 15 puandır</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>B’nin pişmanlığı her iki durumda sıfırdır</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Olasılık bilinmeden pişmanlık hesaplanamaz</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>15 ve 15 puan</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>0 ve 15 puan</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>15 ve 0 puan</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>30 ve 0 puan</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 1. durumda en iyi 80 (pişmanlıklar A: 0, B: 15); 2. durumda en iyi 65 (pişmanlıklar A: 15, B: 0). İkisinin de en büyük pişmanlığı 15’tir <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> İlk senaryoda en iyi puan 80, ikincisinde 65’tir. A’nın farkları 0 ve 15, B’nin farkları 15 ve 0’dır. İki seçenek de en büyük pişmanlık bakımından eşittir (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
       </li>
       <li class="test-madde" data-modul="modul-8" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Aileyle ortak tedavi kararı verirken öncelik duyarlılık testi ne işe yarar?</p>
+        <p class="soru">Bir ailenin öncelik tablosunda erişim kolaylığına verilen ağırlık %30 iken A, %40 iken B öne çıkıyor. Diğer ağırlıkların kendi aralarındaki oranı değişmiyor. Bu gözlem neyi gösterir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Tüm ailelere aynı öncelikleri dayatmak</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yan etkileri hesaptan çıkarmak</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Klinik yargıyı tamamen ortadan kaldırmak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Öncelik ağırlıkları değiştiğinde tercihin sabit kalıp kalmadığını ve hangi eşikte el değiştirdiğini görünür kılmak</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>A planının yan etki puanının düştüğünü</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>B planının klinik etkisinin arttığını</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İki planın da toplam puanının yükseldiğini</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Seçimin erişim ağırlığına duyarlı olduğunu</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Karar geniş bir ağırlık aralığında değişmiyorsa seçim sağlamdır; küçük bir farkla değişiyorsa ailenin önceliğini netleştirmek en kritik adımdır.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Yalnızca önceliklerin dağılımı değişti. Örnek puanlar aynı kalırken sıralamanın değişmesi, erişim kolaylığının aile için önemini konuşmaya değer kılar.</p></div>
       </li>
     </ol>
   </section>
@@ -1424,14 +1494,15 @@
 </section>
 
 <!-- ==================== MODÜL 9 (EK 2): TÜKENMEDEN YATIRIM (KELLY) ==================== -->
-<section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Tükenmeden Yatırım (Kelly Ölçütü)" aria-label="Modül 9: Tükenmeden Yatırım">
+<section class="view" id="v-modul-9" data-view="modul-9" data-baslik="9. Kaynak Payı (Kelly Ölçütü)" aria-label="Modül 9: Kaynak Payı">
   <header class="oturum-bas">
-    <p class="ust-baslik">Ek Kural 9 · Kelly Ölçütü ve Tek Yaşam İlkesi (Ergodisite)</p>
-    <h2 tabindex="-1">Tükenmeden Yatırım: Enerjini ve Güvenini Tek Yere Bağlama</h2>
-    <p class="slogan">Bir seçenek umut verici görünse bile tüm enerjini tek seferde bağlarsan ilk ağır sarsıntıda tükenirsin.</p>
-    <p class="okuma-bilgi">~3 dk okuma · enerji payı hesaplayıcı + 100 adımlık tükenmişlik deneyi</p>
+    <p class="ust-baslik">Ek Kural 9 · Kelly Ölçütü ve Ergodisite</p>
+    <h2 tabindex="-1">Belirsizlikte Kaynak Payı: Ne Kadarını Riske Atmalı?</h2>
+    <p class="slogan">Bir kaynağın her turda ne kadarını riske attığınız uzun vadeli sonucu nasıl etkiler?</p>
+    <p class="okuma-bilgi">~3 dk okuma · kaynak payı hesaplayıcısı ve 500 benzetim</p>
   </header>
   <nav class="adimlar" aria-label="Modül bölümleri">
+    <a href="#/giris/pusula">← Pusula</a>
     <a href="#/modul-9/kural">1. Kural Nedir?</a>
     <a href="#/modul-9/ornekler">2. İlişki ve Klinik Örnekleri</a>
     <a href="#/modul-9/hesap">3. Kendin Dene</a>
@@ -1440,34 +1511,34 @@
 
   <section class="adim" id="modul-9-kural">
     <h3>1. Algoritma Nedir?</h3>
-    <p data-ara>Güven, zaman ve duygusal enerji birikerek büyüyen ama ağır kayıpta zor toparlanan kaynaklardır. John Kelly (1956), belirsiz ama avantajlı durumlarda uzun vadede tükenmeden en iyi büyümeyi sağlayan <strong>ölçülü yatırım oranını</strong> hesapladı <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>. Fizikçi Ole Peters (2019) ise tek bir insanın yaşam yolunun “1.000 kişinin ortalaması” olmadığını, geri dönüşsüz çöküş (tükenme) riskinin her şeyden önemli olduğunu gösterdi <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</p>
+    <p data-ara>Her turda eldeki puanın aynı oranını riske attığınız bir oyun düşünün. <strong>Kelly ölçütü</strong> bu modelde beklenen logaritmik büyümeyi en yüksek yapan payı hesaplar <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>. Birçok oyunun ortalama sonucu ile tek bir oyunun zaman içindeki büyümesi farklı olabilir <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</p>
     <ol class="uc-adim" data-ara>
-      <li><span class="adim-no">Adım 1</span><strong>Avantaj yoksa hiç bağlama</strong>Tek taraflı ya da uzun vadede kaybettiren bir döngüde (getiri &lt; 0) doğru yatırım oranı sıfırdır.</li>
-      <li><span class="adim-no">Adım 2</span><strong>Umutlu olsa da her şeyini koyma</strong>İyi bir fırsat olsa bile kaynağının tamamını bağlamak yerine yalnızca avantajınla orantılı ölçülü bir pay ayır.</li>
-      <li><span class="adim-no">Adım 3</span><strong>Güvenlik payı bırak (Yarım Kelly)</strong>Gerçek hayatta olasılıkları kesin bilemediğimiz için önerilen oranın <em>yarısıyla</em> ilerlemek, büyümenin %75’ini koruyup tükenmişlik riskini keskin biçimde düşürür <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>.</li>
+      <li><span class="adim-no">Adım 1</span><strong>Olasılığı ve getiriyi belirle</strong>Modelde beklenen net kazanç sıfır veya daha düşükse Kelly payı sıfırdır.</li>
+      <li><span class="adim-no">Adım 2</span><strong>Her turda payı güncelle</strong>Oran sabit kalır. Riske giren puan miktarı o turdaki toplam puanla birlikte değişir.</li>
+      <li><span class="adim-no">Adım 3</span><strong>Yarım Kelly ile karşılaştır</strong>Tam payın yarısını kullanmak tek turdaki kaybı azaltır. Büyümenin ne kadarının korunduğu modelin parametrelerine bağlıdır <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>.</li>
     </ol>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Tek Bakışta Yatırım Oranı ve Tükenme Uçurumu</figcaption>
-      <svg viewBox="0 0 640 104" role="img" aria-label="Güvenli bölge yarım Kelly, üst sınır tam Kelly, sonrası zamanla tükenme bölgesi">
+      <figcaption class="ozet-sema-baslik">Pozitif Avantajlı Oyunda Pay ve Büyüme</figcaption>
+      <svg viewBox="0 0 640 104" role="img" aria-label="Yarım Kelly, tam Kelly ve sıfır büyüme eşiğinin üzerindeki payların karşılaştırması">
         <rect x="14" y="20" width="196" height="44" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="112" y="40" text-anchor="middle" fill="var(--yesil)">Güvenli Bölge ✓</text>
-        <text class="sema-alt" x="112" y="56" text-anchor="middle">Yarım Kelly (sakin büyüme)</text>
+        <text class="sema-yazi" x="112" y="40" text-anchor="middle" fill="var(--yesil)">Yarım Kelly</text>
+        <text class="sema-alt" x="112" y="56" text-anchor="middle">Tek turda daha az kayıp</text>
         <rect x="218" y="20" width="176" height="44" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="306" y="40" text-anchor="middle" fill="var(--sari)">Dalgalı Bölge</text>
-        <text class="sema-alt" x="306" y="56" text-anchor="middle">Tam Kelly (sert iniş çıkış)</text>
+        <text class="sema-yazi" x="306" y="40" text-anchor="middle" fill="var(--sari)">Tam Kelly</text>
+        <text class="sema-alt" x="306" y="56" text-anchor="middle">En yüksek log büyüme</text>
         <rect x="402" y="20" width="224" height="44" rx="8" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="514" y="40" text-anchor="middle" fill="var(--kirmizi)">Tükenme Bölgesi ✗</text>
-        <text class="sema-alt" x="514" y="56" text-anchor="middle">Aşırı bağlanma (uzun vadede çöküş)</text>
-        <text class="sema-alt" x="320" y="88" text-anchor="middle">Aynı avantajlı durumda bile aşırı pay bağlamak uzun vadede sıfırlar.</text>
+        <text class="sema-yazi" x="514" y="40" text-anchor="middle" fill="var(--kirmizi)">Sıfır büyüme eşiği üstü</text>
+        <text class="sema-alt" x="514" y="56" text-anchor="middle">Negatif log büyüme</text>
+        <text class="sema-alt" x="320" y="88" text-anchor="middle">Tam Kelly ile sıfır büyüme eşiği arasında log büyüme hâlâ pozitiftir.</text>
       </svg>
     </figure>
     <div class="uyari-kutu" data-ara>
-      <strong>En büyük yanılgı:</strong> “Ortalama sonuç iyi” demek “senin için güvenli” demek değildir. Tek bir insanın hayatı bin paralel kopyanın ortalaması değil, geri dönüşsüz tek bir yoldur.
+      <strong>Modelin sınırı</strong> Bu model duygusal enerjiyi veya tükenmişlik riskini ölçmez. İlişkinize ne kadar zaman ayırmanız gerektiğine dair bir oran vermez.
     </div>
     <details class="formul-detay">
       <summary>Meraklısına: Matematiksel formül (Kelly Oranı &amp; Logaritmik Büyüme)</summary>
-      <div class="formul-ifade">f* = p − (1 − p) / b &nbsp;|&nbsp; g(f) = p·ln(1 + b·f) + (1 − p)·ln(1 − f)</div>
-      <p class="formul-acik"><em>p</em> olumlu karşılık olasılığı, <em>b</em> karşılık/yıpranma oranıdır. <em>f*</em> tam Kelly oranını, <em>f*/2</em> pratikte önerilen Yarım Kelly oranını verir; <em>g(f) &lt; 0</em> bölgesine geçildiğinde uzun vadeli seyir sıfıra çöker <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p>
+      <div class="formul-ifade">f* = max(0, p − (1 − p) / b) &nbsp;|&nbsp; g(f) = p·ln(1 + b·f) + (1 − p)·ln(1 − f)</div>
+      <p class="formul-acik">Turlar bağımsız ve olasılıklar sabittir. Başarı olasılığı <em>p</em>, ayrılan pay <em>f</em>, net kazanç katsayısı <em>b</em> olsun. Başarıda puan 1 + b·f ile, kayıpta 1 − f ile çarpılır. <em>g(f)</em> tur başına beklenen logaritmik büyümedir <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p>
     </details>
   </section>
 
@@ -1476,13 +1547,13 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart">
         <span class="ornek-rozet">İnsan İlişkilerinde</span>
-        <h4>Yeni ya da tek taraflı bir ilişkiye bütün dünyanı bağlamak</h4>
-        <p>Henüz güveni kanıtlanmamış bir ilişkiye tüm zamanını, dostluklarını ve duygusal dengeni (%100) yatırdığında, ilk ağır hayal kırıklığı seni sıfırlar. Buna karşılık karşılıklı güven arttıkça yatırımı kademeli büyütmek (kesirli Kelly) ve tek taraflı yıpratıcı döngülerde oranı sıfırlamak tükenmişlikten korur.</p>
+        <h4>Yeni bir ilişkiye zaman ayırmak</h4>
+        <p>Yeni bir ilişkiye zaman ayırırken arkadaşlarınız, aileniz ve dinlenmeniz için hangi zaman dilimlerini korumak istersiniz? Buradaki benzetme size önceliklerinizi düşünme fırsatı verir. İlişkilerde karşılık görme olasılığı zamanla değişebilir.</p>
       </article>
       <article class="ornek-kart klinik">
         <span class="ornek-rozet">Klinikte</span>
-        <h4>“Ortalama yarar” vs. tek hastanın geri dönüşsüz zararı</h4>
-        <p>Klinikte 100 hastanın ortalamasında iyi görünen ama %5 hastada geri dönüşsüz ağır hasar bırakan bir karar, karşındaki tek hasta için kabul edilemez. Benzer biçimde bir hekimin tüm akademik yılını tek bir yüksek riskli projeye yatırması yerine ana çalışma hattını koruyarak ölçülü pay ayırması da aynı kuraldır <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</p>
+        <h4>Klinik araştırma ekibinin zamanı</h4>
+        <p>Bir ekip yeni bir araştırma projesi için zaman ayırırken sürmekte olan çalışmaların izlem yükünü de hesaba katar. Proje beklenenden uzun sürerse hangi görevlerin aksayabileceğini konuşmak, tek başına ortalama getiriye bakmaktan farklı bir bakış sağlar.</p>
       </article>
     </div>
   </section>
@@ -1491,9 +1562,10 @@
     <h3>3. Kendin Dene</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Duygusal Enerji &amp; Zaman Payı Hesaplayıcısı</h4>
+        <h4>Kaynak Payı Hesaplayıcısı</h4>
         <span class="arac-rozet">Hızlı Hesaplayıcı</span>
       </div>
+      <p class="sade-ipucu">Hazır senaryoların sayıları kurgusaldır. Yüzdeler yalnızca puan oyununa aittir. Bu araç klinik, kişisel veya finansal karar önerisi vermez.</p>
       <div class="hazir-cubuk">
         <span>Hazır senaryo:</span>
         <button type="button" class="chip-btn" data-m9-preset="iliski">Yeni ilişkiye zaman / güven (%55, 1:1,2)</button>
@@ -1504,12 +1576,12 @@
       <div class="girdi-grid">
         <div class="alan"><label for="m9-p">Olumlu karşılık olasılığı <span class="deger" id="m9-p-val">%55</span></label><input id="m9-p" type="range" min="20" max="85" step="1" value="55"></div>
         <div class="alan"><label for="m9-b">Karşılık / yıpranma oranı <span class="deger" id="m9-b-val">1,2</span></label><input id="m9-b" type="range" min="0.5" max="4.0" step="0.1" value="1.2"></div>
-        <div class="alan"><label for="m9-sermaye">Başlangıç enerji / zaman puanı</label><input id="m9-sermaye" type="number" min="100" max="1000000" step="100" value="1000"></div>
+        <div class="alan"><label for="m9-sermaye">Başlangıç puanı</label><input id="m9-sermaye" type="number" min="100" max="1000000" step="100" value="1000"></div>
       </div>
       <div class="sonuc-grid">
-        <div class="metrik iyi"><span class="m-etiket">Önerilen Güvenli Pay (Yarım Kelly)</span><span class="m-deger" id="m9-yarim">—</span><span class="m-alt">Tükenmeden büyüten pratik oran</span></div>
-        <div class="metrik vurgu"><span class="m-etiket">Üst Sınır (Tam Kelly)</span><span class="m-deger" id="m9-tam">—</span><span class="m-alt">Kuramsal en yüksek oran</span></div>
-        <div class="metrik uyari"><span class="m-etiket">Tükenme Sınırı</span><span class="m-deger" id="m9-esik">—</span><span class="m-alt">Üstü uzun vadede tüketir</span></div>
+        <div class="metrik iyi"><span class="m-etiket">Yarım Kelly</span><span class="m-deger" id="m9-yarim">—</span><span class="m-alt">Tam Kelly payının yarısı</span></div>
+        <div class="metrik vurgu"><span class="m-etiket">Tam Kelly</span><span class="m-deger" id="m9-tam">—</span><span class="m-alt">En yüksek beklenen log büyüme</span></div>
+        <div class="metrik uyari"><span class="m-etiket">Sıfır Büyüme Eşiği</span><span class="m-deger" id="m9-esik">—</span><span class="m-alt">Üstünde beklenen log büyüme negatif</span></div>
       </div>
       <span id="m9-ev" hidden></span>
       <p class="karar-ozet" id="m9-ozet"></p>
@@ -1518,24 +1590,24 @@
 
     <div class="arac-kutu" id="modul-9-sim">
       <div class="arac-ust">
-        <h4>100 Adımda Tükenmişlik vs. Dengeli Büyüme Deneyi</h4>
+        <h4>Tek Bir Oyundan 500 Tekrara</h4>
         <span class="arac-rozet arac-rozet-sim">Canlı Deney</span>
       </div>
-      <p class="sade-ipucu">Aynı olaylar dizisinde <strong>Yarım Kelly (yeşil)</strong>, <strong>Tam Kelly (mavi)</strong>, <strong>Temkinli %10 (mor)</strong> ve <strong>Aşırı Bağlanma (kırmızı)</strong> yarışır. 500 kişiyle tekrarlandığında ortalama yüksek görünse bile aşırı bağlanan tipik bireyin nasıl tükendiğini görün.</p>
+      <p class="sade-ipucu">Aynı olay dizisinde <strong>Yarım Kelly (yeşil)</strong>, <strong>Tam Kelly (mavi)</strong>, <strong>sabit %10 (mor)</strong> ve <strong>yüksek pay (kırmızı)</strong> yaklaşımlarını izleyin. Sonra oyunu 500 kez tekrarlayarak ortalama ile ortancayı karşılaştırın.</p>
       <div class="girdi-grid">
         <div class="alan"><label for="m9-tur">Adım sayısı <span class="deger" id="m9-tur-val">100</span></label><input id="m9-tur" type="range" min="25" max="200" step="25" value="100"></div>
       </div>
       <div class="dugme-satir">
-        <button type="button" class="dugme dugme-vurgu" id="m9-sim-btn">Yeni Yaşam Yolu Çiz</button>
-        <button type="button" class="dugme" id="m9-mc-btn">500 Kişide Ortalama vs. Tipik Birey</button>
+        <button type="button" class="dugme dugme-vurgu" id="m9-sim-btn">Yeni Oyun Çiz</button>
+        <button type="button" class="dugme" id="m9-mc-btn">500 Oyunda Ortalama ve Ortanca</button>
       </div>
-      <div class="grafik-kap" id="m9-yol-svg" aria-label="Dört yaklaşımın 100 adımdaki seyri"></div>
+      <div class="grafik-kap" id="m9-yol-svg" aria-label="Dört yaklaşımın logaritmik ölçekte seyri"></div>
       <p class="karar-ozet" id="m9-sim-ozet"></p>
-      <div class="tablo-kap" id="m9-mc-tablo" hidden></div>
+      <div class="tablo-kap" id="m9-mc-tablo" aria-live="polite" hidden></div>
     </div>
     <div class="akilda-kutu" data-ara>
       <div class="akilda-etiket">Akılda Kalsın</div>
-      <p>Tek bir insanın yaşamı bin kişinin ortalaması değildir; umutlu bir ilişkide ya da projede bile geri dönüşsüz tükenmeye yol açacak kadar pay bağlama.</p>
+      <p>Birkaç çok yüksek sonuç ortalamayı yükseltebilir. Tipik sonucu anlamak için ortancaya ve düşük puanla biten oyunların oranına da bakın.</p>
     </div>
   </section>
 
@@ -1543,25 +1615,25 @@
     <h3>4. Kendini Sına</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Yanıtları sil</button></p>
     <ol class="test">
-      <li class="test-madde" data-modul="modul-9" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">Olumlu karşılık olasılığı %60 ve bire bir getiri/yıpranma dengesi (b = 1) olan tekrarlı bir zaman/enerji kararında Tam Kelly oranı kaçtır?</p>
+      <li class="test-madde" data-modul="modul-9" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">Bir simülasyonda başarı olasılığı %60. Başarılı adımda ayrılan pay kadar kazanç elde ediliyor, başarısız adımda ayrılan pay kaybediliyor. Tam Kelly payı nedir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>%100 (çünkü avantaj sende)</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>%60</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>%20 (f* = 0,60 − 0,40 / 1 = %20)</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>%0 (hiç adım atılmamalıdır)</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>%20</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%40</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%60</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%80</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Avantaj sende olsa bile her adımda kaynağın tamamını bağlamak ilk terslikte tükenmeye yol açar <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Getiri katsayısı 1 olduğunda Tam Kelly payı 0,60 − 0,40 = 0,20 olur. Bu oran, simülasyondaki varsayımlara bağlıdır (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-9" data-dogru="0" data-no="1" data-ara>
-        <p class="soru">Gerçek yaşamda Tam Kelly yerine Yarım Kelly’nin (önerilen oranın yarısının) tercih edilmesinin en önemli nedeni nedir?</p>
+      <li class="test-madde" data-modul="modul-9" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">Bir zaman bütçesi simülasyonunda Tam Kelly payı %24. Olasılık tahminindeki belirsizlik nedeniyle kullanıcı Yarım Kelly’yi seçiyor. Olumsuz bir adımda ayrılan payın tamamı kaybolursa 500 puanlık bütçeden kaç puan kalır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Tahmin hatalarına karşı güvenlik payı bırakırken büyümenin ~%75’ini koruyup sarsıntıları sert biçimde azaltması</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Tek taraflı zararlı ilişkileri kârlı hâle getirmesi</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Kısa vadede hiç kayıp yaşanmamasını garantilemesi</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Tam Kelly’den daha yüksek kuramsal büyüme sağlaması</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>380 puan</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>440 puan</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>450 puan</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>470 puan</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Olasılıkları gerçek hayatta kesin bilemeyiz; Yarım Kelly, aşırı bağlanma sınırından güvenli biçimde uzak tutar <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>.</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Yarım Kelly payı %12’dir. Bir adımda 500 × 0,12 = 60 puan kaybedilir ve 440 puan kalır. Bu örnekte daha küçük pay, kaybı sınırlar (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>).</p></div>
       </li>
     </ol>
   </section>
@@ -1577,7 +1649,7 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Araç · Yönlendirici</p>
     <h2 tabindex="-1">Karar Pusulası: Hangi Kural Bana Uygun?</h2>
-    <p class="slogan">Önünüzdeki ilişki ya da klinik durumunu seçin; en uygun kurala 2 adımda geçin.</p>
+    <p class="slogan">İki soruyu yanıtlayın. Ardından kuralı okuyun veya doğrudan deneye geçin.</p>
   </header>
   <div class="arac-kutu" id="pusula-kap"></div>
 </section>
@@ -1587,21 +1659,22 @@
   <header class="oturum-bas">
     <p class="ust-baslik">Araç · Kendini Sına</p>
     <h2 tabindex="-1">Karışık Test (18 Soru)</h2>
-    <p class="slogan">Dokuz kuralın tamamından karışık sırayla kısa ilişki ve klinik senaryoları.</p>
+    <p class="slogan">Her yanıttan sonra gerekçeyi okuyun. Testi tamamladığınızda tekrar edebileceğiniz konuları göreceksiniz.</p>
   </header>
   <div class="dugme-satir">
-    <span class="sina-skor" id="karisik-skor"></span>
+    <span class="sina-skor" id="karisik-skor" role="status"></span>
     <button type="button" class="dugme dugme-ikincil dugme-kucuk" id="karisik-yenile">Soruları Yeniden Karıştır</button>
   </div>
   <ol class="test" id="karisik-liste"></ol>
+  <section id="karisik-rapor" class="arac-kutu" aria-live="polite" hidden></section>
 </section>
 
 <!-- ==================== KAYNAKÇA ==================== -->
 <section class="view" id="v-kaynakca" data-view="kaynakca" data-baslik="Kaynakça" aria-label="Kaynakça">
   <header class="oturum-bas">
-    <p class="ust-baslik">Doğrulanmış Literatür</p>
+    <p class="ust-baslik">Kuramsal dayanak</p>
     <h2 tabindex="-1">Kaynakça</h2>
-    <p class="slogan">Rehberde atıf yapılan tüm kurucu makaleler ve kitaplar DOI ve ISBN kayıtlarıyla doğrulanmıştır (Aralık 2026).</p>
+    <p class="slogan">19 makale ve bir kitap. Her kaynağın ilgili olduğu kuralı modül içi atıflardan inceleyebilirsiniz. Örneklerdeki sayısal değerler öğretim amacıyla seçilmiştir.</p>
   </header>
   <ol class="kaynak-liste">
     <li id="k-anderson1991"><span class="kaynak-etiket">Anderson &amp; Schooler 1991</span> Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. DOI: <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x" target="_blank" rel="noopener">10.1111/j.1467-9280.1991.tb00174.x</a></li>
