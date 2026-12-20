@@ -2,7 +2,7 @@
 
 Doç. Dr. Miraç Barış Usta · Hekimler için etkileşimli rehber · An interactive guide for physicians
 
-[Türkçe](index.html) · [English](en.html)
+[Canlı Rehber](https://miracbarisusta.com/karar-algoritmalari/) · [Türkçe](index.html) · [English](en.html) · [Tüm 31 Rehber](https://miracbarisusta.com/rehberler/)
 
 ## Önce algoritma
 
@@ -45,7 +45,7 @@ All cases are fictional. Do not enter patient information. This guide is for edu
 
 `index.html`, `en.html`, `rehber.css` ve `rehber.js` dosyalarını aynı dizinde tutun. İstediğiniz dildeki HTML dosyasını tarayıcıda açın. Derleme gerekmez.
 
-Hesaplamalar tarayıcıda yapılır. Uygulama harici JavaScript kütüphanesi kullanmaz. Yazı tipleri Google Fonts üzerinden yüklenir. Bağlantı yoksa sistem yazı tipleri kullanılır. Tarayıcı izin veriyorsa görünüm tercihleri, tamamlanan bölümler ve bölüm sorularının yanıtları aynı site içinde paylaşılır. Dil değiştiğinde uygulamadaki geçici değerler ve karışık test sıfırlanır.
+Hesaplamalar tarayıcıda yapılır; uygulama harici JavaScript kütüphanesi kullanmaz ve çevrimdışı çalışabilen **PWA** (`sw.js`, `manifest.webmanifest`) olarak kurulabilir. **Açık · Sepya · Koyu** okuma temaları, yazdırma düzeni (`@media print`) ve `TR / EN` dil geçişi yerleşiktir. Yazı tipleri Google Fonts üzerinden yüklenir; bağlantı yoksa sistem yazı tipleri kullanılır. Tarayıcı izin veriyorsa görünüm tercihleri, tamamlanan bölümler ve bölüm sorularının yanıtları yalnızca yerel tarayıcıda saklanır. Dil değiştiğinde uygulamadaki geçici değerler ve karışık test sıfırlanır.
 
 ## Geliştirici testleri
 

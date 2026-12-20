@@ -102,20 +102,33 @@
 
   /* ==================== TEMA & MOBİL MENÜ ==================== */
   var temaBtn = $("#tema-dugme");
-  function koyuMu() {
-    if (kok.dataset.theme === "dark") return true;
-    if (kok.dataset.theme === "light") return false;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var TEMA_SIRASI = ["light", "sepia", "dark"];
+  function aktifTema() {
+    if (kok.dataset.theme === "dark" || kok.dataset.theme === "sepia" || kok.dataset.theme === "light") {
+      return kok.dataset.theme;
+    }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function temaEtiket(sonraki) {
+    if (sonraki === "sepia") return dil("Sepya", "Sepia");
+    if (sonraki === "dark") return dil("Koyu", "Dark");
+    return dil("Açık", "Light");
   }
   function temaUygula(t) {
-    if (t === "dark" || t === "light") kok.dataset.theme = t;
+    if (t === "dark" || t === "sepia" || t === "light") kok.dataset.theme = t;
     else delete kok.dataset.theme;
-    if (temaBtn) temaBtn.textContent = koyuMu() ? dil("Açık", "Light") : dil("Koyu", "Dark");
+    if (temaBtn) {
+      var cur = aktifTema();
+      var next = TEMA_SIRASI[(TEMA_SIRASI.indexOf(cur) + 1) % TEMA_SIRASI.length];
+      temaBtn.textContent = temaEtiket(next);
+      temaBtn.setAttribute("title", dil("Tema: ", "Theme: ") + temaEtiket(cur) + " → " + temaEtiket(next));
+    }
   }
   if (durum.tema) temaUygula(durum.tema); else temaUygula(null);
   if (temaBtn) {
     temaBtn.addEventListener("click", function () {
-      var yeni = koyuMu() ? "light" : "dark";
+      var cur = aktifTema();
+      var yeni = TEMA_SIRASI[(TEMA_SIRASI.indexOf(cur) + 1) % TEMA_SIRASI.length];
       durum.tema = yeni;
       yazDurum();
       temaUygula(yeni);
@@ -2626,4 +2639,17 @@
   /* ==================== BAŞLAT ==================== */
   ilerlemeGuncelle();
   rota();
+
+  /* Çevrimdışı PWA önbelleği (harici betik, Netlify CSP script-src 'self' ile tam uyumlu) */
+  if (
+    typeof navigator !== "undefined" &&
+    navigator.serviceWorker &&
+    typeof location !== "undefined" &&
+    location.protocol &&
+    location.protocol.indexOf("http") === 0
+  ) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
 })();
