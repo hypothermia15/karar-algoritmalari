@@ -18,9 +18,9 @@
   var durum = okuDurum();
   if (typeof durum !== "object" || Array.isArray(durum)) durum = {};
   // Yenilenen sorularda eski seçenek numaraları artık aynı yanıtı temsil etmiyor.
-  if (durum.soruSurumu !== 3) {
+  if (durum.soruSurumu !== 4) {
     durum.test = {};
-    durum.soruSurumu = 3;
+    durum.soruSurumu = 4;
   }
   ["okundu", "test"].forEach(function (k) { durum[k] = durum[k] || {}; });
   function yazDurum() {

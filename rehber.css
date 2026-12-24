@@ -1123,25 +1123,31 @@ table.veri-tablo .sil-btn:hover { background: var(--kirmizi-z); }
   background: var(--kart);
   border: 1px solid var(--cizgi);
   border-radius: 16px;
-  padding: 16px 18px;
+  padding: 20px 22px;
   box-shadow: var(--golge);
 }
-.test-madde .soru { font-weight: 600; margin-bottom: 12px; color: var(--murekkep); }
-.secenekler { display: grid; gap: 8px; }
+.test-madde .soru {
+  font: 600 1.03em/1.58 var(--sans);
+  margin-bottom: 14px;
+  color: var(--murekkep);
+  max-width: 64ch;
+}
+.secenekler { display: grid; gap: 10px; }
 .secenekler button {
   display: grid;
-  grid-template-columns: 28px 1fr;
+  grid-template-columns: 30px 1fr;
   align-items: start;
-  gap: 10px;
+  gap: 11px;
   text-align: left;
-  padding: 10px 12px;
-  border-radius: 11px;
+  padding: 12px 14px;
+  border-radius: 12px;
   border: 1px solid var(--cizgi-2);
   background: var(--bg);
   color: var(--murekkep);
-  font-size: .94em;
-  line-height: 1.45;
+  font-size: .96em;
+  line-height: 1.5;
   cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
 .secenekler button:hover:not(:disabled) { border-color: var(--vurgu); background: var(--vurgu-acik); }
 .secenekler button .harf {
@@ -1313,7 +1319,41 @@ table.veri-tablo .sil-btn:hover { background: var(--kirmizi-z); }
 
 /* Sade okuma ve doktor dostu anlatım bileşenleri */
 body { font-size: 17px; line-height: 1.72; }
-.adim > p { max-width: 66ch; color: var(--murekkep-2); }
+.adim > p { max-width: 66ch; color: var(--murekkep-2); text-wrap: pretty; }
+.ornek-kart p, .literatur-kutu p, .test-madde .soru, .test-aciklama p, .uyari-kutu { text-wrap: pretty; }
+
+/* Literatürdeki yeri bilgi kutusu (1. Algoritma içinde) */
+.literatur-kutu {
+  background: color-mix(in oklab, var(--vurgu-acik) 52%, var(--kart));
+  border: 1px solid color-mix(in oklab, var(--vurgu) 28%, var(--cizgi));
+  border-left: 4px solid var(--vurgu);
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin: 16px 0 14px;
+  box-shadow: var(--golge);
+}
+.literatur-etiket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font: 700 11.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+  margin-bottom: 6px;
+}
+.literatur-etiket .lit-en {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+  color: var(--camgobegi);
+}
+.literatur-kutu p {
+  font-size: .94em;
+  line-height: 1.65;
+  color: var(--murekkep-2);
+}
 .adim { margin-top: 34px; }
 
 /* 3 adımda sade özet */
@@ -1372,7 +1412,7 @@ body { font-size: 17px; line-height: 1.72; }
   padding: 18px 20px;
   box-shadow: var(--golge);
 }
-.ornek-kart.klinik { border-top-color: var(--camgobegi); }
+.ornek-kart.klinik, .ornek-kart.ana-ornek { border-top-color: var(--camgobegi); }
 .ornek-rozet {
   display: inline-block;
   font: 700 11px var(--mono);
@@ -1384,7 +1424,7 @@ body { font-size: 17px; line-height: 1.72; }
   color: var(--turuncu);
   margin-bottom: 10px;
 }
-.ornek-kart.klinik .ornek-rozet {
+.ornek-kart.klinik .ornek-rozet, .ornek-kart.ana-ornek .ornek-rozet {
   background: var(--camgobegi-acik);
   color: var(--camgobegi);
 }

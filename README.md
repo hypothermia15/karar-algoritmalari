@@ -1,45 +1,43 @@
 # Karar Algoritmaları · Decision Algorithms
 
-Doç. Dr. Miraç Barış Usta · Hekimler için etkileşimli rehber · An interactive guide for physicians
+Doç. Dr. Miraç Barış Usta · Günlük yaşam ve karar bilimi etkileşimli rehberi · An interactive decision-science guide for everyday life
 
 [Canlı Rehber](https://miracbarisusta.com/karar-algoritmalari/) · [Türkçe](index.html) · [English](en.html) · [Tüm 31 Rehber](https://miracbarisusta.com/rehberler/)
 
-## Önce algoritma
+## Önce algoritma, sonra literatür ve hayat örneği
 
-Ana sayfadan bir yöntem seçin. Her bölümde dört adım var.
+Ana sayfadan bir yöntem seçin. Her bölüm dört net adımdan oluşur:
 
-1. **Algoritma** — Hangi soruyu yanıtladığını, nasıl çalıştığını ve hangi koşullarda geçerli olduğunu okuyun. Formülleri isterseniz açın.
-2. **Örnek** — “Örneğe geç” ile yöntemin klinikte, eğitimde veya günlük yaşamda nasıl uygulanabileceğini izleyin. Aileyle veya ekiple konuşma örneğini açabilirsiniz.
-3. **Uygulama** — Hesaplayıcıda veya benzetimde bir koşulu değiştirin ve sonucun nasıl değiştiğine bakın.
-4. **Sorular** — İki soruyu yanıtlayın ve gerekçelerini okuyun. Tüm bölümlerin 18 sorusunu karışık sırayla da çözebilirsiniz.
-
-Örneğin Bayes güncellemesinde önce yeni bir bulgunun olasılığı nasıl değiştirdiğini öğrenirsiniz. Ardından kurgusal bir taramada pozitif çıkan 108 çocuktan kaçında aranan durumun bulunduğunu hesaplarsınız.
+1. **Algoritma ve literatürdeki yeri** — Yöntemin hangi soruyu yanıtladığını, İngilizce adını, bilgisayar bilimi ve karar bilimi literatüründeki yerini (*Hayatımızdaki Algoritmalar* / *Algorithms to Live By* ve birincil kaynaklarla birlikte) ve geçerlilik sınırlarını okuyun. Formülleri isterseniz açın.
+2. **Hayat örneği** — “Örneğe geç” ile yöntemin günlük yaşamdaki en bilinen, çarpıcı örneklerini (kiralık ev, restoran seçimi, hafta sonu işleri, gardırop, yanlış alarm, deneme sınavı, düğün oturma planı, yağmurda şemsiye, yazı-tura riski) izleyin. İsterseniz kısa konuşma örneğini de açabilirsiniz.
+3. **Uygulama** — Hesaplayıcıda veya benzetimde bir koşulu değiştirin ve sonucun nasıl değiştiğine canlı olarak bakın.
+4. **Sorular** — Günlük hayattan iki anlaşılır soruyu yanıtlayın ve gerekçelerini okuyun. Tüm bölümlerin 18 günlük yaşam sorusunu karışık sırayla da çözebilirsiniz.
 
 Aynı bölüm ve adımda kalmak için üstteki **TR / EN** düğmelerini kullanın. Yöntem adlarını iki dilde de arayabilirsiniz. Karar Pusulası, iki soruyla bir yöntem önerir ve o yöntemin açıklamasını açmanızı sağlar.
 
 ## Dokuz bölüm · Nine sections
 
-| # | Algoritma veya kavram | English name | Örnek |
+| # | Algoritma veya kavram | English name | Öne çıkan hayat örneği |
 | --- | --- | --- | --- |
-| 1 | En uygun zamanda durma | Optimal Stopping | Ekibe katılacak uzmana teklif götürme |
-| 2 | Keşif ve mevcut bilgiden yararlanma | Exploration–Exploitation Trade-off | Asistan eğitiminde bir yöntem seçme |
-| 3 | İşleri sıralama | Scheduling | Poliklinik sonrası rutin işleri planlama |
-| 4 | Önbellekleme | Caching | Sınırlı sayıda kılavuzu açık tutma |
-| 5 | Bayes güncellemesi | Bayesian Updating | Pozitif tarama sonucunu aileye açıklama |
-| 6 | Aşırı öğrenme ve erken durdurma | Overfitting and Early Stopping | Eksik izlem puanlarını tahmin etme |
-| 7 | Benzetimli tavlama | Simulated Annealing | Eğitim toplantısı için gün ve saat seçme |
-| 8 | En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi | Minimax Regret and Multi-Criteria Decision Analysis | Genç ve ailesiyle izlem saati seçme |
-| 9 | Kelly ölçütü | Kelly Criterion | Puanla oynanan bir oyunda riski sınırlama |
+| 1 | En uygun zamanda durma | Optimal Stopping | Kiralık ev aramak (%37 kuralı) ve park yeri bulmak |
+| 2 | Keşif ve mevcut bilgiden yararlanma | Exploration–Exploitation Trade-off | Yeni restoran mı, bildiğiniz favori yer mi? |
+| 3 | İşleri sıralama | Scheduling | Hafta sonu işleri (10 dk fatura vs. 2 sa dolap) ve teslim tarihleri |
+| 4 | Önbellekleme | Caching | Gardırop kuralı, Yukio Noguchi rafı ve insan belleği |
+| 5 | Bayes güncellemesi | Bayesian Updating | Nadir olayda yanlış alarm (%90 doğruluk yanılgısı) ve bekleme süresi |
+| 6 | Aşırı öğrenme ve erken durdurma | Overfitting and Early Stopping | Deneme sınavı şıklarını ezberlemek ve yeni günde sınamak |
+| 7 | Benzetimli tavlama | Simulated Annealing | Düğün oturma planı ve yeni şehirde kahveci aramak |
+| 8 | En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi | Minimax Regret and Multi-Criteria Decision Analysis | Yağmurda şemsiye almak ve kiralık ev önceliklerini tartmak |
+| 9 | Kelly ölçütü | Kelly Criterion | %60 avantajlı yazı-tura oyununda tek sepete koymamak |
 
-Tüm senaryolar kurgusaldır. Hasta bilgisi girmeyin. Rehber yalnızca eğitim amaçlıdır. Tanı, tedavi, acil değerlendirme, triyaj veya yatırım kararlarında kullanılmaz.
+Tüm senaryolar kurgusaldır ve kişisel veri toplanmaz. Rehber yalnızca genel eğitim amaçlıdır. Tanı, tedavi, acil değerlendirme, triyaj veya yatırım kararlarında kullanılmaz.
 
 ## English
 
-Open `en.html` and choose a method. Each section explains the algorithm, its steps and its limits before introducing a case. Select **Go to the example** to see the method in context. Then change an input in the interactive exercise and answer two questions with feedback. A mixed quiz covers all 18 questions.
+Open `en.html` and choose a method. Each section first explains the algorithm in plain language, gives its English/Turkish name, and shows its place in the scientific literature (primary papers and *Algorithms to Live By*) before introducing vivid everyday examples. Select **Go to the example** to see the method in daily life, adjust inputs in the interactive exercise, and answer two approachable everyday questions with explanations. A mixed quiz covers all 18 questions.
 
 Search for method names in either language. The **TR / EN** switch opens the same section and step in the other language. Changing languages reloads the exercise with its default values.
 
-All cases are fictional. Do not enter patient information. This guide is for education only. Do not use it to guide diagnosis, treatment, emergency assessment, triage or investment decisions.
+All cases are fictional and no personal data is collected. This guide is for education only. Do not use it to guide diagnosis, treatment, emergency assessment, triage or investment decisions.
 
 ## Çalıştırma
 
@@ -55,7 +53,7 @@ node --check rehber.js
 node .tests/regression.mjs
 ```
 
-Testler iki dilde bölüm sırasını, dil bağlantılarını, örnek hesapları, uç değerleri, eşitlikleri, aramayı, pusuladaki dokuz yolu ve soru anahtarlarını denetler. Gerçek cihazlardaki sayfa düzeni bu testlerin kapsamı dışındadır.
+Testler iki dilde bölüm sırasını, literatür kutularını, dil bağlantılarını, örnek hesapları, uç değerleri, eşitlikleri, aramayı, pusuladaki dokuz yolu ve soru anahtarlarını denetler. Gerçek cihazlardaki sayfa düzeni bu testlerin kapsamı dışındadır.
 
 ## Lisans
 

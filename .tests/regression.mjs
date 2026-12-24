@@ -38,7 +38,7 @@ for (const en of [false, true]) {
   window.scrollTo = window.HTMLElement.prototype.scrollIntoView = ()=>{};
   const location = {hash:''};
   const history = {pushState(_,__,hash){location.hash=hash;}};
-  const localStorage = { getItem:()=>JSON.stringify({soruSurumu:2,tema:'dark', test:{'modul-1:0':1},okundu:{'modul-1':true}}),setItem(){} };
+  const localStorage = { getItem:()=>JSON.stringify({soruSurumu:3,tema:'dark', test:{'modul-1:0':1},okundu:{'modul-1':true}}),setItem(){} };
   runInNewContext(read('rehber.js'),{document,window,location,history,localStorage,console});
   assert.equal(document.documentElement.dataset.theme,'dark');
   assert.equal(all('.test-madde.cevaplandi').length,0);
@@ -70,7 +70,8 @@ for (const en of [false, true]) {
   assert.equal($('#m9-sermaye').value,'100');
   assert.equal(text('#m9-tam'),percent('20.0'));
   assert.equal(text('#m9-yarim'),percent('10.0'));
-  assert.equal(all('.ornek-grid > .klinik:first-child').length,9);
+  assert.equal(all('.ornek-grid > .ana-ornek:first-child').length,9);
+  assert.equal(all('.adim[id$="-kural"] .literatur-kutu').length,9);
   assert.equal(all('details[open]').length,0);
   const names = [
     'Optimal Stopping','Exploration–Exploitation Trade-off','Scheduling','Caching',
@@ -153,7 +154,7 @@ for (const en of [false, true]) {
   search("Bayes' Theorem",5);
   search('Ridge Regression',6);
   assert.ok($('#modul-6-kural details').open);
-  search(en ? 'this result alone cannot tell' : 'cocugunuzun',5);
+  search(en ? 'this result alone cannot confirm' : 'tek basina kesin tani',5);
   assert.equal($('#modul-5-ornekler').hidden,false);
   assert.ok($('#v-modul-5 .konusma').open);
   console.log('OK • 9 yöntem × 4 adım, dil geçişi, 9 konuşma, Türkçe ve İngilizce arama, kapalı ayrıntıları açma');

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Decision Algorithms · Miraç Barış Usta, MD</title>
-<meta name="description" content="Learn how nine decision methods work in English or Turkish. Then explore clinical examples and try the interactive exercises.">
+<meta name="description" content="Learn nine classic decision algorithms with their names, place in the literature, vivid everyday-life examples, interactive simulators, and 18 clear questions.">
 <meta name="author" content="Miraç Barış Usta">
 <meta name="theme-color" content="#f6f5f2">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta property="og:title" content="Decision Algorithms · An interactive guide for physicians">
-<meta property="og:description" content="Learn how nine decision methods work in English or Turkish. Then explore clinical examples and try the interactive exercises.">
+<meta property="og:title" content="Decision Algorithms · Everyday life &amp; decision science guide">
+<meta property="og:description" content="Learn nine classic decision algorithms with their names, place in the literature, vivid everyday-life examples, interactive simulators, and 18 clear questions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miracbarisusta.com/karar-algoritmalari/en.html">
 <meta property="og:image" content="https://miracbarisusta.com/karar-algoritmalari/og-image.jpg">
@@ -77,7 +77,7 @@
   <p class="nav-baslik">Tools</p>
   <ol class="nav-liste">
     <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">◎</span><span>Decision Compass</span></a></li>
-    <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>18 case questions</span></a></li>
+    <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>18 everyday questions</span></a></li>
     <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>References</span></a></li>
   </ol>
   <p class="ilerleme" data-ilerleme></p>
@@ -89,9 +89,9 @@
   <div class="kahraman">
     <div class="kahraman-grid">
       <div>
-        <p class="ust-baslik">An interactive guide for physicians · Miraç Barış Usta, MD</p>
+        <p class="ust-baslik">Everyday life &amp; decision science guide · Miraç Barış Usta, MD</p>
         <h1 tabindex="-1">Decision Algorithms</h1>
-        <p class="kahraman-metin">An algorithm is a sequence of steps you can follow to reach a result. Choose a method, learn how it works, then try it on a concrete example.</p>
+        <p class="kahraman-metin">Each section introduces how the algorithm works, its English name, and its place in the scientific literature before walking through classic everyday-life examples, interactive tools, and clear questions.</p>
         <nav class="dizin-link" aria-label="Shortcuts">
           <a href="#/modul-1" class="dugme dugme-vurgu">Start with method 1 <span aria-hidden="true">→</span></a>
           <a href="#/giris/kurallar">Compare methods</a>
@@ -105,9 +105,9 @@
     </div>
     <div class="kahraman-kpi" aria-label="Guide overview">
       <div class="kpi"><span class="kpi-deger">9 methods</span><span class="kpi-alt">Step-by-step rules and limits across 4 families</span></div>
-      <div class="kpi"><span class="kpi-deger">4 stages</span><span class="kpi-alt">Algorithm · Clinical example · Practice · Quiz</span></div>
+      <div class="kpi"><span class="kpi-deger">4 stages</span><span class="kpi-alt">Algorithm · Life example · Practice · Quiz</span></div>
       <div class="kpi"><span class="kpi-deger">16 tools</span><span class="kpi-alt">Interactive calculators &amp; Monte Carlo sims</span></div>
-      <div class="kpi"><span class="kpi-deger">18 cases</span><span class="kpi-alt">Clinical &amp; teaching questions with rationales</span></div>
+      <div class="kpi"><span class="kpi-deger">18 questions</span><span class="kpi-alt">Clear everyday-life scenarios with rationales</span></div>
     </div>
   </div>
   <section aria-labelledby="dizin-baslik">
@@ -223,45 +223,45 @@
       <p>Choose a question to find the relevant method.</p>
     </div></header>
     <div class="pusula-sorular" aria-label="Decision questions">
-      <button type="button" class="pusula-soru" aria-controls="yanit-1" aria-expanded="true" data-ara>How does a finding change the probability?</button>
+      <button type="button" class="pusula-soru" aria-controls="yanit-1" aria-expanded="true" data-ara>How does a new clue or test change the probability?</button>
       <div class="pusula-yanit" id="yanit-1">
         <h3>Bayesian Updating <span class="diger-ad" lang="tr">(Bayes güncellemesi)</span></h3>
-        <p>Update the initial probability by comparing how often the evidence occurs under different conditions.</p>
+        <p>Update your starting odds without ignoring how rare or common an event is (e.g., a positive alarm on a rare event).</p>
         <a class="dugme dugme-vurgu" href="#/modul-5">Explore the method <span aria-hidden="true">→</span></a>
       </div>
-      <button type="button" class="pusula-soru" aria-controls="yanit-2" aria-expanded="true" data-ara>How can I check a prediction?</button>
+      <button type="button" class="pusula-soru" aria-controls="yanit-2" aria-expanded="true" data-ara>Is my prediction truly reliable, or just memorizing?</button>
       <div class="pusula-yanit" id="yanit-2">
         <h3>Overfitting and Early Stopping <span class="diger-ad" lang="tr">(Aşırı öğrenme ve erken durdurma)</span></h3>
-        <p>Track the errors a model makes on observations it did not learn from.</p>
+        <p>Check how well your rule holds up on brand-new cases it never saw before (e.g., practice exams vs. the real exam).</p>
         <a class="dugme dugme-vurgu" href="#/modul-6">Explore the method <span aria-hidden="true">→</span></a>
       </div>
-      <button type="button" class="pusula-soru" aria-controls="yanit-3" aria-expanded="true" data-ara>What if my priorities change?</button>
+      <button type="button" class="pusula-soru" aria-controls="yanit-3" aria-expanded="true" data-ara>What if my priorities or conditions change?</button>
       <div class="pusula-yanit" id="yanit-3">
         <h3>Minimax Regret and Multi-Criteria Decision Analysis <span class="diger-ad" lang="tr">(En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi)</span></h3>
-        <p>Compare how far each choice falls short of the best in each situation, or weigh your priorities.</p>
+        <p>Limit your worst-case regret or weigh your personal priorities side by side (e.g., carrying an umbrella or choosing a flat).</p>
         <a class="dugme dugme-vurgu" href="#/modul-8">Explore the method <span aria-hidden="true">→</span></a>
       </div>
-      <button type="button" class="pusula-soru" aria-controls="yanit-4" aria-expanded="true" data-ara>Which task should come first?</button>
+      <button type="button" class="pusula-soru" aria-controls="yanit-4" aria-expanded="true" data-ara>On a busy day, which task should come first?</button>
       <div class="pusula-yanit" id="yanit-4">
         <h3>Scheduling <span class="diger-ad" lang="tr">(İşleri sıralama)</span></h3>
-        <p>Choose an order based on whether you want to reduce waiting time or late finishes.</p>
+        <p>Choose an order that cuts waiting or late finishes (e.g., a 10-minute bill before a 2-hour closet cleanup).</p>
         <a class="dugme dugme-vurgu" href="#/modul-3">Explore the method <span aria-hidden="true">→</span></a>
       </div>
-      <button type="button" class="pusula-soru" aria-controls="yanit-5" aria-expanded="true" data-ara>Should I wait for a better option?</button>
+      <button type="button" class="pusula-soru" aria-controls="yanit-5" aria-expanded="true" data-ara>Should I wait for a better option or stop now?</button>
       <div class="pusula-yanit" id="yanit-5">
         <h3>Optimal Stopping <span class="diger-ad" lang="tr">(En uygun zamanda durma)</span></h3>
-        <p>Use the first options as a benchmark. Then take the first option that beats it.</p>
+        <p>Use the first third to set a benchmark, then take the first option that beats it (e.g., apartment or parking search).</p>
         <a class="dugme dugme-vurgu" href="#/modul-1">Explore the method <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <a class="tum-konular" href="#/pusula">Use the Decision Compass to explore all nine methods →</a>
   </section>
   <nav class="kahraman-dugmeler" aria-label="Study tools">
-    <a href="#/test">18 case questions</a>
+    <a href="#/test">18 everyday questions</a>
     <a href="#/kaynakca">References</a>
   </nav>
   <aside class="bilgi-not">
-    <strong>The examples are fictional.</strong> Do not enter patient information. This guide is for education only. Do not use it for diagnosis, treatment or triage.
+    <strong>All examples are fictional.</strong> This guide is for decision-science education for general readers and professionals; it collects no personal data and is not for diagnosis, treatment, emergency care or investment decisions.
     <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>
   </aside>
   <section id="ilerlemem" hidden aria-labelledby="ilerleme-b">
@@ -326,6 +326,10 @@
         <text class="sema-alt" x="518" y="122" text-anchor="middle">Success probability curve (1/e)</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Optimal Stopping · Secretary Problem</span></div>
+      <p>Known in probability theory and decision science as <strong>Optimal Stopping</strong> and the classic <strong>Secretary Problem</strong> (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>). Situations where you can try to recall a passed option were analysed by <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>. Brian Christian and Tom Griffiths popularised the rule for apartment hunting, parking, and hiring in <em>Algorithms to Live By</em> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When does this rule apply?</strong> You know how many options there are. They appear in random order, and you can only rank them relative to one another. You cannot return to an option you passed over. If you can compare all options at once, you have no need for a stopping rule.
     </div>
@@ -340,26 +344,26 @@
   </section>
 
   <section class="adim" id="modul-1-ornekler">
-    <h3>Interviewing 15 candidates</h3>
+    <h3>Apartment hunting and finding a parking spot</h3>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">Clinical practice</span>
-        <h4>Choosing one of 15 specialists</h4>
-        <p>You interview 15 specialists in random order for a single post. You must decide after each interview. Use the first five for comparison. Suppose the second candidate leads this group. The sixth ranks below the second, and the seventh ranks above. The rule stops at candidate seven.</p>
-        <p>Under these assumptions, the chance of picking the best candidate is 6.7% with random selection and 38.9% with the rule.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>Choosing the best of 15 rental apartments</h4>
+        <p>You are visiting <strong>15 rental apartments</strong> in a fast-moving market where passed apartments are rented to someone else immediately (no recall). The rule is simple: view the first <strong>5 apartments</strong> (37%) solely to learn the market and set a benchmark. From the 6th onward, take the <strong>very first</strong> apartment that beats all five.</p>
+        <p>Random guessing gives a 6.7% chance of landing the best home; this rule lifts it to <strong>38.9%</strong> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Everyday life</span>
-        <h4>What matters to you in a relationship?</h4>
-        <p>Meeting people can help you discover the qualities you value. Both people have preferences, and you cannot know how many potential partners you will meet. The 37% rule cannot tell you when to marry.</p>
+        <span class="ornek-rozet">Another example</span>
+        <h4>Parking spots and hiring interviews</h4>
+        <p>Looking for street parking poses the same trade-off: park too early and you walk far; wait for the door and you may circle the block. The same rule works when interviewing 15 job candidates one by one. In dating, however, the total number of people is unknown, so 37% never dictates an "ideal age to marry."</p>
       </article>
     </div>
     <div class="uyari-kutu" data-ara>
-      <strong>What if you can go back?</strong> Suppose nobody beats your benchmark and you can try to contact the best candidate from the first group. With a 50% chance of returning to that candidate, this model works best if you observe the first 9 of 15. In large groups, the fraction approaches 61%. <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>
+      <strong>What if you can go back?</strong> Suppose there is a 50% chance the best apartment from your observation group is still available later. With 15 options, observing the first <strong>9</strong> gives the best result; for large groups the optimal share approaches 61% (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).
     </div>
     <details class="konusma" data-ara>
-      <summary>At the selection committee meeting</summary>
-      <p>“We’re interviewing 15 candidates in random order. What if we use the first five as a benchmark, then make an offer to the first person we prefer to all five?”</p>
+      <summary>Deciding together during apartment viewings</summary>
+      <p>“We have 15 apartment viewings lined up. Let’s treat the first five purely as our benchmark, and immediately apply for the first place after that which clearly beats all five.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-1/hesap" data-ornek="15|aday|0">Try the exercise <span aria-hidden="true">→</span></a>
@@ -440,26 +444,26 @@
   <section class="adim" id="modul-1-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Clear answers</button></p>
-    <ol class="test">
+            <ol class="test">
       <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">You interview 15 candidates for a research team, one at a time. You use the first five interviews only to set a benchmark. The highest score in that group is 82. The next three scores are 79, 86 and 91. If you choose the first candidate who beats the benchmark, when do you stop?</p>
+        <p class="soru">You plan to tour 15 rental apartments in a new city. Any place you pass up is rented right away, so you cannot go back. What does the 37% rule advise?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>At interview 5</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>At interview 6</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>At interview 7</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>At interview 8</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Rent whichever apartment looks reasonably nice among the very first five visits</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Tour all 15 apartments until the end and then return to your overall favorite</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Use the first 5 places to set a benchmark, then rent the first one that beats them</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Skip the first 10 listings and simply choose the cheapest of the final five</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> The sixth candidate scores 79. The seventh scores 86, beating 82. You have to decide then, before you know that the eighth candidate will score 91 (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> The 37% rule has two phases: look at roughly the first third (5 of 15) only to set a benchmark, then take the very first apartment better than all of them (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-1" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">You visit potential clinical placement sites in random order. Previously, once you passed up a site, you could never go back. Now you may be able to return to your favorite site from the first group if you find nothing better. Which approach does this change favor?</p>
+      <li class="test-madde" data-modul="modul-1" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">In the classic 37% rule, rejected options are gone forever. Suppose the agent says there is a 50% chance you can still go back to an earlier place. How does that change your plan?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Visiting fewer sites before deciding</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Taking the first suitable placement</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Visiting the same number of sites</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Visiting more sites before making a choice</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>You drop the looking phase completely and sign on the very first place you see</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>You can inspect more places before committing and raise your standard</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Viewing only the first three places becomes enough to lock in the best choice</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Because recall exists, waiting for the very last listing is always the best move</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> You are less likely to lose the best option from the first group. In this model, if your goal is to choose the best placement, you can afford to compare more sites before deciding (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> When you have a chance to go back to an earlier option, the risk of ending up empty-handed drops, so the optimal stopping point shifts later (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -518,6 +522,10 @@
         <text class="sema-yazi" x="438" y="85">Final turn → Pick current best</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Exploration–Exploitation Trade-off · Multi-Armed Bandit</span></div>
+      <p>Studied in statistics, machine learning, and behavioural science as the <strong>Multi-Armed Bandit</strong> problem. Early probabilistic work began with <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a> and matured with the Gittins index (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>) and UCB1 (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>). <em>Algorithms to Live By</em> connects it to choosing restaurants and shifting social circles across a lifetime (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>What if conditions change?</strong> This model assumes that each option’s probability of success stays constant. When circumstances change, reconsider whether past results still apply.
     </div>
@@ -539,39 +547,39 @@
   </section>
 
   <section class="adim" id="modul-2-ornekler">
-    <h3>Choosing a teaching method for residents</h3>
-    <p data-ara><strong>Same rate, different experience.</strong> You want at least half of the residents to speak during each session. You reached this goal in 1 of 2 role-play sessions and 5 of 10 case discussions. Both success rates are 50%, but fewer observations make the estimate for role-play less certain.</p>
+    <h3>A new restaurant or your favourite spot?</h3>
+    <p data-ara><strong>Same average, different certainty.</strong> You have tried two cafés: you visited Café A 10 times and loved it 5 times (50%), and visited Café B twice and loved it once (50%). Even though the averages match, you know far less about Café B—it could turn out to be a gem or just a lucky visit.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Two weeks in the same teaching program</figcaption>
-      <svg viewBox="0 0 640 104" role="img" aria-label="Early in the term, you can use what you learn from a new method in later sessions. The final week offers fewer opportunities.">
+      <figcaption class="ozet-sema-baslik">Two evenings in the same city · Your time horizon flips the best choice</figcaption>
+      <svg viewBox="0 0 640 104" role="img" aria-label="When you just moved to a city, exploring new restaurants pays off over many future dinners. On your last night before moving away, exploiting your favourite spot wins.">
         <rect x="12" y="14" width="296" height="74" rx="10" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="28" y="38">First week of term</text>
-        <text class="sema-alt" x="28" y="57">Try a new approach.</text>
-        <text class="sema-alt" x="28" y="74">You still have 29 sessions left.</text>
+        <text class="sema-yazi" x="28" y="38">Just moved in (First week)</text>
+        <text class="sema-alt" x="28" y="57">Explore new restaurants.</text>
+        <text class="sema-alt" x="28" y="74">A great find pays off all year long.</text>
         <rect x="332" y="14" width="296" height="74" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="348" y="38">Final week of term</text>
-        <text class="sema-alt" x="348" y="57">Choose an approach that has worked well.</text>
-        <text class="sema-alt" x="348" y="74">This is the last session for this group.</text>
+        <text class="sema-yazi" x="348" y="38">Your final night in town</text>
+        <text class="sema-alt" x="348" y="57">Visit your proven favourite.</text>
+        <text class="sema-alt" x="348" y="74">No nights left to reuse new discoveries.</text>
       </svg>
     </figure>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">Clinical practice</span>
-        <h4>Would you give role-play another try?</h4>
-        <p>Early in the term, you might set aside a few sessions for role-play to see how participation changes. At the last meeting, you might choose a case discussion that has worked well before.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>First week in a new city vs. your farewell dinner</h4>
+        <p>The signature example in <em>Algorithms to Live By</em> is choosing dinner: when you just arrive in a city, dozens of meals lie ahead, so <strong>exploring</strong> new places is hugely valuable. On your final evening before moving away, there is no future horizon left to benefit from a new discovery—so <strong>exploiting</strong> your favourite restaurant makes complete sense (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Everyday life</span>
-        <h4>Meet new people or catch up with a friend?</h4>
-        <p>When you first move to a city, joining a club gives you the chance to build friendships over time. On your last evening before moving away, you may prefer to see a close friend.</p>
+        <span class="ornek-rozet">Across the lifespan</span>
+        <h4>New circles in youth, deepest friends later in life</h4>
+        <p>Younger people naturally lean toward meeting new acquaintances (<strong>exploration</strong>), while older adults prefer spending time with their closest loved ones (<strong>exploitation</strong>). Rather than being stuck in old habits, that shift is a smart response to a changing time horizon.</p>
       </article>
     </div>
     <div class="uyari-kutu" data-ara>
-      <strong>What does participation tell you?</strong> You are tracking how often residents meet the participation target. This measure alone cannot tell you what they learned.
+      <strong>What if the world changes?</strong> If your favourite café changes chefs or a new neighbourhood opens up, old knowledge can go stale. In changing environments, keep setting aside a little room for exploration.
     </div>
     <details class="konusma" data-ara>
-      <summary>At a teaching meeting</summary>
-      <p>“Case discussions have drawn strong participation for six weeks. We tried role-play once and few people spoke. Can we judge it after just one session?”</p>
+      <summary>Planning dinner with a friend</summary>
+      <p>“We’re living here for another year—let’s try the new place on the corner tonight. If we love it, we’ll enjoy it dozens of times; if not, we’ll know.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-2/sim">Try the exercise <span aria-hidden="true">→</span></a>
@@ -645,26 +653,26 @@
   <section class="adim" id="modul-2-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Clear answers</button></p>
-    <ol class="test">
-      <li class="test-madde" data-modul="modul-2" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">Residents want to try a new discussion format at their weekly journal club. The same group can change the format after each meeting. When should they try it to have the most opportunities to use what they learn?</p>
+            <ol class="test">
+      <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="0" data-ara>
+        <p class="soru">You are moving away tomorrow from the city you have lived in for years, and tonight is your last dinner there. What does the explore–exploit principle advise?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Halfway through the term</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>In the first week of the term</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>One week before the final meeting</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>In the last week of the term</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Go to your beloved favorite restaurant that you know will be great</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Try a brand-new spot that opened yesterday just to see how the menu tastes</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Split dinner across three unfamiliar restaurants so you can compare all of them</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Always pick an untried option even when you will never return to use what you learn</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> A trial in the first week leaves many meetings ahead. The residents can keep the format if it works well or change it if it does not (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Exploring pays off when you still have future nights to enjoy a new discovery. When the time horizon ends, exploiting your proven favorite is optimal (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="1" data-ara>
-        <p class="soru">Residents gave four teaching formats the same average rating. You want to devote the next session to the format you know the least about. Each session had the same number of residents. Which format would you choose?</p>
+      <li class="test-madde" data-modul="modul-2" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">You just moved into a neighborhood for the long term. Café A pleased you 5 out of 10 visits; Café B pleased you 1 out of 2 visits. With both at 50%, which choice teaches you more today?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Case discussion, tried twice</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Short presentation, tried eight times</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Group work, tried six times</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Question session, tried ten times</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Keep returning to Café A because you already have ten visits of experience there</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Flip a coin since two options with the same average offer the exact same value</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Give Café B another visit since you still know little about it</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Stop testing cafés altogether because a 50% hit rate proves both are mediocre</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> The rating for case discussions comes from just two sessions. When average ratings are equal, another trial can tell you more about the format you have used least (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> With equal averages, the less-tested café has far higher uncertainty and real upside if it turns out to be a gem. Upper Confidence Bound (UCB) gives that uncertainty a bonus (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -728,6 +736,10 @@
         <text class="sema-alt" x="482" y="106">Most tasks on time</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Scheduling · SPT, EDD &amp; Moore–Hodgson</span></div>
+      <p>Developed in operations research and computer science under <strong>Scheduling</strong> theory. Putting the highest priority-to-duration task first was proved optimal by <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>, while dropping the longest task to finish as many others on time as possible comes from <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>. Everyday to-do lists, deadlines, and context-switching (<em>thrashing</em>) are explored in <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When do these rules apply?</strong> They assume one person works on one task at a time without interruption. All tasks are ready to start and their durations are known. Use these rules only for routine tasks that can wait. Exclude urgent assessments, threats to life and suicide risk.
     </div>
@@ -746,40 +758,40 @@
   </section>
 
   <section class="adim" id="modul-3-ornekler">
-    <h3>Routine tasks after clinic</h3>
-    <p data-ara>Two equally important tasks are ready to start. One takes 2 hours and the other takes 6. The total working time stays the same in either order. What changes is how long the second task waits.</p>
+    <h3>Everyday errands, deadlines, and avoiding "thrashing"</h3>
+    <p data-ara><strong>Short task first or long task first?</strong> Suppose you have two equally important chores ready now: a 2-hour task and a 6-hour task. Total work is 8 hours either way—what changes dramatically is how long the second task (and anyone waiting on it) sits unfinished.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Both schedules take 8 hours. How long does the second task wait?</figcaption>
-      <svg viewBox="0 0 640 108" role="img" aria-label="When two tasks are equally important, doing the shorter one first reduces total waiting time.">
-        <text class="sema-yazi" x="14" y="24">Short task first</text>
-        <rect x="14" y="31" width="110" height="22" rx="5" fill="var(--camgobegi)"/>
-        <text x="69" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 h (short)</text>
-        <rect x="128" y="31" width="330" height="22" rx="5" fill="var(--vurgu)"/>
-        <text x="293" y="46" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 h (long)</text>
-        <text class="sema-alt" x="470" y="46">Task 2 waits 2 h</text>
-        <text class="sema-yazi" x="14" y="74">Long task first</text>
-        <rect x="14" y="81" width="330" height="22" rx="5" fill="var(--soluk)" opacity="0.75"/>
-        <text x="179" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">6 h (long)</text>
-        <rect x="348" y="81" width="110" height="22" rx="5" fill="var(--kirmizi)"/>
-        <text x="403" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">2 h (short)</text>
-        <text class="sema-alt" x="470" y="96">Task 2 waits 6 h</text>
+      <figcaption class="ozet-sema-baslik">Total work is 8 hours · How long does the second task wait?</figcaption>
+      <svg viewBox="0 0 640 94" role="img" aria-label="Doing the 2-hour task first makes the 6-hour task wait only 2 hours. Doing the 6-hour task first makes the 2-hour task wait 6 hours.">
+        <text class="sema-yazi" x="12" y="34">Short first</text>
+        <rect x="122" y="18" width="96" height="24" rx="6" fill="var(--camgobegi)"/>
+        <text class="sema-yazi" x="170" y="34" text-anchor="middle" fill="#fff">2 h (short)</text>
+        <rect x="222" y="18" width="288" height="24" rx="6" fill="var(--vurgu-acik)" stroke="var(--vurgu)"/>
+        <text class="sema-yazi" x="366" y="34" text-anchor="middle">6 h (long)</text>
+        <text class="sema-alt" x="522" y="34">Wait: 2 h</text>
+        <text class="sema-yazi" x="12" y="72">Long first</text>
+        <rect x="122" y="56" width="288" height="24" rx="6" fill="var(--turuncu-acik)" stroke="var(--turuncu)"/>
+        <text class="sema-yazi" x="266" y="72" text-anchor="middle">6 h (long)</text>
+        <rect x="414" y="56" width="96" height="24" rx="6" fill="var(--turuncu)"/>
+        <text class="sema-yazi" x="462" y="72" text-anchor="middle" fill="#fff">2 h</text>
+        <text class="sema-alt" x="522" y="72">Wait: 6 h</text>
       </svg>
     </figure>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">In the clinic</span>
-        <h4>Paperwork after clinic</h4>
-        <p>Writing up the meeting notes takes 1 hour and scores 10 points for importance. Preparing the teaching schedule takes 2 hours and scores 8 points. That gives the notes 10 points per hour and the schedule 4. Smith’s rule puts the notes first.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>Finish quick wins first—or drop the longest task to save the rest</h4>
+        <p>When priorities are equal, doing the <strong>shortest task first</strong> (SPT) clears mental clutter fast. When priorities differ, divide <strong>importance by duration</strong> (Smith’s rule). With deadlines, start with the earliest due date (EDD); if everything cannot fit, set aside the <strong>longest task</strong> so the maximum number of other tasks finish on time (Moore–Hodgson).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In daily life</span>
-        <h4>Making plans together</h4>
-        <p>Your family is waiting for you to confirm a time for dinner. Take five minutes to agree on a time before planning the weekend trip so everyone can get on with their day.</p>
+        <span class="ornek-rozet">Context switching</span>
+        <h4>The "thrashing" trap: juggling five things at once</h4>
+        <p>Checking messages mid-email, then opening a spreadsheet and switching back mimics computer <strong>thrashing</strong>—spending almost all your energy switching context rather than finishing anything. Working in clean focus blocks dramatically lowers that hidden cost (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
     <details class="konusma" data-ara>
-      <summary>At the end of the day</summary>
-      <p>“We have two tasks left. Sending the letter will take five minutes. The report is due in 30 minutes and will take 30 minutes to write. If we send the letter first, the report will be late.”</p>
+      <summary>At the end of a busy workday</summary>
+      <p>“We have two tasks left: a 5-minute message, and a 30-minute report that is due in exactly 30 minutes. If we write the message first, the report will be late.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-3/hesap" data-ornek="poliklinik">Try the exercise <span aria-hidden="true">→</span></a>
@@ -863,26 +875,26 @@
   <section class="adim" id="modul-3-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Clear answers</button></p>
-    <ol class="test">
+            <ol class="test">
       <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="0" data-ara>
-        <p class="soru">After clinic, you have four administrative tasks ready to start. You have assigned each task points for importance. You want to start with the one that earns the most points per hour. Which do you choose?</p>
+        <p class="soru">On Saturday morning you have two equally important chores: a 10-minute bill payment and a 2-hour closet cleanup. Which order cuts total waiting time across both tasks?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Writing a report (9 points, 3 hours)</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Reviewing files (3 points, 1 hour)</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Entering data (6 points, 4 hours)</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Case summary (8 points, 2 hours)</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Start with the 2-hour closet cleanup so the biggest chore is out of the way first</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Switch back and forth every 15 minutes so both tasks move forward together</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Pick either task at random because both take 2 hours and 10 minutes in total anyway</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Finish the 10-minute bill first so one task clears right away</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> The case summary earns 4 points per hour. Report writing and file review each earn 3, and data entry earns 1.5. This comparison is for tasks that can safely wait (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Doing the short task first keeps it from waiting behind a 2-hour job, cutting the sum of completion times—the core of Shortest Processing Time (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
       <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">You have arranged four article summaries by deadline. You have five hours today for the first three. You can write the fourth tomorrow. Which summary should you postpone so that you can finish the other two due today?</p>
+        <p class="soru">You have 4 hours left before a 6 p.m. deadline and three assignments due: A takes 2 hours, B takes 5 hours and C takes 1 hour. How do you finish the most tasks on time?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Summary 1 (2 hours)</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Summary 2 (4 hours)</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Summary 3 (3 hours)</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Summary 4 (5 hours)</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Start the 5-hour B assignment first because it is the biggest and drop the other two</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Defer the 5-hour B assignment and finish both A and C in time</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Work briefly on all three assignments and hand in three unfinished drafts at six</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Drop the quick 1-hour C assignment and try to squeeze in A and B together</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> The first three summaries take nine hours in total. Setting aside the second leaves five hours of work. The fourth takes longer, but it does not count against today’s deadline (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Moore–Hodgson drops the longest job whenever a deadline slips. Setting aside the 5-hour task lets you complete two assignments on time in just 3 hours (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -942,6 +954,10 @@
         <text class="sema-alt" x="450" y="88">First-in A leaves</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Caching · Least Recently Used (LRU)</span></div>
+      <p>Born in computer architecture as <strong>Caching</strong> and page-replacement rules. <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a> established the theoretical ceiling, and <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a> proved the efficiency of <strong>LRU</strong>. In cognitive psychology, <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> showed that human memory follows a remarkably similar pattern—mirrored in closets and the Noguchi filing system (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Which rule works best?</strong> That depends on when and how often you return to each resource. Count one “hit” whenever the item you need is already available. Compare hits for the same sequence and the same number of slots.
     </div>
@@ -958,40 +974,42 @@
   </section>
 
   <section class="adim" id="modul-4-ornekler">
-    <h3>Two open guidelines and a third one to consult</h3>
-    <p data-ara>There is room for two guidelines on screen. Open A, then B, and consult A again. Now you need C. Going by recency, you close B. Going by opening order, you close A. Which rule saves time if you need B next?</p>
+    <h3>Your closet, the Noguchi filing system, and human memory</h3>
+    <p data-ara>Suppose your desk only has room for <strong>two notebooks</strong>. You open A, then B, then glance back at A. Now you need C. <strong>Least Recently Used (LRU)</strong> puts B away because you touched A more recently; First In, First Out (FIFO) puts A away instead.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Which two guidelines does LRU keep open?</figcaption>
-      <svg viewBox="0 0 640 100" role="img" aria-label="With A and B open, you check A again. LRU closes B to make room for C. A and C stay open.">
-        <rect x="14" y="18" width="188" height="62" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.6"/>
-        <text class="sema-vurgu" x="108" y="42" text-anchor="middle">A and B are open</text>
-        <text class="sema-alt" x="108" y="61" text-anchor="middle">Both slots are full</text>
-        <text class="sema-yazi" x="218" y="53" text-anchor="middle">→</text>
-        <rect x="234" y="18" width="180" height="62" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.4"/>
-        <text class="sema-yazi" x="324" y="42" text-anchor="middle">You check A again</text>
-        <text class="sema-alt" x="324" y="61" text-anchor="middle">You used B earlier</text>
-        <text class="sema-yazi" x="430" y="53" text-anchor="middle">→</text>
-        <rect x="446" y="18" width="180" height="62" rx="10" fill="var(--bg)" stroke="var(--cizgi-2)" stroke-dasharray="4 3" stroke-width="1.4"/>
-        <text class="sema-yazi" x="536" y="42" text-anchor="middle">Open C and close B</text>
-        <text class="sema-alt" x="536" y="61" text-anchor="middle">A and C stay open</text>
+      <figcaption class="ozet-sema-baslik">Under LRU, which two stay close at hand?</figcaption>
+      <svg viewBox="0 0 640 82" role="img" aria-label="With A and B on the desk, reusing A makes B the least recently used. When C arrives, B goes back on the shelf and A and C stay handy.">
+        <rect x="12" y="16" width="180" height="50" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="102" y="38" text-anchor="middle">A and B on desk</text>
+        <text class="sema-alt" x="102" y="55" text-anchor="middle">Both slots full</text>
+        <text class="sema-vurgu" x="210" y="46" text-anchor="middle">→</text>
+        <rect x="228" y="16" width="184" height="50" rx="10" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)"/>
+        <text class="sema-yazi" x="320" y="38" text-anchor="middle">You use A again</text>
+        <text class="sema-alt" x="320" y="55" text-anchor="middle">Now B is the oldest</text>
+        <text class="sema-vurgu" x="430" y="46" text-anchor="middle">→</text>
+        <rect x="448" y="16" width="180" height="50" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)"/>
+        <text class="sema-yazi" x="538" y="38" text-anchor="middle">C arrives → B leaves</text>
+        <text class="sema-alt" x="538" y="55" text-anchor="middle">A and C stay close</text>
       </svg>
     </figure>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">In the clinic</span>
-        <h4>Which guideline would you keep open today?</h4>
-        <p>You consulted the anxiety disorders guideline three times during morning case rounds. The afternoon meeting is about sleep. You can prepare for the next topic in advance. Keep emergency protocols within reach even if you rarely use them.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>The closet rule and the Noguchi filing system</h4>
+        <p>Whenever you wash a sweater, hang it at the <strong>far right</strong> (or front) of your closet. When the rail fills up, box away whatever drifted to the far left—the clothes you have gone longest without wearing! Economist <strong>Yukio Noguchi</strong> used the same trick for office files: never alphabetise—just return every used folder to the far left of the shelf so active papers stay right at the front (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In daily life</span>
-        <h4>Who is at the top of your messages?</h4>
-        <p>When an old friend writes to you, the conversation moves to the top. The order tells you when you last spoke. It says little about how much you value the friendship.</p>
+        <span class="ornek-rozet">Human memory</span>
+        <h4>Forgetting may be a cache design, not a bug</h4>
+        <p>When an old friend texts you, their chat jumps to the top of your phone because recent contact predicts near-term reuse. Cognitive scientists <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> found that human memory works much the same way—keeping recently encountered facts at the front of the mind.</p>
       </article>
     </div>
-    <p class="kucuk" data-ara>The analogy with human memory has limits. How easily we recall information may depend on how recently and how often we encountered it. This exercise cannot explain why someone is forgetful. <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a></p>
+    <div class="uyari-kutu" data-ara>
+      <strong>Exception:</strong> Rarely used but high-stakes items—like a fire extinguisher or emergency instructions—should never be evicted by LRU; keep them permanently within reach.
+    </div>
     <details class="konusma" data-ara>
-      <summary>In the office</summary>
-      <p>“Guidelines A and B are open. I just checked A again. To make room for C, I could close the oldest tab, A, or the one I haven’t used for the longest time, B.”</p>
+      <summary>Tidying a small desk</summary>
+      <p>“Only two notebooks fit here. I opened A, then B, then checked A again. To bring out C, I’ll shelve B because it’s the one I haven’t touched in the longest time.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-4/sim">Try the exercise <span aria-hidden="true">→</span></a>
@@ -1066,26 +1084,26 @@
   <section class="adim" id="modul-4-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Clear answers</button></p>
-    <ol class="test">
+            <ol class="test">
       <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">You open guidelines on nutrition, sleep, development and vaccination, in that order. Then you look at the nutrition guideline again. To free up screen space, you close the guideline you have gone the longest without consulting. Which one do you close?</p>
+        <p class="soru">Your closet is full and you need to move one sweater to high storage to make room for a new one. Under the classic LRU (Least Recently Used) rule, which sweater goes away?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Sleep</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Nutrition</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Development</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Vaccination</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The sweater you have gone the longest time without wearing even once this season</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The oldest sweater by purchase date, even if you wore it just last week</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The bulkiest bright-colored sweater that takes up the widest space on the rod</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>The sweater you wore yesterday, assuming you will not repeat it right away</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Looking at nutrition again makes it the most recently used guideline. From least to most recently used, the order is now sleep, development, vaccination and nutrition (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Recent use is the strongest clue to near-future need. LRU looks at time since last use—not purchase age—just like Noguchi’s file shelf (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
       <li class="test-madde" data-modul="modul-4" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">A resident used the names of four rating scales equally often during training. All else being equal, which name would you expect the resident to recall most easily based on when they last used it?</p>
+        <p class="soru">You want to recall the last name of one of four friends you have known equally well over the years. According to Anderson and Schooler’s memory research, which name comes fastest?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>The one used a month ago</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>The one used last week</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>The one used yesterday</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>The one used three months ago</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The childhood friend you met earliest in life but have not spoken to in five years</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The friend whose last name sits closest to the very start of your phone contacts</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The friend you chatted and exchanged messages with last night</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>The friend you traveled with a few years ago but have not called in months</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> It may be easier to recall a name used recently than one used months ago. This pattern cannot tell us for certain which name a particular person will remember (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> Human memory behaves like a smart cache that keeps recently needed names at the front. Slower recall of older names reflects shelf size and prioritization, not simple decay (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1149,6 +1167,10 @@
         <text class="sema-alt" x="535" y="88" text-anchor="middle">PPV shifts with the base rate</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Bayesian Updating · Base Rate &amp; Everyday Predictions</span></div>
+      <p>Central to probability and statistical inference as <strong>Bayesian Updating</strong>. <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a> showed how natural frequencies (e.g. out of 1,000 people) clarify false alarms, while <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a> demonstrated how people combine observed time with prior expectations to predict everyday durations (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When does the probability stay the same?</strong> A finding that is equally common in both groups does not help distinguish them. The probability stays the same. Take care to count each piece of evidence only once.
     </div>
@@ -1165,53 +1187,49 @@
   </section>
 
   <section class="adim" id="modul-5-ornekler">
-    <h3>Explaining a positive screening result to a family</h3>
-    <p data-ara>A parent asks, “My child screened positive. Does that mean there’s a 90% chance they have the condition?” Imagine a screening test with 90% sensitivity and 90% specificity. <strong>How many positive results would you expect among 1,000 children?</strong> <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a></p>
-    <p data-ara>Assume that 1% of the children have the condition. Of the 10 children who have it, 9 would screen positive. We would also expect 10% of the other 990 children, or 99 children, to screen positive.</p>
-    <p data-ara>Of 108 positive results, 9 are true positives. <strong>The probability after a positive result is 9/108, or 8.3%.</strong> It was 1% before the test.</p>
+    <h3>False alarms in rare events and "how much longer will I wait?"</h3>
+    <p data-ara>Suppose a <strong>90%-accurate screening test</strong> (or home alarm) triggers on a rare event. Most people instinctively think "there’s a 90% chance it’s real." Yet in a group of <strong>1,000 people</strong> where the condition affects 1%, natural frequencies reveal a striking surprise (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
+    <p data-ara>Only <strong>10</strong> of the 1,000 people have the condition, and the test catches <strong>9</strong> of them. Meanwhile, 10% of the remaining <strong>990 unaffected people</strong>—a full <strong>99 people</strong>—get a false alarm! Out of <strong>108 positive results</strong>, only <strong>9</strong> are genuine: 9 / 108 = <strong>8.3%</strong>, not 90%.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">108 out of 1,000 children screen positive</figcaption>
-      <svg viewBox="0 0 640 162" role="img" aria-label="Of 1,000 children, 10 have the condition and 9 of these screen positive. The other 990 have 99 false positives. Of 108 positive results, 9 are true positives.">
-        <rect x="245" y="6" width="150" height="30" rx="8" fill="var(--vurgu-acik)" stroke="var(--vurgu)" stroke-width="1.5"/>
-        <text class="sema-vurgu" x="320" y="25" text-anchor="middle">1,000 children</text>
-        <line x1="285" y1="36" x2="155" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
-        <line x1="355" y1="36" x2="485" y2="62" stroke="var(--cizgi-2)" stroke-width="1.6"/>
-        <rect x="70" y="62" width="170" height="30" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="155" y="81" text-anchor="middle">10 with the condition</text>
-        <rect x="400" y="62" width="170" height="30" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="485" y="81" text-anchor="middle">990 without it</text>
-        <line x1="120" y1="92" x2="88" y2="118" stroke="var(--yesil)" stroke-width="1.6"/>
-        <line x1="190" y1="92" x2="222" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
-        <line x1="450" y1="92" x2="408" y2="118" stroke="var(--sari)" stroke-width="1.6"/>
-        <line x1="520" y1="92" x2="555" y2="118" stroke="var(--cizgi-2)" stroke-width="1.3"/>
-        <rect x="14" y="118" width="148" height="34" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.6"/>
-        <text class="sema-yazi" x="88" y="139" text-anchor="middle" fill="var(--yesil)">9 true positives</text>
-        <rect x="172" y="118" width="102" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
-        <text class="sema-alt" x="223" y="139" text-anchor="middle">1 false negative</text>
-        <rect x="318" y="118" width="174" height="34" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.6"/>
-        <text class="sema-yazi" x="405" y="139" text-anchor="middle" fill="var(--sari)">99 false positives</text>
-        <rect x="502" y="118" width="124" height="34" rx="8" fill="var(--bg)" stroke="var(--cizgi)"/>
-        <text class="sema-alt" x="564" y="139" text-anchor="middle">891 true negatives</text>
+      <figcaption class="ozet-sema-baslik">108 positive results in 1,000 people · Only 9 true positives vs. 99 false alarms (8.3%)</figcaption>
+      <svg viewBox="0 0 640 164" role="img" aria-label="Out of 1,000 people, 10 have the condition (9 positive, 1 missed) and 990 do not (99 false positives, 891 true negatives). Out of 108 positive results, 9 are true positives.">
+        <rect x="235" y="8" width="170" height="30" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="320" y="28" text-anchor="middle">1,000 people</text>
+        <line x1="275" y1="38" x2="165" y2="62" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <line x1="365" y1="38" x2="475" y2="62" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <rect x="75" y="62" width="180" height="30" rx="8" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)"/>
+        <text class="sema-yazi" x="165" y="82" text-anchor="middle">10 affected (1%)</text>
+        <rect x="385" y="62" width="180" height="30" rx="8" fill="var(--kart-2)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="475" y="82" text-anchor="middle">990 unaffected (99%)</text>
+        <line x1="125" y1="92" x2="90" y2="116" stroke="var(--yesil)" stroke-width="1.5"/>
+        <line x1="205" y1="92" x2="245" y2="116" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <line x1="435" y1="92" x2="405" y2="116" stroke="var(--turuncu)" stroke-width="1.5"/>
+        <line x1="515" y1="92" x2="555" y2="116" stroke="var(--cizgi-2)" stroke-width="1.5"/>
+        <rect x="16" y="116" width="148" height="34" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)"/>
+        <text class="sema-yazi" x="90" y="138" text-anchor="middle">9 true positive</text>
+        <rect x="176" y="116" width="138" height="34" rx="8" fill="var(--kart-2)" stroke="var(--cizgi)"/>
+        <text class="sema-alt" x="245" y="138" text-anchor="middle">1 false negative</text>
+        <rect x="330" y="116" width="150" height="34" rx="8" fill="var(--turuncu-acik)" stroke="var(--turuncu)"/>
+        <text class="sema-yazi" x="405" y="138" text-anchor="middle">99 false positive</text>
+        <rect x="492" y="116" width="134" height="34" rx="8" fill="var(--kart-2)" stroke="var(--cizgi)"/>
+        <text class="sema-alt" x="559" y="138" text-anchor="middle">891 true negative</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>How could you explain this to the family?</strong> “In this example, about one in twelve children who screen positive has the condition. The result makes the condition more likely. We still need more information to make a diagnosis.”
-    </div>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">In the clinic</span>
-        <h4>The same test in two different groups</h4>
-        <p>Keep sensitivity and specificity at 90%. If the condition affects 2% of children at school, the probability after a positive result is 15.5%. If it affects 30% of children seen in a clinic, this probability rises to 79.4%. Only the starting frequency changed.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>Late replies, alarms, and everyday duration guesses</h4>
+        <p>Your friend replies late: "Are they upset with me?" Ask first whether they also reply late on busy days—a clue that happens equally often either way barely moves the odds. Likewise, when guessing how much longer a café visitor or a 20-year-old neighbourhood restaurant will last, your starting expectation (<em>prior</em>) shapes the prediction (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In daily life</span>
-        <h4>“My friend took a long time to reply. Are they upset with me?”</h4>
-        <p>Does your friend also reply late on busy days? A behavior that is common in both situations may tell you little about the reason. You could ask how they are doing.</p>
+        <span class="ornek-rozet">In health screening</span>
+        <h4>Same test, two very different starting odds</h4>
+        <p>Keep sensitivity and specificity fixed at 90%. In a general screening group (2% prevalence), a positive result means 15.5% probability; in a referred clinic group (30% prevalence), the very same test jumps to 79.4%. The test did not change—the <strong>base rate</strong> did (<a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a>).</p>
       </article>
     </div>
     <details class="konusma" data-ara>
-      <summary>Talking with a family</summary>
-      <p>“This result alone cannot tell us whether your child has the condition. Some children get the same result without having this difficulty. Let’s talk about what you and your child have noticed.” <a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a></p>
+      <summary>Explaining a positive screen plainly</summary>
+      <p>“This result alone cannot confirm a diagnosis. When a condition is rare, roughly 1 in 12 positive results turns out to be real, which is why a follow-up check is essential.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-5/hesap" data-ornek="ilk">Try the exercise <span aria-hidden="true">→</span></a>
@@ -1305,26 +1323,26 @@
   <section class="adim" id="modul-5-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Clear answers</button></p>
-    <ol class="test">
+            <ol class="test">
       <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">In a school screening exercise, 108 of 1,000 students screen positive. Further assessment confirms the condition in 10 students, nine of whom screened positive. What proportion of students who screened positive actually have the condition?</p>
+        <p class="soru">A screening test that is 90% accurate looks for a rare condition found in only 10 of 1,000 people. If your test flags positive, why is the real chance closer to 8% than 90%?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>10 out of 1,000</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>9 out of 108</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>9 out of 10</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>9 out of 1,000</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Screening accuracy automatically breaks down whenever a group exceeds 1,000 people</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Because the condition is rare, false alarms among 990 unaffected people outnumber true hits</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Half of all positive signals are randomly discarded before final totals are counted</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Rare conditions always cut the built-in sensitivity of any screening test below 10%</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Start with the 108 students who screened positive. Nine of them have the condition. In this example, about 8.3% of the positive results are true positives (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Out of 10 true cases, 9 test positive; out of 990 unaffected people, 10% (99) trigger false alarms. Only 9 of 108 positives (8.3%) are real, showing why base rates matter (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">A case presentation has been going on for 10 minutes. Two residents know when it started. One expects it to last 15 minutes in total, the other 45 minutes. What best explains the difference in their estimates?</p>
+      <li class="test-madde" data-modul="modul-5" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Someone at the next café table has been reading for 15 minutes. You guess they will stay 20 more minutes, while your friend guesses another full hour. Why do your estimates differ so much?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>One uses a watch and the other a stopwatch.</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>They use different units to report the time.</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>They are used to meetings of different lengths.</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>One recorded the start time and the other the elapsed time.</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>One of you must have misread the clock when the person first sat down at the table</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Bayesian reasoning only works in card games and fails completely on everyday waiting times</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>How long someone has already been sitting tells you nothing about when they will leave</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>You hold different starting expectations (priors) about typical café visits</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> One resident may be thinking of brief presentations and the other of long seminars. They interpret the same 10 minutes in light of different starting expectations (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> The same 15 minutes leads to very different predictions depending on your prior distribution—whether you picture a short coffee break or a long study session (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1381,6 +1399,10 @@
       </svg>
     </figure>
     <p data-ara>As you train a model in stages, track its error on the observations you set aside. Stop training if this error fails to improve for a set number of steps. This is called <strong>Early Stopping</strong>.</p>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Overfitting, Regularization &amp; Early Stopping</span></div>
+      <p>Foundational to statistics and machine learning as <strong>Overfitting</strong>, <strong>Regularization</strong>, and <strong>Early Stopping</strong>. Complexity penalties such as Lasso were introduced by <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>, while <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a> showed why simple rules often beat complex models under uncertainty (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Is one comparison enough?</strong> With few observations, rankings can change by chance. If you use the data you set aside to select a model, evaluate the final model in an independent group.
     </div>
@@ -1396,48 +1418,45 @@
   </section>
 
   <section class="adim" id="modul-6-ornekler">
-    <h3>Estimating missing follow-up scores</h3>
-    <p data-ara>At a case conference, you review 15 scores from one person assessed on different days. Set aside five scores. Fit a straight line and two curves to the ten that remain. <strong>Which comes closest to the five scores you set aside?</strong></p>
+    <h3>Memorising past exams and weighing yourself every day</h3>
+    <p data-ara>Suppose you have 15 measurements and lock 5 away before starting. On the remaining 10 points, try three lines: a stiff straight line, a gentle curve, and a wiggly curve that touches every single dot. Which one predicts the <strong>hidden 5 points</strong> best?</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Three ways to fit the same observations</figcaption>
-      <svg viewBox="0 0 640 124" role="img" aria-label="The straight line misses the central rise. The middle curve follows it. The third curve makes sharp turns even where there are no measurements.">
-        <rect x="10" y="10" width="194" height="104" rx="10" fill="var(--bg)" stroke="var(--cizgi)"/>
-        <text class="sema-yazi" x="107" y="29" text-anchor="middle">Straight line</text>
-        <line x1="28" y1="74" x2="184" y2="54" stroke="var(--soluk)" stroke-width="2.2"/>
-        <circle cx="42" cy="84" r="3.5" fill="var(--turuncu)"/><circle cx="75" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="110" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="145" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="176" cy="80" r="3.5" fill="var(--turuncu)"/>
-        <text class="sema-alt" x="107" y="104" text-anchor="middle">Misses the pattern</text>
+      <figcaption class="ozet-sema-baslik">Three lines on the same 10 points · Which one wins on brand-new data?</figcaption>
+      <svg viewBox="0 0 640 120" role="img" aria-label="A flat line misses the trend (underfitting). A gentle curve captures the true pattern. A wiggly curve memorises old dots but misses new ones (overfitting).">
+        <rect x="12" y="10" width="194" height="100" rx="10" fill="var(--kart-2)" stroke="var(--cizgi)"/>
+        <text class="sema-yazi" x="109" y="30" text-anchor="middle">Straight line</text>
+        <line x1="34" y1="74" x2="184" y2="54" stroke="var(--soluk)" stroke-width="2.2"/>
+        <circle cx="48" cy="76" r="3" fill="var(--murekkep)"/><circle cx="78" cy="60" r="3" fill="var(--murekkep)"/><circle cx="108" cy="48" r="3" fill="var(--murekkep)"/><circle cx="140" cy="54" r="3" fill="var(--murekkep)"/><circle cx="170" cy="70" r="3" fill="var(--murekkep)"/>
+        <text class="sema-alt" x="109" y="98" text-anchor="middle">Misses the main trend</text>
 
-        <rect x="223" y="10" width="194" height="104" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="320" y="29" text-anchor="middle" fill="var(--yesil)">Simple curve</text>
-        <path d="M 242 84 Q 320 32 398 80" fill="none" stroke="var(--yesil)" stroke-width="2.5"/>
-        <circle cx="255" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="288" cy="56" r="3.5" fill="var(--turuncu)"/><circle cx="323" cy="49" r="3.5" fill="var(--turuncu)"/><circle cx="358" cy="59" r="3.5" fill="var(--turuncu)"/><circle cx="389" cy="79" r="3.5" fill="var(--turuncu)"/>
-        <text class="sema-alt" x="320" y="104" text-anchor="middle">Follows the pattern</text>
+        <rect x="223" y="10" width="194" height="100" rx="10" fill="var(--camgobegi-acik)" stroke="var(--camgobegi)"/>
+        <text class="sema-yazi" x="320" y="30" text-anchor="middle">Gentle curve (Balance)</text>
+        <path d="M245 78 Q320 34 395 72" fill="none" stroke="var(--camgobegi)" stroke-width="2.6"/>
+        <circle cx="259" cy="76" r="3" fill="var(--murekkep)"/><circle cx="289" cy="60" r="3" fill="var(--murekkep)"/><circle cx="320" cy="48" r="3" fill="var(--murekkep)"/><circle cx="351" cy="54" r="3" fill="var(--murekkep)"/><circle cx="381" cy="70" r="3" fill="var(--murekkep)"/>
+        <text class="sema-alt" x="320" y="98" text-anchor="middle">Captures the real rule</text>
 
-        <rect x="436" y="10" width="194" height="104" rx="10" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="533" y="29" text-anchor="middle" fill="var(--kirmizi)">Complex curve</text>
-        <polyline fill="none" stroke="var(--kirmizi)" stroke-width="2.2" points="454,84 468,82 486,42 501,58 518,75 536,48 556,36 571,60 588,92 602,79"/>
-        <circle cx="468" cy="82" r="3.5" fill="var(--turuncu)"/><circle cx="501" cy="58" r="3.5" fill="var(--turuncu)"/><circle cx="536" cy="48" r="3.5" fill="var(--turuncu)"/><circle cx="571" cy="60" r="3.5" fill="var(--turuncu)"/><circle cx="602" cy="79" r="3.5" fill="var(--turuncu)"/>
-        <text class="sema-alt" x="533" y="104" text-anchor="middle">May follow noise</text>
+        <rect x="434" y="10" width="194" height="100" rx="10" fill="var(--turuncu-acik)" stroke="var(--turuncu)"/>
+        <text class="sema-yazi" x="531" y="30" text-anchor="middle">Wiggly curve</text>
+        <path d="M456 76 C470 92, 482 42, 500 60 C512 72, 520 38, 531 48 C544 60, 550 40, 562 54 C574 68, 580 88, 592 70" fill="none" stroke="var(--turuncu)" stroke-width="2.2"/>
+        <circle cx="470" cy="76" r="3" fill="var(--murekkep)"/><circle cx="500" cy="60" r="3" fill="var(--murekkep)"/><circle cx="531" cy="48" r="3" fill="var(--murekkep)"/><circle cx="562" cy="54" r="3" fill="var(--murekkep)"/><circle cx="592" cy="70" r="3" fill="var(--murekkep)"/>
+        <text class="sema-alt" x="531" y="98" text-anchor="middle">Memorises noise</text>
       </svg>
     </figure>
-    <div class="uyari-kutu" data-ara>
-      <strong>Should we always choose the simplest model?</strong> The straight line misses the rise in the middle. This is called underfitting. Simple rules can work well in some situations. Check how closely each curve predicts the observations you set aside. <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>
-    </div>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">In the clinic</span>
-        <h4>“Our model was 98% accurate”</h4>
-        <p>At a journal club, start by asking “In which patients?” A model that performs well in the hospital where it was developed may perform less well elsewhere. A drop in accuracy during external validation could reflect overfitting, differences between patients or differences in measurement.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>Memorising last year’s exam and daily scale fluctuations</h4>
+        <p>If a student memorises 10 practice questions word for word without grasping the concept, they score 100% on the practice sheet but stumble on the real exam. Likewise, rewriting your diet every morning because of normal daily water fluctuations mistakes random noise for a signal (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In daily life</span>
-        <h4>Do two difficult conversations make a pattern?</h4>
-        <p>After two tense conversations you think, “My friend no longer cares about me.” Has this happened in previous weeks? Asking about their week may help you reconsider your first impression.</p>
+        <span class="ornek-rozet">Early stopping</span>
+        <h4>Why simple rules win when noise is high</h4>
+        <p>Adding 20 rigid rules to a recipe or plan fits yesterday’s fluke perfectly while failing tomorrow. When uncertainty is high, <strong>stopping early</strong> and focusing on the 2–3 factors that truly matter produces far more reliable forecasts on fresh cases (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p>
       </article>
     </div>
     <details class="konusma" data-ara>
-      <summary>Discussing results with a resident</summary>
-      <p>“This curve follows our ten visible scores closely. We set five other scores aside at the start. Let’s reveal them and see which curve comes closest.”</p>
+      <summary>Reviewing a forecasting model</summary>
+      <p>“That wiggly curve hits all ten old numbers with almost zero error—let’s reveal the five hidden days and see which curve actually misses less on new data.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-6/sim">Try the exercise <span aria-hidden="true">→</span></a>
@@ -1497,26 +1516,26 @@
   <section class="adim" id="modul-6-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Clear answers</button></p>
-    <ol class="test">
+            <ol class="test">
       <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">A prediction tool gave the right answer for 59 of the 60 cases used to develop it. At a different hospital, it was right for only 32 of 60 cases. Which question would help you investigate the drop in performance?</p>
+        <p class="soru">A student memorizes the exact answer key of last year’s 10 practice questions and scores 100/100 on them, then drops to 45/100 when fresh questions appear on the real exam. What is this called?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Did the tool rely too heavily on patterns unique to the first group?</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Would the average across both hospitals summarize performance?</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Could the tool get one more case right in the first group?</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Would it give the same results on the original records?</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Overfitting: memorizing quirks of past examples instead of the rule</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Optimal stopping: pausing exam preparation right at the classic 37% benchmark</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Bayesian updating: blending the practice score with last year’s full class average</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Caching: storing the most recently read questions right at the front of memory</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> The tool may have learned chance patterns specific to the first group. That could explain why it struggled with new cases. Patient characteristics and measurement methods may also differ between hospitals (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Fitting every quirk of old examples yields a perfect score on familiar data but fails on new cases—the classic definition of overfitting (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-6" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">You use two methods to predict daily outpatient visits. One method is simpler. Which finding gives you the strongest reason to expect the simpler method to work better on future days?</p>
+      <li class="test-madde" data-modul="modul-6" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">To predict tomorrow’s loaf sales at a small bakery, you have a simple rule using just the day of the week and a complex 15-variable formula built on the last 20 days. How do you tell which one is truly more reliable?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>It needs fewer pieces of information.</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>It explains past peaks in attendance.</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>It matches the historical average.</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>It makes smaller errors on next month’s data.</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Pick whichever formula reproduces the past 20 days’ sales ledger with zero error</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Trust the 15-variable formula automatically because it uses far more information</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Test both rules on brand-new days never used to build either formula</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Double the number of weather variables until both rules match the old ledger</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> If neither method used the next month’s data during development, those data let you compare how well the methods predict new days. A good fit to past records alone is not enough (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> True predictive power shows up on unseen days, not the past ledger a formula was fit to. Stopping early or keeping the rule simple often wins out of sample (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>; <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1570,6 +1589,10 @@
         <rect x="264" y="110" width="332" height="8" rx="4" fill="var(--vurgu)" opacity="0.75"/>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Simulated Annealing · Stochastic Optimization</span></div>
+      <p>Introduced at the crossroads of statistical physics and computer science as <strong>Simulated Annealing</strong> by <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>, inspired by slowly cooling heated metal so its structure settles cleanly. <em>Algorithms to Live By</em> highlights how controlled randomness helps escape mediocre local hills (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>What are the limits?</strong> The method cannot guarantee the best solution. Rule out unsafe options up front. Try random changes only on paper. Do not use this method to select treatments.</div>
     <details class="formul-detay">
@@ -1583,40 +1606,42 @@
   </section>
 
   <section class="adim" id="modul-7-ornekler">
-    <h3>Choosing a day and time for a teaching session</h3>
-    <p data-ara>Eight residents can attend a teaching session. Use the number who can attend as the score. Changing the day brings the score down to 7. Changing the time on that day raises it to 10. <strong>If you immediately reject the draft that works for 7, you may never try the second change.</strong></p>
+    <h3>Escaping a small hill: trip routes and group plans</h3>
+    <p data-ara>Suppose you are finding a weekend slot for a group of friends. Saturday evening works for <strong>8 people</strong>. Moving to Sunday evening drops attendance to <strong>7</strong>. If you immediately discard Sunday because 7 is worse than 8, you never discover that Sunday morning works for <strong>all 10 people</strong>.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Two changes raise attendance from 8 to 10</figcaption>
-      <svg viewBox="0 0 640 124" role="img" aria-label="Eight people can attend at first, seven after a change of day and ten after a change of time.">
-        <path d="M 16 106 Q 115 44 195 72 Q 260 98 320 96 Q 410 92 485 26 Q 550 -8 624 106 Z" fill="var(--vurgu-acik)" opacity="0.65"/>
-        <path d="M 16 106 Q 115 44 195 72 Q 260 98 320 96 Q 410 92 485 26 Q 550 -8 624 106" fill="none" stroke="var(--murekkep-2)" stroke-width="2.2"/>
-        <circle cx="136" cy="58" r="6" fill="var(--turuncu)"/>
-        <text class="sema-yazi" x="136" y="44" text-anchor="middle" fill="var(--turuncu)">Original time · 8 people</text>
-        <text class="sema-alt" x="292" y="84" text-anchor="middle">New day · 7 people</text>
-        <path d="M 150 66 Q 331 157 476 31" fill="none" stroke="var(--vurgu)" stroke-width="2" stroke-dasharray="5 4"/>
-        <circle cx="496" cy="22" r="6.5" fill="var(--camgobegi)"/>
-        <text class="sema-yazi" x="496" y="13" text-anchor="middle" fill="var(--camgobegi)">New day and time · 10 people</text>
+      <figcaption class="ozet-sema-baslik">From 8 people to 10 in two steps · A temporary dip unlocks a higher peak</figcaption>
+      <svg viewBox="0 0 640 86" role="img" aria-label="The first draft gets 8 people. Changing the day dips temporarily to 7. Adjusting the time on that new day reaches 10 people.">
+        <rect x="12" y="16" width="176" height="54" rx="10" fill="var(--kart-2)" stroke="var(--cizgi-2)"/>
+        <text class="sema-yazi" x="100" y="39" text-anchor="middle">First draft · 8 people</text>
+        <text class="sema-alt" x="100" y="57" text-anchor="middle">Saturday evening</text>
+        <text class="sema-vurgu" x="206" y="48" text-anchor="middle">→</text>
+        <rect x="224" y="16" width="192" height="54" rx="10" fill="var(--turuncu-acik)" stroke="var(--turuncu)"/>
+        <text class="sema-yazi" x="320" y="39" text-anchor="middle">Small dip · 7 people</text>
+        <text class="sema-alt" x="320" y="57" text-anchor="middle">Sunday evening (don’t quit!)</text>
+        <text class="sema-vurgu" x="434" y="48" text-anchor="middle">→</text>
+        <rect x="452" y="16" width="176" height="54" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)"/>
+        <text class="sema-yazi" x="540" y="39" text-anchor="middle">Better peak · 10 people</text>
+        <text class="sema-alt" x="540" y="57" text-anchor="middle">Sunday morning</text>
       </svg>
     </figure>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">In the clinic</span>
-        <h4>Scheduling a case presentation</h4>
-        <p>“Fewer people can make Tuesday morning. Who could come on Tuesday afternoon?” Compare both times before ruling Tuesday out.</p>
-        <details>
-          <summary>Where does the analogy with exposure therapy end?</summary>
-          <p>A child might feel anxious during a speaking exercise planned with their therapist. The only parallel with <span lang="en">exposure therapy</span> is temporary discomfort. This algorithm does not determine treatment steps. <a href="https://www.aacap.org/App_Themes/AACAP/docs/resource_centers/resources/med_guides/anxiety-parents-medication-guide.pdf#page=16" target="_blank" rel="noopener">AACAP guide for families</a></p>
-        </details>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>Wedding seating charts and exploring a new city</h4>
+        <p>When arranging a wedding seating chart or hunting for the best coffee shop in a new city, accepting only strict improvements (<strong>Hill Climbing</strong>) traps you on the first decent hill. Just as a blacksmith heats steel to make big moves before slowly cooling it, Simulated Annealing allows bold, imperfect steps early on and tightens up near the finish (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In everyday life</span>
-        <h4>Finding time for the family</h4>
-        <p>Two people cannot come on Saturday evening. If you switch to Sunday evening, three cannot make it. When you ask about Sunday morning, everyone is available.</p>
+        <span class="ornek-rozet">Creative work</span>
+        <h4>Experiment boldly early, polish calmly late</h4>
+        <p>When drafting an essay, itinerary, or recipe, running at "high temperature" early—trying unexpected twists even if a draft feels rougher for a moment—breaks creative dead ends. As the deadline approaches, you cool down and refine your strongest version.</p>
       </article>
     </div>
+    <div class="uyari-kutu" data-ara>
+      <strong>Boundary:</strong> Random exploratory trials belong on paper during planning and design—never for irreversible health, safety, or treatment choices.
+    </div>
     <details class="konusma" data-ara>
-      <summary>When planning the schedule</summary>
-      <p>“Eight people can make the original time. After changing the day, seven can come. Before we discard this draft, let’s try changing the time too. We might find a slot that works for ten.”</p>
+      <summary>Coordinating a group schedule</summary>
+      <p>“Eight people can make Saturday night. Moving to Sunday dipped to seven, so let’s not erase Sunday yet—one more tweak to the hour might get all ten.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-7/sim">Try the exercise <span aria-hidden="true">→</span></a>
@@ -1680,26 +1705,26 @@
   <section class="adim" id="modul-7-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Clear answers</button></p>
-    <ol class="test">
-      <li class="test-madde" data-modul="modul-7" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">When planning a seminar schedule, you try different arrangements at first. Toward the end, you focus on keeping the best draft. For the same small drop in score, how does the chance of temporarily accepting that drop change?</p>
+            <ol class="test">
+      <li class="test-madde" data-modul="modul-7" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">While arranging a wedding seating chart, you only allow swaps that immediately raise the happiness score and reject any move that dips it even briefly. What is the main risk?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>It gradually increases.</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>It stays the same.</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>It gradually decreases.</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>It falls first and then rises.</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The seating chart never settles and guests keep swapping seats forever without end</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Getting stuck on a merely “good enough” local peak and missing a far better overall plan</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Every guest automatically landing at the mathematically optimal table on try one</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Guaranteeing that your very first draft was already the global best arrangement</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> Accepting a small loss early can give you a chance to explore another arrangement. In simulated annealing, the chance of accepting the same loss falls as the search nears its end (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Pure hill climbing traps you on a local peak. Crossing a brief dip is often the only path to a far better overall layout (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-7" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">Your seminar schedule scores 70 points. One change would bring it to either 66 or 68. With two changes, you could first drop to 68 and then reach 85. What happens if you require the score to improve at every step?</p>
+      <li class="test-madde" data-modul="modul-7" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Simulated annealing takes its name from heating and slowly cooling metal. As your search nears the end (the “cooling” phase), what happens to your willingness to accept a risky move that lowers the score?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>You switch to the 66-point plan.</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>You keep the 70-point plan.</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>You switch to the 68-point plan.</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>You switch to the 85-point plan.</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>It rises steadily until the final steps become completely random shuffles</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>It stays completely flat so you take the exact same wild leaps at start and finish</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>It starts at zero and only turns on during the final minute of planning</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>It gradually shrinks: bold jumps come early, and the end locks in the best draft</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Both possible first steps lower the score. You stay at 70 and never get to try the 85-point plan that would be possible on the second step.</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> High early “temperature” allows temporary dips to escape local traps; gradual cooling makes the search more selective so it locks into a strong solution (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1753,6 +1778,10 @@
         <text class="sema-alt" x="346" y="88">Criterion scores × priority weights = Weighted average</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Minimax Regret &amp; Multi-Criteria Decision Analysis (MCDA)</span></div>
+      <p>In decision theory, <strong>Minimax Regret</strong> was formalised by <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a> for choices under deep uncertainty. <strong>Multi-Criteria Decision Analysis (MCDA)</strong> complements it when options are known and the real challenge is weighing competing priorities such as cost, distance, and comfort.</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Which calculation should I use?</strong> You can limit the largest gap without knowing the probability of each scenario. A weighted average depends on the importance you assign to each criterion. Rule out unacceptable options first. The scores here are fictional and provide no evidence of treatment effectiveness.</div>
     <details class="formul-detay">
@@ -1766,38 +1795,38 @@
   </section>
 
   <section class="adim" id="modul-8-ornekler">
-    <h3>Choosing a follow-up time with a young person and their family</h3>
-    <p data-ara><strong>Weighing priorities.</strong> Three times are clinically appropriate for a follow-up visit. The teenager wants to avoid missing class. Their mother has to change buses twice. The best time may depend on how much weight they give to attending school and ease of travel.</p>
-    <p data-ara><strong>Limiting the largest gap.</strong> You cannot predict how a family meeting will begin. If the teenager is reluctant to talk, the highest score is 90. “Listen and plan together” scores 76, a gap of 14 points. Its gaps in the other scenarios are 0 and 10. Its largest gap is 14, smaller than the largest gap for either alternative.</p>
+    <h3>Carrying an umbrella and choosing a new city or home</h3>
+    <p data-ara><strong>1) When the future is unknown — Minimax Regret:</strong> You leave home unsure whether it will pour or stay sunny. Carrying an umbrella on a sunny day is a mild annoyance (say 10 points of regret); getting soaked without one is a major regret (70 points). Bringing the umbrella caps your worst-case regret (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p>
+    <p data-ara><strong>2) When priorities compete — Multi-Criteria Decision Analysis (MCDA):</strong> Two apartments are right in front of you: one cheaper but far from work, the other pricier but a 5-minute walk. Nothing is hidden—the winner depends on how heavily you weigh <em>rent</em> versus <em>commute</em>.</p>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Three ways to start a family meeting</figcaption>
-      <svg viewBox="0 0 640 94" role="img" aria-label="Setting the agenda first has a maximum gap of 55 points, listening first 44, and listening and planning together 14.">
-        <rect x="14" y="14" width="292" height="66" rx="10" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="30" y="38">Set the agenda first or listen first</text>
-        <text class="sema-alt" x="30" y="59">Largest gaps of 55 and 44 points.</text>
-        <rect x="334" y="14" width="292" height="66" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="350" y="38" fill="var(--yesil)">Listen and plan together</text>
-        <text class="sema-alt" x="350" y="59">Largest gap of 14 points.</text>
+      <figcaption class="ozet-sema-baslik">Comparing worst-case regret across uncertain scenarios</figcaption>
+      <svg viewBox="0 0 640 84" role="img" aria-label="One-sided options can leave a maximum regret of 44 to 55 points, whereas a balanced plan caps maximum regret at 14 points.">
+        <rect x="12" y="14" width="296" height="56" rx="10" fill="var(--turuncu-acik)" stroke="var(--turuncu)"/>
+        <text class="sema-yazi" x="28" y="38">Plans tailored to one scenario</text>
+        <text class="sema-alt" x="28" y="57">Worst-case regret climbs to 44–55 points</text>
+        <rect x="332" y="14" width="296" height="56" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)"/>
+        <text class="sema-yazi" x="348" y="38">Balanced / hedged option</text>
+        <text class="sema-alt" x="348" y="57">Caps worst-case regret at just 14 points</text>
       </svg>
     </figure>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">In the clinic</span>
-        <h4>“Which time would work for you?”</h4>
-        <p>Travel is easier in the morning for the family. The teenager prefers to come after school. Ask each of them what would make the plan workable over time. Rule out any clinically unsuitable times first.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>Moving to a new city or weighing job offers</h4>
+        <p>One city offers a higher salary; another keeps you close to family and the sea. Even if you give both cities the exact same scores on every factor, raising the weight on <strong>being near family</strong> from 20% to 45% can flip the winner—revealing that the real decision is about your priorities, not missing facts.</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In everyday life</span>
-        <h4>Moving to another city</h4>
-        <p>You care about both job opportunities and living near family. Two people who give each city identical scores may prefer different cities if they assign different weights to living near family.</p>
+        <span class="ornek-rozet">Shared decisions</span>
+        <h4>Agreeing on schedules or family plans</h4>
+        <p>Morning slots may make commuting easier for one person while afternoons protect another’s routine. Putting both criteria into one transparent table turns a debate over who is right into a calm check of which trade-off hurts daily life less.</p>
       </article>
     </div>
     <details class="konusma" data-ara>
-      <summary>Talking with a teenager and their family</summary>
-      <p>“It’s easier for you to get here in the morning. Coming after school means you won’t miss class. Which option would be easier to fit into your day?”</p>
+      <summary>Weighing two options together</summary>
+      <p>“The morning slot makes travel easier, while the afternoon protects the rest of the day. Once we decide which priority weighs more for us, the choice becomes clear.”</p>
     </details>
     <div class="adim-gecis">
-      <a href="#/modul-8/hesap" data-ornek="bag">Try the relationship example</a>
+      <a class="dugme dugme-ikincil" href="#/modul-8/hesap" data-ornek="bag">Try the relationship example</a>
       <a class="dugme dugme-vurgu" href="#/modul-8/hesap" data-ornek="klinik">Try the exercise <span aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -1867,26 +1896,26 @@
   <section class="adim" id="modul-8-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Clear answers</button></p>
-    <ol class="test">
+            <ol class="test">
       <li class="test-madde" data-modul="modul-8" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">You are choosing between two rooms for a training day. With low attendance, the small room scores 80 and the large room 65. With high attendance, the small room scores 50 and the large room 65. For each room, how many points could you lose at most by choosing it over the other room?</p>
+        <p class="soru">The sky looks cloudy, though rain is uncertain. You take an umbrella thinking, “If it stays dry, carrying it is a tiny bother; if it pours without one, getting soaked is a huge regret.” Which rule is this?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Small room 15, large room 15</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Small room 0, large room 15</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Small room 15, large room 0</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Small room 30, large room 0</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Minimax Regret: limiting your worst-case “I wish I hadn’t” gap</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Shortest Processing Time: putting the quickest everyday errand at the top of the list</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Least Recently Used caching: keeping your most recent item right beside the front door</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Overfitting: memorizing last week’s exact daily temperatures and wind speeds</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> With low attendance, the large room trails by 15 points. With high attendance, the small room trails by 15. Either way, the most you could lose by choosing one room over the other is 15 points (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Minimax regret measures how much worse off you would be compared with the best hindsight choice in each scenario, then minimizes that worst regret (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-8" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">A family is comparing two appointment plans. When ease of travel carries 30% of the weight, the first plan comes out ahead. At 40%, the second plan leads. The plans themselves have not changed. Which question would help the family clarify its choice?</p>
+      <li class="test-madde" data-modul="modul-8" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">You compare two apartments: Place A is a 10-minute walk to work with high rent; Place B is spacious and affordable with a long commute. Raising commute weight from 20% to 45% flips the winner. What does this show?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Has the visit length changed in the first plan?</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Is travel now easier with the second plan?</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Have the total scores for both plans risen?</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>How important is easy travel to you?</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The actual walking distance from Place A to your workplace changed while you scored</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Both apartments are effectively identical in rent, floor space and neighborhood access</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The choice hinges on your personal priority weights rather than one clear winner</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Your multi-criteria scoring sheet contains an arithmetic error that must be wiped</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Changing the importance of travel changed the preferred plan. Asking how difficult it is for the family to get to and from appointments can help clarify their priorities.</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> When features stay fixed yet shifting weights flips the winner, the choice is sensitive to values. Scoring makes explicit whether time or budget matters more to you (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1940,6 +1969,10 @@
         <text class="sema-yazi" x="506" y="102" text-anchor="middle" fill="var(--kirmizi)">Overbetting → long-run decay</text>
       </svg>
     </figure>
+    <aside class="literatur-kutu" data-ara>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Kelly Criterion · Logarithmic Growth &amp; Ergodicity</span></div>
+      <p>Introduced in information theory by <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a> at Bell Labs to maximise long-run growth across repeated uncertain decisions. The calmer <strong>Half Kelly</strong> fraction was analysed by <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>, and the gap between ensemble averages and one person’s path over time was examined by <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</p>
+    </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When does it apply?</strong> The model assumes independent rounds, a known chance of winning and a known payoff. Both stay constant. Inaccurate estimates can make the calculated fraction too large. This method cannot prevent losses, tell you how much time to spend on a project or a relationship, or measure your risk of burnout.
     </div>
@@ -1954,41 +1987,37 @@
   </section>
 
   <section class="adim" id="modul-9-ornekler">
-    <h3>A game starting with 100 points</h3>
-    <h4>A game with 100 points</h4>
-    <p data-ara>In each round, you have a 60% chance of winning and a 40% chance of losing. A win adds the amount you risked to your score. A loss subtracts the same amount. Because the potential gain and loss are equal, the Kelly fraction is the difference between the two probabilities. <strong>60% − 40% = 20%.</strong></p>
-    <p data-ara><strong>Suppose you lose the first round and win the second.</strong> You lose 20 of your 100 points. In the next round, you risk 20% of the remaining 80 points, or 16 points. Winning brings you to 96 points. The win did not cancel out the loss because you started the second round with fewer points.</p>
-    <p data-ara><strong>Half Kelly</strong> uses half the calculated fraction. You risk 10 points in the first round. If you lose, you still have 90 points. If you win, you gain fewer points than with full Kelly. <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a></p>
-    <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">Starting with 100 points and losing the first round</figcaption>
-      <svg viewBox="0 0 640 104" role="img" aria-label="After one loss, risking 10% leaves 90 points, risking 20% leaves 80 points and risking 50% leaves 50 points.">
-        <rect x="14" y="20" width="196" height="44" rx="8" fill="var(--yesil-z)" stroke="var(--yesil)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="112" y="40" text-anchor="middle" fill="var(--yesil)">Half Kelly · 10%</text>
-        <text class="sema-alt" x="112" y="56" text-anchor="middle">90 points left</text>
-        <rect x="218" y="20" width="176" height="44" rx="8" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
-        <text class="sema-yazi" x="306" y="40" text-anchor="middle" fill="var(--sari)">Full Kelly · 20%</text>
-        <text class="sema-alt" x="306" y="56" text-anchor="middle">80 points left</text>
-        <rect x="402" y="20" width="224" height="44" rx="8" fill="var(--kirmizi-z)" stroke="var(--kirmizi)" stroke-width="1.5"/>
-        <text class="sema-yazi" x="514" y="40" text-anchor="middle" fill="var(--kirmizi)">Higher fraction · 50%</text>
-        <text class="sema-alt" x="514" y="56" text-anchor="middle">50 points left</text>
-        <text class="sema-alt" x="320" y="88" text-anchor="middle">Apply the same percentage to your remaining points in the next round.</text>
-      </svg>
-    </figure>
+    <h3>A biased coin game: why never to bet it all even with the odds on your side</h3>
     <div class="ornek-grid" data-ara>
-      <article class="ornek-kart klinik">
-        <span class="ornek-rozet">Clinical practice</span>
-        <h4>Planning research time</h4>
-        <p>“If data collection takes two weeks longer, who will see the patients already scheduled for follow-up?” Discuss this with your team when planning a study. The analogy has limits because you cannot recover time you have already spent.</p>
+      <article class="ornek-kart ana-ornek">
+        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <h4>A 100-point game with a 60% chance to win</h4>
+        <p>You start with <strong>100 points</strong> and win <strong>60%</strong> of the time (even payoff: double what you stake if you win, lose it if you miss). It is tempting to bet all 100 points every round—yet across 10 rounds, a <strong>single loss wipes you out to zero</strong> and ends the game!</p>
+        <p>The <strong>Kelly Criterion</strong> recommends risking only <strong>20%</strong> (60% − 40%) of your <em>current</em> total each round. Lose once and 80 points remain; next round you risk 20% of 80 (16 points). Because real-world odds are uncertain, practitioners often use <strong>Half Kelly (10%)</strong> for a much smoother ride (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Daily life</span>
-        <h4>Making time for a new relationship</h4>
-        <p>If you see each other more often, how much time do you want to keep for family, friends and rest? Relationships change over time, so there is no fixed percentage to calculate.</p>
+        <span class="ornek-rozet">Time and energy</span>
+        <h4>Never putting every egg in one basket</h4>
+        <p>Even when a business idea, exam plan, or creative project looks promising, committing 100% of your sleep, savings, or time leaves no buffer when an unexpected setback hits. Kelly does not spit out a magic percentage for real life—it teaches the discipline of proportional sizing and survival.</p>
       </article>
     </div>
+    <figure class="ozet-sema">
+      <figcaption class="ozet-sema-baslik">Start with 100 points and lose round 1 · What remains?</figcaption>
+      <svg viewBox="0 0 640 86" role="img" aria-label="After losing the first round from 100 points, Half Kelly leaves 90 points, Full Kelly leaves 80 points, and a 50 percent stake leaves 50 points.">
+        <rect x="12" y="14" width="196" height="58" rx="10" fill="var(--yesil-z)" stroke="var(--yesil)"/>
+        <text class="sema-yazi" x="110" y="38" text-anchor="middle">Half Kelly · 10%</text>
+        <text class="sema-alt" x="110" y="58" text-anchor="middle">90 points left (calmer)</text>
+        <rect x="222" y="14" width="196" height="58" rx="10" fill="var(--vurgu-acik)" stroke="var(--vurgu)"/>
+        <text class="sema-yazi" x="320" y="38" text-anchor="middle">Full Kelly · 20%</text>
+        <text class="sema-alt" x="320" y="58" text-anchor="middle">80 points left (fastest)</text>
+        <rect x="432" y="14" width="196" height="58" rx="10" fill="var(--turuncu-acik)" stroke="var(--turuncu)"/>
+        <text class="sema-yazi" x="530" y="38" text-anchor="middle">Overbetting · 50%</text>
+        <text class="sema-alt" x="530" y="58" text-anchor="middle">50 points left (rapid decay)</text>
+      </svg>
+    </figure>
     <details class="konusma" data-ara>
-      <summary>Speaking with your research team</summary>
-      <p>“We start with 100 points. If we risk half of what we have in each round and lose twice, we have 25 points left. In a real project, how confident can we be about the chances of success?”</p>
+      <summary>Discussing a high-stakes plan</summary>
+      <p>“If we start with 100 points, risk half every turn, and lose twice in a row, only 25 points are left. Even when the odds look favourable, sizing conservatively keeps us in the game.”</p>
     </details>
     <div class="adim-gecis">
       <a class="dugme dugme-vurgu" href="#/modul-9/hesap" data-ornek="ornek">Try the exercise <span aria-hidden="true">→</span></a>
@@ -2061,26 +2090,26 @@
   <section class="adim" id="modul-9-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Clear answers</button></p>
-    <ol class="test">
-      <li class="test-madde" data-modul="modul-9" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">A resident starts a training game with 100 points. Each round, they risk one fifth of their current points. In the first round, they lose the 20 points they set aside. How many points do they risk in the second round?</p>
+            <ol class="test">
+      <li class="test-madde" data-modul="modul-9" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">You start a points game with 100 points and a favorable 60% chance of winning each round. If you stake 100% of your points every single round, what happens over repeated rounds?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>16 points</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>20 points</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>24 points</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>80 points</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Because the odds favor you, your total grows smoothly without ever dropping back down</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The very first unlucky round wipes your entire stack to zero and ends the game</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>With 60% odds, the worst possible outcome is losing 40% of your starting total</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>After 20 rounds you reliably finish right back near your starting 100-point mark</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> After the loss, the resident has 80 points left. One fifth of 80 is 16. The fraction stays the same each round, while the number of points at risk changes with the remaining total (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Even with a genuine edge, staking everything guarantees eventual ruin on a single losing round. The Kelly criterion therefore risks only a measured fraction each turn (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>; <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-9" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">You have 500 points in a training game. The calculator suggests risking 120 points this round. You risk half that amount. If you lose the points you put at risk, how many points will you have left?</p>
+      <li class="test-madde" data-modul="modul-9" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Why do practitioners often stake only half of what the Kelly formula suggests (“Half Kelly”) instead of the full amount?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>380 points</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>440 points</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>450 points</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>470 points</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>It automatically raises your true chance of winning each round from 60% to over 80%</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>It guarantees that unlucky losing rounds can never reduce your point total at all</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>It doubles the long-term growth rate compared with using the full Kelly fraction</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>It cushions sharp swings and leaves a safe margin whenever your odds estimate is off</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Half of 120 is 60. Losing those points leaves you with 440. In this game, risking half the suggested amount halves both the possible loss and the possible gain (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> In real life, probabilities are estimates rather than exact numbers. Half Kelly keeps roughly three-quarters of the long-term growth rate while sharply reducing swings and over-betting risk (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -2101,10 +2130,10 @@
 </section>
 
 <!-- ==================== KARIŞIK TEST ==================== -->
-<section class="view" id="v-test" data-view="test" data-baslik="18 case questions" aria-label="Mixed quiz">
+<section class="view" id="v-test" data-view="test" data-baslik="18 everyday questions" aria-label="Mixed quiz">
   <header class="oturum-bas">
     <p class="ust-baslik">Two questions per section</p>
-    <h2 tabindex="-1">18 case questions</h2>
+    <h2 tabindex="-1">18 everyday questions</h2>
     <p class="slogan">Read the explanation after each answer. At the end, you can revisit any topics you missed.</p>
   </header>
   <div class="dugme-satir">
