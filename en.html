@@ -378,17 +378,17 @@
     <h3>Try it yourself</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>How many interviews should you observe before making an offer?</h4>
+        <h4>How many options should you see before deciding?</h4>
         <span class="arac-rozet">Calculator</span>
       </div>
       <div class="hazir-cubuk">
         <span>Choose a scenario</span>
         <button type="button" class="chip-btn" data-m1-preset="12|yil|0">One option per year (12 years)</button>
-        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 specialists</button>
+        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 rental apartments</button>
         <button type="button" class="chip-btn" data-m1-preset="18|ay|0">One option per month (18 months)</button>
-        <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 candidates (50% chance of going back)</button>
+        <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 apartments (50% recall)</button>
       </div>
-      <p class="sade-ipucu">Start with 15 candidates. Raise the chance of going back from 0% to 50% and see how the first group changes. If you choose a unit of time, the calculator assumes exactly one new option per day, month or year.</p>
+      <p class="sade-ipucu">Start with 15 rental apartments. Raise the recall chance from 0% to 50% and watch the observation cutoff rise from 5 to 9. Choosing a time unit assumes one new option arrives each day, month or year.</p>
       <div class="girdi-grid">
         <div class="alan">
           <label for="m1-tur">What are you counting?</label>
@@ -603,10 +603,10 @@
       </div>
       <div class="hazir-cubuk">
         <span>Choose a scenario</span>
-        <button type="button" class="chip-btn secili" data-m2-tema="klinik">Resident education</button>
+        <button type="button" class="chip-btn secili" data-m2-tema="klinik">Dining &amp; restaurants</button>
         <button type="button" class="chip-btn" data-m2-tema="iliski">Social life</button>
       </div>
-      <p class="sade-ipucu" id="m2-tema-acik">Choose a teaching method each week. You meet the target if at least half of the residents speak. Each card shows how often you met the target, how many times you tried the method and your success rate. After 30 weeks you can see the probabilities the game randomly assigned to each method.</p>
+      <p class="sade-ipucu" id="m2-tema-acik">Pick one of four local spots each week. If the meal hits the mark, you score a point. Each card tracks your great nights, total visits and hit rate. After 30 weeks you reveal the hidden quality odds assigned to each spot.</p>
       <div class="sonuc-grid">
         <div class="metrik"><span class="m-etiket">Weeks left</span><span class="m-deger" id="m2-tur-sayac">30 / 30</span></div>
         <div class="metrik vurgu"><span class="m-etiket">Weeks on target</span><span class="m-deger" id="m2-toplam-puan">0 / 0</span></div>
@@ -630,7 +630,7 @@
         <div class="hazir-cubuk">
           <span>Choose a scenario</span>
           <button type="button" class="chip-btn" data-m2-preset="4|30|1.4">30 weekends in a new city</button>
-          <button type="button" class="chip-btn" data-m2-preset="4|40|1.4">40 teaching sessions</button>
+          <button type="button" class="chip-btn" data-m2-preset="4|40|1.4">40 dinner nights</button>
           <button type="button" class="chip-btn" data-m2-preset="3|12|1.0">Last 12 weeks</button>
         </div>
         <div class="girdi-grid">
@@ -823,13 +823,13 @@
         <h4>Try three ways to order the same tasks</h4>
         <span class="arac-rozet">Task planner</span>
       </div>
-      <p class="uyari-kutu"><strong>Enter only tasks that can wait.</strong> Do not use this planner for emergencies or patient triage. Leave out patient names and identifying details.</p>
+      <p class="uyari-kutu"><strong>Enter only routine tasks that can wait.</strong> Never use this planner for emergencies, safety crises or medical triage, and do not enter personal details.</p>
       <p class="sade-ipucu">Enter the duration and importance of each task. Measure <strong>hours until the deadline</strong> from the start of the schedule. If you start at 9 am and the deadline is 1 pm, enter 4. Change the order and compare how many tasks finish on time.</p>
       <div class="hazir-cubuk">
         <span>Choose an example</span>
-        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Paperwork after clinic</button>
+        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Everyday task list (5 tasks)</button>
         <button type="button" class="chip-btn" data-m3-preset="iliski">Balancing family, relationships and work</button>
-        <button type="button" class="chip-btn" data-m3-preset="akademik">A week of research and teaching</button>
+        <button type="button" class="chip-btn" data-m3-preset="akademik">Work &amp; project week</button>
       </div>
       <p class="tablo-ipucu">Scroll sideways to see all columns.</p>
       <div class="tablo-kap" tabindex="0" role="region" aria-label="Editable task list">
@@ -1042,17 +1042,17 @@
     <h3>Try it yourself</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>How often was the resource already available?</h4>
+        <h4>How often was the app or file already within reach?</h4>
         <span class="arac-rozet arac-rozet-sim">Five rules</span>
       </div>
-      <p class="sade-ipucu">Start with <strong>Two open guidelines</strong>. At each step you need a guideline. You score a hit if it is already open. Which rule keeps B open for the final step, LRU or FIFO?</p>
+      <p class="sade-ipucu">Start with <strong>Two shelf slots</strong>. At each step you need one item; you score a hit if it is already within reach. Which rule keeps B ready for the final step—LRU or FIFO?</p>
       <div class="girdi-grid">
         <div class="alan">
           <label for="m4-senaryo">Choose an example</label>
           <select id="m4-senaryo">
-            <option value="kilavuz">Outpatient guidelines</option>
+            <option value="kilavuz">Phone apps (Messages, Maps…)</option>
             <option value="iliski">Messages</option>
-            <option value="karsi" selected>Two open guidelines · A, B, A, C, B</option>
+            <option value="karsi" selected>Two shelf slots · A, B, A, C, B</option>
             <option value="belady">Can more space lead to fewer hits? (3 vs. 4 slots)</option>
             <option value="ozel">Enter my own sequence</option>
           </select>
@@ -1078,20 +1078,20 @@
     </div>
 
     <details class="formul-detay" id="modul-4-hesap">
-      <summary>What if you keep the most frequently used guidelines open?</summary>
+      <summary>What if you keep your most-used apps or files always within reach?</summary>
       <div class="arac-kutu" style="margin-top:10px">
-        <p class="sade-ipucu">Suppose you know how often you use each guideline. Initially, the 8 most frequently used guidelines out of 60 stay open. Change the number you keep open and see how often the guideline you need is already available.</p>
+        <p class="sade-ipucu">Suppose you know how often you use each app or file. Initially, the 8 most frequently used items out of 60 stay within easy reach. Change how many stay close at hand and see how often what you need is already ready.</p>
         <div class="girdi-grid">
-          <div class="alan"><label for="m4-toplam">Total guidelines</label><input id="m4-toplam" type="number" min="10" max="500" value="60"></div>
-          <div class="alan"><label for="m4-kapasite">Open guidelines</label><input id="m4-kapasite" type="number" min="2" max="40" value="8"></div>
-          <div class="alan"><label for="m4-zipf">How strongly use favors the top guidelines <span class="deger" id="m4-zipf-val">1.0</span></label><input id="m4-zipf" type="range" min="0.2" max="1.8" step="0.1" value="1.0"></div>
+          <div class="alan"><label for="m4-toplam">Total apps or files</label><input id="m4-toplam" type="number" min="10" max="500" value="60"></div>
+          <div class="alan"><label for="m4-kapasite">Items kept close at hand</label><input id="m4-kapasite" type="number" min="2" max="40" value="8"></div>
+          <div class="alan"><label for="m4-zipf">How strongly use favors the top items <span class="deger" id="m4-zipf-val">1.0</span></label><input id="m4-zipf" type="range" min="0.2" max="1.8" step="0.1" value="1.0"></div>
         </div>
         <div class="sonuc-grid">
-          <div class="metrik vurgu"><span class="m-etiket">Share of guidelines kept open</span><span class="m-deger" id="m4-ilk-yuzde">—</span></div>
+          <div class="metrik vurgu"><span class="m-etiket">Share kept close at hand</span><span class="m-deger" id="m4-ilk-yuzde">—</span></div>
           <div class="metrik iyi"><span class="m-etiket">Hit rate</span><span class="m-deger" id="m4-isabet-oran">—</span></div>
         </div>
         <p class="karar-ozet" id="m4-raf-ozet"></p>
-        <div class="grafik-kap" id="m4-zipf-svg" aria-label="Hit rate by number of open guidelines"></div>
+        <div class="grafik-kap" id="m4-zipf-svg" aria-label="Hit rate by number of items kept close at hand"></div>
       </div>
     </details>
     <div class="akilda-kutu" data-ara>
@@ -1218,7 +1218,7 @@
 
   <section class="adim" id="modul-5-ornekler">
     <h3>Midnight car alarms, delivery texts, and 1,000-person screening</h3>
-    <p data-ara>Suppose a <strong>90%-accurate screening test</strong> (or home alarm) triggers on a rare event. Most people instinctively think "there’s a 90% chance it’s real." Yet in a group of <strong>1,000 people</strong> where the condition affects 1%, natural frequencies reveal a striking surprise (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
+    <p data-ara>Suppose a screening test with 90% sensitivity and 90% specificity flags positive for a rare condition. Most people instinctively guess “90%.” Yet in a group of <strong>1,000 people</strong> where only <strong>10 people</strong> actually have the condition, natural counts tell a very different story (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
     <p data-ara>Only <strong>10</strong> of the 1,000 people have the condition, and the test catches <strong>9</strong> of them. Meanwhile, 10% of the remaining <strong>990 unaffected people</strong>—a full <strong>99 people</strong>—get a false alarm! Out of <strong>108 positive results</strong>, only <strong>9</strong> are genuine: 9 / 108 = <strong>8.3%</strong>, not 90%.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">108 positive results in 1,000 people · Only 9 true positives vs. 99 false alarms (8.3%)</figcaption>
@@ -1275,14 +1275,14 @@
         <h4>How likely is the condition after a positive result?</h4>
         <span class="arac-rozet">1,000 people</span>
       </div>
-      <p class="sade-ipucu">Choose <strong>School screening</strong> and then <strong>Outpatient clinic</strong>. Only the starting frequency changes. Choose <strong>First example</strong> to return to the original calculation. The numbers are fictional.</p>
+      <p class="sade-ipucu">Choose <strong>General screening (2%)</strong> and then <strong>Symptomatic visit (30%)</strong>. The test stays identical—watch how changing only the starting frequency transforms the odds. All numbers are fictional.</p>
       <div class="hazir-cubuk">
         <span>Examples</span>
         <button type="button" class="chip-btn" data-m5-preset="ilk">First example (1%)</button>
-        <button type="button" class="chip-btn" data-m5-preset="tarama">School screening (2%)</button>
-        <button type="button" class="chip-btn" data-m5-preset="poliklinik">Outpatient clinic (30%)</button>
-        <button type="button" class="chip-btn" data-m5-preset="iliski">Late reply analogy (10%)</button>
-        <button type="button" class="chip-btn" data-m5-preset="yuksek">High clinical suspicion (55%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="tarama">General screening (2%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="poliklinik">Symptomatic visit (30%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="iliski">Delivery text / Late reply (10%)</button>
+        <button type="button" class="chip-btn" data-m5-preset="yuksek">Strong second clue (55%)</button>
         <button type="button" class="chip-btn" data-m5-preset="ayirtEtmeyen">Uninformative test (80%)</button>
       </div>
       <div class="girdi-grid">
@@ -1507,7 +1507,7 @@
         <h4>Which curve comes closest to the five hidden scores?</h4>
         <span class="arac-rozet arac-rozet-sim">Prediction exercise</span>
       </div>
-      <p class="sade-ipucu">The dots represent ten scores from a fictional follow-up period. Choose a line or curve. Five more scores from the same period will appear as squares. A smaller error means the predictions are closer to those scores.</p>
+      <p class="sade-ipucu">The dots represent ten past days of sales or practice measurements. Choose a line or curve, then reveal five unseen days as squares to see which rule truly predicts better.</p>
       <div class="grafik-kap" id="m6-oyun-svg" aria-label="Three models fitted to ten measurements"></div>
       <div class="dugme-satir">
         <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-1">Dashed gray line</button>
@@ -1897,7 +1897,7 @@
       </div>
       <div class="hazir-cubuk">
         <span>Choose an example</span>
-        <button type="button" class="chip-btn" data-m8-preset="klinik">Follow-up visit</button>
+        <button type="button" class="chip-btn" data-m8-preset="klinik">Daily schedule choice</button>
         <button type="button" class="chip-btn" data-m8-preset="ergen">Family meeting</button>
         <button type="button" class="chip-btn" data-m8-preset="bag">Next step in a relationship</button>
         <button type="button" class="chip-btn" data-m8-preset="iliski">Moving to another city</button>

@@ -958,8 +958,8 @@
           "Choose a social activity each week. Your goal is an enjoyable evening. The cards show how often each choice worked out and the success rate. After 30 weeks you can see the probabilities the game randomly assigned to each activity.")
       },
       klinik: {
-        adlar: dil(["Olgu tartışması", "Rol canlandırma", "Küçük grup", "Soru ve yanıt"],
-          ["Case discussion", "Role-play", "Small group", "Questions and answers"]),
+        adlar: dil(["Köşe Lokantası", "Sahil Kafe", "Yeni Fırın", "Mahalle Mutfağı"],
+          ["Corner Bistro", "Harbor Café", "New Bakery", "Local Kitchen"]),
         acik: $("#m2-tema-acik").textContent
       }
     };
@@ -1116,11 +1116,11 @@
   (function () {
     var sablonlar = {
       poliklinik: [
-        { ad: dil("Toplantı notları", "Meeting notes"), p: 1, w: 10, d: 2 },
-        { ad: dil("Eğitim programı", "Teaching schedule"), p: 2, w: 8, d: 4 },
-        { ad: dil("Birim faaliyet raporu", "Department report"), p: 2, w: 7, d: 5 },
-        { ad: dil("Seminer hazırlığı", "Seminar preparation"), p: 3, w: 9, d: 7 },
-        { ad: dil("Arşiv düzenlemesi", "Organize the archive"), p: 4, w: 4, d: 9 }
+        { ad: dil("Fatura ödeme", "Pay bills"), p: 1, w: 10, d: 2 },
+        { ad: dil("Market alışverişi", "Grocery run"), p: 2, w: 8, d: 4 },
+        { ad: dil("Salon toplama", "Tidy living room"), p: 2, w: 7, d: 5 },
+        { ad: dil("Sunum hazırlığı", "Prepare slides"), p: 3, w: 9, d: 7 },
+        { ad: dil("Dolap düzeni", "Organize closet"), p: 4, w: 4, d: 9 }
       ],
       iliski: [
         { ad: dil("Akşam planı", "Evening plans"), p: 1.5, w: 10, d: 3 },
@@ -1130,11 +1130,11 @@
         { ad: dil("Haftalık ev düzeni ve dinlenme", "Chores and downtime"), p: 4, w: 5, d: 10 }
       ],
       akademik: [
-        { ad: dil("Etik kurul revizyonu", "Ethics board revisions"), p: 1, w: 8, d: 3 },
-        { ad: dil("Hakem yanıtı düzeltmesi", "Response to reviewers"), p: 2, w: 9, d: 5 },
-        { ad: dil("Asistan seminer hazırlığı", "Residents’ seminar"), p: 3, w: 7, d: 6 },
-        { ad: dil("Hasta izlem verisi analizi", "Analyze follow-up data"), p: 5, w: 8, d: 10 },
-        { ad: dil("Makale tartışma bölümü", "Draft the discussion"), p: 6, w: 10, d: 14 }
+        { ad: dil("E-posta yanıtları", "Reply to emails"), p: 1, w: 8, d: 3 },
+        { ad: dil("Haftalık özet notu", "Weekly summary"), p: 2, w: 9, d: 5 },
+        { ad: dil("Seminer sunumu", "Seminar talk"), p: 3, w: 7, d: 6 },
+        { ad: dil("Veri tablosu kontrolü", "Check project data"), p: 5, w: 8, d: 10 },
+        { ad: dil("Rapor taslağı", "Draft the report"), p: 6, w: 10, d: 14 }
       ]
     };
     var gorevler = sablonlar.poliklinik.map(function (x) { return Object.assign({}, x); });
@@ -1352,8 +1352,8 @@
       ilkEl.textContent = trYuzde(C / M, 1);
       isabEl.textContent = trYuzde(isabet, 1);
       ozEl.innerHTML = dil(
-          "Bu örnekte <strong>" + M + " kılavuzdan " + C + " tanesi</strong> açık. Aradığınız kılavuzu hemen bulma olasılığınız <strong>" + trYuzde(isabet, 1) + "</strong>.",
-          "In this example, <strong>" + C + " of " + M + " guidelines</strong> stay open. The chance of finding the guideline you need right away is <strong>" + trYuzde(isabet, 1) + "</strong>."
+          "Bu örnekte <strong>" + M + " uygulama veya dosyadan " + C + " tanesi</strong> elinizin altında. Aradığınızı hemen bulma olasılığınız <strong>" + trYuzde(isabet, 1) + "</strong>.",
+          "In this example, <strong>" + C + " of " + M + " apps or files</strong> stay within easy reach. The chance of finding what you need right away is <strong>" + trYuzde(isabet, 1) + "</strong>."
         );
 
       var W = 640, H = 175, pL = 44, pR = 16, pT = 16, pB = 28;
@@ -1376,7 +1376,7 @@
         '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--vurgu)" stroke="var(--kart)" stroke-width="1.5"/>' +
         '<text class="svg-deger" x="' + sinirla(cx + 8, pL + 4, W - 140).toFixed(1) + '" y="' + Math.max(pT + 14, cy + 4).toFixed(1) + '">' + C + dil(" açık → ", " open → ") + trYuzde(isabet, 0) + "</text>" +
         '<text class="svg-etiket" x="' + pL + '" y="' + (H - 7) + '">1</text>' +
-        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + dil("Açık kılavuz sayısı", "Open guidelines") + '</text>' +
+        '<text class="svg-etiket" x="' + ((pL + W - pR) / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + dil("Elinizin altındaki öğe sayısı", "Items kept close at hand") + '</text>' +
         '<text class="svg-etiket" x="' + (W - pR) + '" y="' + (H - 7) + '" text-anchor="end">' + M + "</text></svg>";
     }
     [topEl, kapEl, zipfEl].forEach(function (el) { el.addEventListener("input", hesaplaZipf); });
@@ -1384,7 +1384,7 @@
 
     /* 5 Algoritmalı Önbellek Yarışı */
     var senaryolar = {
-      kilavuz: dil("DEHB, OSB, DEHB, KAYGI, DEHB, OSB, TİK, DEHB, DEHB, OSB, OKB, DEHB, OSB, KAYGI, DEHB, OSB", "ADHD, ASD, ADHD, ANXIETY, ADHD, ASD, TICS, ADHD, ADHD, ASD, OCD, ADHD, ASD, ANXIETY, ADHD, ASD"),
+      kilavuz: dil("Mesaj, Harita, Mesaj, Takvim, Mesaj, Harita, Notlar, Mesaj, Mesaj, Harita, Müzik, Mesaj, Harita, Takvim, Mesaj, Harita", "Messages, Maps, Messages, Calendar, Messages, Maps, Notes, Messages, Messages, Maps, Music, Messages, Maps, Calendar, Messages, Maps"),
       iliski: dil("Eş, Çocuk, Dost, Eş, Anne, Ekip, Eş, Çocuk, Dost, Çocuk, Eş, Tanıdık, Dost, Eş, Çocuk, Anne", "Partner, Child, Friend, Partner, Mother, Team, Partner, Child, Friend, Child, Partner, Neighbor, Friend, Partner, Child, Mother"),
       karsi: "A, B, A, C, B",
       belady: "1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5"

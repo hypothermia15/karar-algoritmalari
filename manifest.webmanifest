@@ -1,12 +1,12 @@
 {
   "name": "Karar Algoritmaları · Decision Algorithms",
   "short_name": "Karar Algoritmaları",
-  "description": "Belirsizlik, zaman kısıtı ve çok seçenekli kararlar için 9 temel karar algoritması: etkileşimli hesaplayıcılar, simülatörler ve 18 vaka sorusu (TR/EN).",
+  "description": "Günlük hayattaki 9 temel karar algoritması: sade açıklamalar, bilim literatüründeki yeri, çarpıcı hayat örnekleri, etkileşimli simülatörler ve 18 günlük yaşam sorusu (TR/EN).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3ecdd",
-  "theme_color": "#174d3d",
+  "theme_color": "#2f43b8",
   "lang": "tr",
   "icons": [
     {

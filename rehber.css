@@ -1758,5 +1758,5 @@ html:not(.js) .pusula-sorular { display:block; }
   .ust, .yan, .atla, .adimlar, .adim-gecis, .dizin-link, .kahraman-levha, .oturum-levha { display: none !important; }
   body { background: #fff !important; color: #111 !important; font-size: 11pt; }
   .duzen, .oturum-bas.oturum-kapak { display: block !important; }
-  .kart, .arac-kutu, .test-madde, .ornek-kutu, .oturum-bas.oturum-kapak { box-shadow: none !important; border-color: #ccc !important; background: #fff !important; break-inside: avoid; }
+  .kart, .arac-kutu, .test-madde, .ornek-kutu, .literatur-kutu, .sinir-kutu, .yontem-iki > div, .oturum-bas.oturum-kapak { box-shadow: none !important; border-color: #ccc !important; background: #fff !important; break-inside: avoid; }
 }

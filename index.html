@@ -378,17 +378,17 @@
     <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Kaç görüşmeden sonra teklif vermeli?</h4>
+        <h4>Kaç seçenekten sonra karar vermeli?</h4>
         <span class="arac-rozet">Hesaplayıcı</span>
       </div>
       <div class="hazir-cubuk">
         <span>Örnek seçin</span>
         <button type="button" class="chip-btn" data-m1-preset="12|yil|0">Yılda bir seçenek (12 yıl)</button>
-        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 uzman adayı</button>
+        <button type="button" class="chip-btn" data-m1-preset="15|aday|0">15 kiralık ev</button>
         <button type="button" class="chip-btn" data-m1-preset="18|ay|0">Ayda bir seçenek (18 ay)</button>
-        <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 ekip adayı (%50 geri dönüş)</button>
+        <button type="button" class="chip-btn" data-m1-preset="20|aday|50">20 ev (%50 geri dönüş)</button>
       </div>
-      <p class="sade-ipucu">15 adayla başlayın. Geri dönüş şansını %0’dan %50’ye çıkarın ve ilk gruptaki kişi sayısına bakın. Süre seçerseniz her gün, ay veya yılda tam bir yeni seçenek olduğu varsayılır.</p>
+      <p class="sade-ipucu">15 kiralık evle başlayın. Geri dönüş şansını %0’dan %50’ye çıkarın ve gözlem eşiğinin 5’ten 9’a nasıl çıktığına bakın. Süre seçerseniz her gün, ay veya yılda bir yeni seçenek olduğu varsayılır.</p>
       <div class="girdi-grid">
         <div class="alan">
           <label for="m1-tur">Ne sayıyorsunuz?</label>
@@ -603,10 +603,10 @@
       </div>
       <div class="hazir-cubuk">
         <span>Örnek seçin</span>
-        <button type="button" class="chip-btn secili" data-m2-tema="klinik">Asistan eğitimi</button>
+        <button type="button" class="chip-btn secili" data-m2-tema="klinik">Restoran ve kafe seçimi</button>
         <button type="button" class="chip-btn" data-m2-tema="iliski">Sosyal çevre</button>
       </div>
-      <p class="sade-ipucu" id="m2-tema-acik">Her hafta bir eğitim yöntemi seçin. Asistanların en az yarısı söz alırsa o hafta hedefe ulaşırsınız. Kartlarda hedefe ulaştığınız hafta sayısını, deneme sayısını ve oranı izleyin. 30 haftanın sonunda oyunun her yönteme rastgele atadığı olasılıkları göreceksiniz.</p>
+      <p class="sade-ipucu" id="m2-tema-acik">Her hafta dört mekândan birini seçin. Yemeği beğenirseniz o hafta bir puan kazanırsınız. Kartlarda memnun kaldığınız akşam sayısını, toplam ziyareti ve oranı izleyin. 30 haftanın sonunda her mekânın gizli beğenilme olasılığını göreceksiniz.</p>
       <div class="sonuc-grid">
         <div class="metrik"><span class="m-etiket">Kalan hafta</span><span class="m-deger" id="m2-tur-sayac">30 / 30</span></div>
         <div class="metrik vurgu"><span class="m-etiket">Hedefe ulaşılan hafta</span><span class="m-deger" id="m2-toplam-puan">0 / 0</span></div>
@@ -630,7 +630,7 @@
         <div class="hazir-cubuk">
           <span>Örnek seçin</span>
           <button type="button" class="chip-btn" data-m2-preset="4|30|1.4">Yeni çevrede 30 hafta sonu</button>
-          <button type="button" class="chip-btn" data-m2-preset="4|40|1.4">40 eğitim toplantısı</button>
+          <button type="button" class="chip-btn" data-m2-preset="4|40|1.4">40 akşam yemeği</button>
           <button type="button" class="chip-btn" data-m2-preset="3|12|1.0">Son 12 hafta</button>
         </div>
         <div class="girdi-grid">
@@ -823,13 +823,13 @@
         <h4>Aynı işleri üç farklı sırayla deneyin</h4>
         <span class="arac-rozet">İş planı</span>
       </div>
-      <p class="uyari-kutu"><strong>Yalnızca ertelenebilir işleri girin.</strong> Acil durumlar ve hasta önceliklendirmesi bu planın kapsamı dışındadır. Hasta adı veya tanımlayıcı bilgi kullanmayın.</p>
+      <p class="uyari-kutu"><strong>Yalnızca ertelenebilir günlük işleri girin.</strong> Acil güvenlik, sağlık veya kriz durumları bu planlayıcının kapsamı dışındadır; kişisel veri yazmayın.</p>
       <p class="sade-ipucu">Her işin süresini ve önemini girin. <strong>Teslime kalan süreyi</strong> planın başından itibaren hesaplayın. Örneğin 09.00’da başlıyorsanız ve teslim 13.00’teyse 4 yazın. Ardından sıralamayı değiştirip kaç işin zamanında bittiğine bakın.</p>
       <div class="hazir-cubuk">
         <span>Örnek seçin</span>
-        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Poliklinik sonrası idari işler</button>
+        <button type="button" class="chip-btn" data-m3-preset="poliklinik">Günlük iş listesi (5 iş)</button>
         <button type="button" class="chip-btn" data-m3-preset="iliski">İlişki, aile ve iş dengesi</button>
-        <button type="button" class="chip-btn" data-m3-preset="akademik">Araştırma ve ders haftası</button>
+        <button type="button" class="chip-btn" data-m3-preset="akademik">Çalışma ve proje haftası</button>
       </div>
       <p class="tablo-ipucu">Tüm sütunları görmek için tabloyu yana kaydırın.</p>
       <div class="tablo-kap" tabindex="0" role="region" aria-label="Düzenlenebilir iş listesi">
@@ -1042,17 +1042,17 @@
     <h3>Siz deneyin</h3>
     <div class="arac-kutu">
       <div class="arac-ust">
-        <h4>Aradığınız kaynak kaç kez hazırdı?</h4>
+        <h4>Aradığınız uygulama veya dosya kaç kez hazırdı?</h4>
         <span class="arac-rozet arac-rozet-sim">Beş yöntem</span>
       </div>
-      <p class="sade-ipucu"><strong>İki açık kılavuz</strong> örneğiyle başlayın. Her adımda bir kılavuza ihtiyacınız olacak. Aradığınız zaten açıksa bir isabet kazanırsınız. Son adımda B’yi hangi yöntem hazır tutuyor, LRU mu FIFO mu?</p>
+      <p class="sade-ipucu"><strong>İki bölmeli raf</strong> örneğiyle başlayın. Her adımda bir öğeye ihtiyacınız olacak; aradığınız zaten elinizin altındaysa isabet kazanırsınız. Son adımda B’yi hangi kural hazır tutuyor: LRU mu FIFO mu?</p>
       <div class="girdi-grid">
         <div class="alan">
           <label for="m4-senaryo">Örnek seçin</label>
           <select id="m4-senaryo">
-            <option value="kilavuz">Poliklinik kılavuzları</option>
+            <option value="kilavuz">Telefon uygulamaları (Mesaj, Harita…)</option>
             <option value="iliski">Mesajlaşma sırası</option>
-            <option value="karsi" selected>İki açık kılavuz · A, B, A, C, B</option>
+            <option value="karsi" selected>İki bölmeli raf · A, B, A, C, B</option>
             <option value="belady">Yer artınca isabet azalabilir mi? (3 ve 4 yer)</option>
             <option value="ozel">Kendi listemi yazacağım</option>
           </select>
@@ -1078,16 +1078,16 @@
     </div>
 
     <details class="formul-detay" id="modul-4-hesap">
-      <summary>En sık kullanılan kılavuzları hep açık tutarsanız ne olur?</summary>
+      <summary>En sık kullanılan uygulamaları hep elinizin altında tutarsanız ne olur?</summary>
       <div class="arac-kutu" style="margin-top:10px">
-        <p class="sade-ipucu">Bu örnekte kılavuzların kullanım sıklığını bildiğinizi varsayın. İlk ayarda 60 kılavuzun en sık kullanılan 8’i hep açık. Açık kılavuz sayısını değiştirip kaç başvuruda aradığınızı hemen bulacağınızı görün.</p>
+        <p class="sade-ipucu">Bu örnekte uygulamaların veya dosyaların kullanım sıklığını bildiğinizi varsayın. İlk ayarda 60 öğeden en sık kullanılan 8’i hep elinizin altında. Elinizin altındaki sayıyı değiştirip aradığınızı kaç kez hemen bulduğunuza bakın.</p>
         <div class="girdi-grid">
-          <div class="alan"><label for="m4-toplam">Toplam kılavuz sayısı</label><input id="m4-toplam" type="number" min="10" max="500" value="60"></div>
-          <div class="alan"><label for="m4-kapasite">Açık kılavuz sayısı</label><input id="m4-kapasite" type="number" min="2" max="40" value="8"></div>
-          <div class="alan"><label for="m4-zipf">İlk kılavuzların kullanım sıklığı <span class="deger" id="m4-zipf-val">1,0</span></label><input id="m4-zipf" type="range" min="0.2" max="1.8" step="0.1" value="1.0"></div>
+          <div class="alan"><label for="m4-toplam">Toplam uygulama veya dosya sayısı</label><input id="m4-toplam" type="number" min="10" max="500" value="60"></div>
+          <div class="alan"><label for="m4-kapasite">Elinizin altındaki öğe sayısı</label><input id="m4-kapasite" type="number" min="2" max="40" value="8"></div>
+          <div class="alan"><label for="m4-zipf">İlk öğelerin kullanım sıklığı <span class="deger" id="m4-zipf-val">1,0</span></label><input id="m4-zipf" type="range" min="0.2" max="1.8" step="0.1" value="1.0"></div>
         </div>
         <div class="sonuc-grid">
-          <div class="metrik vurgu"><span class="m-etiket">Açık kılavuz oranı</span><span class="m-deger" id="m4-ilk-yuzde">—</span></div>
+          <div class="metrik vurgu"><span class="m-etiket">Elinizin altındaki oran</span><span class="m-deger" id="m4-ilk-yuzde">—</span></div>
           <div class="metrik iyi"><span class="m-etiket">Anında erişim oranı</span><span class="m-deger" id="m4-isabet-oran">—</span></div>
         </div>
         <p class="karar-ozet" id="m4-raf-ozet"></p>
@@ -1218,7 +1218,7 @@
 
   <section class="adim" id="modul-5-ornekler">
     <h3>Gece yarısı araba alarmı, kargo mesajı ve 1.000 kişilik tarama</h3>
-    <p data-ara>Çok nadir bir durum için <strong>%90 doğru çalışan bir tarama testi</strong> (veya ev alarmı) pozitif sonuç verdi. Çoğu kişi "olasılık artık %90" diye düşünür. Oysa <strong>1.000 kişilik</strong> bir grupta taban oranı %1 ise sonuç çok şaşırtıcıdır (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
+    <p data-ara>Nadir görülen bir durumu tarayan ve hem duyarlılığı hem özgüllüğü %90 olan bir test (veya alarm) pozitif sonuç verdi. Çoğu kişi “olasılık artık %90” sanır. Oysa <strong>1.000 kişilik</strong> grupta aranan durum yalnızca <strong>10 kişide</strong> varsa kişi sayıları tabloyu bambaşka gösterir (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
     <p data-ara>1.000 kişiden yalnızca <strong>10’unda</strong> aranan durum vardır; test bunların <strong>9’unu</strong> doğru yakalar. Kalan <strong>990 sağlıklı kişinin %10’unda</strong>, yani tam <strong>99 kişide</strong> ise yanlış alarm verir! Toplam <strong>108 pozitif</strong> sonuçtan yalnızca <strong>9’u</strong> gerçektir — yani güncel olasılık %90 değil, 9 / 108 = <strong>%8,3</strong>’tür.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">1.000 kişide 108 pozitif sonuç · Yalnızca 9’u gerçek, 99’u yanlış alarm (%8,3)</figcaption>
@@ -1275,14 +1275,14 @@
         <h4>Test pozitifse aranan durum ne kadar olası?</h4>
         <span class="arac-rozet">1.000 kişilik model</span>
       </div>
-      <p class="sade-ipucu">Önce <strong>Okul taraması</strong>, ardından <strong>Poliklinik</strong> seçeneğine dokunun. Yalnızca başlangıç sıklığını değiştirdik. İlk hesaba dönmek için <strong>İlk örnek</strong> düğmesini seçin. Sayılar eğitim amaçlıdır.</p>
+      <p class="sade-ipucu">Önce <strong>Genel tarama (%2)</strong>, ardından <strong>Belirtili başvuru (%30)</strong> seçeneğine dokunun. Testin kuralları aynı kaldığı hâlde yalnızca başlangıç sıklığı değişince olasılığın nasıl sıçradığını izleyin. Sayılar kurgusaldır.</p>
       <div class="hazir-cubuk">
         <span>Örnekler</span>
         <button type="button" class="chip-btn" data-m5-preset="ilk">İlk örnek (%1)</button>
-        <button type="button" class="chip-btn" data-m5-preset="tarama">Okul taraması (%2)</button>
-        <button type="button" class="chip-btn" data-m5-preset="poliklinik">Poliklinik (%30)</button>
-        <button type="button" class="chip-btn" data-m5-preset="iliski">Geç yanıt benzetmesi (%10)</button>
-        <button type="button" class="chip-btn" data-m5-preset="yuksek">Klinik şüphe yüksek (%55)</button>
+        <button type="button" class="chip-btn" data-m5-preset="tarama">Genel tarama (%2)</button>
+        <button type="button" class="chip-btn" data-m5-preset="poliklinik">Belirtili başvuru (%30)</button>
+        <button type="button" class="chip-btn" data-m5-preset="iliski">Kargo mesajı / Geç yanıt (%10)</button>
+        <button type="button" class="chip-btn" data-m5-preset="yuksek">Güçlü ek ipucu (%55)</button>
         <button type="button" class="chip-btn" data-m5-preset="ayirtEtmeyen">Ayırt etmeyen test (%80)</button>
       </div>
       <div class="girdi-grid">
@@ -1507,7 +1507,7 @@
         <h4>Saklanan beş puana hangi çizgi daha yakın?</h4>
         <span class="arac-rozet arac-rozet-sim">Tahmin oyunu</span>
       </div>
-      <p class="sade-ipucu">Noktalar, kurgusal bir izlemdeki 10 puanı gösteriyor. Bir çizgi seçin. Aynı dönemde ölçülen diğer 5 puan kare olarak görünecek. Hata küçüldükçe tahminler ölçümlere yaklaşıyor.</p>
+      <p class="sade-ipucu">Noktalar, geçmiş 10 günlük satış veya deneme ölçümünü gösteriyor. Bir çizgi seçin; hiç kullanılmamış 5 yeni gün kare olarak açıldığında hangi çizginin daha az yanıldığını izleyin.</p>
       <div class="grafik-kap" id="m6-oyun-svg" aria-label="On ölçüme göre çizilmiş üç çizgi"></div>
       <div class="dugme-satir">
         <button type="button" class="dugme dugme-ikincil" id="m6-oyun-btn-1">Gri kesikli çizgi</button>
@@ -1899,7 +1899,7 @@
       </div>
       <div class="hazir-cubuk">
         <span>Örnek seçin</span>
-        <button type="button" class="chip-btn" data-m8-preset="klinik">Kontrol randevusu</button>
+        <button type="button" class="chip-btn" data-m8-preset="klinik">Günlük randevu saati</button>
         <button type="button" class="chip-btn" data-m8-preset="ergen">Aile görüşmesi</button>
         <button type="button" class="chip-btn" data-m8-preset="bag">İlişkimde sonraki adım</button>
         <button type="button" class="chip-btn" data-m8-preset="iliski">Şehir değiştirme</button>
