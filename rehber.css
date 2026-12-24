@@ -1354,6 +1354,69 @@ body { font-size: 17px; line-height: 1.72; }
   line-height: 1.65;
   color: var(--murekkep-2);
 }
+.literatur-kaynak {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed color-mix(in oklab, var(--vurgu) 28%, var(--cizgi));
+  font-size: .86em;
+  line-height: 1.55;
+  color: var(--soluk);
+}
+.literatur-kaynak strong { color: var(--murekkep); font-weight: 600; }
+.giris-soru {
+  font: 600 1.08em/1.45 var(--serif);
+  color: var(--vurgu);
+  margin: 4px 0 10px;
+  max-width: 60ch;
+  text-wrap: balance;
+}
+.soru-liste {
+  margin: 10px 0 12px;
+  padding-left: 20px;
+  max-width: 64ch;
+  color: var(--murekkep-2);
+}
+.soru-liste li { margin: 4px 0; line-height: 1.6; }
+.yontem-iki {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+.yontem-iki > div {
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.yontem-iki h4 {
+  font: 700 .98em/1.4 var(--sans);
+  color: var(--murekkep);
+  margin: 0 0 6px;
+}
+.yontem-iki p { font-size: .92em; line-height: 1.6; color: var(--murekkep-2); margin: 0; }
+.yontem-iki .yontem-soru {
+  display: block;
+  margin-top: 7px;
+  font-size: .86em;
+  font-weight: 600;
+  color: var(--camgobegi);
+}
+.sinir-kutu {
+  background: color-mix(in oklab, var(--sari-z) 60%, var(--kart));
+  border: 1px solid color-mix(in oklab, var(--sari) 30%, var(--cizgi));
+  border-left: 4px solid var(--sari);
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 14px 0;
+  font-size: .92em;
+  line-height: 1.6;
+  color: var(--murekkep-2);
+}
+.sinir-kutu strong { color: var(--murekkep); }
+@media (max-width: 720px) {
+  .yontem-iki { grid-template-columns: 1fr; }
+}
 .adim { margin-top: 34px; }
 
 /* 3 adımda sade özet */

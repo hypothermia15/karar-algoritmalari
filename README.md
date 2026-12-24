@@ -19,15 +19,15 @@ Aynı bölüm ve adımda kalmak için üstteki **TR / EN** düğmelerini kullan�
 
 | # | Algoritma veya kavram | English name | Öne çıkan hayat örneği |
 | --- | --- | --- | --- |
-| 1 | En uygun zamanda durma | Optimal Stopping | Kiralık ev aramak (%37 kuralı) ve park yeri bulmak |
-| 2 | Keşif ve mevcut bilgiden yararlanma | Exploration–Exploitation Trade-off | Yeni restoran mı, bildiğiniz favori yer mi? |
-| 3 | İşleri sıralama | Scheduling | Hafta sonu işleri (10 dk fatura vs. 2 sa dolap) ve teslim tarihleri |
-| 4 | Önbellekleme | Caching | Gardırop kuralı, Yukio Noguchi rafı ve insan belleği |
-| 5 | Bayes güncellemesi | Bayesian Updating | Nadir olayda yanlış alarm (%90 doğruluk yanılgısı) ve bekleme süresi |
-| 6 | Aşırı öğrenme ve erken durdurma | Overfitting and Early Stopping | Deneme sınavı şıklarını ezberlemek ve yeni günde sınamak |
-| 7 | Benzetimli tavlama | Simulated Annealing | Düğün oturma planı ve yeni şehirde kahveci aramak |
-| 8 | En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi | Minimax Regret and Multi-Criteria Decision Analysis | Yağmurda şemsiye almak ve kiralık ev önceliklerini tartmak |
-| 9 | Kelly ölçütü | Kelly Criterion | %60 avantajlı yazı-tura oyununda tek sepete koymamak |
+| 1 | En uygun zamanda durma | Optimal Stopping | 15 kiralık daire (5/15 eşiği), sahilde park yeri ve Kepler’in arayışı |
+| 2 | Keşif ve mevcut bilgiden yararlanma | Exploration–Exploitation Trade-off | Yeni şehirde ilk hafta, eski şehirde son akşam ve iki kahveci |
+| 3 | İşleri sıralama | Scheduling | Market kasası (10 dk / 1 dk), misafir hazırlığı ve çırpınma (*thrashing*) |
+| 4 | Önbellekleme | Caching | Telefonun ana ekranı (12 uygulama), gardırop, bellek ve yangın tüpü |
+| 5 | Bayes güncellemesi | Bayesian Updating | Gece yarısı araba alarmı, kargo SMS’i ve 1.000 kişide 9/99 doğal sıklık |
+| 6 | Aşırı öğrenme ve erken durdurma | Overfitting and Early Stopping | Aynı denemeyi 5 kez çözmek ve tek kötü sınavda plan değiştirmek |
+| 7 | Benzetimli tavlama | Simulated Annealing | Türk düğününde masa krizi ve zekâ küpü (Rubik küpü) |
+| 8 | En büyük pişmanlığı azaltma ve çok ölçütlü karar analizi | Minimax Regret and Multi-Criteria Decision Analysis | 8A: Şemsiye ve aktarmalı uçuş · 8B: Kiralık ev ağırlıkları (Belton & Stewart 2002) |
+| 9 | Kelly ölçütü | Kelly Criterion | %60 şanslı puan oyunu, çiftçinin tohumluk buğdayı ve bahis uyarısı |
 
 Tüm senaryolar kurgusaldır ve kişisel veri toplanmaz. Rehber yalnızca genel eğitim amaçlıdır. Tanı, tedavi, acil değerlendirme, triyaj veya yatırım kararlarında kullanılmaz.
 

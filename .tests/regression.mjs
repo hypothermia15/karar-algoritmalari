@@ -38,7 +38,7 @@ for (const en of [false, true]) {
   window.scrollTo = window.HTMLElement.prototype.scrollIntoView = ()=>{};
   const location = {hash:''};
   const history = {pushState(_,__,hash){location.hash=hash;}};
-  const localStorage = { getItem:()=>JSON.stringify({soruSurumu:3,tema:'dark', test:{'modul-1:0':1},okundu:{'modul-1':true}}),setItem(){} };
+  const localStorage = { getItem:()=>JSON.stringify({soruSurumu:4,tema:'dark', test:{'modul-1:0':1},okundu:{'modul-1':true}}),setItem(){} };
   runInNewContext(read('rehber.js'),{document,window,location,history,localStorage,console});
   assert.equal(document.documentElement.dataset.theme,'dark');
   assert.equal(all('.test-madde.cevaplandi').length,0);
@@ -72,6 +72,8 @@ for (const en of [false, true]) {
   assert.equal(text('#m9-yarim'),percent('10.0'));
   assert.equal(all('.ornek-grid > .ana-ornek:first-child').length,9);
   assert.equal(all('.adim[id$="-kural"] .literatur-kutu').length,9);
+  assert.equal(all('.adim[id$="-ornekler"] .sinir-kutu').length,9);
+  assert.ok(document.getElementById('k-belton2002'));
   assert.equal(all('details[open]').length,0);
   const names = [
     'Optimal Stopping','Exploration–Exploitation Trade-off','Scheduling','Caching',

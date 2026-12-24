@@ -298,8 +298,10 @@
 
   <section class="adim" id="modul-1-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara>Seçenekler sırayla ortaya çıktığında her adımda iki olasılık vardır. Şimdi seçim yapabilir ya da daha iyisini bekleyebilirsiniz. <strong>En uygun zamanda durma</strong> (<span lang="en">Optimal Stopping</span>), beklemenin olası yararıyla elinizdeki seçeneği kaybetme riskini karşılaştırır.</p>
-    <p data-ara>Bu yöntemin klasik bir biçimi <strong>sekreter problemidir</strong> (<span lang="en">Secretary Problem</span>). Amaç, bütün seçenekler arasından en iyisini seçme olasılığını artırmaktır. Başta çok az seçenek görürseniz elinizde zayıf bir ölçüt olur. Çok beklerseniz en iyi seçenek geçmiş olabilir. <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a></p>
+    <p class="giris-soru" data-ara>Daha iyisini beklerken elinizdekini kaçırır mısınız?</p>
+    <p data-ara>Seçenekler önünüze tek tek geliyor ve geçtiğinize geri dönemiyorsunuz. Çok erken seçerseniz daha iyisini kaçırabilir, çok beklerseniz beğendiğiniz fırsatı kaybedebilirsiniz. <strong>En uygun zamanda durma</strong> (<span lang="en">Optimal Stopping</span>), önce kaç seçeneği yalnızca ölçüt belirlemek için izleyeceğinizi, ardından ne zaman durup seçeceğinizi gösterir.</p>
+    <p data-ara>Bu yöntemin en ünlü biçimi <strong>sekreter problemidir</strong> (<span lang="en">Secretary Problem</span>). Seçenek sayısı büyüdükçe ilk yaklaşık <strong>%37</strong>’lik bölümü gözlemleyip sonra o ölçütü aşan ilk seçeneği almak en yüksek başarı şansını verir; 15 seçenek gibi küçük sayılarda en iyi eşik 5 seçenektir (5/15 = %33,3) <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Adım 1</span><strong>Önce gözlemleyin</strong>Toplam seçenek sayısına göre ilk grubun büyüklüğünü baştan belirleyin. Bu grupta seçim yapmadan seçenekleri sıralayın.</li>
       <li><span class="adim-no">Adım 2</span><strong>Bir ölçüt belirleyin</strong>İlk grubun en iyisini ölçüt alın. Sonraki her seçeneği onunla karşılaştırın.</li>
@@ -327,8 +329,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Optimal Stopping · Secretary Problem</span></div>
-      <p>Olasılık kuramı ve karar biliminde <strong>En Uygun Zamanda Durma</strong> (<span lang="en">Optimal Stopping</span>) ve klasik <strong>Sekreter Problemi</strong> (<span lang="en">Secretary Problem</span>) olarak bilinir (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>). Seçeneklere geri dönülebildiği durumları <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a> incelemiştir. Brian Christian ve Tom Griffiths’in <em>Hayatımızdaki Algoritmalar</em> (<span lang="en">Algorithms to Live By</span>) kitabında kiralık ev, park yeri ve aday seçimiyle günlük yaşama taşınır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Optimal Stopping · Secretary Problem</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Matematikçiler, seçeneklerin sırayla geldiği ve geri dönülemediği kararlarda en iyi seçeneği yakalamanın en yüksek yolunu hesapladı: büyük bir havuzda ilk yaklaşık %37’yi gözlemlemek en iyi eşiği verir; geri dönme ihtimali eklendikçe eşik daha ileri kayar.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a> (klasik tarihçe), <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a> (geri dönme modeli) · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a> (<em>Hayatımızdaki Algoritmalar</em>).</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Bu kural ne zaman geçerli?</strong> Toplam sayı bilinir, sıra rastgeledir ve elenen seçeneklere dönülemez. Seçenekleri yalnızca kendi aralarında sıralayabilirsiniz. Hepsini aynı anda değerlendirebiliyorsanız bu bekleme kuralına gerek kalmaz.
@@ -344,20 +347,21 @@
   </section>
 
   <section class="adim" id="modul-1-ornekler">
-    <h3>Kiralık ev aramak ve park yeri bulmak</h3>
+    <h3>15 kiralık daire, sahilde park yeri ve Kepler’in eş arayışı</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
         <h4>15 kiralık daire arasından en iyisini tutmak</h4>
-        <p>Yeni bir şehirde <strong>15 kiralık daire</strong> gezeceksiniz. Beğenip geçtiğiniz daire aynı gün başkasına kiralanıyor (geri dönüş yok). Kural şöyle işler: İlk <strong>5 daireyi</strong> (%37) yalnızca piyasayı ve standartları görmek için gezin; aralarındaki en iyiyi ölçüt alın. 6. daireden itibaren, o ilk beşten daha iyi çıkan <strong>ilk daireyi</strong> hemen tutun.</p>
-        <p>Rastgele seçimde en iyi evi bulma şansınız %6,7 iken bu basit kuralla <strong>%38,9</strong>’a çıkar (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <p>Yeni bir şehirde <strong>15 kiralık daire</strong> gezeceksiniz. Tutmadığınız daire aynı gün başkasına kiralanıyor (geri dönüş yok). İlk <strong>5 daireyi</strong> (5/15 = %33,3; seçenek sayısı çok büyüdükçe bu eşik %37’ye yaklaşır) yalnızca piyasayı ve standartları görmek için gezin. 6. daireden itibaren bu beş daireden daha iyi çıkan <strong>ilk daireyi</strong> hemen tutun.</p>
+        <p>Rastgele seçimde en iyi evi tutma şansınız %6,7 iken bu sade kuralla <strong>%38,9</strong>’a çıkar (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Bir başka örnek</span>
-        <h4>Park yeri aramak ve iş/aday seçimi</h4>
-        <p>Kalabalık bir caddede park yeri ararken de aynı ikilem vardır: Çok erken park ederseniz uzun yürürsünüz, kapının önünde boşluk beklerseniz yeri kaçırabilirsiniz. Aynı mantık 15 adaylı bir iş görüşmesinde de çalışır. Ancak ilişkilerde kaç kişiyle tanışacağınız belirsiz olduğundan %37 kuralı bir "evlilik yaşı" vermez.</p>
+        <span class="ornek-rozet">Sahilde ve tarihte</span>
+        <h4>Park yeri aramak ve Kepler’in eş arayışı</h4>
+        <p>Sahilde bir kafeye 600 metre kala boş yer buldunuz: daha yakında yer umuduyla ilerlerseniz geri döndüğünüzde burası dolmuş olabilir. Geri dönüş şansı doğduğunda eşik değişir; astronom Johannes Kepler de 11 aday arasından önce gözlem yapıp sonra daha önce geçtiği adaya geri dönerek karar vermiştir (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Park yeri veya ikili ilişkiler gibi toplam seçenek sayısının baştan bilinmediği durumlarda klasik %37 kuralı birebir uygulanmaz; kural yalnızca “önce kıyas ölçütü oluştur, sonra karar ver” sezgisini öğretir.</div>
     <div class="uyari-kutu" data-ara>
       <strong>Geri dönüş mümkünse ne değişir?</strong> Beğenip geçtiğiniz en iyi eve yeniden ulaşıp tutabilme şansınız %50 ise hemen karar vermeniz gerekmez: 15 evden ilk <strong>9’unu</strong> karşılaştırmaya ayırmak en iyi sonucu verir. Büyük gruplarda bu gözlem payı %61’e yaklaşır (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).
     </div>
@@ -444,26 +448,26 @@
   <section class="adim" id="modul-1-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">Yeni bir şehirde 15 kiralık ev gezeceksiniz. Beğenip geçtiğiniz ev hemen başkasına kiralandığı için geri dönemiyorsunuz. %37 kuralı en iyi evi yakalamak için hangi yolu önerir?</p>
+        <p class="soru">15 kiralık evi sırayla gezeceksiniz ve tutmadığınız eve geri dönemiyorsunuz. Klasik durma kuralı en iyi evi yakalamak için ne önerir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>İlk 5 evden gözünüze makul görünen herhangi birini hiç beklemeden tutmak</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>15 evin tamamını sonuna kadar gezip aralarından en beğendiğiniz eve dönmek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>İlk 5 evi ölçü belirlemek için gezip ardından hepsinden iyi çıkan ilk evi tutmak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>İlk 10 evi pas geçip kalan son beş evden kirası en düşük olanı seçmek</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>İlk 5 ev arasında gözünüze hoş görünen ilk uygun daireyi hiç beklemeden tutmak</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>15 evin tamamını sonuna kadar gezip sonunda aralarından en iyisine geri dönmek</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İlk 5 evi yalnızca ölçü belirlemek için gezip sonra onları aşan ilk daireyi tutmak</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>İlk 10 evi tamamen geçip kalan son beş daireden kirası en uygun olanı seçmek</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> %37 kuralı iki aşamalıdır: önce seçeneklerin yaklaşık üçte birine (15 evin 5’ine) yalnızca ölçüt oluşturmak için bakılır, ardından o ana kadar gördüklerinizin hepsinden iyi çıkan ilk ev seçilir (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> 15 ev için en iyi gözlem eşiği ilk 5 evdir (5/15 = %33,3; seçenek sayısı çok büyüdükçe bu eşik %37’ye yaklaşır). İlk 5 evle standart kurup ardından hepsinden iyi çıkan ilk evi tutmak başarı olasılığını %6,7’den %38,9’a çıkarır (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
       <li class="test-madde" data-modul="modul-1" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">Klasik %37 kuralında geçtiğiniz eve geri dönemezsiniz. Emlakçı, beğenip geçtiğiniz bir eve yarı yarıya şansla geri dönebileceğinizi söylediğinde karar planınız nasıl değişir?</p>
+        <p class="soru">Yine 15 ev gezeceksiniz; ancak bu kez tutmadığınız eve sonradan dönerseniz iki seferden birinde (%50) hâlâ boş oluyor. Karar vermeden önce daha çok mu, daha az mı ev gezersiniz?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Gözlem aşamasını tamamen kaldırır ve gördüğünüz en ilk evi hemen tutarsınız</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Daha fazla ev görüp karar vermeyi biraz daha sonraya bırakabilirsiniz</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Yalnızca ilk üç evi gezmeniz yeterli olur, gerisine hiç bakmazsınız</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Geri dönme şansı olduğu için her zaman en sonuncu evi seçmek en doğrusudur</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Gözlem aşamasını kısaltır, 2 veya 3 ev gördükten hemen sonra karar verirsiniz</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Daha fazla ev gezersiniz; geri dönme güvencesi ölçüt aşamasını ileri taşır</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Geri dönüş yalnızca %50 olduğu için ilk 5 ev eşiği hiçbir biçimde değişmez</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Önce 15 evin tamamını bitirir, kesinlikle en son gezdiklerinizden birini seçersiniz</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Eski bir seçeneğe dönebilme olasılığı yükseldikçe eliniz boş kalma riski azalır; bu nedenle hemen bağlanmak yerine daha çok seçenek görüp ölçütünüzü yükseltebilirsiniz (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Geri dönme şansı eklendiğinde eliniz boş kalma riski azalır. 15 ev ve %50 geri dönüş şansıyla gözlem eşiği 5 evden 9 eve, en iyiyi bulma olasılığı da %38,9’dan %61,6’ya çıkar (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -496,8 +500,10 @@
 
   <section class="adim" id="modul-2-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara>Aynı seçimi tekrar tekrar yaptığınızda her kararın iki etkisi vardır. O an bir sonuç alırsınız ve sonraki kararlarınız için bilgi edinirsiniz. <strong>Keşif</strong> (<span lang="en">exploration</span>), hakkında az şey bildiğiniz bir seçeneği denemektir. <strong>Mevcut bilgiden yararlanma</strong> (<span lang="en">exploitation</span>), o ana kadar en iyi sonucu veren seçeneği kullanmaktır. <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
-    <p data-ara>Hep bildiğinizi seçerseniz daha iyi bir seçeneği hiç tanımayabilirsiniz. Sürekli yeni seçenek denerseniz öğrendiklerinizden yararlanacak fırsatınız azalır. Farklı algoritmalar bu dengeyi farklı biçimlerde kurar.</p>
+    <p class="giris-soru" data-ara>Yeni bir şey mi denemeli, bildiğinizden mi devam etmeli?</p>
+    <p data-ara>Her öğlen bildiğiniz lokantaya mı gidersiniz, yoksa yeni açılanı mı denersiniz? <strong>Keşif</strong> (<span lang="en">exploration</span>) yeni bir seçeneği deneyip gelecek için bilgi toplamaktır; <strong>yararlanma</strong> (<span lang="en">exploitation</span>) ise iyi olduğunu bildiğiniz seçenekle bugünü güvenceye almaktır <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>.</p>
+    <p data-ara><strong>Akılda kalacak kural:</strong> Önünüzde ne kadar çok fırsat varsa yeni şeyler denemek o kadar değerlidir; süre azaldıkça bildiğiniz en iyi seçeneğe yönelmek kazanır.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Adım 1</span><strong>Başarıyı tanımlayın</strong>Sonucu nasıl değerlendireceğinizi baştan belirleyin. Her seçenek için aynı ölçütü kullanın.</li>
       <li><span class="adim-no">Adım 2</span><strong>Belirsizliği hesaba katın</strong>Her seçeneği kaç kez denediğinizi ve sonuçlarını kaydedin. Başarı oranları aynıysa daha az deneneni yeniden denemek size daha fazla bilgi verebilir. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a></li>
@@ -523,8 +529,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Exploration–Exploitation Trade-off · Multi-Armed Bandit</span></div>
-      <p>İstatistik, yapay zekâ ve davranış bilimlerinde <strong>Çok Kollu Haydut</strong> (<span lang="en">Multi-Armed Bandit</span>) problemi olarak adlandırılır. İlk olasılıksal çözüm <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a> ile başlamış, <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a> ve <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a> (UCB1) ile modern biçimine kavuşmuştur. <em>Hayatımızdaki Algoritmalar</em>’da yeni restoran seçimi ve yaşam boyu sosyal tercihlerle anlatılır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Exploration–Exploitation · Multi-Armed Bandit</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Hangisinin daha iyi olduğunu ancak deneyerek öğrendiğiniz seçeneklere karar biliminde <em>Çok Kollu Haydut (Multi-Armed Bandit)</em> denir. Araştırmalar, kalan fırsat sayısı çokken belirsiz seçeneklere iyimser bir keşif payı vermenin, süre kısalınca bildiğiniz en iyiye geçmenin en yüksek kazancı sağladığını gösterir.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a>, <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>, <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a> (UCB) · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Koşullar değişirse ne olur?</strong> Buradaki model her seçeneğin başarı olasılığının sabit kaldığını varsayar. Koşullar değişirse önceki sonuçların hâlâ geçerli olup olmadığını yeniden değerlendirin.
@@ -547,7 +554,7 @@
   </section>
 
   <section class="adim" id="modul-2-ornekler">
-    <h3>Yeni restoran mı, bildiğin favori yer mi?</h3>
+    <h3>Yeni şehirde ilk hafta, eski şehirde son akşam</h3>
     <p data-ara><strong>Aynı puan, farklı deneyim.</strong> İki kafeyi denediniz: A kafesine 10 kez gidip 5’inde çok beğendiniz (%50). B kafesine ise sadece 2 kez gidip 1’inde çok beğendiniz (%50). Ortalamalar aynı görünse de B kafesi hakkında çok daha az bilginiz var — belki gerçekten harikadır, belki de o gün şans yaver gitti.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Aynı şehirde iki farklı akşam · Kalan zaman kararı değiştirir</figcaption>
@@ -565,15 +572,16 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Yeni taşındığınız şehir vs. veda akşamı</h4>
-        <p><em>Hayatımızdaki Algoritmalar</em> kitabının en ünlü örneği akşam yemeğidir: Yeni bir mahalleye taşındıysanız önünüzde yüzlerce akşam vardır; yeni yerleri <strong>keşfetmek</strong> çok değerlidir. Ama o şehirden yarın taşınıyorsanız son akşamınızda risk alıp tanımadığınız bir lokantaya değil, yıllardır sevdiğiniz favori restoranınıza gidersiniz (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <h4>Yeni şehirde ilk hafta, eski şehirde son akşam</h4>
+        <p>Yedi günlük bir tatilin <strong>ilk akşamında</strong> ya da yeni taşındığınız şehirde yeni restoranlar denemek çok kârlıdır; harika bir yer keşfederseniz önünüzdeki bütün akşamlarda tadını çıkarırsınız (<strong>keşif</strong>). Ama tatilin <strong>son akşamında</strong> ya da şehirden taşınmadan önceki veda yemeğinde yeni bilgi artık işinize yaramaz — en sevdiğiniz favori yere gitmek kazanır (<strong>yararlanma</strong>) (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Yaşam boyu</span>
-        <h4>Gençlikte yeni çevre, ileri yaşta yakın dostlar</h4>
-        <p>Genç insanlar yeni insanlarla ve hobilerle tanışmaya (<strong>keşif</strong>), yaş aldıkça insanlar ise en sevdikleri yakın dostlarla vakit geçirmeye (<strong>yararlanma</strong>) yönelir. Bu bir çekingenlik değil; kalan zaman ufkuyla tamamen uyumlu, son derece akıllı bir denge stratejisidir.</p>
+        <span class="ornek-rozet">Belirsizliğe şans vermek</span>
+        <h4>Yeni mahallede iki kahveci</h4>
+        <p>A kafesine 10 kez gidip 5’inde memnun kaldınız (%50). B kafesine yalnızca 2 kez gidip 1’inde memnun kaldınız (%50). Ortalamalar aynı olsa da B hakkında hâlâ çok az şey biliyorsunuz; gizli bir favori çıkma ihtimalini görmek için B’ye bir şans daha vermek (Üst Güven Sınırı / UCB) uzun vadede kazandırır (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Denemenin telafisi ağır bir zarara yol açabileceği kritik güvenlik veya sağlık kararlarında “sırf merak için keşif” yapılmaz; keşif maliyeti göze alınabilir olmalıdır.</div>
     <div class="uyari-kutu" data-ara>
       <strong>Dünya değişiyorsa ne olur?</strong> Sevdiğiniz restoranın aşçısı değiştiyse veya yeni bir mahalle açıldıysa eski bilginiz eskiyebilir. Koşulların değiştiği ortamlarda ara sıra küçük keşifler yapmaya devam etmek gerekir.
     </div>
@@ -653,26 +661,26 @@
   <section class="adim" id="modul-2-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Yıllardır yaşadığınız şehirden yarın taşınıyorsunuz ve bu gece son akşam yemeğinizi yiyeceksiniz. Keşif–yararlanma dengesi bu özel akşam için hangisini önerir?</p>
+        <p class="soru">Yarın şehirden taşınıyorsunuz ve amacınız bu son akşamınızda güzel bir yemek yemek. Sevdiğiniz restorana mı gidersiniz, yeni açılan bir yeri mi denersiniz?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Çok sevdiğiniz, tadından emin olduğunuz favori restorana gitmeyi</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Sırf meraktan mahallede dün açılan ve hiç bilmediğiniz bir lokantayı denemeyi</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Yeni yerleri tanımak için gece boyunca üç farklı mekânda yemek yemeyi</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Şehirden ayrılıyor olsanız bile her zaman yeni mekânları tercih etmeyi</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Sevdiğiniz restorana: yeni bilgiyi kullanacağınız gelecek akşam kalmadı</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Yeni açılan yere: her kararda yenilik aramak uzun vadede daima daha kazançlıdır</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Yeni açılan yere: bu akşam beğenmezseniz bile sonraki şehirde fikriniz olmuş olur</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>İkisi de fark etmez: son akşamda keşif ile yararlanmanın getirisi tamamen eşittir</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Keşif, öğrendiğiniz bilgiyi gelecekte tekrar kullanabileceğiniz zaman değerlidir. Kalan süre sıfıra indiğinde en akıllıca adım, en iyi bildiğiniz seçeneğin tadını çıkarmaktır (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Keşif, öğrendiğiniz bilgiyi gelecek akşamlarda yeniden kullanabileceğiniz zaman değerlidir. Zaman ufku kapandığında en akıllıca adım, en iyi bildiğiniz seçeneğin tadını çıkarmaktır (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-2" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">Yeni taşındığınız mahallede yıllarca kalacaksınız. A kafesine 10 kez gidip 5’inde beğendiniz; B kafesine 2 kez gidip 1’inde beğendiniz. İkisinin ortalaması aynı (%50) olduğuna göre bugün hangisini denemek daha öğreticidir?</p>
+      <li class="test-madde" data-modul="modul-2" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Yeni mahallenizde uzun süre kalacaksınız. A kafesinde 10 ziyaretin 5’inden, B kafesinde 2 ziyaretin 1’inden memnun kaldınız. Bugün hangisine gitmek size daha çok şey öğretir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Çok daha fazla ziyaret edip ortamına alıştığınız A kafesine gitmeye devam etmek</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>İkisinin ortalaması eşit olduğu için yazı tura atıp tamamen rastgele karar vermek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Hakkında hâlâ çok az şey bildiğiniz B kafesini bir kez daha denemek</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>İkisi de %50 çıktığı için mahalledeki diğer tüm kafeleri aramayı bırakmak</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>A kafesine: 10 ziyaretlik veri daha büyük olduğu için her gidişte yeni bilgi verir</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>A kafesine: 5 olumlu deneyim sayıca 1 olumlu deneyimden beş kat daha güçlüdür</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İkisi de aynı bilgiyi verir: memnuniyet ortalamaları (%50) birbirine tamamen eşittir</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>B kafesine: hakkında henüz çok az şey bildiğiniz için gizli bir favori çıkabilir</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Ortalama puanlar eşit olsa bile daha az denenen seçeneğin belirsizliği büyüktür ve gizli bir favori çıkma ihtimali yüksektir. Üst Güven Sınırı (UCB) algoritması belirsizliğe bu “iyimserlik payını” verir (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Ortalamalar eşit (%50) olsa bile yalnızca 2 kez denenen B kafesinin belirsizliği yüksektir. Üst Güven Sınırı (UCB) yaklaşımı, az denenmiş seçeneklere bu yüzden keşif önceliği verir (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer ve ark. 2002</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -705,7 +713,14 @@
 
   <section class="adim" id="modul-3-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara><strong>İşleri sıralama</strong> (<span lang="en">Scheduling</span>), hazır işlerin hangi sırayla yapılacağını belirler. Bir işe ayırdığınız süre, sırada bekleyen diğer işlerin ne zaman biteceğini de etkiler. Üç kuraldan hangisini kullanacağınız hedefinize bağlıdır.</p>
+    <p class="giris-soru" data-ara>Önce hangi işi yapmalısınız?</p>
+    <p data-ara>Yapılacaklar listenizdeki bir işe ayırdığınız her dakika, sırada bekleyen öbür işleri geciktirir. <strong>İşleri sıralama</strong> (<span lang="en">Scheduling</span>), elinizdeki üç farklı hedeften hangisini seçtiğinize göre sırayı belirler:</p>
+    <ul class="soru-liste" data-ara>
+      <li><strong>Listeyi çabuk kısaltmak ve ortalama beklemeyi azaltmak:</strong> En kısa (ya da saat başına en önemli) iş önce (<em>SPT / WSPT</em>).</li>
+      <li><strong>Hiçbir işi çok geciktirmemek:</strong> Teslim tarihi en yakın iş önce (<em>EDD</em>).</li>
+      <li><strong>Zamanında biten iş sayısını en yükseğe çıkarmak:</strong> Süre yetmiyorsa en uzun işi ertele (<em>Moore–Hodgson</em>).</li>
+    </ul>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Smith</span><strong>Önemli işleri daha erken bitirin</strong>Her işin önem puanını süresine bölün. Sonucu en yüksek olan işten başlayın. İki iş eşit önemdeyse kısa olanı önce yapmak toplam bekleme süresini azaltır. <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a></li>
       <li><span class="adim-no">Teslim sırası</span><strong>En uzun gecikmeyi kısaltın</strong>İşleri teslim tarihine göre en yakından en uzağa sıralayın. Bazı işler yine de gecikebilir. Ancak başka bir sıralama en uzun gecikmeyi daha fazla kısaltamaz.</li>
@@ -737,8 +752,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Scheduling · SPT, EDD &amp; Moore–Hodgson</span></div>
-      <p>Yöneylem araştırması ve bilgisayar bilimlerinde <strong>Çizelgeleme</strong> (<span lang="en">Scheduling</span>) başlığı altında incelenir. En kısa ve en önemli işi öne alma kuralı <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>, zamanında biten iş sayısını artırma algoritması ise <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a> tarafından kanıtlanmıştır. Günlük iş sırası, teslim tarihleri ve odak bölünmesi (<em>thrashing</em>) örnekleriyle <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a> kitabında yer alır.</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Scheduling · SPT, EDD &amp; Moore–Hodgson</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Yöneylem araştırması tek bir “en iyi iş sırası” olmadığını kanıtladı: toplam beklemeyi en aza indirmek için kısa ve önemli işler öne alınır; en çok işi teslim tarihine yetiştirmek içinse süre aşıldığında en uzun iş dışarı bırakılır.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a> (SPT/WSPT), <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a> (Moore–Hodgson) · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Ne zaman kullanılır?</strong> Bu kurallar, tek kişinin süresi bilinen ve başlamaya hazır işleri bölmeden tamamladığını varsayar. Yalnızca ertelenebilir rutin işleri sıralayın. Acil değerlendirmeler, yaşamsal riskler ve intihar riski bu aracın kapsamı dışındadır.
@@ -758,7 +774,7 @@
   </section>
 
   <section class="adim" id="modul-3-ornekler">
-    <h3>Hafta sonu işleri, teslim tarihleri ve "çırpınma" tuzağı</h3>
+    <h3>Market kasası, misafir öncesi hazırlık ve “iş değiştirmekten iş yapamamak”</h3>
     <p data-ara><strong>Kısa iş önce mi, uzun iş önce mi?</strong> Biri 2 saat, diğeri 6 saat süren ve aynı önemde iki işiniz var (örneğin faturaları/evrakları bitirmek ve büyük dolabı düzenlemek). Hangisini önce yaparsanız yapın toplam çalışma 8 saat sürer. Değişen şey, bekleyen işin (ve o işi bekleyen kişilerin) ne kadar beklediğidir.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Toplam çalışma 8 saat · İkinci iş ne kadar bekler?</figcaption>
@@ -780,15 +796,17 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Kısa işi öne almak ve yetişmeyen en uzun işi ayırmak</h4>
-        <p>Önemi eşitse <strong>kısa işi önce bitirmek</strong> (SPT) zihninizdeki açık dosya sayısını hızla düşürür. İşlerin önemi farklıysa <strong>önem ÷ süre</strong> oranına bakın (Smith kuralı). Teslim tarihleriniz varsa en yakın tarihle başlayın (EDD). Hepsine vaktiniz yetmiyorsa, en çok işi zamanında bitirmek için yetişmeyen listedeki <strong>en uzun işi</strong> kenara ayırın (Moore–Hodgson).</p>
+        <h4>Market kasası ve misafir öncesi 2 saatlik hazırlık</h4>
+        <p><strong>Market kasası (SPT):</strong> Sepetiniz ağzına kadar dolu (10 dk), arkanızdakinin elinde tek bir ekmek var (1 dk). Önce siz geçerseniz ikinizin toplam beklemesi 10 + 11 = <strong>21 dk</strong> olur; ona yol verirseniz 1 + 11 = <strong>12 dk</strong>’ya iner — sizin kaybınız yalnızca 1 dakikadır (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p>
+        <p><strong>Misafir öncesi 2 saat (Moore–Hodgson):</strong> Salon toplama 20 dk, market 30 dk, tatlı 60 dk, cam silme 90 dk. Hepsi sığmıyor; tek başına 90 dakikalık cam silmeyi ertelediğinizde kalan 110 dakikada <strong>üç işi birden</strong> zamanında bitirirsiniz (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Çırpınma tuzağı</span>
-        <h4>Beş işe aynı anda bakıp hiçbirini bitirememek</h4>
-        <p>Bir raporu yazarken telefona bakmak, sonra e-postaya geçmek, ardından başka bir pencere açmak bilgisayar bilimindeki <strong>çırpınma</strong> (<span lang="en">thrashing</span>) hâlidir: Zamanın çoğu iş yapmaya değil, işten işe geçmeye gider. İşleri kısa odak bloklarıyla tek tek tamamlamak çok daha hızlıdır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <span class="ornek-rozet">Günlük tuzak</span>
+        <h4>İş değiştirmekten iş yapamamak (<span lang="en">thrashing</span>)</h4>
+        <p>Telefon bildirimine bakıp e-postaya, oradan rapora, sonra mesaja atladığınızda günün büyük kısmı yalnızca “nerede kalmıştım?” geçişine gider. Bilgisayar biliminde buna <em>çırpınma</em> (<span lang="en">thrashing</span>) denir: bir işi bitirip diğerine geçmek, beş işi aynı anda yarımlamaktan çok daha hızlıdır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Acil güvenlik, sağlık veya hemen müdahale gerektiren kriz işleri bu sıralama kurallarının dışındadır; acil iş her zaman öne geçer.</div>
     <details class="konusma" data-ara>
       <summary>Yoğun bir iş gününün sonunda</summary>
       <p>“İki işimiz kaldı: kısa bir mesaj yazmak 5 dakika, dosyayı teslim etmeye ise tam 30 dakika var ve hazırlaması 30 dakika sürüyor. Önce mesajla uğraşırsak dosyayı kaçırırız.”</p>
@@ -875,26 +893,26 @@
   <section class="adim" id="modul-3-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="0" data-ara>
-        <p class="soru">Cumartesi sabahı elinizde aynı derecede önemli iki iş var: 10 dakikalık fatura ödeme ve 2 saatlik dolap toplama. İki işin toplam bekleme yükünü azaltmak için hangisiyle başlamak en etkilidir?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">Aynı derecede önemli iki işiniz var: fatura ödemek 10 dakika, dolap toplamak 2 saat sürüyor. İki işin ortalama bitiş süresini kısaltmak için hangisiyle başlarsınız?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Büyük iş bir an önce aradan çıksın diye önce 2 saatlik dolap toplamayla başlamak</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>İki iş arasında 15’er dakika dönüşümlü geçiş yaparak ikisini aynı anda yürütmek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Toplam süre nasılsa aynı kalacağı için ikisinden rastgele birini seçip başlamak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Önce 10 dakikalık faturayı bitirip bir işi hemen listenizden düşürmek</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Önce 2 saatlik dolapla: en zor iş aradan çıkınca geriye sadece kısa iş kalır</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Önce 10 dakikalık faturayla: kısa iş 2 saat beklemeden listenizden hemen düşer</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İkisi arasında 15 dakikada bir gidip gelerek: iki iş de paralel ilerlemiş olur</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Sıra fark etmez: ikisi toplamda zaten 2 saat 10 dakika sürdüğü için sonuç aynıdır</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Kısa işi öne almak, onun 2 saat boyunca beklemesini önler; tüm işlerin toplam tamamlanma süresini (bekleme yükünü) en aza indiren En Kısa İş Önce (SPT) kuralı budur (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Toplam çalışma süresi aynı (130 dk) kalsa da bitiş süreleri değişir: önce fatura biterse bitişler 10 + 130 = 140 dk; önce dolap biterse 120 + 130 = 250 dk olur. Kısa işi öne almak (SPT) ortalama beklemeyi belirgin biçimde kısaltır (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">Akşam 18.00’e kadar 4 saatiniz kaldı ve üç ödev yetişmeli: A ödevi 2 saat, B ödevi 5 saat, C ödevi 1 saat sürüyor. Hepsi sığmadığına göre en çok ödevi zamanında yetiştirmek için ne yaparsınız?</p>
+      <li class="test-madde" data-modul="modul-3" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Akşam 18.00’e tam 4 saat kaldı ve eşit önemde üç ödev bekliyor: A ödevi 2 saat, B ödevi 4 saat, C ödevi 1 saat sürüyor. En fazla sayıda ödevi zamanında yetiştirmek için ne yaparsınız?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Sırf en kapsamlı iş olduğu için 5 saatlik B ödevine başlayıp diğer ikisini bırakmak</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>5 saatlik B ödevini erteleyip kalan 4 saatte A ve C’nin ikisini de bitirmek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Üç ödevden de biraz biraz yapıp saat dolduğunda üçünü de yarım bırakmak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>En kısa olan 1 saatlik C ödevini iptal edip yalnızca A ve B’ye odaklanmak</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Önce 4 saatlik B’yi yapıp tek başına zamanında teslim ederim</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Önce 2 saatlik A’yı bitirir, kalan 2 saatte B’nin yarısını yazarım</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>4 saatlik B’yi erteleyip kalan sürede A ve C’yi bitiririm</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Üç ödeve de eşit zaman ayırıp hepsinde aynı oranda ilerlerim</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Moore–Hodgson algoritmasına göre süre aşılırsa o ana kadarki en uzun iş dışarı çıkarılır. Tek başına 5 saatlik işi bırakmak, kalan 3 saatte iki işi birden zamanında bitirmenizi sağlar (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> B ödevi 4 saate tek başına sığar ama bütün zamanı tüketir. Moore–Hodgson kuralı süre aşıldığında en uzun işi dışarı bırakır; böylece 3 saatte iki ödev (A ve C) birden zamanında yetişir (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -927,7 +945,9 @@
 
   <section class="adim" id="modul-4-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara><strong>Önbellekleme</strong> (<span lang="en">Caching</span>), yeniden aranması olası bilgileri hızlı erişim için hazır tutar. Yer dolduğunda yeni bir kaynak eklemek için eskilerden birini çıkarmanız gerekir. Hangisini çıkaracağınızı belirleyen üç farklı kuralı karşılaştırın.</p>
+    <p class="giris-soru" data-ara>Neyi elinizin altında tutmalısınız?</p>
+    <p data-ara>Her eşyayı veya bilgiyi aynı anda elinizin altında tutamazsınız. Telefonunuzdaki “önbelleği temizle” seçeneğinden tanıdığınız <strong>önbellekleme</strong> (<span lang="en">Caching</span>), yakında yeniden gerekecek olanı yakında tutma sanatıdır. Yer dolduğunda hangisini kaldıracağınıza karar veren üç kuralı karşılaştırın.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Son kullanım</span><strong>En uzun süredir kullanılmayanı çıkarın</strong>Bir kaynağı her kullandığınızda son kullanım zamanı yenilenir. Yakın zamanda kullandıklarınıza tekrar dönüyorsanız bu kural işe yarar (<span lang="en">Least Recently Used</span>, LRU). <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a></li>
       <li><span class="adim-no">Giriş sırası</span><strong>İlk gireni önce çıkarın</strong>Yer dolunca en önce eklenen kaynağı çıkarın. O kaynağı tekrar kullanmak sırayı değiştirmez (<span lang="en">First In, First Out</span>, FIFO).</li>
@@ -955,8 +975,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Caching · Least Recently Used (LRU)</span></div>
-      <p>Bilgisayar mimarisinde <strong>Önbellekleme</strong> (<span lang="en">Caching</span>) ve sayfa değiştirme algoritmaları olarak doğmuştur. Kuramsal üst sınırı <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>, <strong>LRU</strong> kuralının verimliliğini ise <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a> göstermiştir. Bilişsel psikolojide <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> insan belleğinin de benzer bir düzenle çalıştığını ortaya koymuş; gardırop ve Noguchi dosya örnekleriyle günlük hayata uyarlanmıştır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Caching · Least Recently Used (LRU)</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Bilgisayar mimarisinde geliştirilen <em>En Uzun Süredir Kullanılmayanı Çıkar (LRU)</em> kuralı, geleceği bilmeden ulaşılabilecek en güçlü pratik yaklaşımlardan biridir. Bilişsel psikolojide gazete başlıkları, e-postalar ve konuşma kayıtlarını inceleyen çalışmalar, insan belleğinin de yakın geçmişte gerekmiş bilgilere daha hızlı eriştiğini göstermiştir (bellek birebir bilgisayar algoritması olmasa da benzer bir önceliklendirme mantığı taşır).</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>, <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>, <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Hangi kural daha iyi?</strong> Sonuç, aynı kaynaklara ne zaman ve ne sıklıkta döndüğünüze bağlıdır. Aradığınız kaynağı hazır bulduğunuzda bir “isabet” sayın. Aynı sayıda yerle aynı sırayı deneyip isabetleri karşılaştırın.
@@ -974,7 +995,7 @@
   </section>
 
   <section class="adim" id="modul-4-ornekler">
-    <h3>Gardırop düzeni, Noguchi dosya sistemi ve insan belleği</h3>
+    <h3>Gardırop, telefonun ana ekranı ve insan belleği</h3>
     <p data-ara>Masada veya küçük bir rafta yalnızca <strong>iki şeye</strong> yer var. Önce A’yı, sonra B’yi aldınız. Ardından A’ya tekrar baktınız. Şimdi C gerekiyor. <strong>En uzun süredir kullanılmayanı çıkar (LRU)</strong> kuralı B’yi, ilk gireni çıkar (FIFO) kuralı ise A’yı kaldırır.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Son kullanım (LRU) kuralıyla masada hangi ikisi kalır?</figcaption>
@@ -995,15 +1016,16 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Gardırop kuralı ve Noguchi dosya rafı</h4>
-        <p>Giydiğiniz kazağı yıkadıktan sonra dolabın her zaman <strong>en sağına</strong> (veya en önüne) asın. Dolap dolduğunda en solda kalan — yani en uzun süredir hiç giymediğiniz — giysiyi kaldırın! Japon ekonomist <strong>Yukio Noguchi</strong> aynı kuralı ofis dosyaları için bulmuştur: İşiniz biten dosyayı alfabetik sıraya sokmak yerine her zaman rafın en soluna koyun; sık kullandıklarınız kendiliğinden elinizin altında toplanır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <h4>Telefonun ana ekranı (12 uygulama) ve gardırop</h4>
+        <p>Telefonunuzda 120 uygulama var ama ana ekranda yalnızca 12 yer var. Yeni bir uygulama için hangisini kaldırırsınız? İlk indirdiğinizi (FIFO), toplamda en az açtığınızı (LFU), yoksa <strong>en uzun süredir hiç dokunmadığınızı (LRU)</strong> mı? Gardırobunuzda giydiğiniz kazağı hep sola asmak, sohbet uygulamasında son yazışılanların en üstte durması ya da masadaki evrak yığını hep aynı LRU mantığıyla çalışır (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">İnsan belleği</span>
-        <h4>Unutmak bir hata değil, bellek tasarımı olabilir</h4>
-        <p>Eski bir arkadaşınız mesaj atınca sohbeti telefonunuzda en üste çıkar; çünkü son temas, yakın zamanda tekrar konuşma olasılığının güçlü bir göstergesidir. Bilişsel psikologlar <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>, insan belleğinin de yakın zamanda karşılaştığımız bilgileri "ön rafta" tutacak biçimde evrildiğini göstermiştir.</p>
+        <span class="ornek-rozet">Bellek ve sınır</span>
+        <h4>İnsan belleği ve yangın tüpü uyarısı</h4>
+        <p>Gazete başlıkları, e-postalar ve konuşma kayıtlarını inceleyen <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler (1991)</a>, insan belleğinin de yakın geçmişte gerekmiş bilgilere daha çabuk eriştiğini gösterdi. Bu, beynin birebir bilgisayar kodu çalıştırdığı değil, büyüyen bilgi havuzunda yakın kullanımı önceliklendirdiği anlamına gelir.</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Yangın tüpünü, ilk yardım çantasını veya acil telefon numaralarını “aylardır hiç kullanmadım” diye dolabın en dibine kaldırmazsınız; nadir ama hayati öğeler LRU kuralının dışındadır.</div>
     <div class="uyari-kutu" data-ara>
       <strong>İstisna:</strong> Yangın tüpü veya acil yardım rehberi gibi çok seyrek kullanılan ama gerektiğinde saniyelerin önemli olduğu araçları LRU ile kaldırmayın; onları hep görünür yerde tutun.
     </div>
@@ -1084,26 +1106,26 @@
   <section class="adim" id="modul-4-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Kışlık dolabınız tamamen doldu ve yeni bir kazağa yer açmak için bir eski kazağı üst rafa kaldırmanız gerekiyor. Bilgisayarların en sık kullandığı LRU (En Uzun Süredir Kullanılmayan) kuralına göre hangisini kaldırırsınız?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-4" data-dogru="3" data-no="0" data-ara>
+        <p class="soru">Kışlık dolabınız tamamen doldu ve yeni kazağa yer açmak için bir eski kazağı üst rafa kaldıracaksınız. Yakında yeniden arama ihtimaliniz en düşük olan kazak hangisidir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>En uzun süredir hiç giymediğiniz, aylardır elinizi sürmediğiniz kazağı</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Geçen hafta giydiğiniz ama alalı birkaç yıl olmuş olan en eski kazağı</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Dolapta en kalın kumaşlı ve en çok yer kaplayan parlak renkli kazağı</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>En son dün giydiğiniz için birkaç gün yeniden giymeyeceğiniz kazağı</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Alalı üç yıl olmuş ama geçen hafta bile severek giydiğiniz eski kazak</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>En son dün giydiğiniz için birkaç gün ara vereceğiniz günlük kazak</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Dolapta en kalın dokulu olduğu için askıda en çok yer kaplayan kazak</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Alındığı tarihten bağımsız olarak aylardır hiç giymediğiniz kazak</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Yakın geçmiş, yakın geleceğin en güçlü ipucudur. LRU kuralı ne zaman satın alındığına değil, en uzun süredir neyin kullanılmadığına bakar; tıpkı kullanılan dosyanın en başa konduğu Noguchi rafı gibi (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Yakın kullanım, yakın gelecekteki ihtiyacın en güçlü ipucudur. En uzun süredir kullanılmayanı kaldırmak (LRU), ne zaman alındığına (FIFO) değil en son ne zaman kullanıldığına bakar (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-4" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">Yıllar içinde aynı sıklıkta görüştüğünüz dört arkadaşınızdan birinin soyadını anında hatırlamanız gerekiyor. Anderson ve Schooler’ın bellek çalışmasına göre hangisi zihninize en hızlı gelir?</p>
+      <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Geçmişte aynı sıklıkta karşılaştığınız dört farklı soyadından birini hemen hatırlamanız gerekiyor. Diğer koşullar aynıysa hangisinin aklınıza en çabuk gelmesi beklenir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>İlkokulda tanıştığınız ama beş yıldır hiç haberleşmediğiniz arkadaşınız</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Soyadı alfabetik sırada rehberinizin en başında yer alan arkadaşınız</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Dün akşam uzun uzun sohbet edip mesajlaştığınız arkadaşınız</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Birkaç yıl önce tatile gittiğiniz ama son aylarda aramadığınız arkadaşınız</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>En son dün akşam okuduğunuz veya kullandığınız soyadı</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>En son geçen ay gördüğünüz soyadı</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Hayatınızda ilk kez yıllar önce duyduğunuz soyadı</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Toplam karşılaşma sayısı eşit olduğu için dördü de tam aynı hızda gelir</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> İnsan belleği de akıllı bir önbellek gibi çalışır: yakın zamanda kullandığınız adları ön rafta tutar. Eskiden kalan bir adı geç hatırlamak “bozulma” değil, dolan rafın doğal önceliklendirmesidir (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Gazete, e-posta ve konuşma verilerini inceleyen Anderson ve Schooler (1991), insan belleğinin de yakın zamanda karşılaşılan bilgilere daha hızlı eriştiğini göstermiştir (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1136,7 +1158,14 @@
 
   <section class="adim" id="modul-5-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara><strong>Bayes güncellemesi</strong> (<span lang="en">Bayesian Updating</span>), yeni bir bulgu geldiğinde bir olasılığı yeniden hesaplama yöntemidir. Bir bulgunun ne kadar bilgi verdiğini anlamak için hem aradığınız durumun ne kadar sık görüldüğüne hem de o bulgunun başka nedenlerle ne sıklıkta ortaya çıktığına bakarsınız.</p>
+    <p class="giris-soru" data-ara>Yeni bir bilgi fikrinizi ne kadar değiştirmeli?</p>
+    <p data-ara>Bir olayın olasılığı hakkında baştan bir fikriniz vardır; yeni bir işaret geldiğinde bu fikri güncellersiniz. <strong>Bayes güncellemesi</strong> (<span lang="en">Bayesian Updating</span>) yüzdelerle kafayı karıştırmak yerine üç sade soruya ve <strong>kişi sayılarına</strong> (doğal sıklıklara) bakar:</p>
+    <ul class="soru-liste" data-ara>
+      <li>Başlangıçta bu durum zaten ne kadar sık görülüyor? (ör. 1.000 kişide 10 kişi)</li>
+      <li>Durum gerçekten varken bu işaret ne kadar sık çıkıyor? (ör. 10 kişiden 9’unda)</li>
+      <li>Durum <em>yokken</em> de aynı işaret kaç kez yanlış alarm veriyor? (ör. 990 kişiden 99’unda)</li>
+    </ul>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Adım 1</span><strong>Başlangıç olasılığını belirleyin</strong>Yeni bulguyu henüz bilmiyorken durum ne kadar olasıydı? Benzer bir gruptaki sıklığı ve elinizdeki diğer bilgileri kullanın.</li>
       <li><span class="adim-no">Adım 2</span><strong>Aynı bulguyu iki grupta arayın</strong>Durumun bulunduğu ve bulunmadığı grupları ayrı düşünün. Her grupta kaç kişide bu bulguyu görmeyi beklersiniz?</li>
@@ -1168,8 +1197,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Bayesian Updating · Base Rate &amp; Everyday Predictions</span></div>
-      <p>Olasılık ve karar kuramında <strong>Bayes Güncellemesi</strong> (<span lang="en">Bayesian Updating</span>) olarak adlandırılır. Doğal sıklıkların (ör. 1.000 kişide kaç kişi) olasılık sezgisini nasıl kolaylaştırdığını <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>, gündelik yaşamda süre tahminlerinin (ör. bir film, kafe veya bekleyiş ne kadar sürer?) ön bilgiye nasıl dayandığını ise <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a> göstermiştir (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Bayesian Updating · Natural Frequencies</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> İnsanlar yüzdelerle verildiğinde başlangıç sıklığını kolayca gözden kaçırır; oysa aynı bilgi “1.000 kişide 9 doğru, 99 yanlış alarm” gibi doğal kişi sayılarıyla anlatıldığında doğru Bayes çıkarımı belirgin biçimde artar. Günlük süre tahminlerinde de aynı gözlem farklı başlangıç beklentileriyle çok farklı sonuçlar verir.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>, <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a> · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Olasılık ne zaman değişmez?</strong> Bulgu iki grupta da aynı oranda görülüyorsa grupları ayırmaya yardımcı olmaz. Başlangıç olasılığı aynı kalır. Aynı bilgiyi yeni bir bulgu gibi ikinci kez hesaba katmayın.
@@ -1187,7 +1217,7 @@
   </section>
 
   <section class="adim" id="modul-5-ornekler">
-    <h3>Nadir olaylarda yanlış alarm ve "daha ne kadar beklerim?"</h3>
+    <h3>Gece yarısı araba alarmı, kargo mesajı ve 1.000 kişilik tarama</h3>
     <p data-ara>Çok nadir bir durum için <strong>%90 doğru çalışan bir tarama testi</strong> (veya ev alarmı) pozitif sonuç verdi. Çoğu kişi "olasılık artık %90" diye düşünür. Oysa <strong>1.000 kişilik</strong> bir grupta taban oranı %1 ise sonuç çok şaşırtıcıdır (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
     <p data-ara>1.000 kişiden yalnızca <strong>10’unda</strong> aranan durum vardır; test bunların <strong>9’unu</strong> doğru yakalar. Kalan <strong>990 sağlıklı kişinin %10’unda</strong>, yani tam <strong>99 kişide</strong> ise yanlış alarm verir! Toplam <strong>108 pozitif</strong> sonuçtan yalnızca <strong>9’u</strong> gerçektir — yani güncel olasılık %90 değil, 9 / 108 = <strong>%8,3</strong>’tür.</p>
     <figure class="ozet-sema">
@@ -1218,15 +1248,17 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Ev alarmı, geç gelen mesaj ve otobüs beklemek</h4>
-        <p>Arkadaşınız mesajınıza geç yanıt verdi: "Bana kırgın mı?" Önce şunu sorun: Yoğun olduğu günlerde de geç yanıt veriyor mu? İki durumda da sık görülen bir işaret tek başına kırgınlık kanıtı değildir. Benzer şekilde bir kafede 15 dakikadır oturan birinin veya 20 yıldır açık bir lokantanın daha ne kadar süreceğini tahmin ederken geçmiş deneyimimiz (<em>ön bilgi / prior</em>) belirleyicidir (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p>
+        <h4>Gece yarısı araba alarmı ve “Paketiniz teslim edilemedi” mesajı</h4>
+        <p><strong>Araba alarmı:</strong> Gece sokakta araba alarmı çalınca kimse hemen hırsız var diye cama koşmaz; çünkü yıl boyunca duyduğumuz alarmların büyük çoğunluğu kedi, rüzgâr veya sarsıntıdır (düşük başlangıç olasılığı). Ama komşunuz aynı anda <em>cam kırılma sesi</em> duyduğunu söylerse olasılık bir anda yükselir — işte bu ardışık Bayes güncellemesidir.</p>
+        <p><strong>Kargo mesajı:</strong> “Paketiniz teslim edilemedi” yazılı aynı SMS, o hafta gerçekten kargo bekleyen biri ile hiçbir sipariş vermemiş biri için çok farklı olasılık taşır <em>(güvenlik notu: mesajdaki bağlantıya tıklamadan resmi kargo sayfasından sorgulayın)</em>.</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Sağlık taramasında</span>
-        <h4>Aynı test, iki farklı başlangıç olasılığı</h4>
-        <p>%90 duyarlılık ve %90 özgüllüğe sahip aynı test, toplum taramasında (sıklık %2) pozitif çıktığında olasılık %15,5 iken, belirgin şikâyetle başvuran grupta (sıklık %30) %79,4’e çıkar. Test aynıdır; sonucu değiştiren <strong>başlangıç sıklığıdır</strong> (<a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a>).</p>
+        <span class="ornek-rozet">Doğal kişi sayıları</span>
+        <h4>1.000 kişilik taramada 9 doğru ve 99 yanlış alarm</h4>
+        <p>1.000 kişiden yalnızca <strong>10’unda</strong> bulunan nadir bir durumu arayan bir test, bu 10 kişiden <strong>9’unu</strong> doğru yakalıyor ama durumun bulunmadığı 990 kişinin <strong>99’una</strong> da yanlış alarm veriyor. Toplam 108 pozitif sonucun yalnızca 9’u (<strong>%8,3</strong>) gerçektir (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>). Yüzdeler yerine kişi sayısıyla düşünmek yanılgıyı anında giderir.</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Başlangıç sıklığınız veya işaretin güvenilirliği hakkında hiç bilginiz yoksa sayıları tahmin etmek yanıltıcı olabilir; ayrıca pozitif bir sağlık taraması olasılığı sıfırdan %8’e çıkardığı için kesin değerlendirme daima hekimle yapılır.</div>
     <details class="konusma" data-ara>
       <summary>Tarama sonucunu sade bir dille anlatırken</summary>
       <p>“Bu sonuç tek başına kesin tanı koymaz. Nadir bir durumda test pozitif çıktığında, aynı sonucu alan yaklaşık her 12 kişiden yalnızca 1’inde aranan durum bulunur; bu yüzden ayrıntılı değerlendirme gerekir.”</p>
@@ -1323,26 +1355,26 @@
   <section class="adim" id="modul-5-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">%90 doğrulukta çalışan bir tarama testi, 1.000 kişiden yalnızca 10’unda bulunan nadir bir durumu arıyor. Sonucunuz “pozitif” çıktığında gerçek olasılık neden %90 değil de yaklaşık %8 civarındadır?</p>
+        <p class="soru">1.000 kişilik bir taramada aranan durum gerçekte 10 kişide var. Test bu 10 kişinin 9’unu yakalıyor, durumun bulunmadığı 990 kişinin 99’una da yanlışlıkla “pozitif” diyor. Sonucunuz pozitif çıktığında durumun sizde gerçekten bulunma olasılığı hangisine yakındır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Testin ölçüm düzeni 1.000 kişilik büyük topluluklarda teknik olarak bozulduğu için</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Durum nadir olduğu için sağlam 990 kişideki %10 yanlış alarmlar sayıca çok yüksek çıktığı için</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Pozitif sonuçların neredeyse yarısı laboratuvarda rastgele elenip silindiği için</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Nadir görülen durumlarda bütün tarama testlerinin duyarlılığı %10’un altına düştüğü için</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>%1</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>%8</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>%50</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>%90</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> 10 gerçek vakanın 9’u yakalanırken, durumun bulunmadığı 990 kişinin %10’u yani 99’u yanlış alarm verir. Toplam 108 pozitifin yalnızca 9’u (%8,3) gerçektir; başlangıç sıklığını hesaba katmadan karar verilmez (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Toplam 9 + 99 = 108 pozitif sonucun yalnızca 9’u gerçektir (9 / 108 ≈ %8,3). Pozitif sonuç olasılığı %1’den %8,3’e çıkardığı için kesin değerlendirme daima hekimle yapılır (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-5" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Kafede yan masadaki kişi 15 dakikadır kitap okuyor. Siz “20 dakika daha oturur” diye tahmin ederken arkadaşınız “en az bir saat daha kalkmaz” diyor. İkiniz de aynı 15 dakikayı gördüğünüz hâlde tahminleriniz neden bu kadar farklı?</p>
+      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Gece yarısı iki komşu aynı araba alarmını duyuyor. Biri hemen hırsızdan şüphelenip cama koşuyor, diğeri önemsemeden uykusuna devam ediyor. Aynı sesi duydukları hâlde neden bu kadar farklı düşünüyorlar?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>İkiniz de saate yanlış baktığınız için kişinin geliş zamanını farklı ölçmüş olmanız</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Bayes kuralının yalnızca matematiksel şans oyunlarında çalışıp günlük hayatta işlememesi</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Bir kişinin kafede ne kadar oturacağının geçen süreyle hiçbir ilişkisinin bulunmaması</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Kafede oturma sürelerine dair başlangıç beklentilerinizin (önbilginizin) farklı olması</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Uykusuna devam eden komşu alarmın sesini teknik olarak daha geç duymuştur</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Bayes kuralı yalnızca tıbbi testlerde geçerlidir, günlük alarmlarda uygulanmaz</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Sokaktaki alarmların kaçının gerçek hırsızlık olduğuna dair başlangıç beklentileri farklıdır</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>İki kişi aynı işareti gördüğünde mantıksal olarak her zaman aynı sonuca ulaşmalıdır</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Aynı süreye (15 dakika) bakan iki kişi, farklı bir başlangıç dağılımı (ör. hızlı kahve molası mı, uzun çalışma oturumu mu?) varsaydığında çok farklı kalan süre tahminlerine ulaşır (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Aynı yeni işaret (araba alarmı), farklı başlangıç olasılıklarıyla (önbilgiyle) birleştiğinde çok farklı sonuçlara götürür; komşu bir de cam kırılma sesi duyarsa olasılık yeniden güncellenir (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1375,7 +1407,10 @@
 
   <section class="adim" id="modul-6-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara>Bir tahmin yöntemi eldeki gözlemlere özgü rastlantıları da kalıcı birer kural gibi öğrenebilir. Bu hataya <strong>aşırı öğrenme</strong> (<span lang="en">Overfitting</span>) denir. Bunu fark etmenin yolu, yöntemi geliştirirken kullanmadığınız gözlemlerde ne kadar yanıldığını ölçmektir.</p>
+    <p class="giris-soru" data-ara>Gerçekten öğrendiniz mi, yoksa ezberlediniz mi?</p>
+    <p data-ara>Bir yöntem geçmiş örnekleri kusursuz açıklayıp yeni bir durumda çuvallayabilir; çünkü kuralın yanında o günün tesadüflerini de ezberlemiştir. Karar biliminde buna <strong>aşırı uyum</strong> veya <strong>aşırı öğrenme</strong> (<span lang="en">Overfitting</span>) denir — gündelik dildeki “çok çalışmak” anlamına gelmez.</p>
+    <p data-ara>Bunu önlemenin iki yolu vardır: yöntemi hiç görmediği yeni örneklerde sınamak ve yeni örneklerde hata artık düşmüyorsa <strong>erken durdurma</strong> (<span lang="en">Early Stopping</span>) ile karmaşıklığı orada kesmek.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Adım 1</span><strong>Verinin bir bölümünü ayırın</strong>Tahmin yapmaya başlamadan önce bazı gözlemleri ayırın. Bunları yöntemi oluştururken kullanmayın.</li>
       <li><span class="adim-no">Adım 2</span><strong>Aynı veride iki yöntem deneyin</strong>Basit bir yöntemle başlayın. Daha ayrıntılı bir yöntem de kurun. Her ikisinin tahminleri eldeki gözlemlere ne kadar yakın?</li>
@@ -1400,8 +1435,9 @@
     </figure>
     <p data-ara>Modeli adım adım geliştirirken ayırdığınız gruptaki hatayı izleyin. Bu hata belirli bir süre boyunca azalmıyorsa eğitimi durdurun. Buna <strong>erken durdurma</strong> (<span lang="en">Early Stopping</span>) denir.</p>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Overfitting, Regularization &amp; Early Stopping</span></div>
-      <p>İstatistik ve makine öğrenmesinde <strong>Aşırı Öğrenme</strong> (<span lang="en">Overfitting</span>), <strong>Düzenlileştirme</strong> (<span lang="en">Regularization</span>) ve <strong>Erken Durdurma</strong> (<span lang="en">Early Stopping</span>) olarak bilinir. Karmaşıklığı cezalandıran Lasso yöntemi <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a> ile, yalın karar kurallarının belirsiz ortamlarda neden daha isabetli olabildiği ise <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a> ile tanınır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Overfitting, Regularization &amp; Early Stopping</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> İstatistik ve makine öğrenmesi, karmaşık bir formülün eski veriyi kusursuz kopyalasa bile belirsiz yeni durumlarda sade kuralların gerisinde kalabileceğini göstermiştir. Karmaşıklığı cezalandırmak (düzenlileştirme) ve yeni veride hata artmaya başladığında durmak (erken durdurma) genelleme gücünü korur.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a> (Lasso), <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a> (sade kurallar) · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Bir karşılaştırma yeterli mi?</strong> Az sayıda gözlemde sıralama şans eseri değişebilir. Ayırdığınız veriyi yöntem seçmek için kullandıysanız son değerlendirmeyi bağımsız bir grupta yapın.
@@ -1418,7 +1454,7 @@
   </section>
 
   <section class="adim" id="modul-6-ornekler">
-    <h3>Eski soruları ezberlemek ve her gün tartılmak</h3>
+    <h3>Aynı denemeyi beş kez çözmek ve tek kötü sınavda plan değiştirmek</h3>
     <p data-ara>Bir deneme serisinden elinizde 15 ölçüm var; 5’ini hiç bakmadan kenara ayırın. Kalan 10 noktaya üç farklı çizgi uydurun: çok kaba bir düz çizgi, ana eğilimi yakalayan yalın bir eğri ve her noktadan zikzak çizerek geçen kıvrımlı bir çizgi. Kenara ayırdığınız <strong>yeni 5 noktada</strong> hangisi daha az yanılır?</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Aynı 10 ölçüm için üç farklı yaklaşım · Yeni veride hangisi kazanır?</figcaption>
@@ -1445,15 +1481,16 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Geçen yılın 10 sorusunu ezberlemek ve her gün tartılmak</h4>
-        <p>Bir sınava hazırlanırken konunun mantığını anlamak yerine geçen yılın 10 sorusunu kelime kelime ezberlerseniz, eski denemede %100 yaparsınız ama yeni soruların çıktığı gerçek sınavda zorlanırsınız. Aynı şekilde her sabah tartılıp günlük su dalgalanmasına göre diyet değiştirmek, rastlantısal gürültüyü kural sanmaktır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <h4>Aynı denemeyi beş kez çözüp 100 almak, yeni denemede 58’de kalmak</h4>
+        <p>Bir öğrenci aynı deneme sınavını beş kez üst üste çözdüğünde ilkinde 55, sonuncusunda <strong>100</strong> alabilir. Ertesi gün aynı konulardan hiç görmediği yeni bir denemeye girince puanı <strong>58</strong>’de kalıyorsa gerçekte konuyu değil, o eski kitapçıktaki soru ve şık düzenini ezberlemiştir. İşte <strong>aşırı uyum (overfitting)</strong> tam olarak budur (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Erken durdurma</span>
-        <h4>Belirsizlik yüksekken sade kurallar neden kazanır?</h4>
-        <p>Bir ev, yemek tarifi veya iş planı için 20 ayrı kural koyduğunuzda geçmişteki tek bir güne mükemmel uyar ama yarınki hayata uymaz. Belirsizlik ve gürültü yüksekse <strong>erken durup</strong> en önemli 2–3 ölçüte odaklanmak yeni durumlarda daha iyi sonuç verir (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p>
+        <span class="ornek-rozet">Sade kuralın gücü</span>
+        <h4>Tek bir kötü sınavda bütün ders planını değiştirmek</h4>
+        <p>Aylardır iyi giden bir çalışma düzenini yalnızca uykusuz girilen tek bir kötü denemenin ardından tepeden tırnağa değiştirmek, tek günlük rastlantısal gürültüye aşırı tepki vermektir. Belirsizliğin yüksek olduğu günlük kararlarda birkaç temel göstergeye bakan sade kurallar, her ayrıntıya aşırı ayarlanan karmaşık planlardan daha güvenilir sonuç verir (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Fizik yasaları gibi gürültüsüz, kesin kurallı sistemlerde ya da elinizde çok büyük ve temiz veri olduğunda ayrıntılı modeller gerçekten daha isabetli çalışır; sorun veri küçük ve belirsizlik yüksekken başlar.</div>
     <details class="konusma" data-ara>
       <summary>Bir tahmin yöntemini değerlendirirken</summary>
       <p>“Bu kıvrımlı çizgi eski on ölçümü neredeyse sıfır hatayla tutturuyor. Ama baştan sakladığımız beş yeni ölçümü açıp hangisinin yeni veride daha az yanıldığına bakalım.”</p>
@@ -1516,26 +1553,26 @@
   <section class="adim" id="modul-6-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Bir öğrenci geçen yılın 10 deneme sorusunun şık sırasını ezberlediği için o denemeden 100 üzerinden 100 alıyor, ancak gerçek sınavda yeni sorular gelince puanı 45’e düşüyor. Karar biliminde bu duruma ne ad verilir?</p>
+        <p class="soru">Bir öğrenci aynı deneme kitapçığını beş kez çözüp puanını 100’e çıkarıyor, ama ertesi gün aynı konulardan yeni bir denemede 45’te kalıyor. Asıl sorun nedir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Aşırı öğrenme (Overfitting): geçmiş örneklerin gürültüsünü ezberlemek</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>En uygun zamanda durma: sınava çalışmayı tam %37 noktasında bırakıp sınava girmek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Bayes güncellemesi: deneme sonucunu önceki yılın sınıf ortalamasıyla birleştirmek</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Önbellekleme (LRU): en son çözdüğü soruları zihninin en ön rafına yerleştirmek</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Konunun kuralını öğrenmek yerine o tek kitapçıktaki soru ve yanıtları ezberlemiş olması</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Deneme kitapçığını beş kez yerine en az on kez çözmediği için hız kazanamaması</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>İlk denemede 100 alınca yeni sınavda soruların otomatik olarak daha zor gelmesi</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Gerçek sınav başarısının geçmiş deneme çalışmalarıyla hiçbir bağlantısı olmaması</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Bir yöntem yalnızca eğitim verisindeki ayrıntıları ve tesadüfleri ezberlediğinde eski örneklerde kusursuz görünür ama yeni durumlarda çuvallar; buna aşırı öğrenme (<em>overfitting</em>) denir (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Eski örneklerin ayrıntılarına aşırı uyum sağlamak (<em>overfitting</em>) tanıdık sorularda kusursuz puan verir ama yeni sorularda başarısız olur (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-6" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">Küçük bir fırının yarın kaç ekmek satacağını tahmin etmek için iki yönteminiz var: biri yalnızca haftanın gününe bakan sade bir kural, diğeri son 20 günün 15 ayrıntısını kullanan karmaşık bir formül. Hangisinin daha güvenilir olduğunu nasıl anlarsınız?</p>
+      <li class="test-madde" data-modul="modul-6" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">Bir fırıncı yarın kaç ekmek satacağını iki yolla tahmin ediyor: biri yalnızca haftanın gününe bakıyor, öbürü son bir ayın 15 ayrıntısını hesaba katıyor. Hangisinin daha güvenilir olduğunu nasıl anlar?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Son 20 günün defterindeki eski sayılara hangisi sıfır hatayla oturuyorsa onu seçerek</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Daha çok ayrıntı hesaba kattığı için karmaşık formülü hiç sınamadan kabul ederek</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>İkisini de hazırlarken hiç kullanmadığınız yeni günlerin satışlarında sınayarak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Formüllerdeki değişken sayısını iki katına çıkarıp eski defterdeki farka bakarak</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Geçen ayın satış defterini hangisi sıfır hatayla tutturuyorsa onu seçerek</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>15 değişken daha fazla bilgi içerdiği için karmaşık formülü doğrudan benimseyerek</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Sade kuralın hata payını azaltmak için ona da 10 yeni hava değişkeni ekleyerek</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>İkisini de kurarken hiç kullanmadığı yeni günlerin satışlarında karşılaştırarak</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Bir tahmin aracının gerçek başarısı, kurulurken kullandığı geçmiş veride değil, daha önce hiç görmediği yeni günlerde yaptığı hatayla ölçülür. Karmaşıklığı erken durdurmak çoğu zaman yeni günde daha isabetli sonuç verir (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>; <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Gerçek tahmin başarısı, yöntemin ezberleyebildiği geçmiş defterde değil, daha önce hiç görmediği yeni günlerde ölçülür. Karmaşıklığı erken durdurmak çoğu zaman yeni günde daha iyi sonuç verir (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1568,7 +1605,10 @@
 
   <section class="adim" id="modul-7-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara><strong>Benzetimli tavlama</strong> (<span lang="en">Simulated Annealing</span>), bütün seçenekleri tek tek incelemenin zor olduğu durumlarda iyi bir çözüm arar. Bazen daha iyi bir plana ulaşmanın yolu, önce puanı biraz düşüren bir değişiklikten geçer. Tepe tırmanma (<span lang="en">Hill Climbing</span>) bu adımı eler. Tavlama ise belirli bir olasılıkla kabul eder <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
+    <p class="giris-soru" data-ara>Daha iyiye ulaşmak için bazen bir adım geri atmalı mısınız?</p>
+    <p data-ara>Bir planı yalnızca o an hemen iyileştiren küçük adımlarla düzeltmeye çalışırsanız (“tepe tırmanma”, <span lang="en">Hill Climbing</span>), “fena değil” dediğiniz küçük bir tepede sıkışıp çok daha iyi bir düzeni kaçırabilirsiniz.</p>
+    <p data-ara><strong>Benzetimli tavlama</strong> (<span lang="en">Simulated Annealing</span>), adını “demir tavında dövülür” sözündeki gibi metali önce ısıtıp sonra yavaşça soğutma işleminden alır. Başlangıçta yeni düzenler görmek için puanı geçici olarak düşüren cesur hamleleri de kabul eder; sona yaklaştıkça (“soğudukça”) daha seçici olur ve en güçlü taslakta karar kılar <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Adım 1</span><strong>Bir planı puanlayın</strong>Neyi iyileştirmek istediğinizi belirleyin. Uygulanabilir bir planı puanlayın. Küçük bir değişiklik yapın ve yeni planı aynı ölçütle puanlayın.</li>
       <li><span class="adim-no">Adım 2</span><strong>Yeni planı karşılaştırın</strong>Puan aynıysa veya yükselirse yeni plandan devam edin. Puan düşerse algoritma rastgele bir seçim yapar. Düşüş büyüdükçe yeni planı kabul etme olasılığı azalır.</li>
@@ -1590,8 +1630,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Simulated Annealing · Stochastic Optimization</span></div>
-      <p>İstatistiksel fizik ve bilgisayar bilimlerinde <strong>Benzetimli Tavlama</strong> (<span lang="en">Simulated Annealing</span>) olarak bilinir. Metalin önce ısıtılıp sonra yavaşça soğutulmasından esinlenen yöntem <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a> tarafından yayımlanmıştır. <em>Hayatımızdaki Algoritmalar</em>’da yerel tepelerden kurtulmak için rastlantısallığın rolüyle anlatılır (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Simulated Annealing · Stochastic Optimization</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Çok sayıda kombinasyonun bulunduğu zor planlama problemlerinde yalnızca anında iyileştiren adımlara izin vermek yerel tepelerde tıkanmaya yol açar. Başta geçici düşüşlere olasılıkla izin verip zamanla seçiciliği artırmak çok daha iyi çözümlere ulaşmayı sağlar.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırma:</strong> <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a> (<em>Science</em>) · <strong>Popüler bilim:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Sınırı nedir?</strong> Yöntem en iyi çözümü bulmayı garanti etmez. Güvenli olmayan seçenekleri baştan eleyin. Rastgele değişiklikleri yalnızca kâğıt üzerinde deneyin. Bu yöntemle tedavi seçmeyin.
@@ -1607,7 +1648,7 @@
   </section>
 
   <section class="adim" id="modul-7-ornekler">
-    <h3>Küçük tepede takılıp kalmamak: Tatil rotası ve ortak saat</h3>
+    <h3>Türk düğününde masa krizi ve zekâ küpü</h3>
     <p data-ara>Kalabalık bir arkadaş grubuyla buluşma saati veya hafta sonu rotası planlıyorsunuz. Cumartesi akşamı <strong>8 kişi</strong> katılabiliyor. Günü Pazar’a kaydırınca sayı önce <strong>7’ye düşüyor</strong>. "7 daha kötü" deyip hemen vazgeçerseniz, Pazar sabahına geçip <strong>10 kişinin tamamına</strong> ulaşma şansını hiç göremezsiniz.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">İki adımda 8 kişiden 10 kişiye · Geçici bir düşüş daha iyi zirveye kapı açar</figcaption>
@@ -1628,15 +1669,16 @@
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Düğün oturma planı ve yeni şehirde en iyi kahveci</h4>
-        <p>Büyük bir düğün oturma planı yaparken veya yeni bir semtte en iyi kahveciyi ararken, yalnızca "bir önceki adımdan daha iyi" olana giderseniz (<strong>Tepe Tırmanma</strong>) mahallenizdeki fena olmayan ilk tepede takılırsınız. Demirci çeliği önce <strong>yüksek sıcaklıkta</strong> esnetip sonra yavaşça <strong>soğutur</strong>: Benzetimli tavlama da başta cesur denemelere ve küçük geri adımlara izin verir, sona doğru ince ayara geçer (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <h4>Türk düğününde masa krizi</h4>
+        <p>Teyzeniz halanızla aynı masada oturmak istemiyor, dayınız pistten uzak kalmak istemiyor, çocuklu aileler kapıya yakın yer istiyor. Yalnızca o an uyumu hemen artıran küçük yer değişikliklerine izin verirseniz bir noktada kilitlenirsiniz. Oysa iki kişiyi geçici olarak daha az ideal bir masaya aldığınızda açılan boşluk, üçüncü hamlede <strong>dört sorunu birden</strong> çözer (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Yaratıcı çözümler</span>
-        <h4>Başta özgürce dene, sona doğru sadeleştir</h4>
-        <p>Yeni bir yazı, proje veya yemek tarifi denerken ilk aşamada "yüksek sıcaklık"la alışılmışın dışında fikirleri sınamak, takıldığınız çıkmazdan çıkmanızı sağlar. Teslim zamanı yaklaştıkça "soğuma" başlar: artık büyük deneyler yapmaz, elinizdeki en güçlü taslağı parlatırsınız.</p>
+        <span class="ornek-rozet">Başta özgürce dene, sona doğru karar kıl</span>
+        <h4>Zekâ küpü (Rubik küpü) ve plan olgunlaştırma</h4>
+        <p>Zekâ küpünde tek bir yüzü tamamladıktan sonra geri kalan beş yüzü çözmek için o tamamlanmış yüzü <strong>geçici olarak bozman</strong> gerekir. Benzetimli tavlama da aynısını yapar: düğüne üç ay varken cesur masa değişikliklerini dener, düğüne bir gün kaldığında artık maceraya girmeden eldeki en iyi düzende <strong>karar kılar</strong> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Seçenek sayısı zaten çok azsa (ör. 3–4 seçenek) hepsini doğrudan karşılaştırmak daha kolaydır; ayrıca geri dönüşü olmayan yüksek riskli kararlarda “rastgele geri adım” atılmaz.</div>
     <div class="uyari-kutu" data-ara>
       <strong>Sınırı:</strong> Rastgele ve cesur denemeler kâğıt üzerinde, planlama ve tasarım aşamasında güvenlidir. Geri dönüşü olmayan sağlık, güvenlik veya tedavi kararlarında bu yöntem kullanılmaz.
     </div>
@@ -1706,26 +1748,26 @@
   <section class="adim" id="modul-7-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-7" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">Düğün oturma planı yaparken yalnızca o anki uyumu hemen artıran küçük yer değişikliklerine izin veriyorsunuz; uyumu bir anlığına düşüren hiçbir hamleyi denemiyorsunuz. Bu katı kuralın en büyük riski nedir?</p>
+        <p class="soru">Düğün oturma planınız 80 puan aldı. Bir değişiklik puanı geçici olarak 75’e düşürüyor ama sonraki hamlede 95 puana çıkmanın önünü açıyor. Benzetimli tavlama aramanın başında nasıl davranabilir?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Planın hiçbir zaman bitmemesi ve tüm masaların sonsuza kadar yer değiştirmesi</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>“Fena değil” dediğiniz küçük bir tepede takılıp çok daha iyi bir düzeni kaçırmak</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Bütün misafirlerin daha ilk denemede otomatik olarak en kusursuz masaya yerleşmesi</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>İlk yaptığınız oturma planının her zaman matematiksel olarak en kusursuz plan çıkması</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Puanı 80’den 75’e düşüren hamleyi kural gereği kesinlikle reddeder</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>75’e inen bu geçici düşüşü belirli olasılıkla kabul edip dener</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Puanı ne kadar düşürürse düşürsün her kötü hamleyi istisnasız kabul eder</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Yalnızca planın puanını tam 80’de sabit tutan değişiklikleri dener</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Yalnızca yukarı giden adımları kabul etmek (“tepe tırmanma”), sizi orta karar bir yerel tepede hapseder. Çok daha iyi bir düzene geçmek için bazen kısa süreliğine bir adım geri gitmek gerekir (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Yalnızca anında iyileştiren adımları kabul eden tepe tırmanma 80 puanda tıkanır. Benzetimli tavlama başlangıçta geçici düşüşleri belirli bir olasılıkla kabul ederek 95 puanlık daha iyi düzene geçebilir (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-7" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Benzetimli tavlama (Simulated Annealing) adını metalin önce ısıtılıp sonra yavaşça soğutulmasından alır. Bir planı iyileştirirken sona yaklaştıkça (“soğuma” aşamasında) puanı biraz düşüren cesur değişiklikleri kabul etme eğiliminiz nasıl değişir?</p>
+      <li class="test-madde" data-modul="modul-7" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Düğüne üç ay varken oturma planını geçici olarak bozan cesur denemelere izin verdiniz. Şimdi düğüne yalnızca bir gün kaldı. Bu tür riskli denemeleri nasıl ayarlarsınız?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Sona yaklaştıkça daha da yükselir ve en sonunda tamamen rastgele seçimler yapılır</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Baştan sona hiç değişmez, her adımda aynı oranda riskli değişiklik denenir</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>İlk aşamada sıfırdır, yalnızca planın son dakikasında ani değişiklikler yapılır</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Giderek azalır; başta cesur sıçramalar yapılır, sona doğru en iyi taslağa yerleşilir</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>İyice azaltırım: sona yaklaştıkça eldeki en iyi taslakta karar kılmak gerekir</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Daha da artırırım: son gün en radikal masa değişikliklerini denemek için en iyi andır</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Üç ay öncekiyle aynı tutarım: soğuma aşamasında seçicilik hiç değişmemelidir</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Sadece masaları rastgele karıştırırım: planın son adımı tamamen şansa bırakılır</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Başlangıçta “yüksek sıcaklık” sayesinde farklı çözümleri gezmek için geçici düşüşler göze alınır; sona yaklaştıkça “soğuma” ile daha seçici olunur ve en güçlü düzen korunur (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> Benzetimli tavlama adını metalin yavaşça soğutulmasından alır: başta yüksek “sıcaklıkta” cesur sıçramalar yapılır, sona yaklaştıkça (“soğudukça”) riskli düşüşler azaltılır ve en güçlü taslak korunur (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick ve ark. 1983</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1758,15 +1800,28 @@
 
   <section class="adim" id="modul-8-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara><strong>Hangi durumun gerçekleşeceğini bilmiyorsanız</strong> her durumda en iyi seçeneğin ne kadar gerisinde kalacağınızı hesaplayabilirsiniz. En büyük pişmanlığı azaltma (<span lang="en">Minimax Regret</span>), bu farkın en fazla ne kadar büyüyebileceğine bakar. Burada “pişmanlık” bir puan farkıdır <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
-    <p data-ara><strong>Birden çok önceliği birlikte tartıyorsanız</strong> çok ölçütlü karar analizinden (<span lang="en">Multi-Criteria Decision Analysis</span>, MCDA) yararlanabilirsiniz. Burada kullanılan ağırlıklı ortalama yönteminde, daha önemli bulduğunuz ölçütler sonuca daha çok etki eder.</p>
+    <p class="giris-soru" data-ara>İki ayrı karar sorusu: En az pişmanlık mı, öncelik dengesi mi?</p>
+    <p data-ara>Bu bölüm günlük hayatta sıkça birbirine karışan iki tamamlayıcı karar aracını yan yana koyar:</p>
+    <div class="yontem-iki" data-ara>
+      <div>
+        <h4>8A · En büyük pişmanlığı azaltma (<span lang="en">Minimax Regret</span>)</h4>
+        <p>Gelecekte hangi durumun gerçekleşeceğini bilmiyorsanız her ihtimalde “keşke diğerini seçseydim” farkını hesaplayın ve en ağır pişmanlığın en küçük kaldığı seçeneği alın <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+        <span class="yontem-soru">Soru: En çok hangi durumda “keşke” derim?</span>
+      </div>
+      <div>
+        <h4>8B · Çok ölçütlü karar analizi (<span lang="en">Multi-Criteria Decision Analysis</span>, MCDA)</h4>
+        <p>Fiyat, konum ve zaman gibi birden çok özelliği aynı anda tartıyorsanız her özelliğe sizin için taşıdığı öneme göre ağırlık verip seçenekleri kıyaslayın <a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a>.</p>
+        <span class="yontem-soru">Soru: Benim için hangi özellik daha ağır basıyor?</span>
+      </div>
+    </div>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Hazırlık</span><strong>Tabloyu kurun</strong>Her satıra bir seçenek yazın. Sütunlara, sorunuza göre ya olası durumları ya da ölçütleri yerleştirin. Puanları aynı ölçekte verin. Yüksek puan daha iyi olsun.</li>
       <li><span class="adim-no">Olası durumlar</span><strong>En büyük farkı bulun</strong>Her sütundaki en yüksek puandan seçeneklerin puanlarını çıkarın. Her satırdaki en büyük farkı bulun. Bu farkın en küçük olduğu seçenek öne çıkar.</li>
       <li><span class="adim-no">Ölçütler</span><strong>Önceliklerinizi tartın</strong>Sütunlar ölçütleri gösteriyorsa her birine önemine göre ağırlık verin. En yüksek ağırlıklı ortalamayı bulun. Öncelikler değişince sıralama da değişiyor mu?</li>
     </ol>
     <figure class="ozet-sema">
-      <figcaption class="ozet-sema-baslik">İki farklı karar sorusu · Belirsiz durumlarda pişmanlığı sınırlamak vs. bilinen öncelikleri tartmak</figcaption>
+      <figcaption class="ozet-sema-baslik">İki farklı karar sorusu · Belirsiz durumlarda pişmanlığı sınırlamak ve bilinen öncelikleri tartmak</figcaption>
       <svg viewBox="0 0 640 122" role="img" aria-label="Solda hangi durumun gerçekleşeceği belirsizken en büyük puan kaybını en küçük tutan seçenek seçilir; sağda ölçütler önem ağırlıklarıyla çarpılıp toplanır.">
         <rect x="14" y="12" width="294" height="96" rx="10" fill="var(--sari-z)" stroke="var(--sari)" stroke-width="1.3"/>
         <text class="sema-yazi" x="28" y="34" fill="var(--sari)">Olası durumlar belirsiz → Minimax Pişmanlık</text>
@@ -1780,8 +1835,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Minimax Regret &amp; Multi-Criteria Decision Analysis (MCDA)</span></div>
-      <p>Karar kuramında <strong>En Büyük Pişmanlığı Azaltma</strong> (<span lang="en">Minimax Regret</span>) yaklaşımı <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a> ile klasikleşmiştir. Birden fazla önceliğin (fiyat, mesafe, kalite gibi) aynı anda tartıldığı <strong>Çok Ölçütlü Karar Analizi</strong> (<span lang="en">MCDA</span>) ise hem ekonomi ve mühendislikte hem de günlük yaşam seçimlerindeki öncelik çatışmalarını çözmede yaygın olarak kullanılır.</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Minimax Regret &amp; Multi-Criteria Decision Analysis (MCDA)</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Karar kuramı iki ayrı durumu ayırır: olasılıkların bilinmediği belirsizliklerde en büyük pişmanlığı sınırlamak (Minimax Regret), birden fazla değerin çatıştığı seçimlerde ise ağırlıkları açıkça yazıp duyarlılığı sınamak (MCDA) kararı şeffaf hâle getirir.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a> (Minimax Regret), <a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a> (MCDA).</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Hangi hesabı kullanmalı?</strong> Olası durumlarda en büyük farkı sınırlamak için durumların olasılıklarını bilmeniz gerekmez. Ağırlıklı ortalamada ise verdiğiniz önem sonucu değiştirir. Önce kabul edilemez seçenekleri eleyin. Örnek puanlar kurgusaldır ve tedavi etkililiğini göstermez.
@@ -1797,7 +1853,7 @@
   </section>
 
   <section class="adim" id="modul-8-ornekler">
-    <h3>Yağmurda şemsiye almak ve yeni ev / şehir seçmek</h3>
+    <h3>Yağmurda şemsiye, aktarmalı uçuş ve kiralık ev ağırlıkları</h3>
     <p data-ara><strong>1) Geleceği bilmiyorsanız — En Büyük Pişmanlığı Azaltma (Minimax Regret):</strong> Sabah dışarı çıkarken yağmur yağıp yağmayacağını bilmiyorsunuz. Güneş açarsa şemsiye taşımak ufak bir zahmettir (10 puan pişmanlık). Ama sağanak yağarsa şemsiyesiz ıslanmak büyük pişmanlıktır (70 puan pişmanlık). En büyük olası pişmanlığı sınırlayan seçenek şemsiye almaktır (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p>
     <p data-ara><strong>2) Öncelikleri tartıyorsanız — Çok Ölçütlü Karar (MCDA):</strong> İki kiralık ev gözünüzün önünde: biri ucuz ama işe uzak, diğeri biraz pahalı ama işe 5 dakika. Belirsizlik yok; karar, <em>kira</em> ile <em>ulaşım</em> arasında hangisine daha çok ağırlık verdiğinize göre değişir.</p>
     <figure class="ozet-sema">
@@ -1813,16 +1869,17 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>Yeni bir şehre taşınmak veya iş teklifi seçmek</h4>
-        <p>Bir şehirde maaş ve iş olanakları yüksek, diğerinde ise ailenize ve denize yakınsınız. İki şehre aynı puanları verseniz bile, <strong>aileye yakınlık</strong> ölçütünün ağırlığını %20’den %45’e çıkardığınızda kazanan şehir değişebilir. Bu egzersiz, kararın veriden değil <em>önceliklerinizden</em> kaynaklandığını netleştirir.</p>
+        <span class="ornek-rozet">8A · En Büyük Pişmanlığı Azaltma</span>
+        <h4>Yağmurda şemsiye, aktarmalı uçuş ve misafire yemek</h4>
+        <p>Hava bulutlu: yağmazsa şemsiye taşımak ufak zahmet, yağarsa şemsiyesiz ıslanmak büyük pişmanlıktır. Aynı mantık <strong>İstanbul aktarmalı uçuşta</strong> (50 dk yerine 3 saat beklemek: ilk uçak gecikirse tatilin yanması ağır pişmanlıktır) veya <strong>misafire yemek yaparken</strong> (biraz artarsa ertesi gün yenir, yetmezse ev sahibi mahcup olur) çalışır (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Ortak kararda</span>
-        <h4>Aile veya arkadaşla saat ve tatil planlamak</h4>
-        <p>Bir taraf için sabah saatleri ulaşım açısından kolay, diğer taraf için öğleden sonra daha rahat olabilir. İki tarafın da ölçütlerini aynı tabloda görmek, "kim haklı?" tartışmasını "hangimiz için hangi koşul daha zorlayıcı?" sorusuna dönüştürür.</p>
+        <span class="ornek-rozet">8B · Çok Ölçütlü Karar Analizi (MCDA)</span>
+        <h4>Kiralık ev veya ortak takvimde ağırlıkları tartmak</h4>
+        <p>A evi işe 10 dakika yürüme mesafesinde ama kirası yüksek; B evi geniş ve uygun fiyatlı ama ulaşımı uzun. İki evin özellikleri aynı kaldığı hâlde <strong>ulaşıma verdiğiniz önem</strong> arttığında kazanan ev değişiyorsa, tablo size kararın gerçek belirleyicisinin kendi öncelikleriniz olduğunu gösterir (<a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Çok küçük bir olasılıkla gerçekleşecek ama etkisi olağanüstü büyük felaketleri tek başına puan tablosuna sığdırmak yanıltıcı olabilir; ayrıca ağırlıkları kendi ön yargınızı haklı çıkarmak için sonradan oynamamak gerekir.</div>
     <details class="konusma" data-ara>
       <summary>İki seçenek arasında konuşurken</summary>
       <p>“Sabah seçeneği ulaşımı kolaylaştırıyor, öğleden sonra seçeneği günlük akışımızı bölmüyor. İkimiz için hangi önceliğin daha ağır bastığını netleştirirsek seçim kolaylaşır.”</p>
@@ -1898,26 +1955,26 @@
   <section class="adim" id="modul-8-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-8" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Hava bulutlu ama yağmur kesin değil. “Yağmazsa şemsiyeyi boşuna taşırım (küçük zahmet), ama yağarsa şemsiyesiz sırılsıklam ıslanırım (büyük pişmanlık)” diyerek şemsiyeyi yanınıza alıyorsunuz. Bu düşünce biçimi hangi kurala örnektir?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-8" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">Hava bulutlu, yağmur kesin değil. Şemsiye alırsanız en kötü ihtimalle boşuna taşırsınız; almazsanız sağanakta sırılsıklam ıslanırsınız. Olası en büyük pişmanlığınızı küçük tutmak için ne yaparsınız?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>En büyük pişmanlığı azaltma (Minimax Regret): en ağır “keşke”yi sınırlamak</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>En kısa iş önce (SPT): en hızlı biten günlük işi listenin en başına almak</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Önbellekleme (LRU): en son kullandığınız eşyayı kapının hemen önüne koymak</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Aşırı öğrenme (Overfitting): geçen haftanın hava durumunu birebir ezberlemek</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Yağmur olasılığı %50’yi geçmediği sürece şemsiyeyi mutlaka evde bırakırım</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Boşuna taşıma zahmeti kesin olduğu için şemsiyesiz çıkıp şansımı denerim</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Şemsiyeyi yanıma alırım: en kötü senaryodaki kaybım küçük bir zahmetle sınırlanır</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>İki seçeneğin olası en büyük pişmanlığı birbirine eşit olduğu için yazı tura atarım</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: A.</strong> En büyük pişmanlığı azaltma kuralı, her senaryoda “keşke diğerini seçseydim” farkını hesaplar ve en ağır pişmanlığa yol açmayacak seçeneği korur (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> En büyük pişmanlığı azaltma (Minimax Regret) kuralı olasılığı bilmeden en ağır “keşke” farkını küçültür: boşuna taşımanın küçük zahmeti, sırılsıklam ıslanmanın büyük pişmanlığından çok daha hafiftir (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-8" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">İki kiralık evi karşılaştırıyorsunuz: A evi işe yürüyerek 10 dakika ama kirası yüksek, B evi geniş ve uygun fiyatlı ama ulaşımı uzun. Ulaşım ölçütünün ağırlığını %20’den %45’e çıkarınca kazanan ev değişiyorsa bu size ne anlatır?</p>
+      <li class="test-madde" data-modul="modul-8" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">İki kiralık evi puanlıyorsunuz: A işe yakın ama pahalı, B geniş ve ucuz ama uzak. Ulaşıma düşük önem verince B, yüksek önem verince A kazanıyor. Bu sonuç size ne söyler?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>A evinin iş yerinize olan yürüme süresinin hesaplama sırasında kendi kendine uzadığını</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>İki evin de aslında kirası, genişliği ve konumu açısından birbirine tamamen eşit olduğunu</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Kararın hangi evin iyi olduğundan çok, sizin öncelik ağırlıklarınıza bağlı olduğunu</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Çok ölçütlü puanlama tablosunda fark edilmemiş bir toplama hatası yapıldığını</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>İki evin kira ve büyüklük özellikleri arasında gerçek bir fark olmadığını</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Kararın evlerin özelliklerinden çok kendi öncelik ağırlıklarınıza duyarlı olduğunu</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Puanlama ölçeğinde hata yapıldığını ve tüm puanların baştan silinmesi gerektiğini</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>B evinin nesnel olarak her koşulda A evinden daha iyi bir seçenek olduğunu</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Evlerin özellikleri aynı kaldığı hâlde ağırlık oynayınca kazanan değişiyorsa, bu karar “duyarlı”dır. Tablonun asıl faydası, sizin için zamanın mı yoksa bütçenin mi daha ağır bastığını görünür kılmasıdır (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Evlerin özellikleri sabitken ağırlık oynayınca kazanan değişiyorsa karar önceliklerinize duyarlıdır. Çok ölçütlü karar analizi (MCDA), sizin için bütçenin mi yoksa zamanın mı ağır bastığını görünür kılar (<a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1950,7 +2007,10 @@
 
   <section class="adim" id="modul-9-kural">
     <h3>Nasıl çalışır?</h3>
-    <p data-ara><strong>Kelly ölçütü</strong> (<span lang="en">Kelly Criterion</span>), tekrarlanan bir kararda elinizdeki toplamın ne kadarını riske atacağınızı hesaplar. Amaç, çok sayıda deneme boyunca toplamın olabildiğince hızlı büyümesidir. Her kayıp bir sonraki denemeye daha az kaynak bırakır. Bu yüzden kazanma olasılığı yüksek olsa bile büyük bir pay uzun vadede büyümeyi yavaşlatabilir. <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a></p>
+    <p class="giris-soru" data-ara>Kazanma şansınız yüksekse bile ne kadar risk almalısınız?</p>
+    <p data-ara>Tekrarlanan bir puan oyununda şans sizden yana olsa bile her seferinde bütün puanınızı ortaya koyarsanız ilk kaybettiğiniz turda her şey sıfırlanır. <strong>Kelly ölçütü</strong> (<span lang="en">Kelly Criterion</span>), uzun vadede güvenle büyümek için her turda puanlarınızın hangi yüzdesini ortaya koyabileceğinizi hesaplar <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p>
+    <p data-ara><strong>Kritik sınır:</strong> Avantaj sizde değilse Kelly’nin yanıtı <strong>sıfırdır</strong>. Piyango, kazı kazan ve bahiste avantaj oyunu düzenleyendedir; bu nedenle formül “hiç riske atma” der.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Adım 1</span><strong>Kazanç ve kaybı tanımlayın</strong>Kazanma olasılığınızı ve kazanırsanız riske attığınız her birim başına ne kadar ek kazanç elde edeceğinizi belirleyin. Kaybederseniz ayırdığınız miktarın tamamı gider.</li>
       <li><span class="adim-no">Adım 2</span><strong>Payı hesaplayın</strong>Kaybetme olasılığını birim başına net kazanca bölün. Bulduğunuz değeri kazanma olasılığından çıkarın. Sonuç pozitifse bu oran tam Kelly payıdır. Aksi hâlde pay sıfırdır.</li>
@@ -1972,8 +2032,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="lit-en" lang="en">Kelly Criterion · Logarithmic Growth &amp; Ergodicity</span></div>
-      <p>Bilgi kuramı ve olasılık alanında <strong>Kelly Ölçütü</strong> (<span lang="en">Kelly Criterion</span>) olarak bilinir; Bell Laboratuvarları’ndan <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a> tarafından ortaya konmuştur. Daha temkinli <strong>Yarım Kelly</strong> yaklaşımı <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>, ardışık kararlarda uzun vadeli seyir ile tek seferlik ortalama arasındaki fark ise <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a> tarafından incelenmiştir.</p>
+      <div class="literatur-etiket"><span>Literatürdeki yeri</span><span class="ing-ad" lang="en">Kelly Criterion · Repeated Risk Sizing</span></div>
+      <p><strong>Bilim ne söylüyor?</strong> Tekrarlanan riskli oyunlarda bir defalık ortalama getiriye değil, turlar boyunca bileşik hayatta kalma ve büyümeye bakmak gerekir. Avantaj varken bile payı aşırı büyütmek iflasa götürür; gerçek hayatta olasılık tahminleri kusursuz olmadığı için Yarım Kelly sık kullanılan temkinli bir seçenektir.</p>
+      <div class="literatur-kaynak"><strong>Birincil araştırmalar:</strong> <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>, <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a> (Yarım Kelly), <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a> (ergodiklik).</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Hangi koşullarda geçerli?</strong> Bu modelde her tur bağımsızdır. Olasılık ve kazanç oranı bilinir ve değişmez. Yanlış tahminler hesaplanan payı fazla büyük gösterebilir. Yöntem kayıpları önlemez. Projeler veya ilişkiler için bir zaman yüzdesi vermez, tükenmişlik riskini ölçmez.
@@ -1989,20 +2050,21 @@
   </section>
 
   <section class="adim" id="modul-9-ornekler">
-    <h3>Hileli yazı-tura oyunu: Kazançlı oyunda bile neden hepsini ortaya koymamalı?</h3>
+    <h3>%60 şanslı puan oyunu, çiftçinin tohumluğu ve bahis uyarısı</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
         <span class="ornek-rozet">Hayattan · En bilinen örnek</span>
-        <h4>%60 kazanacağınız 100 puanlık yazı-tura oyunu</h4>
-        <p>Elinizde <strong>100 puan</strong> var ve her turda <strong>%60</strong> olasılıkla kazanıyorsunuz (kazanırsanız koyduğunuz kadar eklenir, kaybederseniz koyduğunuz gider). İlk tepki "şans benden yana, 100 puanın tamamını basayım!" olabilir. Ama 10 turda <strong>tek bir kez</strong> ters gelirse tüm puanınız <strong>sıfırlanır</strong> ve oyun biter!</p>
-        <p><strong>Kelly kuralı</strong> her turda elinizde kalan puanın yalnızca <strong>%20’sini</strong> (%60 − %40) riske atmanızı önerir. İlk turu kaybederseniz 80 puan kalır; ikinci turda 80’in %20’si (16 puan) riske atılır. Çoğu uzman tahmin hatasına karşı <strong>Yarım Kelly (%10)</strong> seçer (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>).</p>
+        <h4>%60 şanslı puan oyunu ve çiftçinin tohumluk buğdayı</h4>
+        <p><strong>Puan oyunu:</strong> 100 puanınız ve her turda %60 kazanma şansınız var. Her turda puanın tamamını ortaya koyarsanız tek bir şanssız turda oyun biter (10 tur sonra hâlâ oyunda kalma olasılığınız yalnızca %0,6’dır). Kelly ölçütü bu oyunda her tur kalan puanın <strong>%20’sini</strong> ayırmayı önerir (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>).</p>
+        <p><strong>Çiftçinin tohumluğu:</strong> Bir çiftçi elindeki tohumluk buğdayın tamamını tek bir yıla ekerse, tek bir kurak mevsim yalnızca o yılın ürününü değil, <em>ertesi yılın ekimini de</em> bitirir. Gelecek yıl için pay ayırmak hayatta kalma kuralıdır (<a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Zaman ve enerji</span>
-        <h4>Bütün yumurtaları tek sepete koymamak</h4>
-        <p>Çok umut verici görünen bir iş fikri, sınav hazırlığı veya yeni bir proje için bile tüm zamanınızı, uykunuzu veya birikiminizi tek bir şeye bağlamak, tek bir aksilikte toparlanma gücünüzü tüketir. Kelly ölçütü gerçek yaşam için kesin bir yüzde vermez; ama <em>ölçülü risk payı</em> ve <em>hayatta kalma</em> sezgisini öğretir.</p>
+        <span class="ornek-rozet">Temkinli pay ve uyarı</span>
+        <h4>Yarım Kelly ve “avantaj yoksa sıfır” kuralı</h4>
+        <p>Gerçek hayatta kazanma olasılığımızı hiçbir zaman kusursuz bilemeyiz. Bu nedenle formülün önerdiği payın yarısını almak (<strong>Yarım Kelly</strong>), tahmin hatalarına güvenli pay bırakan ve dalgalanmayı yumuşatan sık kullanılan bir seçenektir (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>Bu kural ne zaman işlemez?</strong> Piyango, kazı kazan ve ticari bahis oyunlarında matematiksel avantaj oyunu düzenleyendedir — Kelly’nin yanıtı <strong>sıfırdır</strong>. Ayrıca bu rehber yatırım tavsiyesi değildir; kişisel finansal kararlarda kullanılmaz.</div>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">100 puanla başlayıp ilk turu kaybederseniz elinizde ne kalır?</figcaption>
       <svg viewBox="0 0 640 86" role="img" aria-label="100 puanlık oyunda ilk tur kaybedildiğinde Yarım Kelly 90 puan, Tam Kelly 80 puan, yüzde 50 pay ise 50 puan bırakır.">
@@ -2092,26 +2154,26 @@
   <section class="adim" id="modul-9-soru">
     <h3>İki soruyla kendinizi sınayın</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Yanıtları temizleyin</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-9" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">Kazanma şansınızın %60 olduğu avantajlı bir puan oyununda 100 puanla başlıyorsunuz. Her turda elinizdeki puanın tamamını (100’de 100’ünü) riske atarsanız uzun vadede başınıza ne gelir?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-9" data-dogru="3" data-no="0" data-ara>
+        <p class="soru">Her turda kazanma şansınız %60. 100 puanla başlıyor ve her turda elinizdeki bütün puanı ortaya koyuyorsunuz. Oyun turlar boyunca uzadıkça ne olur?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Avantaj sizde olduğu için toplam puanınız her turda kesintisiz biçimde katlanarak büyür</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Tek bir şanssız tur geldiği anda tüm puanınız sıfırlanır ve oyun biter</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Kazanma olasılığınız %60 olduğundan paranızın en fazla %40’ını kaybedebilirsiniz</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>20 tur sonunda ortalama olarak başladığınız 100 puana güvenli biçimde geri dönersiniz</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Avantaj sizde olduğu için 10 tur sonunda puanınız neredeyse kesinlikle katlanır</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Kazanma şansınız %60 olduğundan toplam puanınız en fazla %40 kadar gerileyebilir</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Kazanç ve kayıplar birbirini dengelediği için uzun vadede 100 puanda sabitlenirsiniz</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Tek bir şanssız tur geldiği anda tüm puanınız sıfırlanır ve oyundan düşersiniz</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: B.</strong> Avantajlı bir oyunda bile her seferinde tüm birikimi ortaya koymak, er geç gelecek tek bir kayıpta sıfırlanma (iflas) demektir. Kelly ölçütü bu yüzden her turda yalnızca hesaplı bir pay ayırır (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>; <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Her turda %60 kazanma şansınız olsa bile hepsini ortaya koyduğunuzda 10 tur sonra hâlâ oyunda kalma olasılığınız yalnızca %0,6’dır. Kelly ölçütü bu yüzden her tur kalan puanın hesaplı bir payını ayırır (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>; <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-9" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Kelly formülünün önerdiği payın tamamını değil de yarısını (“Yarım Kelly”) riske atmanın uygulamada en çok tercih edilme nedeni nedir?</p>
+      <li class="test-madde" data-modul="modul-9" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Kelly hesabı her turda puanlarınızın %20’sini riske atmanızı öneriyor. Siz daha temkinli davranıp %10’unu (“Yarım Kelly”) koyuyorsunuz. Bu tercih size ne kazandırır?</p>
         <div class="secenekler" role="group" aria-label="Seçenekler">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Oyundaki kazanma olasılığını %60’tan otomatik olarak %80’in üzerine çıkarması</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Kaybettiğiniz şanssız turlarda toplam puanınızın hiç azalmamasını garanti etmesi</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Uzun vadeli büyüme hızını tam Kelly stratejisinin tam iki katına yükseltmesi</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Olasılık tahminindeki yanılma riskine pay bırakıp sert iniş çıkışları yumuşatması</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Her turdaki gerçek kazanma olasılığınızı %60’tan daha yukarıya taşır</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Uzun vadeli büyüme hızını tam Kelly stratejisinin üzerine çıkarır</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Sert düşüşleri yumuşatır ve olasılığı fazla iyimser tahmin etme hatasına pay bırakır</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Beklenen büyüme hızından hiç ödün vermeden riski tam yarı yarıya düşürür</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Doğru yanıt: D.</strong> Gerçek hayatta kazanma olasılığımızı hiçbir zaman kusursuz bilemeyiz. Yarım Kelly, beklenen büyümenin yaklaşık dörtte üçünü korurken dalgalanmayı ve aşırı risk hatasını dramatik biçimde azaltır (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Doğru yanıt: C.</strong> Olasılıklar doğruysa Yarım Kelly uzun vadeli büyümenin küçük bir kısmından vazgeçer, ancak dalgalanmayı ve olasılığı olduğundan yüksek tahmin etme riskini çarpıcı biçimde azaltır (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean ve ark. 2010</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -2157,6 +2219,7 @@
     <li id="k-anderson1991"><span class="kaynak-etiket">Anderson &amp; Schooler 1991</span> Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. DOI: <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x" target="_blank" rel="noopener">10.1111/j.1467-9280.1991.tb00174.x</a></li>
     <li id="k-auer2002"><span class="kaynak-etiket">Auer ve ark. 2002</span> Auer, P., Cesa-Bianchi, N., &amp; Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. <em>Machine Learning</em>, 47, 235–256. DOI: <a href="https://doi.org/10.1023/A:1013689704352" target="_blank" rel="noopener">10.1023/A:1013689704352</a></li>
     <li id="k-belady1966"><span class="kaynak-etiket">Belady 1966</span> Belady, L. A. (1966). A study of replacement algorithms for a virtual-storage computer. <em>IBM Systems Journal</em>, 5(2), 78–101. DOI: <a href="https://doi.org/10.1147/sj.52.0078" target="_blank" rel="noopener">10.1147/sj.52.0078</a></li>
+    <li id="k-belton2002"><span class="kaynak-etiket">Belton &amp; Stewart 2002</span> Belton, V., &amp; Stewart, T. J. (2002). <em>Multiple Criteria Decision Analysis: An Integrated Approach</em>. Boston: Kluwer Academic Publishers / Springer US. DOI: <a href="https://doi.org/10.1007/978-1-4615-1495-4" target="_blank" rel="noopener">10.1007/978-1-4615-1495-4</a></li>
     <li id="k-christian2016"><span class="kaynak-etiket">Christian &amp; Griffiths 2016</span> Christian, B., &amp; Griffiths, T. (2016). <em>Algorithms to Live By: The Computer Science of Human Decisions</em>. New York: Henry Holt and Company. ISBN: 978-1-62779-036-9.</li>
     <li id="k-ferguson1989"><span class="kaynak-etiket">Ferguson 1989</span> Ferguson, T. S. (1989). Who solved the secretary problem? <em>Statistical Science</em>, 4(3), 282–289. DOI: <a href="https://doi.org/10.1214/ss/1177012493" target="_blank" rel="noopener">10.1214/ss/1177012493</a></li>
     <li id="k-gigerenzer1995"><span class="kaynak-etiket">Gigerenzer &amp; Hoffrage 1995</span> Gigerenzer, G., &amp; Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review</em>, 102(4), 684–704. DOI: <a href="https://doi.org/10.1037/0033-295X.102.4.684" target="_blank" rel="noopener">10.1037/0033-295X.102.4.684</a></li>

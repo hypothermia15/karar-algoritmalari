@@ -298,8 +298,10 @@
 
   <section class="adim" id="modul-1-kural">
     <h3>How does it work?</h3>
-    <p data-ara>When options appear one at a time, you can choose the one in front of you or wait for a better one. <strong>Optimal Stopping</strong> weighs the potential benefit of waiting against the risk of losing the current option.</p>
-    <p data-ara>A classic version is the <strong>Secretary Problem</strong>. The aim is to maximize the chance of picking the best option overall. Seeing too few options gives you a poor benchmark. Wait too long and the best one may have gone by. <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a></p>
+    <p class="giris-soru" data-ara>Could waiting for something better cost you the best choice you already saw?</p>
+    <p data-ara>Options arrive one by one and you cannot go back to the ones you turned down. Commit too early and you may miss a gem; wait too long and the best option may be gone. <strong>Optimal Stopping</strong> shows how many options to inspect first as a benchmark and when to stop and choose.</p>
+    <p data-ara>Its classic form is the <strong>Secretary Problem</strong>. As the pool grows large, observing roughly the first <strong>37%</strong> and then taking the first option that beats your benchmark gives the highest odds of success; for smaller pools like 15 options, the exact threshold is 5 (5/15 = 33.3%) <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Step 1</span><strong>Observe first</strong>Use the total number of options to decide in advance how many to observe. Rank these options without picking any.</li>
       <li><span class="adim-no">Step 2</span><strong>Set a benchmark</strong>Take the best option in the first group as your benchmark. Compare each new option with it.</li>
@@ -327,8 +329,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Optimal Stopping · Secretary Problem</span></div>
-      <p>Known in probability theory and decision science as <strong>Optimal Stopping</strong> and the classic <strong>Secretary Problem</strong> (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>). Situations where you can try to recall a passed option were analysed by <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>. Brian Christian and Tom Griffiths popularised the rule for apartment hunting, parking, and hiring in <em>Algorithms to Live By</em> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Optimal Stopping · Secretary Problem</span></div>
+      <p><strong>What science found:</strong> When options arrive in sequence with no recall, inspecting roughly the first 37% of a large pool sets the strongest benchmark; adding even a partial chance to return to earlier options shifts the stopping point later.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a> (classic review), <a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a> (recall model) · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a> (<em>Algorithms to Live By</em>).</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When does this rule apply?</strong> You know how many options there are. They appear in random order, and you can only rank them relative to one another. You cannot return to an option you passed over. If you can compare all options at once, you have no need for a stopping rule.
@@ -344,20 +347,21 @@
   </section>
 
   <section class="adim" id="modul-1-ornekler">
-    <h3>Apartment hunting and finding a parking spot</h3>
+    <h3>15 rental apartments, coastal parking, and Kepler’s search</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
+        <span class="ornek-rozet">Everyday classic</span>
         <h4>Choosing the best of 15 rental apartments</h4>
-        <p>You are visiting <strong>15 rental apartments</strong> in a fast-moving market where passed apartments are rented to someone else immediately (no recall). The rule is simple: view the first <strong>5 apartments</strong> (37%) solely to learn the market and set a benchmark. From the 6th onward, take the <strong>very first</strong> apartment that beats all five.</p>
-        <p>Random guessing gives a 6.7% chance of landing the best home; this rule lifts it to <strong>38.9%</strong> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <p>You plan to tour <strong>15 rental apartments</strong> in a new city. Any place you pass up is rented immediately (no recall). Tour the first <strong>5 apartments</strong> (5/15 = 33.3%; as the total pool grows very large, this threshold approaches 37%) purely to learn the market and set a benchmark. From apartment 6 onward, rent the <strong>very first place</strong> that beats all five.</p>
+        <p>Random guessing finds the top apartment only 6.7% of the time; this simple rule lifts your odds to <strong>38.9%</strong> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Another example</span>
-        <h4>Parking spots and hiring interviews</h4>
-        <p>Looking for street parking poses the same trade-off: park too early and you walk far; wait for the door and you may circle the block. The same rule works when interviewing 15 job candidates one by one. In dating, however, the total number of people is unknown, so 37% never dictates an "ideal age to marry."</p>
+        <span class="ornek-rozet">Parking &amp; history</span>
+        <h4>Coastal parking and Kepler’s marriage search</h4>
+        <p>Driving toward a busy seaside café, you spot an open space 600 metres away: keep driving for a closer spot and that space may vanish behind you. When recall is possible, the stopping point shifts later—just as astronomer Johannes Kepler observed several candidates before returning to an earlier choice (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> Whenever the total number of options is unknown in advance—such as street parking or dating—the literal 37% formula does not apply; it only teaches the intuition of setting a benchmark before committing.</div>
     <div class="uyari-kutu" data-ara>
       <strong>What if you can go back?</strong> Suppose there is a 50% chance the best apartment from your observation group is still available later. With 15 options, observing the first <strong>9</strong> gives the best result; for large groups the optimal share approaches 61% (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).
     </div>
@@ -444,26 +448,26 @@
   <section class="adim" id="modul-1-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-1" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-1" hidden>Clear answers</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-1" data-dogru="2" data-no="0" data-ara>
-        <p class="soru">You plan to tour 15 rental apartments in a new city. Any place you pass up is rented right away, so you cannot go back. What does the 37% rule advise?</p>
+        <p class="soru">You will tour 15 rental apartments one by one and cannot return to any you turn down. What does the classic stopping rule recommend?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Rent whichever apartment looks reasonably nice among the very first five visits</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Tour all 15 apartments until the end and then return to your overall favorite</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Use the first 5 places to set a benchmark, then rent the first one that beats them</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Skip the first 10 listings and simply choose the cheapest of the final five</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Rent the first reasonably nice apartment you encounter among the opening five visits</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Tour all 15 apartments to the very end and then go back for your overall favorite</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Use the first 5 places strictly to set a benchmark, then take the first one that beats them</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Skip the first 10 places outright and choose whichever of the last five costs least</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> The 37% rule has two phases: look at roughly the first third (5 of 15) only to set a benchmark, then take the very first apartment better than all of them (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> For 15 options, the exact threshold is 5 (5/15 = 33.3%; for large pools it approaches 37%). Observing the first five and taking the first apartment that beats them raises your chance from 6.7% to 38.9% (<a class="atif" href="#k-ferguson1989" data-k="k-ferguson1989">Ferguson 1989</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
       <li class="test-madde" data-modul="modul-1" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">In the classic 37% rule, rejected options are gone forever. Suppose the agent says there is a 50% chance you can still go back to an earlier place. How does that change your plan?</p>
+        <p class="soru">You are touring 15 apartments again, except this time there is a 50% chance a passed-up apartment is still available if you go back. Should you inspect more or fewer places before committing?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>You drop the looking phase completely and sign on the very first place you see</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>You can inspect more places before committing and raise your standard</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Viewing only the first three places becomes enough to lock in the best choice</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Because recall exists, waiting for the very last listing is always the best move</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Inspect fewer places and commit right after viewing only two or three options</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Inspect more places because the safety net of recall shifts your threshold later</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Keep the exact same 5-apartment cutoff because a 50% chance is too uncertain to matter</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Wait until the final listing and rely exclusively on whichever place appears last</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> When you have a chance to go back to an earlier option, the risk of ending up empty-handed drops, so the optimal stopping point shifts later (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> A chance to return lowers the risk of ending up empty-handed. With 15 options and 50% recall, the threshold rises from 5 to 9 apartments and success odds jump from 38.9% to 61.6% (<a class="atif" href="#k-yang1974" data-k="k-yang1974">Yang 1974</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -496,8 +500,10 @@
 
   <section class="adim" id="modul-2-kural">
     <h3>How does it work?</h3>
-    <p data-ara>When you make the same choice repeatedly, each decision produces an outcome and teaches you something for next time. <strong>Exploration</strong> means trying an option you know little about. <strong>Exploitation</strong> means using the option that has worked best so far. <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a></p>
-    <p data-ara>Always choosing the familiar option can keep you from discovering a better one. Constantly trying new options leaves little time to benefit from what you learn. Algorithms differ in how they balance these goals.</p>
+    <p class="giris-soru" data-ara>Should you try something new or stick with your favorite?</p>
+    <p data-ara>Do you visit your tried-and-true restaurant again or test the new spot down the street? <strong>Exploration</strong> tries an unfamiliar option to learn for future choices; <strong>exploitation</strong> uses your known favorite to enjoy a reliable outcome today <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>.</p>
+    <p data-ara><strong>Key takeaway:</strong> The more choices you still have ahead of you, the more valuable it is to explore; as time runs out, enjoy what you already know works best.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Step 1</span><strong>Define success</strong>Decide how to assess the outcome before you start. Use the same measure for every option.</li>
       <li><span class="adim-no">Step 2</span><strong>Allow for uncertainty</strong>Record both the number of attempts and the results for each option. If success rates are equal, you may learn more from another attempt with the less familiar option. <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a></li>
@@ -523,8 +529,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Exploration–Exploitation Trade-off · Multi-Armed Bandit</span></div>
-      <p>Studied in statistics, machine learning, and behavioural science as the <strong>Multi-Armed Bandit</strong> problem. Early probabilistic work began with <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a> and matured with the Gittins index (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>) and UCB1 (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>). <em>Algorithms to Live By</em> connects it to choosing restaurants and shifting social circles across a lifetime (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Exploration–Exploitation · Multi-Armed Bandit</span></div>
+      <p><strong>What science found:</strong> Decision science calls options whose quality you only learn by trying <em>Multi-Armed Bandits</em>. Giving uncertain options an optimistic exploration bonus pays off when many choices remain; as the horizon shortens, switching to your best known choice wins.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-thompson1933" data-k="k-thompson1933">Thompson 1933</a>, <a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>, <a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a> (UCB) · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>What if conditions change?</strong> This model assumes that each option’s probability of success stays constant. When circumstances change, reconsider whether past results still apply.
@@ -547,7 +554,7 @@
   </section>
 
   <section class="adim" id="modul-2-ornekler">
-    <h3>A new restaurant or your favourite spot?</h3>
+    <h3>First week in a new city, last evening in your old one</h3>
     <p data-ara><strong>Same average, different certainty.</strong> You have tried two cafés: you visited Café A 10 times and loved it 5 times (50%), and visited Café B twice and loved it once (50%). Even though the averages match, you know far less about Café B—it could turn out to be a gem or just a lucky visit.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Two evenings in the same city · Your time horizon flips the best choice</figcaption>
@@ -564,16 +571,17 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>First week in a new city vs. your farewell dinner</h4>
-        <p>The signature example in <em>Algorithms to Live By</em> is choosing dinner: when you just arrive in a city, dozens of meals lie ahead, so <strong>exploring</strong> new places is hugely valuable. On your final evening before moving away, there is no future horizon left to benefit from a new discovery—so <strong>exploiting</strong> your favourite restaurant makes complete sense (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>First week in a new city, last evening in your old one</h4>
+        <p>On the <strong>first night</strong> of a seven-day vacation—or your first week in a new city—trying unfamiliar restaurants pays off because a great discovery rewards you on every remaining night (<strong>explore</strong>). On your <strong>final farewell dinner</strong>, you have no future nights left to use new information, so enjoying your proven favorite wins (<strong>exploit</strong>) (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Across the lifespan</span>
-        <h4>New circles in youth, deepest friends later in life</h4>
-        <p>Younger people naturally lean toward meeting new acquaintances (<strong>exploration</strong>), while older adults prefer spending time with their closest loved ones (<strong>exploitation</strong>). Rather than being stuck in old habits, that shift is a smart response to a changing time horizon.</p>
+        <span class="ornek-rozet">Giving uncertainty a chance</span>
+        <h4>Two neighborhood cafés with the same average</h4>
+        <p>Café A pleased you 5 out of 10 visits (50%); Café B pleased you 1 out of 2 visits (50%). Even with identical averages, you still know very little about Café B. Giving the less-tested option an optimism bonus (Upper Confidence Bound / UCB) helps uncover hidden favorites early (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> Never explore purely out of curiosity when a single bad trial carries severe, irreversible harm; exploration requires an affordable downside.</div>
     <div class="uyari-kutu" data-ara>
       <strong>What if the world changes?</strong> If your favourite café changes chefs or a new neighbourhood opens up, old knowledge can go stale. In changing environments, keep setting aside a little room for exploration.
     </div>
@@ -653,26 +661,26 @@
   <section class="adim" id="modul-2-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-2" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-2" hidden>Clear answers</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-2" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">You are moving away tomorrow from the city you have lived in for years, and tonight is your last dinner there. What does the explore–exploit principle advise?</p>
+        <p class="soru">You are moving out of town tomorrow and want a great final dinner tonight. Should you go to your proven favorite restaurant or try a brand-new place?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Go to your beloved favorite restaurant that you know will be great</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Try a brand-new spot that opened yesterday just to see how the menu tastes</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Split dinner across three unfamiliar restaurants so you can compare all of them</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Always pick an untried option even when you will never return to use what you learn</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Your proven favorite: there are no future nights left to benefit from a new discovery</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The brand-new place: exploring an untried option always yields higher value than repeating</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The brand-new place: taking a risk on the final night guarantees a memorable surprise</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Either choice is identical because exploring and exploiting pay off equally on a last night</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Exploring pays off when you still have future nights to enjoy a new discovery. When the time horizon ends, exploiting your proven favorite is optimal (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Exploration pays off when future turns remain to use what you learn. Once the horizon ends, exploiting your proven favorite is optimal (<a class="atif" href="#k-gittins1979" data-k="k-gittins1979">Gittins 1979</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-2" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">You just moved into a neighborhood for the long term. Café A pleased you 5 out of 10 visits; Café B pleased you 1 out of 2 visits. With both at 50%, which choice teaches you more today?</p>
+      <li class="test-madde" data-modul="modul-2" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">You plan to live in your new neighborhood for years. Café A pleased you 5 of 10 visits; Café B pleased you 1 of 2 visits. Which visit teaches you more today?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Keep returning to Café A because you already have ten visits of experience there</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Flip a coin since two options with the same average offer the exact same value</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Give Café B another visit since you still know little about it</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Stop testing cafés altogether because a 50% hit rate proves both are mediocre</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Café A: a larger track record of ten visits makes every extra visit more informative</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Café A: five happy visits outweigh a single happy visit five to one right away</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Neither teaches more: identical 50% averages mean both cafés hold identical uncertainty</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Café B: with only two visits so far, its true quality is still highly uncertain</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> With equal averages, the less-tested café has far higher uncertainty and real upside if it turns out to be a gem. Upper Confidence Bound (UCB) gives that uncertainty a bonus (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Even with equal 50% averages, Café B has far higher uncertainty and could turn out to be a standout favorite. Upper Confidence Bound (UCB) gives that uncertainty a bonus (<a class="atif" href="#k-auer2002" data-k="k-auer2002">Auer et al. 2002</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -705,7 +713,14 @@
 
   <section class="adim" id="modul-3-kural">
     <h3>How does it work?</h3>
-    <p data-ara><strong>Scheduling</strong> determines the order in which to do tasks that are ready to start. Every minute you spend on one task delays the others. Which of these three rules to use depends on your goal.</p>
+    <p class="giris-soru" data-ara>Which task on your list should come first?</p>
+    <p data-ara>Every minute you spend on one task keeps every remaining task waiting. <strong>Scheduling</strong> chooses the right order based on which of three goals matters most to you:</p>
+    <ul class="soru-liste" data-ara>
+      <li><strong>Shrink your list fast and cut average waiting:</strong> Shortest (or highest value-per-hour) task first (<em>SPT / WSPT</em>).</li>
+      <li><strong>Avoid any huge delay:</strong> Earliest due date first (<em>EDD</em>).</li>
+      <li><strong>Finish the most tasks on time:</strong> If time runs short, defer the single longest task (<em>Moore–Hodgson</em>).</li>
+    </ul>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Smith</span><strong>Finish important tasks sooner</strong>Divide each task’s importance score by the time it takes. Start with the highest score per hour. When two tasks are equally important, doing the shorter one first reduces total waiting time. <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a></li>
       <li><span class="adim-no">Due date</span><strong>Minimize the longest delay</strong>Work from the earliest deadline to the latest. Some tasks may still be late, but no other order can reduce the longest delay any further.</li>
@@ -737,8 +752,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Scheduling · SPT, EDD &amp; Moore–Hodgson</span></div>
-      <p>Developed in operations research and computer science under <strong>Scheduling</strong> theory. Putting the highest priority-to-duration task first was proved optimal by <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>, while dropping the longest task to finish as many others on time as possible comes from <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>. Everyday to-do lists, deadlines, and context-switching (<em>thrashing</em>) are explored in <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Scheduling · SPT, EDD &amp; Moore–Hodgson</span></div>
+      <p><strong>What science found:</strong> Operations research proved there is no single universal task order: cutting total waiting favors quick or high-value-per-hour tasks, whereas finishing the most tasks before a deadline means dropping the single longest job when time runs short.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a> (SPT/WSPT), <a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a> (Moore–Hodgson) · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When do these rules apply?</strong> They assume one person works on one task at a time without interruption. All tasks are ready to start and their durations are known. Use these rules only for routine tasks that can wait. Exclude urgent assessments, threats to life and suicide risk.
@@ -758,7 +774,7 @@
   </section>
 
   <section class="adim" id="modul-3-ornekler">
-    <h3>Everyday errands, deadlines, and avoiding "thrashing"</h3>
+    <h3>Supermarket checkout, pre-guest prep, and thrashing</h3>
     <p data-ara><strong>Short task first or long task first?</strong> Suppose you have two equally important chores ready now: a 2-hour task and a 6-hour task. Total work is 8 hours either way—what changes dramatically is how long the second task (and anyone waiting on it) sits unfinished.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Total work is 8 hours · How long does the second task wait?</figcaption>
@@ -779,16 +795,18 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>Finish quick wins first—or drop the longest task to save the rest</h4>
-        <p>When priorities are equal, doing the <strong>shortest task first</strong> (SPT) clears mental clutter fast. When priorities differ, divide <strong>importance by duration</strong> (Smith’s rule). With deadlines, start with the earliest due date (EDD); if everything cannot fit, set aside the <strong>longest task</strong> so the maximum number of other tasks finish on time (Moore–Hodgson).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>Supermarket checkout and 2-hour pre-guest prep</h4>
+        <p><strong>Checkout line (SPT):</strong> Your cart is full (10 min) and the shopper behind you holds one loaf of bread (1 min). If you go first, combined waiting is 10 + 11 = <strong>21 min</strong>; letting them go first drops total waiting to 1 + 11 = <strong>12 min</strong> while costing you only 1 minute (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p>
+        <p><strong>Two hours before guests arrive (Moore–Hodgson):</strong> Tidying takes 20 min, groceries 30 min, dessert 60 min, washing windows 90 min. All four cannot fit—dropping the single 90-minute window task lets you finish <strong>three tasks on time</strong> in 110 minutes (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Context switching</span>
-        <h4>The "thrashing" trap: juggling five things at once</h4>
-        <p>Checking messages mid-email, then opening a spreadsheet and switching back mimics computer <strong>thrashing</strong>—spending almost all your energy switching context rather than finishing anything. Working in clean focus blocks dramatically lowers that hidden cost (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <span class="ornek-rozet">Everyday trap</span>
+        <h4>Busy switching, finishing nothing (<span lang="en">thrashing</span>)</h4>
+        <p>Bouncing every few minutes between notifications, email, a report and messages burns your day on “where was I?” context switches. Computer science calls this <em>thrashing</em>: finishing one job cleanly beats juggling five half-finished jobs (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> True safety, medical or emergency tasks never queue behind routine chores; urgent risks always jump the line.</div>
     <details class="konusma" data-ara>
       <summary>At the end of a busy workday</summary>
       <p>“We have two tasks left: a 5-minute message, and a 30-minute report that is due in exactly 30 minutes. If we write the message first, the report will be late.”</p>
@@ -875,26 +893,26 @@
   <section class="adim" id="modul-3-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-3" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-3" hidden>Clear answers</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-3" data-dogru="3" data-no="0" data-ara>
-        <p class="soru">On Saturday morning you have two equally important chores: a 10-minute bill payment and a 2-hour closet cleanup. Which order cuts total waiting time across both tasks?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="0" data-ara>
+        <p class="soru">You have two equally important chores: paying a bill takes 10 minutes and cleaning a closet takes 2 hours. Which order lowers the average completion time?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Start with the 2-hour closet cleanup so the biggest chore is out of the way first</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Switch back and forth every 15 minutes so both tasks move forward together</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Pick either task at random because both take 2 hours and 10 minutes in total anyway</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Finish the 10-minute bill first so one task clears right away</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Clean the closet first so the biggest and most tiring task is finished right away</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Pay the 10-minute bill first so it finishes quickly instead of waiting two hours</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Switch back and forth every 15 minutes so both tasks make steady progress together</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Order makes no difference because total working time stays 2 hours 10 minutes either way</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Doing the short task first keeps it from waiting behind a 2-hour job, cutting the sum of completion times—the core of Shortest Processing Time (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Total work stays 130 minutes, but the sum of completion times drops from 120 + 130 = 250 minutes to 10 + 130 = 140 minutes when you run the short job first (SPT) (<a class="atif" href="#k-smith1956" data-k="k-smith1956">Smith 1956</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-3" data-dogru="1" data-no="1" data-ara>
-        <p class="soru">You have 4 hours left before a 6 p.m. deadline and three assignments due: A takes 2 hours, B takes 5 hours and C takes 1 hour. How do you finish the most tasks on time?</p>
+      <li class="test-madde" data-modul="modul-3" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Four hours remain before a 6 p.m. deadline and three equal assignments are due: A takes 2 hours, B takes 4 hours, C takes 1 hour. How do you finish the most assignments on time?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Start the 5-hour B assignment first because it is the biggest and drop the other two</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Defer the 5-hour B assignment and finish both A and C in time</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Work briefly on all three assignments and hand in three unfinished drafts at six</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Drop the quick 1-hour C assignment and try to squeeze in A and B together</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Complete the 4-hour B assignment by itself so the biggest piece is handed in</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Finish the 2-hour A assignment first and spend the remaining two hours starting B</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Defer the 4-hour B assignment so you can complete both A and C within three hours</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Divide the four hours evenly across A, B and C so each one moves forward equally</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Moore–Hodgson drops the longest job whenever a deadline slips. Setting aside the 5-hour task lets you complete two assignments on time in just 3 hours (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> Assignment B fits alone in 4 hours, yet consumes all your time. Moore–Hodgson drops the longest job when a deadline slips, letting you finish two tasks (A and C) on time in 3 hours (<a class="atif" href="#k-moore1968" data-k="k-moore1968">Moore 1968</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -927,7 +945,9 @@
 
   <section class="adim" id="modul-4-kural">
     <h3>How does it work?</h3>
-    <p data-ara><strong>Caching</strong> keeps information you are likely to need again within easy reach. Once the space is full, adding a new item means removing an existing one. Compare three rules for deciding which item to remove.</p>
+    <p class="giris-soru" data-ara>What deserves a spot within easy reach?</p>
+    <p data-ara>You cannot keep every item or file right on your desk. <strong>Caching</strong>—familiar from the “clear cache” button on your phone—keeps what you are most likely to need next close at hand. When space fills up, compare three simple rules for deciding what to put away.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Recency</span><strong>Remove the least recently used item (LRU)</strong>Each time you use an item, update the time you last used it. This rule works well when you tend to return to items you used recently. <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a></li>
       <li><span class="adim-no">Arrival order</span><strong>First In, First Out (FIFO)</strong>When space runs out, remove the item you added first. Reusing an item leaves its place in the queue unchanged.</li>
@@ -955,8 +975,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Caching · Least Recently Used (LRU)</span></div>
-      <p>Born in computer architecture as <strong>Caching</strong> and page-replacement rules. <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a> established the theoretical ceiling, and <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a> proved the efficiency of <strong>LRU</strong>. In cognitive psychology, <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> showed that human memory follows a remarkably similar pattern—mirrored in closets and the Noguchi filing system (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Caching · Least Recently Used (LRU)</span></div>
+      <p><strong>What science found:</strong> Computer architecture showed that <em>Least Recently Used (LRU)</em> is one of the strongest practical rules when you cannot see the future. In cognitive psychology, studies of newspapers, emails and parent speech found that human memory similarly prioritizes recently needed cues—even though the brain is not literally running an LRU program.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-belady1966" data-k="k-belady1966">Belady 1966</a>, <a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>, <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Which rule works best?</strong> That depends on when and how often you return to each resource. Count one “hit” whenever the item you need is already available. Compare hits for the same sequence and the same number of slots.
@@ -974,7 +995,7 @@
   </section>
 
   <section class="adim" id="modul-4-ornekler">
-    <h3>Your closet, the Noguchi filing system, and human memory</h3>
+    <h3>Your closet, your phone’s home screen, and human memory</h3>
     <p data-ara>Suppose your desk only has room for <strong>two notebooks</strong>. You open A, then B, then glance back at A. Now you need C. <strong>Least Recently Used (LRU)</strong> puts B away because you touched A more recently; First In, First Out (FIFO) puts A away instead.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Under LRU, which two stay close at hand?</figcaption>
@@ -994,16 +1015,17 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>The closet rule and the Noguchi filing system</h4>
-        <p>Whenever you wash a sweater, hang it at the <strong>far right</strong> (or front) of your closet. When the rail fills up, box away whatever drifted to the far left—the clothes you have gone longest without wearing! Economist <strong>Yukio Noguchi</strong> used the same trick for office files: never alphabetise—just return every used folder to the far left of the shelf so active papers stay right at the front (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>Your phone’s home screen (12 apps) and your closet</h4>
+        <p>You have 120 apps installed, yet only 12 fit on your first screen. To add a new one, do you remove the oldest download (FIFO), the least used overall (LFU), or the one you have gone the <strong>longest time without opening (LRU)</strong>? Hanging worn sweaters back on the left, seeing recent chats pinned at the top of messaging apps, and keeping active folders on top of a desk pile all use the same LRU logic (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Human memory</span>
-        <h4>Forgetting may be a cache design, not a bug</h4>
-        <p>When an old friend texts you, their chat jumps to the top of your phone because recent contact predicts near-term reuse. Cognitive scientists <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a> found that human memory works much the same way—keeping recently encountered facts at the front of the mind.</p>
+        <span class="ornek-rozet">Memory &amp; boundary</span>
+        <h4>Human memory and the fire extinguisher</h4>
+        <p>Studying newspaper headlines, emails and parent speech, <a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler (1991)</a> showed that human memory likewise retrieves recently needed information faster. That does not mean the brain runs literal LRU code, but it reflects smart prioritization as memories grow.</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> You never hide a fire extinguisher, first-aid kit or emergency contact list at the bottom of a closet just because you haven’t touched it in months; rare, critical items override LRU.</div>
     <div class="uyari-kutu" data-ara>
       <strong>Exception:</strong> Rarely used but high-stakes items—like a fire extinguisher or emergency instructions—should never be evicted by LRU; keep them permanently within reach.
     </div>
@@ -1084,26 +1106,26 @@
   <section class="adim" id="modul-4-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-4" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-4" hidden>Clear answers</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">Your closet is full and you need to move one sweater to high storage to make room for a new one. Under the classic LRU (Least Recently Used) rule, which sweater goes away?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-4" data-dogru="3" data-no="0" data-ara>
+        <p class="soru">Your winter closet is full and you must move one sweater to high storage for a new one. Which sweater are you least likely to need again soon?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>The sweater you have gone the longest time without wearing even once this season</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>The oldest sweater by purchase date, even if you wore it just last week</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>The bulkiest bright-colored sweater that takes up the widest space on the rod</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>The sweater you wore yesterday, assuming you will not repeat it right away</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The sweater you bought three years ago even though you wore it just last week</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The everyday sweater you wore yesterday because you probably won’t repeat it tomorrow</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The bulkiest heavy-knit sweater because it takes up the most rod space</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>The sweater you have gone the longest time without wearing even once</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Recent use is the strongest clue to near-future need. LRU looks at time since last use—not purchase age—just like Noguchi’s file shelf (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Recent use is the best clue to near-future need. Least Recently Used (LRU) looks at how long an item has sat untouched rather than when it was first bought (<a class="atif" href="#k-sleator1985" data-k="k-sleator1985">Sleator &amp; Tarjan 1985</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-4" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">You want to recall the last name of one of four friends you have known equally well over the years. According to Anderson and Schooler’s memory research, which name comes fastest?</p>
+      <li class="test-madde" data-modul="modul-4" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">You encountered four different last names equally often in the past. All else being equal, which name are you most likely to recall fastest right now?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>The childhood friend you met earliest in life but have not spoken to in five years</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>The friend whose last name sits closest to the very start of your phone contacts</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>The friend you chatted and exchanged messages with last night</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>The friend you traveled with a few years ago but have not called in months</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The last name you most recently read or used yesterday evening</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The last name you last saw about a month ago</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>The last name you first learned earliest in life years ago</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>All four come to mind at the exact same speed because total frequency is tied</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> Human memory behaves like a smart cache that keeps recently needed names at the front. Slower recall of older names reflects shelf size and prioritization, not simple decay (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Analyzing newspapers, emails and speech, Anderson and Schooler (1991) showed that human memory retrieves recently needed information faster (<a class="atif" href="#k-anderson1991" data-k="k-anderson1991">Anderson &amp; Schooler 1991</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1136,7 +1158,14 @@
 
   <section class="adim" id="modul-5-kural">
     <h3>How does it work?</h3>
-    <p data-ara><strong>Bayesian updating</strong> is a way to revise a probability when new evidence comes in. How much a finding tells you depends on how common the condition is and how often the finding occurs for other reasons.</p>
+    <p class="giris-soru" data-ara>How much should a new clue change your mind?</p>
+    <p data-ara>You start with a baseline expectation and revise it when new evidence arrives. Instead of confusing percentages, <strong>Bayesian updating</strong> answers three plain questions using <strong>natural counts of people</strong>:</p>
+    <ul class="soru-liste" data-ara>
+      <li>How common is the condition to begin with? (e.g., 10 out of 1,000 people)</li>
+      <li>When the condition is present, how often does this clue appear? (e.g., 9 of those 10)</li>
+      <li>When the condition is <em>absent</em>, how many false alarms still occur? (e.g., 99 of the other 990)</li>
+    </ul>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Step 1</span><strong>Estimate the starting probability</strong>How likely was the condition before you knew about this finding? Use its frequency in a similar group and any other information you already have.</li>
       <li><span class="adim-no">Step 2</span><strong>Look for the finding in both groups</strong>Consider people with the condition and those without it separately. How many people in each group would you expect to have this finding?</li>
@@ -1168,8 +1197,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Bayesian Updating · Base Rate &amp; Everyday Predictions</span></div>
-      <p>Central to probability and statistical inference as <strong>Bayesian Updating</strong>. <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a> showed how natural frequencies (e.g. out of 1,000 people) clarify false alarms, while <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a> demonstrated how people combine observed time with prior expectations to predict everyday durations (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Bayesian Updating · Natural Frequencies</span></div>
+      <p><strong>What science found:</strong> People routinely overlook base rates when statistics are given as percentages, yet sound Bayesian intuition rises sharply when the exact same problem is stated in natural counts (e.g., 9 true hits and 99 false alarms out of 1,000 people). Everyday duration guesses likewise depend heavily on starting expectations.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>, <a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a> · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When does the probability stay the same?</strong> A finding that is equally common in both groups does not help distinguish them. The probability stays the same. Take care to count each piece of evidence only once.
@@ -1187,7 +1217,7 @@
   </section>
 
   <section class="adim" id="modul-5-ornekler">
-    <h3>False alarms in rare events and "how much longer will I wait?"</h3>
+    <h3>Midnight car alarms, delivery texts, and 1,000-person screening</h3>
     <p data-ara>Suppose a <strong>90%-accurate screening test</strong> (or home alarm) triggers on a rare event. Most people instinctively think "there’s a 90% chance it’s real." Yet in a group of <strong>1,000 people</strong> where the condition affects 1%, natural frequencies reveal a striking surprise (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>):</p>
     <p data-ara>Only <strong>10</strong> of the 1,000 people have the condition, and the test catches <strong>9</strong> of them. Meanwhile, 10% of the remaining <strong>990 unaffected people</strong>—a full <strong>99 people</strong>—get a false alarm! Out of <strong>108 positive results</strong>, only <strong>9</strong> are genuine: 9 / 108 = <strong>8.3%</strong>, not 90%.</p>
     <figure class="ozet-sema">
@@ -1217,16 +1247,18 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>Late replies, alarms, and everyday duration guesses</h4>
-        <p>Your friend replies late: "Are they upset with me?" Ask first whether they also reply late on busy days—a clue that happens equally often either way barely moves the odds. Likewise, when guessing how much longer a café visitor or a 20-year-old neighbourhood restaurant will last, your starting expectation (<em>prior</em>) shapes the prediction (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>Midnight car alarms and “package undelivered” texts</h4>
+        <p><strong>Car alarm:</strong> When a car alarm goes off at midnight, most neighbors barely look out the window because almost every alarm all year is a cat, wind or a passing truck (low base rate). If a neighbor also hears <em>shattering glass</em>, the probability leaps—sequential Bayesian updating in action.</p>
+        <p><strong>Delivery text:</strong> The exact same “Your parcel could not be delivered” SMS carries very different odds if you actually ordered a parcel this week versus if you ordered nothing <em>(safety tip: never click SMS links—check the courier’s official site directly)</em>.</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">In health screening</span>
-        <h4>Same test, two very different starting odds</h4>
-        <p>Keep sensitivity and specificity fixed at 90%. In a general screening group (2% prevalence), a positive result means 15.5% probability; in a referred clinic group (30% prevalence), the very same test jumps to 79.4%. The test did not change—the <strong>base rate</strong> did (<a class="atif" href="#k-uknsc" data-k="k-uknsc">UK NSC 2026</a>).</p>
+        <span class="ornek-rozet">Natural counts</span>
+        <h4>9 true hits and 99 false alarms in 1,000 people</h4>
+        <p>A screen looking for a rare condition found in just <strong>10 of 1,000 people</strong> catches <strong>9</strong> of the 10 true cases, yet also flags <strong>99</strong> of the 990 unaffected people by mistake. Only 9 of the 108 positive flags (<strong>8.3%</strong>) are real (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>). Thinking in counts of people instead of percentages clears up the paradox immediately.</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> If you have no reliable sense of the base rate or false-alarm rate, guessed numbers can mislead; in health screening, a positive result still raises the odds (e.g. from 1% to 8.3%), so always follow up with a clinician.</div>
     <details class="konusma" data-ara>
       <summary>Explaining a positive screen plainly</summary>
       <p>“This result alone cannot confirm a diagnosis. When a condition is rare, roughly 1 in 12 positive results turns out to be real, which is why a follow-up check is essential.”</p>
@@ -1323,26 +1355,26 @@
   <section class="adim" id="modul-5-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-5" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-5" hidden>Clear answers</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-5" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">A screening test that is 90% accurate looks for a rare condition found in only 10 of 1,000 people. If your test flags positive, why is the real chance closer to 8% than 90%?</p>
+        <p class="soru">In a 1,000-person screen, 10 people truly have a condition. The test catches 9 of them and also falsely flags 99 of the 990 unaffected people. If your test is positive, which chance is closest?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Screening accuracy automatically breaks down whenever a group exceeds 1,000 people</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Because the condition is rare, false alarms among 990 unaffected people outnumber true hits</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Half of all positive signals are randomly discarded before final totals are counted</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Rare conditions always cut the built-in sensitivity of any screening test below 10%</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>1%</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>8%</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>50%</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>90%</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Out of 10 true cases, 9 test positive; out of 990 unaffected people, 10% (99) trigger false alarms. Only 9 of 108 positives (8.3%) are real, showing why base rates matter (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Only 9 of the 9 + 99 = 108 positive flags are real (9 / 108 ≈ 8.3%). Because the positive screen still raised your odds from 1% to 8.3%, always follow up with a clinician (<a class="atif" href="#k-gigerenzer1995" data-k="k-gigerenzer1995">Gigerenzer &amp; Hoffrage 1995</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-5" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Someone at the next café table has been reading for 15 minutes. You guess they will stay 20 more minutes, while your friend guesses another full hour. Why do your estimates differ so much?</p>
+      <li class="test-madde" data-modul="modul-5" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">Two neighbors hear the exact same midnight car alarm. One rushes to the window expecting a thief; the other shrugs and goes back to sleep. Why do they interpret the same sound so differently?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>One of you must have misread the clock when the person first sat down at the table</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Bayesian reasoning only works in card games and fails completely on everyday waiting times</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>How long someone has already been sitting tells you nothing about when they will leave</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>You hold different starting expectations (priors) about typical café visits</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The relaxed neighbor must have heard a fainter version of the exact same alarm</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Bayesian updating applies only to lab tests and breaks down on everyday alerts</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>They hold different prior expectations about how often street alarms signal real theft</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Two rational people hearing identical evidence must always arrive at the same odds</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> The same 15 minutes leads to very different predictions depending on your prior distribution—whether you picture a short coffee break or a long study session (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> The same clue combines with each person’s starting expectation (prior) to yield very different conclusions—and a second clue like breaking glass updates the odds again (<a class="atif" href="#k-griffiths2006" data-k="k-griffiths2006">Griffiths &amp; Tenenbaum 2006</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1375,7 +1407,10 @@
 
   <section class="adim" id="modul-6-kural">
     <h3>How does it work?</h3>
-    <p data-ara>A prediction model can mistake chance fluctuations in the data for lasting patterns. This error is called <strong>overfitting</strong>. To spot it, measure how often and by how much the model misses observations that played no part in building it.</p>
+    <p class="giris-soru" data-ara>Did you truly learn the pattern, or just memorize past answers?</p>
+    <p data-ara>A rule can look flawless on past examples yet fail on fresh cases because it memorized random coincidences alongside real patterns. Decision science calls this <strong>overfitting</strong>.</p>
+    <p data-ara>Two habits protect against it: always check your rule on brand-new cases it never saw before, and use <strong>early stopping</strong> to halt added complexity as soon as fresh-case error stops falling.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Step 1</span><strong>Set some data aside</strong>Before making predictions, set aside some observations. Keep them separate while you build your models.</li>
       <li><span class="adim-no">Step 2</span><strong>Compare two approaches</strong>Start with a simple model. Build a more complex one using the same data. How closely does each fit the observations?</li>
@@ -1400,8 +1435,9 @@
     </figure>
     <p data-ara>As you train a model in stages, track its error on the observations you set aside. Stop training if this error fails to improve for a set number of steps. This is called <strong>Early Stopping</strong>.</p>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Overfitting, Regularization &amp; Early Stopping</span></div>
-      <p>Foundational to statistics and machine learning as <strong>Overfitting</strong>, <strong>Regularization</strong>, and <strong>Early Stopping</strong>. Complexity penalties such as Lasso were introduced by <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>, while <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a> showed why simple rules often beat complex models under uncertainty (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Overfitting, Regularization &amp; Early Stopping</span></div>
+      <p><strong>What science found:</strong> Statistics and machine learning proved that an overly intricate model can fit past records perfectly while losing to simpler rules on fresh cases. Penalizing complexity (regularization) and stopping as soon as out-of-sample error levels off protect real-world accuracy.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a> (Lasso), <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a> (simple heuristics) · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Is one comparison enough?</strong> With few observations, rankings can change by chance. If you use the data you set aside to select a model, evaluate the final model in an independent group.
@@ -1418,7 +1454,7 @@
   </section>
 
   <section class="adim" id="modul-6-ornekler">
-    <h3>Memorising past exams and weighing yourself every day</h3>
+    <h3>Taking the same mock exam five times and switching plans after one bad test</h3>
     <p data-ara>Suppose you have 15 measurements and lock 5 away before starting. On the remaining 10 points, try three lines: a stiff straight line, a gentle curve, and a wiggly curve that touches every single dot. Which one predicts the <strong>hidden 5 points</strong> best?</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Three lines on the same 10 points · Which one wins on brand-new data?</figcaption>
@@ -1444,16 +1480,17 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>Memorising last year’s exam and daily scale fluctuations</h4>
-        <p>If a student memorises 10 practice questions word for word without grasping the concept, they score 100% on the practice sheet but stumble on the real exam. Likewise, rewriting your diet every morning because of normal daily water fluctuations mistakes random noise for a signal (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>Taking the same mock exam five times: 100 on familiar, 58 on fresh</h4>
+        <p>Repeat the exact same practice test five times and your score can climb from 55 to <strong>100</strong>. If a brand-new test on the same topics drops you back to <strong>58</strong> the very next day, you did not master the subject—you memorized the quirks of that one booklet. That gap is <strong>overfitting</strong> (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Early stopping</span>
-        <h4>Why simple rules win when noise is high</h4>
-        <p>Adding 20 rigid rules to a recipe or plan fits yesterday’s fluke perfectly while failing tomorrow. When uncertainty is high, <strong>stopping early</strong> and focusing on the 2–3 factors that truly matter produces far more reliable forecasts on fresh cases (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p>
+        <span class="ornek-rozet">Why simple rules win</span>
+        <h4>Scrapping your whole study plan after one rough exam</h4>
+        <p>Overhauling a solid study routine after a single sleep-deprived mock test means overreacting to one day’s random noise. When uncertainty is high, simple rules built on a few dependable signals routinely outperform fragile formulas fine-tuned to every detail (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> In low-noise, tightly governed systems—or when you have huge, clean datasets—detailed models genuinely outperform simple rules; overfitting bites hardest when data are small and noisy.</div>
     <details class="konusma" data-ara>
       <summary>Reviewing a forecasting model</summary>
       <p>“That wiggly curve hits all ten old numbers with almost zero error—let’s reveal the five hidden days and see which curve actually misses less on new data.”</p>
@@ -1516,26 +1553,26 @@
   <section class="adim" id="modul-6-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-6" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-6" hidden>Clear answers</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-6" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">A student memorizes the exact answer key of last year’s 10 practice questions and scores 100/100 on them, then drops to 45/100 when fresh questions appear on the real exam. What is this called?</p>
+        <p class="soru">A student repeats the exact same practice booklet five times until scoring 100, yet drops to 45 the next day on a fresh test covering the same topics. What went wrong?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Overfitting: memorizing quirks of past examples instead of the rule</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Optimal stopping: pausing exam preparation right at the classic 37% benchmark</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Bayesian updating: blending the practice score with last year’s full class average</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Caching: storing the most recently read questions right at the front of memory</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Memorizing the specific questions and answer order of one booklet instead of the concepts</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Stopping at five repetitions instead of drilling the exact same booklet ten times</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Reaching 100 on practice automatically guarantees harder questions on the real exam</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Practice tests cannot provide useful feedback about future exam performance at all</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Fitting every quirk of old examples yields a perfect score on familiar data but fails on new cases—the classic definition of overfitting (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Fitting every quirk of one past booklet (overfitting) produces a perfect score on familiar questions while failing on fresh ones (<a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-6" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">To predict tomorrow’s loaf sales at a small bakery, you have a simple rule using just the day of the week and a complex 15-variable formula built on the last 20 days. How do you tell which one is truly more reliable?</p>
+      <li class="test-madde" data-modul="modul-6" data-dogru="3" data-no="1" data-ara>
+        <p class="soru">A baker predicts tomorrow’s loaf sales two ways: one looks only at the day of the week, while the other uses 15 variables from last month. How can the baker tell which one is more reliable?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Pick whichever formula reproduces the past 20 days’ sales ledger with zero error</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Trust the 15-variable formula automatically because it uses far more information</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Test both rules on brand-new days never used to build either formula</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Double the number of weather variables until both rules match the old ledger</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Choose whichever method matches last month’s ledger with zero historical error</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Trust the 15-variable formula automatically because more inputs yield better forecasts</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Add ten extra weather variables to the simple rule until both match last month</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Compare both methods on brand-new days that were never used to build either rule</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> True predictive power shows up on unseen days, not the past ledger a formula was fit to. Stopping early or keeping the rule simple often wins out of sample (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>; <a class="atif" href="#k-gigerenzer2009" data-k="k-gigerenzer2009">Gigerenzer &amp; Brighton 2009</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> True predictive power shows up on unseen days, not the past ledger a formula was fit to. Early stopping and simpler rules often win out of sample (<a class="atif" href="#k-tibshirani1996" data-k="k-tibshirani1996">Tibshirani 1996</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1568,7 +1605,10 @@
 
   <section class="adim" id="modul-7-kural">
     <h3>How does it work?</h3>
-    <p data-ara><strong>Simulated annealing</strong> searches for a good solution when there are too many options to check one by one. Sometimes a small drop in score is a step toward a better solution. <span lang="en">Hill climbing</span> rejects that step. Simulated annealing sometimes accepts it <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>.</p>
+    <p class="giris-soru" data-ara>Is taking one step backward sometimes the only way forward?</p>
+    <p data-ara>If you only accept tweaks that improve your plan right away (<span lang="en">Hill Climbing</span>), you can get stranded on a “good enough” local peak and miss a far better overall layout.</p>
+    <p data-ara><strong>Simulated annealing</strong> borrows its name from heating and slowly cooling metal. Early on (“high temperature”) it occasionally accepts temporary dips to escape dead ends; as the search cools down, it grows selective and settles into its strongest arrangement <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Step 1</span><strong>Score a plan</strong>Decide what you want to improve. Score a feasible plan. Make one small change, then score the new plan using the same criterion.</li>
       <li><span class="adim-no">Step 2</span><strong>Compare the two plans</strong>Keep the new plan if the score stays the same or goes up. If it drops, the algorithm makes a random choice. The larger the drop, the less likely it is to accept the new plan.</li>
@@ -1590,8 +1630,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Simulated Annealing · Stochastic Optimization</span></div>
-      <p>Introduced at the crossroads of statistical physics and computer science as <strong>Simulated Annealing</strong> by <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>, inspired by slowly cooling heated metal so its structure settles cleanly. <em>Algorithms to Live By</em> highlights how controlled randomness helps escape mediocre local hills (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Simulated Annealing · Stochastic Optimization</span></div>
+      <p><strong>What science found:</strong> In combinatorial problems with vast numbers of layouts, accepting only immediate improvements traps you on local peaks. Allowing occasional temporary dips early on and tightening selectivity over time unlocks far better overall plans.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a> (<em>Science</em>) · <strong>Popular science:</strong> <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>.</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>What are the limits?</strong> The method cannot guarantee the best solution. Rule out unsafe options up front. Try random changes only on paper. Do not use this method to select treatments.</div>
@@ -1606,7 +1647,7 @@
   </section>
 
   <section class="adim" id="modul-7-ornekler">
-    <h3>Escaping a small hill: trip routes and group plans</h3>
+    <h3>Wedding seating puzzles and the Rubik’s cube</h3>
     <p data-ara>Suppose you are finding a weekend slot for a group of friends. Saturday evening works for <strong>8 people</strong>. Moving to Sunday evening drops attendance to <strong>7</strong>. If you immediately discard Sunday because 7 is worse than 8, you never discover that Sunday morning works for <strong>all 10 people</strong>.</p>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">From 8 people to 10 in two steps · A temporary dip unlocks a higher peak</figcaption>
@@ -1626,16 +1667,17 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>Wedding seating charts and exploring a new city</h4>
-        <p>When arranging a wedding seating chart or hunting for the best coffee shop in a new city, accepting only strict improvements (<strong>Hill Climbing</strong>) traps you on the first decent hill. Just as a blacksmith heats steel to make big moves before slowly cooling it, Simulated Annealing allows bold, imperfect steps early on and tightens up near the finish (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>The wedding seating puzzle</h4>
+        <p>Two aunts refuse to share a table, an uncle insists on sitting near the dance floor, and families with toddlers want seats by the exit. Allowing only swaps that improve comfort right away locks you into an awkward compromise. Temporarily moving two guests to a slightly worse spot frees space so the third swap solves <strong>four conflicts at once</strong> (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Creative work</span>
-        <h4>Experiment boldly early, polish calmly late</h4>
-        <p>When drafting an essay, itinerary, or recipe, running at "high temperature" early—trying unexpected twists even if a draft feels rougher for a moment—breaks creative dead ends. As the deadline approaches, you cool down and refine your strongest version.</p>
+        <span class="ornek-rozet">Explore boldly early, settle late</span>
+        <h4>The Rubik’s cube and cooling down a plan</h4>
+        <p>Once you finish one face of a Rubik’s cube, solving the rest requires <strong>temporarily breaking</strong> that completed face. Simulated annealing works the same way: three months before the wedding you try bold table shuffles, whereas one day before the event you stop experimenting and lock into your strongest layout (<a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> If you only have three or four options, simply compare all of them directly; and never take random backward steps in irreversible high-stakes safety decisions.</div>
     <div class="uyari-kutu" data-ara>
       <strong>Boundary:</strong> Random exploratory trials belong on paper during planning and design—never for irreversible health, safety, or treatment choices.
     </div>
@@ -1705,26 +1747,26 @@
   <section class="adim" id="modul-7-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-7" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-7" hidden>Clear answers</button></p>
-            <ol class="test">
+                    <ol class="test">
       <li class="test-madde" data-modul="modul-7" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">While arranging a wedding seating chart, you only allow swaps that immediately raise the happiness score and reject any move that dips it even briefly. What is the main risk?</p>
+        <p class="soru">Your wedding seating plan scores 80. One swap drops it briefly to 75, opening a path to 95 on the next move. How can simulated annealing behave early in the search?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>The seating chart never settles and guests keep swapping seats forever without end</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Getting stuck on a merely “good enough” local peak and missing a far better overall plan</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Every guest automatically landing at the mathematically optimal table on try one</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Guaranteeing that your very first draft was already the global best arrangement</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Strictly reject any move that drops the current score from 80 down to 75</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Accept the temporary dip to 75 with some probability to unlock a better layout</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Accept every single worsening swap automatically no matter how badly it hurts the plan</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Test only neutral swaps that leave the seating score frozen at exactly 80</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Pure hill climbing traps you on a local peak. Crossing a brief dip is often the only path to a far better overall layout (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>; <a class="atif" href="#k-christian2016" data-k="k-christian2016">Christian &amp; Griffiths 2016</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Pure hill climbing gets stuck at 80. Simulated annealing accepts temporary dips probabilistically early on so it can cross the valley and reach 95 (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-7" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Simulated annealing takes its name from heating and slowly cooling metal. As your search nears the end (the “cooling” phase), what happens to your willingness to accept a risky move that lowers the score?</p>
+      <li class="test-madde" data-modul="modul-7" data-dogru="0" data-no="1" data-ara>
+        <p class="soru">Three months before the wedding you allowed bold swaps that temporarily disrupted the seating plan. Now the wedding is tomorrow. How should you adjust those risky swaps?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>It rises steadily until the final steps become completely random shuffles</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>It stays completely flat so you take the exact same wild leaps at start and finish</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>It starts at zero and only turns on during the final minute of planning</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>It gradually shrinks: bold jumps come early, and the end locks in the best draft</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Dial them way down so you lock into the strongest layout you have built</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Ramp them up because the final day is the best moment for radical table overhauls</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Keep them unchanged from three months ago so selectivity never shifts over time</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Shuffle every table at random because the final step should always rely on pure luck</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> High early “temperature” allows temporary dips to escape local traps; gradual cooling makes the search more selective so it locks into a strong solution (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Just like cooling metal, simulated annealing explores boldly at high early “temperature” and grows selective near the end so it settles into its best draft (<a class="atif" href="#k-kirkpatrick1983" data-k="k-kirkpatrick1983">Kirkpatrick et al. 1983</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1757,8 +1799,21 @@
 
   <section class="adim" id="modul-8-kural">
     <h3>How does it work?</h3>
-    <p data-ara><strong>When you cannot predict which scenario will occur,</strong> compare each option with the best one in each scenario. <span lang="en">Minimax regret</span> limits the largest of these gaps. Here, “regret” is a difference in scores <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
-    <p data-ara><strong>When you need to balance several priorities,</strong> you can use <span lang="en">multi-criteria decision analysis</span> (MCDA). The weighted average used here gives more influence to the criteria you consider more important.</p>
+    <p class="giris-soru" data-ara>Two distinct decision questions: worst-case regret or competing priorities?</p>
+    <p data-ara>This section places two complementary tools side by side so you can pick the one that fits your dilemma:</p>
+    <div class="yontem-iki" data-ara>
+      <div>
+        <h4>8A · Minimax Regret</h4>
+        <p>When you cannot predict which scenario will unfold, measure the “I wish I had picked the other one” gap in each scenario and choose the option with the smallest worst-case regret <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>.</p>
+        <span class="yontem-soru">Question: Which scenario would make me regret my choice most?</span>
+      </div>
+      <div>
+        <h4>8B · Multi-Criteria Decision Analysis (MCDA)</h4>
+        <p>When weighing rent, commute and space together, assign explicit weights to what matters most to you and compare options transparently <a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a>.</p>
+        <span class="yontem-soru">Question: Which feature carries the most weight for me?</span>
+      </div>
+    </div>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Preparation</span><strong>Set up the table</strong>Give each option a row. Depending on your question, use columns for possible scenarios or for criteria. Use the same scoring scale throughout, with higher scores indicating better results.</li>
       <li><span class="adim-no">Scenarios</span><strong>Find the largest gap</strong>In each column, subtract each score from the highest score. Find the largest gap in each row. The option with the smallest of these gaps ranks first.</li>
@@ -1779,8 +1834,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Minimax Regret &amp; Multi-Criteria Decision Analysis (MCDA)</span></div>
-      <p>In decision theory, <strong>Minimax Regret</strong> was formalised by <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a> for choices under deep uncertainty. <strong>Multi-Criteria Decision Analysis (MCDA)</strong> complements it when options are known and the real challenge is weighing competing priorities such as cost, distance, and comfort.</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Minimax Regret &amp; Multi-Criteria Decision Analysis (MCDA)</span></div>
+      <p><strong>What science found:</strong> Decision theory separates two problems: limiting worst-case regret when probabilities are unknown (Minimax Regret), and making personal trade-offs explicit and testable when several values compete (MCDA).</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a> (Minimax Regret), <a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a> (MCDA).</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>Which calculation should I use?</strong> You can limit the largest gap without knowing the probability of each scenario. A weighted average depends on the importance you assign to each criterion. Rule out unacceptable options first. The scores here are fictional and provide no evidence of treatment effectiveness.</div>
@@ -1795,7 +1851,7 @@
   </section>
 
   <section class="adim" id="modul-8-ornekler">
-    <h3>Carrying an umbrella and choosing a new city or home</h3>
+    <h3>Umbrellas, connecting flights, and apartment weights</h3>
     <p data-ara><strong>1) When the future is unknown — Minimax Regret:</strong> You leave home unsure whether it will pour or stay sunny. Carrying an umbrella on a sunny day is a mild annoyance (say 10 points of regret); getting soaked without one is a major regret (70 points). Bringing the umbrella caps your worst-case regret (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p>
     <p data-ara><strong>2) When priorities compete — Multi-Criteria Decision Analysis (MCDA):</strong> Two apartments are right in front of you: one cheaper but far from work, the other pricier but a 5-minute walk. Nothing is hidden—the winner depends on how heavily you weigh <em>rent</em> versus <em>commute</em>.</p>
     <figure class="ozet-sema">
@@ -1811,16 +1867,17 @@
     </figure>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>Moving to a new city or weighing job offers</h4>
-        <p>One city offers a higher salary; another keeps you close to family and the sea. Even if you give both cities the exact same scores on every factor, raising the weight on <strong>being near family</strong> from 20% to 45% can flip the winner—revealing that the real decision is about your priorities, not missing facts.</p>
+        <span class="ornek-rozet">8A · Minimax Regret</span>
+        <h4>Umbrellas, connecting flights, and cooking for guests</h4>
+        <p>Clouds gather: carrying an umbrella on a dry day is a tiny bother, while getting drenched without one is a major regret. The same logic appears when booking a <strong>connecting flight</strong> (a 50-minute layover risks missing your whole trip; a 3-hour layover costs only lounge time) or <strong>cooking for dinner guests</strong> (extra food becomes tomorrow’s lunch; running short is awkward) (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Shared decisions</span>
-        <h4>Agreeing on schedules or family plans</h4>
-        <p>Morning slots may make commuting easier for one person while afternoons protect another’s routine. Putting both criteria into one transparent table turns a debate over who is right into a calm check of which trade-off hurts daily life less.</p>
+        <span class="ornek-rozet">8B · Multi-Criteria Decision Analysis (MCDA)</span>
+        <h4>Weighing rent against commute—or aligning schedules</h4>
+        <p>Apartment A is a 10-minute walk to work with high rent; Apartment B is spacious and affordable with a long commute. If shifting the <strong>weight on commute time</strong> flips the winner while both apartments stay identical, the table reveals that your personal priorities—not hidden facts—drive the decision (<a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> Rare but catastrophic outcomes shouldn’t be hidden inside ordinary average scores; and avoid retroactively tweaking weights just to justify a choice you already wanted.</div>
     <details class="konusma" data-ara>
       <summary>Weighing two options together</summary>
       <p>“The morning slot makes travel easier, while the afternoon protects the rest of the day. Once we decide which priority weighs more for us, the choice becomes clear.”</p>
@@ -1896,26 +1953,26 @@
   <section class="adim" id="modul-8-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-8" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-8" hidden>Clear answers</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-8" data-dogru="0" data-no="0" data-ara>
-        <p class="soru">The sky looks cloudy, though rain is uncertain. You take an umbrella thinking, “If it stays dry, carrying it is a tiny bother; if it pours without one, getting soaked is a huge regret.” Which rule is this?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-8" data-dogru="2" data-no="0" data-ara>
+        <p class="soru">The sky is gray and rain is uncertain. Taking an umbrella risks minor carrying effort; skipping it risks getting drenched. To keep your worst-case regret smallest, what should you do?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Minimax Regret: limiting your worst-case “I wish I hadn’t” gap</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Shortest Processing Time: putting the quickest everyday errand at the top of the list</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>Least Recently Used caching: keeping your most recent item right beside the front door</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Overfitting: memorizing last week’s exact daily temperatures and wind speeds</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Leave the umbrella at home unless the forecast probability exceeds 50%</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>Skip the umbrella because carrying weight is guaranteed while rain is only possible</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Take the umbrella so your worst possible hindsight gap stays a minor bother</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Flip a coin because both choices carry the exact same worst-case regret</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: A.</strong> Minimax regret measures how much worse off you would be compared with the best hindsight choice in each scenario, then minimizes that worst regret (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> Minimax regret limits the worst “I wish I had chosen differently” gap without needing exact probabilities: carrying an umbrella dry beats getting soaked (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-8" data-dogru="2" data-no="1" data-ara>
-        <p class="soru">You compare two apartments: Place A is a 10-minute walk to work with high rent; Place B is spacious and affordable with a long commute. Raising commute weight from 20% to 45% flips the winner. What does this show?</p>
+      <li class="test-madde" data-modul="modul-8" data-dogru="1" data-no="1" data-ara>
+        <p class="soru">You score two rental apartments: A is close to work yet pricey; B is roomy and affordable yet far. Giving commute low weight picks B; high weight picks A. What does this reveal?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>The actual walking distance from Place A to your workplace changed while you scored</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>Both apartments are effectively identical in rent, floor space and neighborhood access</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>The choice hinges on your personal priority weights rather than one clear winner</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>Your multi-criteria scoring sheet contains an arithmetic error that must be wiped</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>The two apartments have no meaningful differences in rent or floor space</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>The decision hinges on your personal priority weights rather than one dominant winner</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Your scoring sheet must contain an error and needs to be discarded completely</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>Apartment B is objectively superior to Apartment A under every reasonable preference</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> When features stay fixed yet shifting weights flips the winner, the choice is sensitive to values. Scoring makes explicit whether time or budget matters more to you (<a class="atif" href="#k-savage1951" data-k="k-savage1951">Savage 1951</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> When fixed facts produce different winners as weights shift, the choice is value-sensitive. MCDA makes clear whether time or budget matters more to you (<a class="atif" href="#k-belton2002" data-k="k-belton2002">Belton &amp; Stewart 2002</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -1948,7 +2005,10 @@
 
   <section class="adim" id="modul-9-kural">
     <h3>How does it work?</h3>
-    <p data-ara>The <strong>Kelly criterion</strong> calculates the fraction of your current total to risk each time you face the same decision. The goal is to make that total grow as fast as possible over many rounds. Each loss leaves less for the next round. Even when a win is likely, risking too much can slow growth over time. <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a></p>
+    <p class="giris-soru" data-ara>Even when the odds favor you, how much should you risk?</p>
+    <p data-ara>In a repeated points game, staking everything you hold means a single unlucky turn wipes you out—even if you win 60% of the time. The <strong>Kelly criterion</strong> calculates what fraction of your current stack to risk each round for strong long-term growth <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>.</p>
+    <p data-ara><strong>Essential boundary:</strong> Whenever the odds are not in your favor, Kelly’s answer is <strong>zero</strong>. In lotteries, scratch cards and commercial betting the house holds the edge, so the formula recommends staking nothing.</p>
+    
     <ol class="uc-adim" data-ara>
       <li><span class="adim-no">Step 1</span><strong>Define what you could gain or lose</strong>Estimate the chance of winning and how much you would gain for each unit you risk. If you lose, you give up the amount you risked.</li>
       <li><span class="adim-no">Step 2</span><strong>Find the fraction</strong>Divide the probability of losing by the net gain per unit risked on a win. Subtract the result from the probability of winning. If the answer is positive, it is the full Kelly fraction. Otherwise, the fraction is zero.</li>
@@ -1970,8 +2030,9 @@
       </svg>
     </figure>
     <aside class="literatur-kutu" data-ara>
-      <div class="literatur-etiket"><span>Place in the literature</span><span class="lit-en" lang="en">Kelly Criterion · Logarithmic Growth &amp; Ergodicity</span></div>
-      <p>Introduced in information theory by <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a> at Bell Labs to maximise long-run growth across repeated uncertain decisions. The calmer <strong>Half Kelly</strong> fraction was analysed by <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>, and the gap between ensemble averages and one person’s path over time was examined by <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>.</p>
+      <div class="literatur-etiket"><span>Place in the literature</span><span class="ing-ad" lang="en">Kelly Criterion · Repeated Risk Sizing</span></div>
+      <p><strong>What science found:</strong> In repeated games with compounding stakes, survival and long-term growth matter more than single-round averages. Over-betting turns even a genuine edge into eventual ruin, which is why Half Kelly is a widely used cautious choice when probabilities are only estimates.</p>
+      <div class="literatur-kaynak"><strong>Primary research:</strong> <a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>, <a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a> (Half Kelly), <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a> (ergodicity).</div>
     </aside>
     <div class="uyari-kutu" data-ara>
       <strong>When does it apply?</strong> The model assumes independent rounds, a known chance of winning and a known payoff. Both stay constant. Inaccurate estimates can make the calculated fraction too large. This method cannot prevent losses, tell you how much time to spend on a project or a relationship, or measure your risk of burnout.
@@ -1987,20 +2048,21 @@
   </section>
 
   <section class="adim" id="modul-9-ornekler">
-    <h3>A biased coin game: why never to bet it all even with the odds on your side</h3>
+    <h3>A 60% points game, the farmer’s seed wheat, and the house-edge warning</h3>
     <div class="ornek-grid" data-ara>
       <article class="ornek-kart ana-ornek">
-        <span class="ornek-rozet">Everyday life · Classic example</span>
-        <h4>A 100-point game with a 60% chance to win</h4>
-        <p>You start with <strong>100 points</strong> and win <strong>60%</strong> of the time (even payoff: double what you stake if you win, lose it if you miss). It is tempting to bet all 100 points every round—yet across 10 rounds, a <strong>single loss wipes you out to zero</strong> and ends the game!</p>
-        <p>The <strong>Kelly Criterion</strong> recommends risking only <strong>20%</strong> (60% − 40%) of your <em>current</em> total each round. Lose once and 80 points remain; next round you risk 20% of 80 (16 points). Because real-world odds are uncertain, practitioners often use <strong>Half Kelly (10%)</strong> for a much smoother ride (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p>
+        <span class="ornek-rozet">Everyday classic</span>
+        <h4>A 60% points game and the farmer’s seed wheat</h4>
+        <p><strong>Points game:</strong> You start with 100 points and a 60% chance of winning each round. Staking 100% every round means one unlucky flip ends the game (after 10 rounds your chance of still surviving is just 0.6%). Kelly recommends risking <strong>20%</strong> of your remaining stack each round (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>).</p>
+        <p><strong>The farmer’s seed wheat:</strong> If a farmer plants 100% of their seed grain in a single season, one drought wipes out not only this year’s harvest but <em>next year’s planting too</em>. Holding back a reserve is a rule for survival across time (<a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p>
       </article>
       <article class="ornek-kart">
-        <span class="ornek-rozet">Time and energy</span>
-        <h4>Never putting every egg in one basket</h4>
-        <p>Even when a business idea, exam plan, or creative project looks promising, committing 100% of your sleep, savings, or time leaves no buffer when an unexpected setback hits. Kelly does not spit out a magic percentage for real life—it teaches the discipline of proportional sizing and survival.</p>
+        <span class="ornek-rozet">Cautious sizing &amp; warning</span>
+        <h4>Half Kelly and “zero edge means zero stake”</h4>
+        <p>In real life, probabilities are always estimates rather than exact numbers. Risking half the Kelly fraction (<strong>Half Kelly</strong>) is a widely used cautious option that cushions sharp swings and protects against overestimating your edge (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p>
       </article>
     </div>
+    <div class="sinir-kutu" data-ara><strong>When does this rule not apply?</strong> In lotteries, scratch cards and commercial gambling, the house holds the mathematical edge—Kelly’s answer is strictly <strong>zero</strong>. This educational guide is never financial or investment advice.</div>
     <figure class="ozet-sema">
       <figcaption class="ozet-sema-baslik">Start with 100 points and lose round 1 · What remains?</figcaption>
       <svg viewBox="0 0 640 86" role="img" aria-label="After losing the first round from 100 points, Half Kelly leaves 90 points, Full Kelly leaves 80 points, and a 50 percent stake leaves 50 points.">
@@ -2090,26 +2152,26 @@
   <section class="adim" id="modul-9-soru">
     <h3>Check your understanding</h3>
     <p class="sina-ust"><span class="sina-skor" data-test-skor="modul-9" aria-live="polite"></span><button type="button" class="sina-sifirla" data-test-sifirla="modul-9" hidden>Clear answers</button></p>
-            <ol class="test">
-      <li class="test-madde" data-modul="modul-9" data-dogru="1" data-no="0" data-ara>
-        <p class="soru">You start a points game with 100 points and a favorable 60% chance of winning each round. If you stake 100% of your points every single round, what happens over repeated rounds?</p>
+                    <ol class="test">
+      <li class="test-madde" data-modul="modul-9" data-dogru="3" data-no="0" data-ara>
+        <p class="soru">You have a 60% chance of winning each round. You start with 100 points and stake your entire stack every single round. What happens as the game runs on?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>Because the odds favor you, your total grows smoothly without ever dropping back down</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>The very first unlucky round wipes your entire stack to zero and ends the game</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>With 60% odds, the worst possible outcome is losing 40% of your starting total</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>After 20 rounds you reliably finish right back near your starting 100-point mark</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>Because the odds favor you, ten rounds almost surely multiply your starting stack</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>A 60% win rate caps your worst possible drop at 40% of your starting total</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>Wins and losses roughly balance out so you hover close to your initial 100 points</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>The very first losing round wipes your entire stack to zero and ends the game</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: B.</strong> Even with a genuine edge, staking everything guarantees eventual ruin on a single losing round. The Kelly criterion therefore risks only a measured fraction each turn (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>; <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> Even at 60% per round, going all-in leaves only a 0.6% chance of still surviving after 10 rounds. The Kelly criterion avoids ruin by staking only a measured fraction (<a class="atif" href="#k-kelly1956" data-k="k-kelly1956">Kelly 1956</a>; <a class="atif" href="#k-peters2019" data-k="k-peters2019">Peters 2019</a>).</p></div>
       </li>
-      <li class="test-madde" data-modul="modul-9" data-dogru="3" data-no="1" data-ara>
-        <p class="soru">Why do practitioners often stake only half of what the Kelly formula suggests (“Half Kelly”) instead of the full amount?</p>
+      <li class="test-madde" data-modul="modul-9" data-dogru="2" data-no="1" data-ara>
+        <p class="soru">The Kelly formula suggests risking 20% of your points each round, and you choose 10% (“Half Kelly”) instead. What is the main advantage of that cautious choice?</p>
         <div class="secenekler" role="group" aria-label="Answer choices">
-          <button type="button" data-secenek="0"><span class="harf">A</span><span>It automatically raises your true chance of winning each round from 60% to over 80%</span></button>
-          <button type="button" data-secenek="1"><span class="harf">B</span><span>It guarantees that unlucky losing rounds can never reduce your point total at all</span></button>
-          <button type="button" data-secenek="2"><span class="harf">C</span><span>It doubles the long-term growth rate compared with using the full Kelly fraction</span></button>
-          <button type="button" data-secenek="3"><span class="harf">D</span><span>It cushions sharp swings and leaves a safe margin whenever your odds estimate is off</span></button>
+          <button type="button" data-secenek="0"><span class="harf">A</span><span>It improves your actual probability of winning each individual round</span></button>
+          <button type="button" data-secenek="1"><span class="harf">B</span><span>It produces a faster long-term growth rate than the full Kelly fraction</span></button>
+          <button type="button" data-secenek="2"><span class="harf">C</span><span>It dampens sharp swings and protects you if you overestimated your true odds</span></button>
+          <button type="button" data-secenek="3"><span class="harf">D</span><span>It cuts volatility in half with zero reduction in optimal growth rate</span></button>
         </div>
-        <div class="test-aciklama"><p><strong>Correct answer: D.</strong> In real life, probabilities are estimates rather than exact numbers. Half Kelly keeps roughly three-quarters of the long-term growth rate while sharply reducing swings and over-betting risk (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p></div>
+        <div class="test-aciklama"><p><strong>Correct answer: C.</strong> If the model is exact, Half Kelly gives up a small share of long-term growth in exchange for far gentler swings and protection against overestimating your odds (<a class="atif" href="#k-maclean2010" data-k="k-maclean2010">MacLean et al. 2010</a>).</p></div>
       </li>
     </ol>
     <div class="oturum-son">
@@ -2155,6 +2217,7 @@
     <li id="k-anderson1991"><span class="kaynak-etiket">Anderson &amp; Schooler 1991</span> Anderson, J. R., &amp; Schooler, L. J. (1991). Reflections of the environment in memory. <em>Psychological Science</em>, 2(6), 396–408. DOI: <a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x" target="_blank" rel="noopener">10.1111/j.1467-9280.1991.tb00174.x</a></li>
     <li id="k-auer2002"><span class="kaynak-etiket">Auer et al. 2002</span> Auer, P., Cesa-Bianchi, N., &amp; Fischer, P. (2002). Finite-time analysis of the multiarmed bandit problem. <em>Machine Learning</em>, 47, 235–256. DOI: <a href="https://doi.org/10.1023/A:1013689704352" target="_blank" rel="noopener">10.1023/A:1013689704352</a></li>
     <li id="k-belady1966"><span class="kaynak-etiket">Belady 1966</span> Belady, L. A. (1966). A study of replacement algorithms for a virtual-storage computer. <em>IBM Systems Journal</em>, 5(2), 78–101. DOI: <a href="https://doi.org/10.1147/sj.52.0078" target="_blank" rel="noopener">10.1147/sj.52.0078</a></li>
+    <li id="k-belton2002"><span class="kaynak-etiket">Belton &amp; Stewart 2002</span> Belton, V., &amp; Stewart, T. J. (2002). <em>Multiple Criteria Decision Analysis: An Integrated Approach</em>. Boston: Kluwer Academic Publishers / Springer US. DOI: <a href="https://doi.org/10.1007/978-1-4615-1495-4" target="_blank" rel="noopener">10.1007/978-1-4615-1495-4</a></li>
     <li id="k-christian2016"><span class="kaynak-etiket">Christian &amp; Griffiths 2016</span> Christian, B., &amp; Griffiths, T. (2016). <em>Algorithms to Live By: The Computer Science of Human Decisions</em>. New York: Henry Holt and Company. ISBN: 978-1-62779-036-9.</li>
     <li id="k-ferguson1989"><span class="kaynak-etiket">Ferguson 1989</span> Ferguson, T. S. (1989). Who solved the secretary problem? <em>Statistical Science</em>, 4(3), 282–289. DOI: <a href="https://doi.org/10.1214/ss/1177012493" target="_blank" rel="noopener">10.1214/ss/1177012493</a></li>
     <li id="k-gigerenzer1995"><span class="kaynak-etiket">Gigerenzer &amp; Hoffrage 1995</span> Gigerenzer, G., &amp; Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <em>Psychological Review</em>, 102(4), 684–704. DOI: <a href="https://doi.org/10.1037/0033-295X.102.4.684" target="_blank" rel="noopener">10.1037/0033-295X.102.4.684</a></li>

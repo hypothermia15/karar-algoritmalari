@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "karar-algoritmalari-v3";
+const CACHE = "karar-algoritmalari-v4";
 const CORE = [
   "./",
   "./index.html",
