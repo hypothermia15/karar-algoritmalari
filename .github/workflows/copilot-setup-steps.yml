@@ -1,0 +1,30 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/copilot-setup-steps.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/copilot-setup-steps.yml'
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+      - name: Node.js 20 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Regresyon test bagimliligini kur
+        run: npm install --prefix .tests --no-save --no-package-lock --ignore-scripts linkedom@0.18.15
+      - name: Cevrimdisi sozdizimi ve regresyon testi
+        run: |
+          node --check rehber.js
+          node --check sw.js
+          node .tests/regression.mjs

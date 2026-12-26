@@ -4,6 +4,15 @@ name: DOI Dogrulama
 # kayitli mi? Ortak is akisi hypothermia15/hypothermia15 deposundadir.
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'en.html'
+      - 'rehber.js'
+      - 'README.md'
+      - 'CITATION.cff'
+      - '.github/workflows/doi-kontrol.yml'
   schedule:
     - cron: '17 4 * * 1'
   workflow_dispatch:
